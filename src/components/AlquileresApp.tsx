@@ -24,6 +24,7 @@ import {
   type RawListing,
   type TrackingData,
 } from '@/lib/types';
+import { CONTACT_LABELS } from '@/lib/presentation';
 import { ComparisonModal } from './ComparisonModal';
 import { ComparisonTray } from './ComparisonTray';
 import { DetailDrawer } from './DetailDrawer';
@@ -54,7 +55,7 @@ const DEFAULT_FILTERS: FilterState = {
 
 function formatSyncTimestamp(date = new Date()): string {
   const c = getCostaRicaClock(date);
-  return `Neon Postgres · ${c.hour}:${c.minute}`;
+  return `Actualizado a las ${c.hour}:${c.minute}`;
 }
 
 export function AlquileresApp({
@@ -76,6 +77,7 @@ export function AlquileresApp({
   const [comparisonOpen, setComparisonOpen] = useState(false);
   const [currentId, setCurrentId] = useState<string | null>(null);
   const [toast, setToast] = useState<{
+    version: number;
     message: string;
     durationMs: number;
     undo?: () => void;
@@ -88,14 +90,18 @@ export function AlquileresApp({
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
+  const toastVersion = useRef(0);
   const dismissToast = useCallback(() => {
+    const version = toastVersion.current;
     if (toastTimerRef.current) {
       clearTimeout(toastTimerRef.current);
       toastTimerRef.current = null;
     }
     const el = toastRef.current;
     if (el) {
-      void animateToastExit(el).then(() => setToast(null));
+      void animateToastExit(el).then(() => {
+        if (version === toastVersion.current) setToast(null);
+      });
     } else {
       setToast(null);
     }
@@ -104,8 +110,9 @@ export function AlquileresApp({
   const showToast = useCallback(
     (message: string, undo?: () => void) => {
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      toastVersion.current++;
       const durationMs = undo ? 5000 : 3000;
-      setToast({ message, durationMs, undo });
+      setToast({ version: toastVersion.current, message, durationMs, undo });
       toastTimerRef.current = setTimeout(() => {
         dismissToast();
       }, durationMs);
@@ -178,12 +185,8 @@ export function AlquileresApp({
         }
       }
       setStatusText(formatSyncTimestamp());
-    } catch (err) {
-      setErrorMsg(
-        `No se pudo actualizar desde Neon Postgres. ${
-          err instanceof Error ? err.message : ''
-        }`
-      );
+    } catch {
+      setErrorMsg('No se pudo actualizar. Intentá de nuevo con el botón Actualizar.');
     } finally {
       setLoading(false);
     }
@@ -237,7 +240,7 @@ export function AlquileresApp({
       actor: Person = PEOPLE[personIndex]
     ): Promise<{ ok: boolean; error?: string }> => {
       setSavingCount((n) => n + 1);
-      setStatusText('Guardando en Neon Postgres…');
+      setStatusText('Guardando cambios…');
       setErrorMsg(null);
       try {
         const res = await fetch(
@@ -252,12 +255,26 @@ export function AlquileresApp({
           ok?: boolean;
           error?: string;
           tracking?: TrackingData;
+          currentNote?: string;
         };
+        if (res.status === 409 && payload.key === 'nota' && typeof data.currentNote === 'string') {
+          const { currentNote } = data;
+          const key = actor === 'Luis' ? 'nota_luis' : 'nota_brenda';
+          setRawListings((rows) => rows.map((row) =>
+            row.id_hash === listing.id ? { ...row, [key]: currentNote } : row
+          ));
+          if (currentNote === payload.value) {
+            setStatusText('Cambios guardados');
+            return { ok: true };
+          }
+          setStatusText('Revisá los cambios de la nota');
+          return { ok: false, error: 'Otra sesión modificó la nota.' };
+        }
         if (!res.ok || !data.ok || !data.tracking) {
           throw new Error(data.error || `HTTP ${res.status}`);
         }
         applyTrackingToRaw(data.tracking);
-        setStatusText('Neon Postgres · Cambios guardados');
+        setStatusText('Cambios guardados');
         return { ok: true };
       } catch (err) {
         const message =
@@ -326,6 +343,7 @@ export function AlquileresApp({
     let tFlex = 0;
     let tDead = 0;
     let favCount = 0;
+    let otherCount = 0;
     let bothCount = 0;
     let freshCount = 0;
     let contactedCount = 0;
@@ -341,6 +359,7 @@ export function AlquileresApp({
       if (p.tier === 'FLEXIBLE') tFlex++;
       else tStrict++;
       if (isFavFor(p, personIndex)) favCount++;
+      else if (isFavFor(p, 1 - personIndex)) otherCount++;
       if (isMatched(p)) bothCount++;
       const s = getCallState(p);
       if (s > 0 && s < 4) contactedCount++;
@@ -353,6 +372,7 @@ export function AlquileresApp({
       tFlex,
       tDead,
       favCount,
+      otherCount,
       bothCount,
       freshCount,
       contactedCount,
@@ -376,6 +396,9 @@ export function AlquileresApp({
                 : p.tier === 'FLEXIBLE'));
       if (!tierOk) return false;
       if (filters.mode === 'only' && !isFavFor(p, personIndex)) return false;
+      if (filters.mode === 'other' && (isFavFor(p, personIndex) || !isFavFor(p, 1 - personIndex))) {
+        return false;
+      }
       if (filters.mode === 'both' && !isMatched(p)) return false;
       if (filters.mode === 'fresh' && !isNewListing(p, todayUtc)) return false;
       if (filters.rooms && p.raw.cuartos !== filters.rooms) return false;
@@ -510,10 +533,15 @@ export function AlquileresApp({
     );
     if (!res.ok) {
       void refreshData();
-    } else if (!nextVal && (filters.mode === 'only' || filters.mode === 'both')) {
-      showToast('Favorita eliminada', () => {
+    } else if (!nextVal) {
+      const message = isFavFor(p, 1 - personIndex)
+        ? `Sigue en las favoritas de ${PEOPLE[1 - personIndex]}`
+        : 'Eliminada de tus favoritas';
+      showToast(message, () => {
         void patchTracking(p, { key: 'favorito', value: true }, actor);
       });
+    } else {
+      showToast(isFavFor(p, 1 - personIndex) ? '¡A ambos les gusta!' : 'Guardada en tus favoritas');
     }
   };
 
@@ -529,7 +557,15 @@ export function AlquileresApp({
       value: stateLabel,
     });
     if (!res.ok) {
+      setRawListings((rows) => rows.map((row) =>
+        row.id_hash === p.id ? { ...row, estado_llamada: p.raw.estado_llamada } : row
+      ));
       void refreshData();
+    } else {
+      const previous = CALL_STATES[getCallState(p)];
+      showToast(`Estado actualizado · ${CONTACT_LABELS[stateIndex]}`, () => {
+        void patchTracking(p, { key: 'estado_llamada', value: previous });
+      });
     }
   };
 
@@ -570,14 +606,12 @@ export function AlquileresApp({
     [compareIds, parsedListings]
   );
 
-  const activeStat =
-    filters.mode === 'only'
-      ? 1
-      : filters.callState === 'contact'
-        ? 2
-        : filters.callState === '3'
-          ? 3
-          : null;
+  const activeStats = [
+    filters.tier === 'activas',
+    filters.mode === 'only',
+    filters.callState === 'contact',
+    filters.callState === '3',
+  ];
 
   const filterAnimKey = useMemo(
     () =>
@@ -632,7 +666,26 @@ export function AlquileresApp({
       enterAnim?.cancel();
       barAnim?.cancel();
     };
-  }, [toast]);
+  }, [toast, !!currentListing]);
+
+  const toastContent = toast && (
+    <div key={toast.version} ref={toastRef} id="toast" className="row" role="status">
+      <span>{toast.message}</span>
+      {toast.undo && (
+        <button
+          type="button"
+          onClick={(event) => {
+            event.currentTarget.disabled = true;
+            dismissToast();
+            toast.undo?.();
+          }}
+        >
+          Deshacer
+        </button>
+      )}
+      <span ref={toastBarRef} className="toast-progress" aria-hidden="true" />
+    </div>
+  );
 
   return (
     <div className={comparedItems.length > 0 ? 'has-tray' : undefined}>
@@ -673,16 +726,11 @@ export function AlquileresApp({
           favoriteCount={counts.favCount}
           contactedCount={counts.contactedCount}
           visitCount={counts.visitCount}
-          activeStat={activeStat}
+          activeStats={activeStats}
           onStatClick={(idx) => {
-            if (activeStat === idx) {
-              resetFilters();
-              return;
-            }
-            resetFilters();
-            if (idx === 1) updateFilters({ mode: 'only' });
-            else if (idx === 2) updateFilters({ callState: 'contact' });
-            else if (idx === 3) updateFilters({ callState: '3' });
+            if (idx === 0) updateFilters({ tier: 'activas' });
+            else if (idx === 1) updateFilters({ mode: activeStats[1] ? 'all' : 'only' });
+            else updateFilters({ callState: activeStats[idx] ? '' : idx === 2 ? 'contact' : '3' });
           }}
         />
 
@@ -690,15 +738,9 @@ export function AlquileresApp({
           filters={filters}
           zoneOptions={zoneOptions}
           roomOptions={roomOptions}
-          counts={{
-            favCount: counts.favCount,
-            bothCount: counts.bothCount,
-            freshCount: counts.freshCount,
-            tAll: counts.tAll,
-            tStrict: counts.tStrict,
-            tFlex: counts.tFlex,
-            tDead: counts.tDead,
-          }}
+          counts={counts}
+          resultCount={filtered.length}
+          otherPerson={PEOPLE[1 - personIndex]}
           searchInputRef={searchInputRef}
           onChange={updateFilters}
         />
@@ -770,6 +812,7 @@ export function AlquileresApp({
       </main>
 
       <DetailDrawer
+        toast={toastContent}
         listing={currentListing}
         photos={currentListing ? photosMap[currentListing.id] || [] : []}
         positionText={
@@ -850,24 +893,7 @@ export function AlquileresApp({
         onClose={() => setComparisonOpen(false)}
       />
 
-      {toast && (
-        <div ref={toastRef} id="toast" className="row" role="status">
-          <span>{toast.message}</span>
-          {toast.undo && (
-            <button
-              type="button"
-              onClick={() => {
-                const undoFn = toast.undo;
-                dismissToast();
-                undoFn?.();
-              }}
-            >
-              Deshacer
-            </button>
-          )}
-          <span ref={toastBarRef} className="toast-progress" aria-hidden="true" />
-        </div>
-      )}
+      {!currentListing && toastContent}
     </div>
   );
 }

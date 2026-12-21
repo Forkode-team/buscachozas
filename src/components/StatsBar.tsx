@@ -9,7 +9,7 @@ interface StatsBarProps {
   favoriteCount: number;
   contactedCount: number;
   visitCount: number;
-  activeStat: number | null;
+  activeStats: boolean[];
   onStatClick: (index: number) => void;
 }
 
@@ -18,7 +18,7 @@ export function StatsBar({
   favoriteCount,
   contactedCount,
   visitCount,
-  activeStat,
+  activeStats,
   onStatClick,
 }: StatsBarProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -50,7 +50,7 @@ export function StatsBar({
     { label: 'Activas', value: activeCount, icon: Building2 },
     { label: 'Favoritas', value: favoriteCount, icon: Heart },
     { label: 'Contactadas', value: contactedCount, icon: PhoneCall },
-    { label: 'Visitas', value: visitCount, icon: CalendarDays },
+    { label: 'Visitas agendadas', shortLabel: 'Visitas', value: visitCount, icon: CalendarDays },
   ];
 
   return (
@@ -62,7 +62,7 @@ export function StatsBar({
             key={item.label}
             type="button"
             className="stat"
-            aria-pressed={activeStat === i}
+            aria-pressed={activeStats[i]}
             onClick={() => onStatClick(i)}
           >
             <span>
@@ -76,7 +76,14 @@ export function StatsBar({
               >
                 {item.value}
               </b>
-              <small>{item.label}</small>
+              <small>
+                {item.shortLabel ? (
+                  <>
+                    <em className="stat-long">{item.label}</em>
+                    <em className="stat-short">{item.shortLabel}</em>
+                  </>
+                ) : item.label}
+              </small>
             </span>
           </button>
         );

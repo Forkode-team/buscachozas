@@ -1,5 +1,6 @@
 'use client';
 
+import { CONTACT_LABELS, formatScore, formatSecurity } from '@/lib/presentation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Bath,
@@ -38,13 +39,15 @@ import {
   formatMoney,
   getSecurityLevel,
 } from '@/lib/parser';
-import { CALL_STATES, PEOPLE, type ParsedListing, type Person } from '@/lib/types';
+import { PEOPLE, type ParsedListing, type Person } from '@/lib/types';
+import { NoteEditor } from './NoteEditor';
 import { PhotoGallery } from './PhotoGallery';
 
 const STATUS_ICONS = [Clock, Phone, PhoneMissed, CalendarCheck, CircleX];
 
 interface DetailDrawerProps {
   listing: ParsedListing | null;
+  toast: React.ReactNode;
   photos: string[];
   positionText: string;
   canPrev: boolean;
@@ -88,6 +91,7 @@ function renderLinks(text: string) {
 
 export function DetailDrawer({
   listing: p,
+  toast,
   photos,
   positionText,
   canPrev,
@@ -121,11 +125,6 @@ export function DetailDrawer({
   const prevIdRef = useRef<string | null>(null);
   const [phoneIdx, setPhoneIdx] = useState(0);
   const [copied, setCopied] = useState(false);
-  const [draft, setDraft] = useState('');
-  const [originalNote, setOriginalNote] = useState('');
-  const [savingNote, setSavingNote] = useState(false);
-  const [noteHint, setNoteHint] = useState('');
-
   const requestClose = useCallback(() => {
     const dlg = dialogRef.current;
     if (!dlg || !dlg.open || closingRef.current) return;
@@ -172,9 +171,6 @@ export function DetailDrawer({
     const switchedProperty = prevIdRef.current !== null && prevIdRef.current !== p.id;
     prevIdRef.current = p.id;
     setPhoneIdx(0);
-    setDraft(myNote);
-    setOriginalNote(myNote);
-    setNoteHint(myNote ? 'Guardada' : 'Hasta 1200 caracteres');
     if (detailRef.current) {
       detailRef.current.scrollTop = 0;
       if (switchedProperty) {
@@ -182,13 +178,6 @@ export function DetailDrawer({
       }
     }
   }, [p?.id, personIndex]);
-
-  useEffect(() => {
-    if (draft === originalNote) {
-      setDraft(myNote);
-      setOriginalNote(myNote);
-    }
-  }, [myNote]);
 
   if (!p) {
     return <dialog ref={dialogRef} id="drawer" aria-label="Detalle de la propiedad" />;
@@ -198,7 +187,6 @@ export function DetailDrawer({
   const otherPerson: Person = PEOPLE[1 - personIndex];
   const activePhone = p.tel[phoneIdx] || p.tel[0];
   const StatusIcon = STATUS_ICONS[callStateIndex] || Clock;
-  const dirty = draft !== originalNote;
 
   const waMsg = `¡Hola! Buen día. Vi su anuncio de alquiler${p.raw.zona_exacta ? ` en ${p.raw.zona_exacta}` : ''}${Number.isFinite(p.price) ? ` por ${formatMoney(p.price)}` : ''}. Quisiera saber si todavía está disponible y si sería posible coordinar una visita. ¡Muchas gracias!`;
 
@@ -208,22 +196,6 @@ export function DetailDrawer({
       : p.raw.privacidad_confirmada === 'apartamento_independiente'
         ? 'Apartamento independiente'
         : p.raw.privacidad_confirmada || 'Sin confirmar';
-
-  const handleSaveNote = async () => {
-    setSavingNote(true);
-    setNoteHint('Guardando…');
-    const result = await onSaveNote(p, draft, originalNote);
-    setSavingNote(false);
-    if (result.ok) {
-      setOriginalNote(draft);
-      setNoteHint('Guardada');
-    } else {
-      setNoteHint(
-        result.error ||
-          'No se guardó. Cerrá el detalle y actualizá antes de reintentar.'
-      );
-    }
-  };
 
   return (
     <dialog
@@ -295,7 +267,7 @@ export function DetailDrawer({
               }`}
             >
               <Star size={14} aria-hidden="true" />
-              {p.score ? `${p.score.toLocaleString('es-CR')} / 10` : 'Sin evaluar'}
+              {formatScore(p.score)}
             </span>
             {p.inactive ? (
               <span className="badge dead-badge" title={p.adStatus}>
@@ -327,7 +299,9 @@ export function DetailDrawer({
         </div>
 
         <div>
-          <div className="price">{formatMoney(p.price)}</div>
+          <div className="price">
+            {formatMoney(p.price)}{Number.isFinite(p.price) && <small> / mes</small>}
+          </div>
           <h2 className="row location">
             <MapPin size={17} aria-hidden="true" />
             <span>{p.raw.zona_exacta || p.zone}</span>
@@ -390,7 +364,7 @@ export function DetailDrawer({
               <div className={`row ${secClass}`}>
                 <Shield size={16} aria-hidden="true" />
                 <span>
-                  Seguridad · <strong>{p.secStr}</strong>
+                  <strong aria-label={`Seguridad: ${formatSecurity(p.secStr)}`}>{formatSecurity(p.secStr)}</strong>
                 </span>
               </div>
             );
@@ -428,7 +402,7 @@ export function DetailDrawer({
         </div>
 
         <section className="memo">
-          <h3>Notas de la visita</h3>
+          <h3>Notas de la propiedad</h3>
           <div className="memo-row">
             <span
               className={`note-avatar ${otherPerson === 'Luis' ? 'luis' : 'brenda'}`}
@@ -449,38 +423,13 @@ export function DetailDrawer({
             </span>
             <span>Nota de {person} · Visible para cualquiera con el enlace</span>
           </label>
-          <textarea
-            id="memoText"
-            rows={3}
-            maxLength={1200}
-            value={draft}
-            disabled={savingNote}
-            placeholder="Disponibilidad, depósito, próxima llamada…"
-            onChange={(e) => {
-              setDraft(e.target.value);
-              setNoteHint(
-                e.target.value === originalNote
-                  ? originalNote
-                    ? 'Guardada'
-                    : 'Hasta 1200 caracteres'
-                  : 'Sin guardar'
-              );
-            }}
+          <NoteEditor
+            key={`${person}:${p.id}`}
+            storageKey={`buscachozas.draft:${person}:${p.id}`}
+            saved={myNote}
+            disabled={!p.id}
+            onSave={(text, base) => onSaveNote(p, text, base)}
           />
-          <div className="row between">
-            <small role="status">
-              {dirty && <span className="unsaved-dot" aria-hidden="true" />}
-              {noteHint}
-            </small>
-            <button
-              type="button"
-              className="primary"
-              disabled={!p.id || !dirty || savingNote}
-              onClick={handleSaveNote}
-            >
-              Guardar nota
-            </button>
-          </div>
         </section>
 
         {p.secStr && (() => {
@@ -489,7 +438,7 @@ export function DetailDrawer({
             <div
               className={`sec-box${secLevel !== 'none' ? ` sec-box-${secLevel}` : ''}`}
             >
-              <strong>Seguridad de la zona · {p.secStr}</strong>
+              <strong>Seguridad de la zona · {formatSecurity(p.secStr)}</strong>
               <div>{p.secDetail}</div>
               <small>Fuentes: {renderLinks(p.secSource)}</small>
             </div>
@@ -556,12 +505,12 @@ export function DetailDrawer({
           <StatusIcon size={16} aria-hidden="true" />
           <select
             className={`status s${callStateIndex}`}
-            aria-label="Estado de llamada"
+            aria-label="Estado de contacto"
             disabled={!p.id}
             value={callStateIndex}
             onChange={(e) => onChangeCallState(p, Number(e.target.value))}
           >
-            {CALL_STATES.map((s, i) => (
+            {CONTACT_LABELS.map((s, i) => (
               <option key={s} value={i}>
                 {s}
               </option>
@@ -599,6 +548,7 @@ export function DetailDrawer({
         </dl>
       </div>
 
+      {toast}
       <div id="foot">
         {activePhone ? (
           <div className="actions">

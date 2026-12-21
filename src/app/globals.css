@@ -574,6 +574,14 @@ article,
   color: var(--muted);
 }
 
+.stat small em {
+  font-style: normal;
+}
+
+.stat-short {
+  display: none;
+}
+
 .stat[aria-pressed='true'] {
   border-color: var(--cyan);
   background: var(--surface-subtle);
@@ -1396,6 +1404,24 @@ article.card-matched-flash {
   line-height: 1.3;
 }
 
+[data-theme='dark'] .location,
+[data-theme='dark'] #comparison .plain {
+  color: #60c6f3;
+}
+
+.price small {
+  font: 500 13px var(--font-ui);
+  color: var(--muted);
+  letter-spacing: normal;
+}
+
+.fit-reason {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+
 .cardPrice {
   display: flex;
   align-items: center;
@@ -1464,6 +1490,23 @@ dl,
   margin-top: auto;
   display: grid;
   gap: 10px;
+}
+
+.bottom .contact {
+  padding-top: 4px;
+  margin-bottom: -6px;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.bottom .portal-contact {
+  min-height: 41px;
+  color: var(--muted);
+}
+
+.bottom .contact button {
+  min-height: 36px;
+  height: 36px;
 }
 
 .cardTools {
@@ -1800,6 +1843,18 @@ dd {
   color: var(--text);
 }
 
+.note-conflict {
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.note-conflict p {
+  white-space: pre-wrap;
+  margin: 8px 0;
+}
+
 .memo .row {
   flex-wrap: wrap;
 }
@@ -1830,6 +1885,13 @@ dd {
   min-width: min(320px, 92vw);
   justify-content: space-between;
   overflow: hidden;
+}
+
+#drawer #toast {
+  position: absolute;
+  bottom: 82px;
+  width: min(410px, 94%);
+  min-width: 0;
 }
 
 .toast-progress {
@@ -2142,8 +2204,24 @@ dd {
   margin-right: auto;
 }
 
+#comparison[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: 91dvh;
+}
+
+.compare-controls {
+  padding: 8px 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+
+#comparison .bar,
+.compare-controls {
+  flex: none;
+}
+
 .tableScroll {
-  max-height: calc(91dvh - 86px);
   overflow: auto;
   overscroll-behavior: contain;
 }
@@ -2353,10 +2431,21 @@ dd {
     gap: 12px;
     margin-top: 14px;
   }
-  #budget {
+  .sheet-filters .group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 16px;
+  }
+  .sheet-filters .group button {
+    min-height: 40px;
+    padding: 0 4px;
+    gap: 6px;
+  }
+  .budget {
     flex-wrap: wrap;
   }
-  #budget input[type='range'] {
+  .budget input[type='range'] {
+    min-width: 0;
     flex: 1;
   }
   #chips {
@@ -2422,14 +2511,38 @@ dd {
   .stat b {
     font-size: 18px;
   }
+  .stat-long,
+  .bottom .portal-contact {
+    display: none;
+  }
+  .stat-short {
+    display: inline;
+  }
   .stat small {
     font-size: 11px;
+    white-space: normal;
   }
   .sticky {
     padding: 7px 0;
   }
   .top {
     gap: 6px;
+  }
+  .cover.cover-empty {
+    aspect-ratio: auto;
+    min-height: 88px;
+  }
+  .cover-empty .placeholder {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 0 14px 13px;
+    line-height: 22px;
+    color: var(--white);
+  }
+  .cover-empty .placeholder svg {
+    width: 22px;
+    height: 22px;
   }
   #quick button {
     min-height: 34px;
@@ -2456,6 +2569,12 @@ dd {
   #comparison .bar {
     padding: 10px;
   }
+  #comparison .plain {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
   #comparison th,
   #comparison td {
     padding: 8px;
@@ -2476,7 +2595,40 @@ dd {
   }
 }
 
+@media (max-width: 420px) {
+  #detail {
+    padding: 14px;
+  }
+  .spec-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 9px;
+  }
+  #sheet h2 {
+    font-size: 16px;
+  }
+  #sheet .primary {
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .budget input[type='range'] {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .budget {
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .budget input[type='number'] {
+    width: 92px;
+  }
+}
+
 @media (max-width: 380px) {
+  .stat small {
+    font-size: 10.5px;
+  }
   .person-switch button {
     padding: 0 7px;
     font-size: 11.5px;
@@ -2493,6 +2645,19 @@ dd {
   }
   .actions .btn {
     padding: 0 4px;
+  }
+}
+
+@media (max-width: 350px) {
+  header .wrap {
+    width: calc(100% - 12px);
+    gap: 4px;
+  }
+  header .row {
+    gap: 3px;
+  }
+  .person-switch button {
+    padding: 0 5px;
   }
 }
 

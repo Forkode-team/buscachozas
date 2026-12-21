@@ -12,9 +12,9 @@ import {
   attachSheetDragToDismiss,
 } from '@/lib/animations';
 import { formatMoney } from '@/lib/parser';
-import { CALL_STATES } from '@/lib/types';
+import { CONTACT_LABELS } from '@/lib/presentation';
 
-export type QuickMode = 'all' | 'only' | 'both' | 'fresh';
+export type QuickMode = 'all' | 'only' | 'other' | 'both' | 'fresh';
 export type TierFilter = 'activas' | 'estrictas' | 'flexibles' | 'inactivas';
 
 export interface FilterState {
@@ -35,7 +35,10 @@ interface FilterBarProps {
   filters: FilterState;
   zoneOptions: Array<{ name: string; count: number }>;
   roomOptions: string[];
+  resultCount: number;
+  otherPerson: string;
   counts: {
+    otherCount: number;
     favCount: number;
     bothCount: number;
     freshCount: number;
@@ -53,6 +56,8 @@ export function FilterBar({
   zoneOptions,
   roomOptions,
   counts,
+  resultCount,
+  otherPerson,
   searchInputRef,
   onChange,
 }: FilterBarProps) {
@@ -127,6 +132,16 @@ export function FilterBar({
   }, [closeSheet]);
 
   useEffect(() => {
+    const group = quickGroupRef.current;
+    const revealSelection = () => {
+      const active = group?.querySelector<HTMLElement>('button[aria-pressed="true"]');
+      if (!group || !active) return;
+      const left = active.offsetLeft - 3;
+      const right = active.offsetLeft + active.offsetWidth + 3;
+      if (left < group.scrollLeft) group.scrollLeft = left;
+      else if (right > group.scrollLeft + group.clientWidth) group.scrollLeft = right - group.clientWidth;
+    };
+    revealSelection();
     const instant = !quickMountedRef.current;
     quickMountedRef.current = true;
     animateSlidingIndicator(
@@ -136,6 +151,7 @@ export function FilterBar({
       instant
     );
     const onResize = () => {
+      revealSelection();
       animateSlidingIndicator(
         quickGroupRef.current,
         quickIndicatorRef.current,
@@ -145,7 +161,7 @@ export function FilterBar({
     };
     window.addEventListener('resize', onResize, { passive: true });
     return () => window.removeEventListener('resize', onResize);
-  }, [filters.mode, counts.favCount, counts.bothCount, counts.freshCount]);
+  }, [filters.mode, otherPerson, counts.otherCount, counts.favCount, counts.bothCount, counts.freshCount]);
 
   useEffect(() => {
     const instant = !tiersMountedRef.current;
@@ -186,7 +202,14 @@ export function FilterBar({
       remove: () => onChange({ query: '' }),
     });
   }
-  if (!filters.unlimited && filters.limit !== 385000) {
+  if (filters.tier !== 'activas') {
+    chips.push({
+      key: 'tier',
+      label: { estrictas: 'Estrictas', flexibles: 'Flexibles', inactivas: 'Inactivas' }[filters.tier],
+      remove: () => onChange({ tier: 'activas' }),
+    });
+  }
+  if (!filters.unlimited) {
     chips.push({
       key: 'budget',
       label: `Hasta ${formatMoney(filters.limit)}`,
@@ -218,7 +241,7 @@ export function FilterBar({
     const label =
       filters.callState === 'contact'
         ? 'Contactadas'
-        : CALL_STATES[Number(filters.callState)] || '';
+        : CONTACT_LABELS[Number(filters.callState)] || '';
     if (label) {
       chips.push({
         key: 'callState',
@@ -257,8 +280,8 @@ export function FilterBar({
           [
             ['activas', 'Activas', counts.tAll],
             ['estrictas', 'Estrictas', counts.tStrict],
-            ['flexibles', 'Flexibles ≥60%', counts.tFlex],
-            ['inactivas', 'Caídas', counts.tDead],
+            ['flexibles', inSheet ? 'Flexibles' : 'Flexibles ≥60%', counts.tFlex],
+            ['inactivas', 'Inactivas', counts.tDead],
           ] as Array<[TierFilter, string, number]>
         ).map(([tier, label, count]) => (
           <button
@@ -286,7 +309,7 @@ export function FilterBar({
         <ChevronDown size={16} aria-hidden="true" />
       </button>
 
-      <div className="row" id="budget">
+      <div className="row budget">
         <label htmlFor={inSheet ? 'limit-m' : 'limit'}>Máx. ₡</label>
         <input
           type="number"
@@ -365,7 +388,7 @@ export function FilterBar({
       </select>
 
       <select
-        aria-label="Estado de llamada"
+        aria-label="Estado de contacto"
         value={filters.callState}
         onChange={(e) => {
           const val = e.target.value;
@@ -375,8 +398,8 @@ export function FilterBar({
           });
         }}
       >
-        <option value="">Estado de llamada</option>
-        {CALL_STATES.map((s, i) => (
+        <option value="">Estado de contacto</option>
+        {CONTACT_LABELS.map((s, i) => (
           <option key={s} value={String(i)}>
             {s}
           </option>
@@ -389,9 +412,9 @@ export function FilterBar({
         value={String(filters.sortIndex)}
         onChange={(e) => onChange({ sortIndex: Number(e.target.value) })}
       >
-        <option value="0">Score ↓</option>
-        <option value="1">Seguridad ↓</option>
-        <option value="2">Precio ↑</option>
+        <option value="0">Mejor puntaje</option>
+        <option value="1">Mayor seguridad</option>
+        <option value="2">Menor precio</option>
         <option value="3">Más recientes</option>
         <option value="4">Favoritas primero</option>
       </select>
@@ -474,6 +497,14 @@ export function FilterBar({
                 onClick={() => onChange({ mode: 'only' })}
               >
                 Mis favoritas <span>{counts.favCount}</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={filters.mode === 'other'}
+                title={`Solo favoritas de ${otherPerson} que todavía no marcaste`}
+                onClick={() => onChange({ mode: 'other' })}
+              >
+                De {otherPerson} <span>{counts.otherCount}</span>
               </button>
               <button
                 type="button"
@@ -584,7 +615,7 @@ export function FilterBar({
             className="primary"
             onClick={closeSheet}
           >
-            Ver resultados
+            Ver {resultCount} {resultCount === 1 ? 'resultado' : 'resultados'}
           </button>
         </div>
         {renderFilterControls(true)}

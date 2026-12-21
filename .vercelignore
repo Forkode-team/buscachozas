@@ -1,0 +1,6 @@
+.env*
+.neon
+.vercel
+.next
+node_modules
+*.tsbuildinfo

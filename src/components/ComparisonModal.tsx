@@ -1,10 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useRef } from 'react';
+import { CONTACT_LABELS, formatScore, formatSecurity, formatEntryCost } from '@/lib/presentation';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { House, X } from 'lucide-react';
 import { animateModalExit, animateModalPop } from '@/lib/animations';
 import { formatDeposit, formatMoney, getSecurityLevel } from '@/lib/parser';
-import { CALL_STATES, type ParsedListing } from '@/lib/types';
+import { type ParsedListing } from '@/lib/types';
 
 interface ComparisonModalProps {
   open: boolean;
@@ -30,6 +31,9 @@ export function ComparisonModal({
   onClose,
 }: ComparisonModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [onlyDifferences, setOnlyDifferences] = useState(false);
+  const [overflow, setOverflow] = useState(false);
   const closingRef = useRef(false);
 
   const requestClose = useCallback(() => {
@@ -55,6 +59,17 @@ export function ComparisonModal({
     }
   }, [open, items.length]);
 
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!open || !el) return;
+    const measure = () => setOverflow(el.scrollWidth > el.clientWidth + 1);
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    const table = el.querySelector('table');
+    if (table) observer.observe(table);
+    return () => observer.disconnect();
+  }, [open]);
+
   const minPrice = items.length ? Math.min(...items.map((p) => p.price)) : Infinity;
   const maxScore = items.length ? Math.max(...items.map((p) => p.score)) : 0;
   const maxSecScore = items.length
@@ -75,25 +90,35 @@ export function ComparisonModal({
     { label: 'Baños', get: (p) => p.raw.banos || '' },
     { label: 'Servicios', get: (p) => p.raw.servicios_incluidos || '' },
     { label: 'Depósito', get: (p) => formatDeposit(p.raw.deposito || '') },
+    {
+      label: 'Costo de entrada',
+      get: (p) => formatEntryCost(p.price, p.raw.deposito),
+    },
     { label: 'Privacidad', get: (p) => p.privacy },
     {
       label: 'Puntaje',
-      get: (p) => (p.score ? `${p.score} / 10` : ''),
+      get: (p) => (formatScore(p.score)),
       highlightMaxScore: true,
     },
     {
       label: 'Seguridad',
-      get: (p) => p.secStr,
+      get: (p) => formatSecurity(p.secStr),
       highlightMaxSec: true,
     },
     { label: 'Ajuste', get: (p) => p.pctFit },
     { label: 'Favoritas', get: (p) => getVotesLabel(p) },
-    { label: 'Llamada', get: (p) => CALL_STATES[getCallState(p)] || 'Pendiente' },
+    { label: 'Contacto', get: (p) => CONTACT_LABELS[getCallState(p)] || 'Pendiente' },
     { label: 'Luis', get: (p) => getNote(p, 0), dashIfEmpty: true },
     { label: 'Brenda', get: (p) => getNote(p, 1), dashIfEmpty: true },
     { label: 'Hallazgo', get: (p) => p.raw.fecha_hallazgo || '' },
     { label: 'Vigencia', get: (p) => p.adStatus },
   ];
+
+  const cellText = (field: typeof fields[number], p: ParsedListing) =>
+    field.get(p) || (field.dashIfEmpty ? '—' : 'Sin confirmar');
+  const visibleFields = onlyDifferences
+    ? fields.filter((field) => new Set(items.map((p) => cellText(field, p))).size > 1)
+    : fields;
 
   return (
     <dialog
@@ -130,7 +155,18 @@ export function ComparisonModal({
           <X size={18} aria-hidden="true" />
         </button>
       </div>
-      <div className="tableScroll">
+      <div className="row between compare-controls">
+        <label className="toggle-chip" data-checked={onlyDifferences}>
+          <input
+            type="checkbox"
+            checked={onlyDifferences}
+            onChange={(event) => setOnlyDifferences(event.target.checked)}
+          />
+          Solo diferencias
+        </label>
+        {overflow && <small>↔ Deslizá para ver más</small>}
+      </div>
+      <div className="tableScroll" ref={scrollRef} tabIndex={0} role="region" aria-label="Tabla comparativa">
         <table>
           <thead>
             <tr>
@@ -170,11 +206,13 @@ export function ComparisonModal({
             </tr>
           </thead>
           <tbody>
-            {fields.map((field) => (
+            {!visibleFields.length && (
+              <tr><td colSpan={items.length + 1}>Sin diferencias en los datos comparados.</td></tr>
+            )}
+            {visibleFields.map((field) => (
               <tr key={field.label}>
                 <th scope="row">{field.label}</th>
                 {items.map((p) => {
-                  const val = field.get(p);
                   const secLevel =
                     field.label === 'Seguridad'
                       ? getSecurityLevel(p.secScore, p.secStr)
@@ -197,7 +235,7 @@ export function ComparisonModal({
                         : undefined;
                   return (
                     <td key={p.id} className={cellClass}>
-                      {val || (field.dashIfEmpty ? '—' : 'Sin confirmar')}
+                      {cellText(field, p)}
                     </td>
                   );
                 })}

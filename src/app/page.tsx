@@ -14,11 +14,8 @@ export default async function HomePage() {
       getListingsWithTracking(),
       getPhotosMap(),
     ]);
-  } catch (err) {
-    initialError =
-      err instanceof Error
-        ? err.message
-        : 'No se pudo conectar con Neon Postgres.';
+  } catch {
+    initialError = 'No se pudieron cargar las propiedades. Probá con Actualizar.';
   }
 
   return (

@@ -134,7 +134,7 @@ export function HeaderBar({
             type="button"
             className={`icon-mobile${loading ? ' is-loading' : ''}`}
             aria-label="Actualizar"
-            title="Actualizar desde Neon Postgres"
+            title="Actualizar propiedades"
             disabled={loading}
             onClick={onRefresh}
           >

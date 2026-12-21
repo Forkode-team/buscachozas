@@ -1,5 +1,6 @@
 'use client';
 
+import { CONTACT_LABELS, formatScore, formatSecurity, fitReason } from '@/lib/presentation';
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
@@ -39,7 +40,7 @@ import {
   getSecurityLevel,
   isNewListing,
 } from '@/lib/parser';
-import { CALL_STATES, PEOPLE, type ParsedListing, type Person } from '@/lib/types';
+import { PEOPLE, type ParsedListing, type Person } from '@/lib/types';
 
 const STATUS_ICONS = [Clock, Phone, PhoneMissed, CalendarCheck, CircleX];
 
@@ -126,6 +127,7 @@ export function PropertyCard({
     };
   }, []);
 
+  const reason = p.tier === 'FLEXIBLE' ? fitReason(p.pctFit) : '';
   const isFresh = isNewListing(p, todayUtc);
   const freshLabel = isFresh
     ? `Nueva · ${['hoy', 'ayer', 'hace 2 días'][Math.max(0, Math.min(2, Math.floor(ageDays(p.time, todayUtc))))]}`
@@ -178,7 +180,7 @@ export function PropertyCard({
       }}
     >
       <div
-        className="cover"
+        className={activePhoto ? 'cover' : 'cover cover-empty'}
         onTouchStart={(e) => {
           if ((e.target as HTMLElement).closest('button') || e.touches.length !== 1) {
             return;
@@ -352,12 +354,14 @@ export function PropertyCard({
       </div>
 
       <div className="cardPrice">
-        <div className="price">{formatMoney(p.price)}</div>
+        <div className="price">
+          {formatMoney(p.price)}{Number.isFinite(p.price) && <small> / mes</small>}
+        </div>
         <span
           className={`badge ${p.score >= 9 ? 'high' : p.score >= 8 ? 'mid' : ''}`}
         >
           <Star size={14} aria-hidden="true" />
-          {p.score ? `${p.score.toLocaleString('es-CR')} / 10` : 'Sin evaluar'}
+          {formatScore(p.score)}
         </span>
       </div>
 
@@ -376,12 +380,13 @@ export function PropertyCard({
             }`}
           >
             {p.inactive
-              ? 'Caída'
+              ? 'Inactiva'
               : p.tier === 'ESTRICTA'
                 ? 'Estricta'
                 : `Flexible ${(p.pctFit || '').split(' ')[0]}`}
           </span>
         </div>
+        {reason && <span className="clamp fit-reason">{reason}</span>}
       </div>
 
       <div className="facts">
@@ -410,7 +415,7 @@ export function PropertyCard({
             <div className={`row ${secClass}`}>
               <Shield size={16} aria-hidden="true" />
               <span>
-                Seguridad · <strong>{p.secStr}</strong>
+                <strong aria-label={`Seguridad: ${formatSecurity(p.secStr)}`}>{formatSecurity(p.secStr)}</strong>
               </span>
             </div>
           );
@@ -422,6 +427,8 @@ export function PropertyCard({
           <button
             type="button"
             className="plain"
+            onMouseDown={preventRapidSelect}
+            onDoubleClick={stopDblClick}
             onClick={() => onOpenDetail(p)}
           >
             Ver detalles <ArrowRight size={15} aria-hidden="true" />
@@ -429,6 +436,8 @@ export function PropertyCard({
           <button
             type="button"
             className="comparePick"
+            onMouseDown={preventRapidSelect}
+            onDoubleClick={stopDblClick}
             aria-pressed={isCompared}
             disabled={!p.id}
             onClick={() => onToggleCompare(p)}
@@ -442,10 +451,8 @@ export function PropertyCard({
           </button>
         </div>
 
-        <div className="row between contact">
-          <div>
-            <strong>{p.raw.nombre_contacto || 'Contacto'}</strong>
-            <br />
+        {activePhone ? (
+          <div className="row contact">
             {p.tel.length > 1 ? (
               <select
                 aria-label="Teléfono"
@@ -459,45 +466,46 @@ export function PropertyCard({
                   </option>
                 ))}
               </select>
-            ) : activePhone ? (
-              formatCrPhone(activePhone)
             ) : (
-              p.raw.telefono_contacto || 'Sin teléfono'
+              <span>{formatCrPhone(activePhone)}</span>
             )}
+            <button
+              ref={copyBtnRef}
+              type="button"
+              className={`plain square${copied ? ' copied' : ''}`}
+              aria-label="Copiar teléfono"
+              onMouseDown={preventRapidSelect}
+              onDoubleClick={stopDblClick}
+              onClick={() => {
+                if (!activePhone) return;
+                onCopyPhone(activePhone);
+                setCopied(true);
+                animateCopySuccess(copyBtnRef.current);
+                if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+                copiedTimerRef.current = setTimeout(() => setCopied(false), 1400);
+              }}
+            >
+              {copied ? (
+                <Check size={16} aria-hidden="true" />
+              ) : (
+                <Copy size={16} aria-hidden="true" />
+              )}
+            </button>
           </div>
-          <button
-            ref={copyBtnRef}
-            type="button"
-            className={`plain square${copied ? ' copied' : ''}`}
-            aria-label="Copiar teléfono"
-            disabled={!activePhone}
-            onClick={() => {
-              if (!activePhone) return;
-              onCopyPhone(activePhone);
-              setCopied(true);
-              animateCopySuccess(copyBtnRef.current);
-              if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
-              copiedTimerRef.current = setTimeout(() => setCopied(false), 1400);
-            }}
-          >
-            {copied ? (
-              <Check size={16} aria-hidden="true" />
-            ) : (
-              <Copy size={16} aria-hidden="true" />
-            )}
-          </button>
-        </div>
+        ) : (
+          <div className="row contact portal-contact">Contacto en el portal</div>
+        )}
 
         <div className="row">
           <StatusIcon size={16} aria-hidden="true" />
           <select
             className={`status s${callStateIndex}`}
-            aria-label="Estado de llamada"
+            aria-label="Estado de contacto"
             disabled={!p.id}
             value={callStateIndex}
             onChange={(e) => onChangeCallState(p, Number(e.target.value))}
           >
-            {CALL_STATES.map((s, i) => (
+            {CONTACT_LABELS.map((s, i) => (
               <option key={s} value={i}>
                 {s}
               </option>
