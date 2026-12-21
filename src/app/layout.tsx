@@ -11,18 +11,18 @@ const inter = Inter({
 
 const ibmPlexSans = IBM_Plex_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-ibm-plex',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'Alquileres · Costa Rica',
+  title: 'BuscaChozas · Alquileres Costa Rica',
   description:
     'Explorador compartido de apartamentos y casas independientes en Costa Rica para Luis y Brenda.',
   appleWebApp: {
     capable: true,
-    title: 'Alquileres CR',
+    title: 'BuscaChozas',
     statusBarStyle: 'black-translucent',
   },
 };
@@ -34,13 +34,22 @@ export const viewport: Viewport = {
   themeColor: '#0e1d29',
 };
 
+const themeInitScript = `(function(){try{var t=localStorage.getItem('buscachozas.theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}})();`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es-CR" className={`${inter.variable} ${ibmPlexSans.variable}`}>
+    <html
+      lang="es-CR"
+      className={`${inter.variable} ${ibmPlexSans.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

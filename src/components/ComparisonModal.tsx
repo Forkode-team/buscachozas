@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { House, X } from 'lucide-react';
+import { animateModalPop } from '@/lib/animations';
 import { formatDeposit, formatMoney, getSecurityLevel } from '@/lib/parser';
 import { CALL_STATES, type ParsedListing } from '@/lib/types';
 
@@ -34,18 +35,27 @@ export function ComparisonModal({
     const dlg = dialogRef.current;
     if (!dlg) return;
     if (open && items.length >= 2) {
-      if (!dlg.open) dlg.showModal();
+      if (!dlg.open) {
+        dlg.showModal();
+        animateModalPop(dlg);
+      }
     } else if (dlg.open) {
       dlg.close();
     }
   }, [open, items.length]);
 
   const minPrice = items.length ? Math.min(...items.map((p) => p.price)) : Infinity;
+  const maxScore = items.length ? Math.max(...items.map((p) => p.score)) : 0;
+  const maxSecScore = items.length
+    ? Math.max(...items.map((p) => p.secScore))
+    : 0;
 
   const fields: Array<{
     label: string;
     get: (p: ParsedListing) => string;
     highlightMinPrice?: boolean;
+    highlightMaxScore?: boolean;
+    highlightMaxSec?: boolean;
     dashIfEmpty?: boolean;
   }> = [
     { label: 'Alquiler', get: (p) => formatMoney(p.price), highlightMinPrice: true },
@@ -55,8 +65,16 @@ export function ComparisonModal({
     { label: 'Servicios', get: (p) => p.raw.servicios_incluidos || '' },
     { label: 'Depósito', get: (p) => formatDeposit(p.raw.deposito || '') },
     { label: 'Privacidad', get: (p) => p.privacy },
-    { label: 'Puntaje', get: (p) => (p.score ? `${p.score} / 10` : '') },
-    { label: 'Seguridad', get: (p) => p.secStr },
+    {
+      label: 'Puntaje',
+      get: (p) => (p.score ? `${p.score} / 10` : ''),
+      highlightMaxScore: true,
+    },
+    {
+      label: 'Seguridad',
+      get: (p) => p.secStr,
+      highlightMaxSec: true,
+    },
     { label: 'Ajuste', get: (p) => p.pctFit },
     { label: 'Favoritas', get: (p) => getVotesLabel(p) },
     { label: 'Llamada', get: (p) => CALL_STATES[getCallState(p)] || 'Pendiente' },
@@ -142,17 +160,24 @@ export function ComparisonModal({
                 <th scope="row">{field.label}</th>
                 {items.map((p) => {
                   const val = field.get(p);
-                  const isBest =
-                    field.highlightMinPrice &&
-                    Number.isFinite(minPrice) &&
-                    p.price === minPrice;
                   const isHighRisk =
                     field.label === 'Seguridad' &&
                     getSecurityLevel(p.secScore, p.secStr) === 'high';
-                  const cellClass = isBest
-                    ? 'best'
-                    : isHighRisk
-                      ? 'sec-cell-high'
+                  const isBest =
+                    (field.highlightMinPrice &&
+                      Number.isFinite(minPrice) &&
+                      p.price === minPrice) ||
+                    (field.highlightMaxScore &&
+                      maxScore > 0 &&
+                      p.score === maxScore) ||
+                    (field.highlightMaxSec &&
+                      !isHighRisk &&
+                      maxSecScore >= 6 &&
+                      p.secScore === maxSecScore);
+                  const cellClass = isHighRisk
+                    ? 'sec-cell-high'
+                    : isBest
+                      ? 'best'
                       : undefined;
                   return (
                     <td key={p.id} className={cellClass}>

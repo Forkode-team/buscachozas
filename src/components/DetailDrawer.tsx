@@ -24,6 +24,11 @@ import {
   X,
 } from 'lucide-react';
 import {
+  animateDetailContentSwap,
+  animateDrawerEnter,
+  animateHeartPop,
+} from '@/lib/animations';
+import {
   formatCrPhone,
   formatDeposit,
   formatMoney,
@@ -99,6 +104,9 @@ export function DetailDrawer({
 }: DetailDrawerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const detailRef = useRef<HTMLDivElement>(null);
+  const favBtnRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
+  const prevIdRef = useRef<string | null>(null);
   const [phoneIdx, setPhoneIdx] = useState(0);
   const [draft, setDraft] = useState('');
   const [originalNote, setOriginalNote] = useState('');
@@ -110,19 +118,34 @@ export function DetailDrawer({
     if (!dlg) return;
     if (p && !dlg.open) {
       dlg.showModal();
+      if (!wasOpenRef.current) {
+        animateDrawerEnter(dlg);
+      }
+      wasOpenRef.current = true;
     } else if (!p && dlg.open) {
       dlg.close();
+      wasOpenRef.current = false;
+    } else if (!p) {
+      wasOpenRef.current = false;
     }
   }, [p]);
 
   useEffect(() => {
-    if (!p) return;
+    if (!p) {
+      prevIdRef.current = null;
+      return;
+    }
+    const switchedProperty = prevIdRef.current !== null && prevIdRef.current !== p.id;
+    prevIdRef.current = p.id;
     setPhoneIdx(0);
     setDraft(myNote);
     setOriginalNote(myNote);
     setNoteHint(myNote ? 'Guardada' : 'Hasta 1200 caracteres');
     if (detailRef.current) {
       detailRef.current.scrollTop = 0;
+      if (switchedProperty) {
+        return animateDetailContentSwap(detailRef.current);
+      }
     }
   }, [p?.id, personIndex]);
 
@@ -247,12 +270,16 @@ export function DetailDrawer({
             ) : null}
           </div>
           <button
+            ref={favBtnRef}
             type="button"
             className="fav"
             aria-label="Favorita"
             aria-pressed={isFav}
             disabled={!p.id}
-            onClick={() => onToggleFav(p)}
+            onClick={() => {
+              animateHeartPop(favBtnRef.current);
+              onToggleFav(p);
+            }}
           >
             <Heart size={20} aria-hidden="true" />
           </button>
@@ -273,27 +300,40 @@ export function DetailDrawer({
           originalUrl={p.url}
         />
 
-        <dl>
-          <dt>Precio original</dt>
-          <dd>{p.raw.precio_original || 'Sin confirmar'}</dd>
-          <dt>Coincidencia</dt>
-          <dd>
-            {p.tier}
-            {p.pctFit ? ` · ${p.pctFit}` : ''}
-          </dd>
-          <dt>Vigencia</dt>
-          <dd>{p.adStatus}</dd>
-        </dl>
+        <div className="specs-grid" aria-label="Especificaciones principales">
+          <div className="spec-card">
+            <BedDouble aria-hidden="true" />
+            <div>
+              <small>Cuartos</small>
+              <strong>{p.raw.cuartos || '—'} hab.</strong>
+            </div>
+          </div>
+          <div className="spec-card">
+            <Bath aria-hidden="true" />
+            <div>
+              <small>Baños</small>
+              <strong>
+                {p.raw.banos || '—'} {p.raw.banos === '1' ? 'baño' : 'baños'}
+              </strong>
+            </div>
+          </div>
+          <div className="spec-card">
+            <Wallet aria-hidden="true" />
+            <div>
+              <small>Depósito</small>
+              <strong>{formatDeposit(p.raw.deposito || '')}</strong>
+            </div>
+          </div>
+          <div className="spec-card">
+            <CircleCheck aria-hidden="true" />
+            <div>
+              <small>Privacidad</small>
+              <strong>{privacyLabel}</strong>
+            </div>
+          </div>
+        </div>
 
         <div className="facts">
-          <div className="row">
-            <BedDouble size={16} aria-hidden="true" />
-            <span>{p.raw.cuartos || '—'} hab.</span>
-            <Bath size={16} aria-hidden="true" />
-            <span>
-              {p.raw.banos || '—'} {p.raw.banos === '1' ? 'baño' : 'baños'}
-            </span>
-          </div>
           <div className="row">
             {p.included ? (
               <CircleCheck size={16} aria-hidden="true" />
@@ -301,10 +341,6 @@ export function DetailDrawer({
               <Plug size={16} aria-hidden="true" />
             )}
             <span>{p.raw.servicios_incluidos || 'Servicios sin confirmar'}</span>
-          </div>
-          <div className="row">
-            <CircleCheck size={16} aria-hidden="true" />
-            <span>{p.privacy}</span>
           </div>
           {p.secStr && (() => {
             const secLevel = getSecurityLevel(p.secScore, p.secStr);
@@ -318,11 +354,19 @@ export function DetailDrawer({
               </div>
             );
           })()}
-          <div className="row">
-            <Wallet size={16} aria-hidden="true" />
-            <span>Depósito · {formatDeposit(p.raw.deposito || '')}</span>
-          </div>
         </div>
+
+        <dl>
+          <dt>Precio original</dt>
+          <dd>{p.raw.precio_original || 'Sin confirmar'}</dd>
+          <dt>Coincidencia</dt>
+          <dd>
+            {p.tier}
+            {p.pctFit ? ` · ${p.pctFit}` : ''}
+          </dd>
+          <dt>Vigencia</dt>
+          <dd>{p.adStatus}</dd>
+        </dl>
 
         <div className="row between">
           <strong>Favorita · {votesLabel}</strong>
@@ -344,11 +388,25 @@ export function DetailDrawer({
 
         <section className="memo">
           <h3>Notas de la visita</h3>
-          <p>
-            <b>{otherPerson}</b> · {otherNote || 'Sin notas todavía'}
-          </p>
-          <label htmlFor="memoText">
-            Nota de {person} · Visible para cualquiera con el enlace
+          <div className="memo-row">
+            <span
+              className={`note-avatar ${otherPerson === 'Luis' ? 'luis' : 'brenda'}`}
+              aria-hidden="true"
+            >
+              {otherPerson[0]}
+            </span>
+            <p>
+              <b>{otherPerson}</b> · {otherNote || 'Sin notas todavía'}
+            </p>
+          </div>
+          <label htmlFor="memoText" className="row" style={{ gap: 8 }}>
+            <span
+              className={`note-avatar ${person === 'Luis' ? 'luis' : 'brenda'}`}
+              aria-hidden="true"
+            >
+              {person[0]}
+            </span>
+            <span>Nota de {person} · Visible para cualquiera con el enlace</span>
           </label>
           <textarea
             id="memoText"
@@ -369,7 +427,10 @@ export function DetailDrawer({
             }}
           />
           <div className="row between">
-            <small role="status">{noteHint}</small>
+            <small role="status">
+              {dirty && <span className="unsaved-dot" aria-hidden="true" />}
+              {noteHint}
+            </small>
             <button
               type="button"
               className="primary"

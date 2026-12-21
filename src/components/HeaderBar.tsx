@@ -1,28 +1,41 @@
 'use client';
 
-import { Download, House, RefreshCw } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { Download, House, Moon, RefreshCw, Sun } from 'lucide-react';
+import { animateSkyline } from '@/lib/animations';
 import { PEOPLE, type Person } from '@/lib/types';
 
 interface HeaderBarProps {
   statusText: string;
   person: Person;
+  theme: 'light' | 'dark';
   loading: boolean;
   hasListings: boolean;
   onPersonChange: (person: Person) => void;
+  onToggleTheme: () => void;
   onRefresh: () => void;
 }
 
 export function HeaderBar({
   statusText,
   person,
+  theme,
   loading,
   hasListings,
   onPersonChange,
+  onToggleTheme,
   onRefresh,
 }: HeaderBarProps) {
+  const skyRef = useRef<SVGSVGElement | null>(null);
+
+  useEffect(() => {
+    return animateSkyline(skyRef.current);
+  }, []);
+
   return (
     <header>
       <svg
+        ref={skyRef}
         className="sky"
         viewBox="0 0 400 106"
         aria-hidden="true"
@@ -33,31 +46,50 @@ export function HeaderBar({
       </svg>
       <div className="wrap">
         <div className="row">
-          <span className="logo">
-            <House size={38} aria-hidden="true" />
+          <span className="logo" aria-hidden="true">
+            <House size={24} />
           </span>
           <div>
-            <h1>Alquileres</h1>
-            <small id="source">{statusText}</small>
+            <h1>
+              Busca<span className="brand-accent">Chozas</span>
+            </h1>
+            <small id="source">
+              <span className="status-dot" aria-hidden="true" />
+              {statusText}
+            </small>
           </div>
         </div>
         <div className="row">
-          <select
-            id="person"
-            title="Perfil sin clave"
-            aria-label="Perfil activo"
-            value={person}
-            onChange={(e) => onPersonChange(e.target.value as Person)}
-          >
+          <div className="person-switch" role="group" aria-label="Perfil activo">
             {PEOPLE.map((p) => (
-              <option key={p} value={p}>
+              <button
+                key={p}
+                type="button"
+                aria-pressed={person === p}
+                title={`Usar perfil de ${p}`}
+                onClick={() => onPersonChange(p)}
+              >
                 {p}
-              </option>
+              </button>
             ))}
-          </select>
+          </div>
+          <button
+            type="button"
+            className="theme-toggle"
+            aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+            title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
+            onClick={onToggleTheme}
+          >
+            {theme === 'dark' ? (
+              <Sun size={18} aria-hidden="true" />
+            ) : (
+              <Moon size={18} aria-hidden="true" />
+            )}
+          </button>
           <button
             id="reload"
             type="button"
+            className={`icon-mobile${loading ? ' is-loading' : ''}`}
             aria-label="Actualizar"
             title="Actualizar desde Neon Postgres"
             disabled={loading}

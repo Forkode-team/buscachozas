@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, RotateCcw, Search } from 'lucide-react';
+import { animateGridEntrance, animateToastEnter } from '@/lib/animations';
 import {
   getCostaRicaClock,
   getCostaRicaDayUtc,
@@ -58,6 +59,7 @@ export function AlquileresApp({
   const [rawListings, setRawListings] = useState<RawListing[]>(initialListings);
   const [photosMap, setPhotosMap] = useState<Record<string, string[]>>(initialPhotos);
   const [personIndex, setPersonIndex] = useState(0);
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
   const [visibleCount, setVisibleCount] = useState(24);
   const [statusText, setStatusText] = useState(() => formatSyncTimestamp());
@@ -73,6 +75,8 @@ export function AlquileresApp({
   } | null>(null);
 
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const toastRef = useRef<HTMLDivElement | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
@@ -86,6 +90,8 @@ export function AlquileresApp({
   }, []);
 
   useEffect(() => {
+    const currentTheme = document.documentElement.dataset.theme;
+    setTheme(currentTheme === 'dark' ? 'dark' : 'light');
     try {
       const savedPerson = sessionStorage.getItem('alquileres.person');
       if (savedPerson === 'Brenda') setPersonIndex(1);
@@ -434,6 +440,19 @@ export function AlquileresApp({
     setVisibleCount(24);
   };
 
+  const handleToggleTheme = () => {
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('buscachozas.theme', next);
+      } catch {
+        // ignore storage failure
+      }
+      return next;
+    });
+  };
+
   const handlePersonChange = (nextPerson: Person) => {
     const idx = PEOPLE.indexOf(nextPerson);
     setPersonIndex(idx >= 0 ? idx : 0);
@@ -536,14 +555,46 @@ export function AlquileresApp({
           ? 3
           : null;
 
+  const filterAnimKey = useMemo(
+    () =>
+      JSON.stringify([
+        filters.query,
+        filters.mode,
+        filters.tier,
+        filters.selectedZones,
+        filters.limit,
+        filters.unlimited,
+        filters.services,
+        filters.hideDiscard,
+        filters.rooms,
+        filters.callState,
+        filters.sortIndex,
+      ]),
+    [filters]
+  );
+
+  useEffect(() => {
+    return animateGridEntrance(gridRef.current);
+  }, [filterAnimKey]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const anim = animateToastEnter(toastRef.current);
+    return () => {
+      anim?.cancel();
+    };
+  }, [toast]);
+
   return (
     <div className={comparedItems.length > 0 ? 'has-tray' : undefined}>
       <HeaderBar
         statusText={statusText}
         person={PEOPLE[personIndex]}
+        theme={theme}
         loading={loading}
         hasListings={parsedListings.length > 0}
         onPersonChange={handlePersonChange}
+        onToggleTheme={handleToggleTheme}
         onRefresh={() => void refreshData()}
       />
 
@@ -561,6 +612,10 @@ export function AlquileresApp({
           visitCount={counts.visitCount}
           activeStat={activeStat}
           onStatClick={(idx) => {
+            if (activeStat === idx) {
+              resetFilters();
+              return;
+            }
             resetFilters();
             if (idx === 1) updateFilters({ mode: 'only' });
             else if (idx === 2) updateFilters({ callState: 'contact' });
@@ -597,7 +652,7 @@ export function AlquileresApp({
 
           {filtered.length > 0 ? (
             <>
-              <div className="grid" id="grid">
+              <div ref={gridRef} className="grid" id="grid">
                 {visibleItems.map((p) => (
                   <PropertyCard
                     key={p.id}
@@ -729,7 +784,7 @@ export function AlquileresApp({
       />
 
       {toast && (
-        <div id="toast" className="row" role="status">
+        <div ref={toastRef} id="toast" className="row" role="status">
           <span>{toast.message}</span>
           {toast.undo && (
             <button

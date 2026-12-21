@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Bath,
@@ -23,6 +23,7 @@ import {
   Shield,
   Star,
 } from 'lucide-react';
+import { animateHeartPop, animatePhotoSwap } from '@/lib/animations';
 import {
   ageDays,
   formatCrPhone,
@@ -71,6 +72,12 @@ export function PropertyCard({
   const [broken, setBroken] = useState<Set<string>>(() => new Set());
   const [phoneIdx, setPhoneIdx] = useState(0);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const justSwipedRef = useRef(false);
+  const swipeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const favBtnRef = useRef<HTMLButtonElement | null>(null);
+  const lastDirRef = useRef<1 | -1>(1);
+  const didMountRef = useRef(false);
 
   const visiblePhotos = photos.filter((u) => !broken.has(u));
   const safePhotoIdx = visiblePhotos.length
@@ -81,6 +88,23 @@ export function PropertyCard({
   const otherPerson: Person = PEOPLE[1 - personIndex];
   const StatusIcon = STATUS_ICONS[callStateIndex] || Clock;
 
+  useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
+    const anim = animatePhotoSwap(imgRef.current, lastDirRef.current);
+    return () => {
+      anim?.cancel();
+    };
+  }, [safePhotoIdx]);
+
+  useEffect(() => {
+    return () => {
+      if (swipeTimerRef.current) clearTimeout(swipeTimerRef.current);
+    };
+  }, []);
+
   const isFresh = isNewListing(p, todayUtc);
   const freshLabel = isFresh
     ? `Nueva · ${['hoy', 'ayer', 'hace 2 días'][Math.max(0, Math.min(2, Math.floor(ageDays(p.time, todayUtc))))]}`
@@ -88,15 +112,40 @@ export function PropertyCard({
 
   const waMsg = `¡Hola! Buen día. Vi su anuncio de alquiler${p.raw.zona_exacta ? ` en ${p.raw.zona_exacta}` : ''}${Number.isFinite(p.price) ? ` por ${formatMoney(p.price)}` : ''}. Quisiera saber si todavía está disponible y si sería posible coordinar una visita. ¡Muchas gracias!`;
 
-  const movePhoto = (delta: number, e?: React.MouseEvent) => {
+  const movePhoto = (delta: 1 | -1, e?: React.MouseEvent) => {
     e?.stopPropagation();
     if (visiblePhotos.length < 2) return;
+    lastDirRef.current = delta;
     setPhotoIdx((prev) => prev + delta);
   };
 
+  const preventRapidSelect = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (e.detail > 1) e.preventDefault();
+  };
+
+  const stopDblClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
+  const dotWindow = (() => {
+    const total = visiblePhotos.length;
+    if (total <= 1) return [];
+    const maxDots = Math.min(5, total);
+    let start = Math.max(0, safePhotoIdx - Math.floor(maxDots / 2));
+    if (start + maxDots > total) start = total - maxDots;
+    return Array.from({ length: maxDots }, (_, idx) => start + idx);
+  })();
+
   return (
     <article
+      className={isCompared ? 'card-compared' : undefined}
       onClick={(e) => {
+        if (justSwipedRef.current) {
+          justSwipedRef.current = false;
+          return;
+        }
         if (
           (e.target as HTMLElement).closest('a,button,select,input') ||
           window.getSelection()?.toString()
@@ -124,12 +173,18 @@ export function PropertyCard({
           const dx = e.changedTouches[0].clientX - start.x;
           const dy = e.changedTouches[0].clientY - start.y;
           if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+            justSwipedRef.current = true;
+            if (swipeTimerRef.current) clearTimeout(swipeTimerRef.current);
+            swipeTimerRef.current = setTimeout(() => {
+              justSwipedRef.current = false;
+            }, 250);
             movePhoto(dx < 0 ? 1 : -1);
           }
         }}
       >
         {activePhoto ? (
           <img
+            ref={imgRef}
             src={activePhoto}
             alt={`${p.raw.zona_exacta || p.zone} · Foto ${safePhotoIdx + 1}`}
             loading="lazy"
@@ -161,13 +216,17 @@ export function PropertyCard({
         </div>
 
         <button
+          ref={favBtnRef}
           type="button"
           className="fav"
           aria-label="Favorita"
           aria-pressed={isFav}
           disabled={!p.id}
+          onMouseDown={preventRapidSelect}
+          onDoubleClick={stopDblClick}
           onClick={(e) => {
             e.stopPropagation();
+            animateHeartPop(favBtnRef.current);
             onToggleFav(p);
           }}
         >
@@ -180,6 +239,8 @@ export function PropertyCard({
               type="button"
               className="step"
               aria-label="Foto anterior"
+              onMouseDown={preventRapidSelect}
+              onDoubleClick={stopDblClick}
               onClick={(e) => movePhoto(-1, e)}
             >
               <ChevronLeft size={18} aria-hidden="true" />
@@ -188,10 +249,20 @@ export function PropertyCard({
               type="button"
               className="step next"
               aria-label="Foto siguiente"
+              onMouseDown={preventRapidSelect}
+              onDoubleClick={stopDblClick}
               onClick={(e) => movePhoto(1, e)}
             >
               <ChevronRight size={18} aria-hidden="true" />
             </button>
+            <div className="cover-dots" aria-hidden="true">
+              {dotWindow.map((dotIdx) => (
+                <span
+                  key={dotIdx}
+                  className={dotIdx === safePhotoIdx ? 'active' : undefined}
+                />
+              ))}
+            </div>
             <output>
               {safePhotoIdx + 1} / {visiblePhotos.length}
             </output>

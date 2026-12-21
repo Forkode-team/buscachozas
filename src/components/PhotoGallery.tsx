@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
+import { animatePhotoSwap } from '@/lib/animations';
 
 interface PhotoGalleryProps {
   urls: string[];
@@ -23,6 +24,12 @@ export function PhotoGallery({
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const lightboxRef = useRef<HTMLDialogElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const inlineImgRef = useRef<HTMLImageElement>(null);
+  const lightboxImgRef = useRef<HTMLImageElement>(null);
+  const thumbsRef = useRef<HTMLDivElement>(null);
+  const lightboxThumbsRef = useRef<HTMLDivElement>(null);
+  const lastDirRef = useRef<1 | -1>(1);
+  const didMountRef = useRef(false);
   const gestureRef = useRef<{
     x: number;
     y: number;
@@ -44,7 +51,31 @@ export function PhotoGallery({
     setBroken(new Set());
     setScale(1);
     setOffset({ x: 0, y: 0 });
+    didMountRef.current = false;
   }, [title, initialIndex, inputUrls]);
+
+  useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
+    const targetImg = lightboxOpen ? lightboxImgRef.current : inlineImgRef.current;
+    const anim = scale === 1 ? animatePhotoSwap(targetImg, lastDirRef.current) : null;
+
+    const thumbContainer = lightboxOpen ? lightboxThumbsRef.current : thumbsRef.current;
+    const activeThumb = thumbContainer?.querySelector<HTMLButtonElement>(
+      'button[aria-current="true"]'
+    );
+    activeThumb?.scrollIntoView({
+      inline: 'center',
+      block: 'nearest',
+      behavior: 'smooth',
+    });
+
+    return () => {
+      anim?.cancel();
+    };
+  }, [safeIndex, lightboxOpen, scale]);
 
   const clampTransform = (nextScale: number, dx: number, dy: number) => {
     const s = Math.max(1, Math.min(nextScale, 4));
@@ -58,16 +89,20 @@ export function PhotoGallery({
     });
   };
 
-  const resetZoom = () => {
+  const resetZoom = useCallback(() => {
     setScale(1);
     setOffset({ x: 0, y: 0 });
-  };
+  }, []);
 
-  const go = (delta: number) => {
-    if (urls.length < 2) return;
-    resetZoom();
-    setIndex((prev) => (prev + delta + urls.length) % urls.length);
-  };
+  const go = useCallback(
+    (delta: 1 | -1) => {
+      if (urls.length < 2) return;
+      lastDirRef.current = delta;
+      resetZoom();
+      setIndex((prev) => (prev + delta + urls.length) % urls.length);
+    },
+    [urls.length, resetZoom]
+  );
 
   const openLightbox = () => {
     setLightboxOpen(true);
@@ -75,12 +110,22 @@ export function PhotoGallery({
     lightboxRef.current?.showModal();
   };
 
-  const closeLightbox = () => {
+  const closeLightbox = useCallback(() => {
     setLightboxOpen(false);
     resetZoom();
     if (lightboxRef.current?.open) {
       lightboxRef.current.close();
     }
+  }, [resetZoom]);
+
+  const preventRapidSelect = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (e.detail > 1) e.preventDefault();
+  };
+
+  const stopDblClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
   };
 
   useEffect(() => {
@@ -101,7 +146,7 @@ export function PhotoGallery({
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  });
+  }, [lightboxOpen, urls.length, closeLightbox, go]);
 
   if (!urls.length) {
     return (
@@ -189,6 +234,7 @@ export function PhotoGallery({
         }}
       >
         <img
+          ref={inLightbox ? lightboxImgRef : inlineImgRef}
           src={activeUrl}
           alt={`${title} · Foto ${safeIndex + 1} de ${urls.length}`}
           referrerPolicy="no-referrer"
@@ -223,6 +269,8 @@ export function PhotoGallery({
               type="button"
               className="nav-prev"
               aria-label="Foto anterior"
+              onMouseDown={preventRapidSelect}
+              onDoubleClick={stopDblClick}
               onClick={() => go(-1)}
             >
               <ChevronLeft size={20} aria-hidden="true" />
@@ -231,6 +279,8 @@ export function PhotoGallery({
               type="button"
               className="nav-next"
               aria-label="Foto siguiente"
+              onMouseDown={preventRapidSelect}
+              onDoubleClick={stopDblClick}
               onClick={() => go(1)}
             >
               <ChevronRight size={20} aria-hidden="true" />
@@ -242,6 +292,8 @@ export function PhotoGallery({
             type="button"
             className="zoom"
             aria-label={scale > 1 ? 'Reducir' : 'Acercar'}
+            onMouseDown={preventRapidSelect}
+            onDoubleClick={stopDblClick}
             onClick={() => clampTransform(scale > 1 ? 1 : 2, 0, 0)}
           >
             {scale > 1 ? '−' : '+'}
@@ -251,6 +303,8 @@ export function PhotoGallery({
           type="button"
           className="expand"
           aria-label={inLightbox ? 'Cerrar ampliación' : 'Ampliar fotografía'}
+          onMouseDown={preventRapidSelect}
+          onDoubleClick={stopDblClick}
           onClick={() => (inLightbox ? closeLightbox() : openLightbox())}
         >
           {inLightbox ? (
@@ -265,14 +319,21 @@ export function PhotoGallery({
       </div>
 
       {urls.length > 1 && (
-        <div className="thumbs">
+        <div
+          ref={inLightbox ? lightboxThumbsRef : thumbsRef}
+          className="thumbs"
+        >
           {urls.map((src, i) => (
             <button
               key={src}
               type="button"
               aria-label={`Foto ${i + 1}`}
               aria-current={i === safeIndex}
+              onMouseDown={preventRapidSelect}
               onClick={() => {
+                if (i !== safeIndex) {
+                  lastDirRef.current = i > safeIndex ? 1 : -1;
+                }
                 resetZoom();
                 setIndex(i);
               }}

@@ -197,7 +197,7 @@ export function FilterBar({
             onChange({ limit: Number(e.target.value), unlimited: false })
           }
         />
-        <label className="row">
+        <label className="toggle-chip" data-checked={filters.unlimited}>
           <input
             type="checkbox"
             checked={filters.unlimited}
@@ -207,7 +207,7 @@ export function FilterBar({
         </label>
       </div>
 
-      <label className="row">
+      <label className="toggle-chip" data-checked={filters.services}>
         <input
           type="checkbox"
           checked={filters.services}
@@ -216,7 +216,7 @@ export function FilterBar({
         Incluye servicios
       </label>
 
-      <label className="row">
+      <label className="toggle-chip" data-checked={filters.hideDiscard}>
         <input
           type="checkbox"
           checked={filters.hideDiscard}
@@ -311,6 +311,23 @@ export function FilterBar({
                 placeholder="Buscar zona, seguridad, notas…"
                 aria-label="Buscar propiedades"
               />
+              {filters.query ? (
+                <button
+                  type="button"
+                  className="search-clear"
+                  aria-label="Limpiar búsqueda"
+                  onClick={() => {
+                    onChange({ query: '' });
+                    searchInputRef.current?.focus();
+                  }}
+                >
+                  <X size={14} aria-hidden="true" />
+                </button>
+              ) : (
+                <kbd className="kbd-hint" aria-hidden="true">
+                  /
+                </kbd>
+              )}
             </label>
             <div className="group" id="quick" aria-label="Selección de anuncios">
               <button
@@ -351,7 +368,9 @@ export function FilterBar({
               onClick={() => sheetDialogRef.current?.showModal()}
             >
               <SlidersHorizontal size={18} aria-hidden="true" />
-              <span>{chips.length || ''}</span>
+              {chips.length > 0 && (
+                <span className="filter-count">{chips.length}</span>
+              )}
             </button>
           </div>
 
@@ -389,13 +408,24 @@ export function FilterBar({
             </label>
           ))}
         </div>
-        <button
-          type="button"
-          className="primary"
-          onClick={() => zonesDialogRef.current?.close()}
-        >
-          Listo
-        </button>
+        <div className="zones-actions">
+          {filters.selectedZones.length > 0 && (
+            <button
+              type="button"
+              className="clear"
+              onClick={() => onChange({ selectedZones: [] })}
+            >
+              Limpiar zonas
+            </button>
+          )}
+          <button
+            type="button"
+            className="primary"
+            onClick={() => zonesDialogRef.current?.close()}
+          >
+            Listo
+          </button>
+        </div>
       </dialog>
 
       <dialog
