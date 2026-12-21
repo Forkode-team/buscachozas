@@ -1,0 +1,750 @@
+'use client';
+
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, RotateCcw, Search } from 'lucide-react';
+import {
+  getCostaRicaClock,
+  getCostaRicaDayUtc,
+  isNewListing,
+  norm,
+  parseListing,
+} from '@/lib/parser';
+import {
+  CALL_STATES,
+  PEOPLE,
+  type ParsedListing,
+  type Person,
+  type RawListing,
+  type TrackingData,
+} from '@/lib/types';
+import { ComparisonModal } from './ComparisonModal';
+import { ComparisonTray } from './ComparisonTray';
+import { DetailDrawer } from './DetailDrawer';
+import { FilterBar, type FilterState } from './FilterBar';
+import { HeaderBar } from './HeaderBar';
+import { PropertyCard } from './PropertyCard';
+import { StatsBar } from './StatsBar';
+
+interface AlquileresAppProps {
+  initialListings: RawListing[];
+  initialPhotos: Record<string, string[]>;
+  initialError?: string | null;
+}
+
+const DEFAULT_FILTERS: FilterState = {
+  query: '',
+  mode: 'all',
+  tier: 'activas',
+  selectedZones: [],
+  limit: 385000,
+  unlimited: true,
+  services: false,
+  hideDiscard: false,
+  rooms: '',
+  callState: '',
+  sortIndex: 0,
+};
+
+function formatSyncTimestamp(date = new Date()): string {
+  const c = getCostaRicaClock(date);
+  return `Neon Postgres · ${c.hour}:${c.minute}`;
+}
+
+export function AlquileresApp({
+  initialListings,
+  initialPhotos,
+  initialError = null,
+}: AlquileresAppProps) {
+  const [rawListings, setRawListings] = useState<RawListing[]>(initialListings);
+  const [photosMap, setPhotosMap] = useState<Record<string, string[]>>(initialPhotos);
+  const [personIndex, setPersonIndex] = useState(0);
+  const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
+  const [visibleCount, setVisibleCount] = useState(24);
+  const [statusText, setStatusText] = useState(() => formatSyncTimestamp());
+  const [errorMsg, setErrorMsg] = useState<string | null>(initialError);
+  const [loading, setLoading] = useState(false);
+  const [savingCount, setSavingCount] = useState(0);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [comparisonOpen, setComparisonOpen] = useState(false);
+  const [currentId, setCurrentId] = useState<string | null>(null);
+  const [toast, setToast] = useState<{
+    message: string;
+    undo?: () => void;
+  } | null>(null);
+
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+
+  const showToast = useCallback((message: string, undo?: () => void) => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    setToast({ message, undo });
+    toastTimerRef.current = setTimeout(
+      () => setToast(null),
+      undo ? 5000 : 3000
+    );
+  }, []);
+
+  useEffect(() => {
+    try {
+      const savedPerson = sessionStorage.getItem('alquileres.person');
+      if (savedPerson === 'Brenda') setPersonIndex(1);
+    } catch {
+      // ignore storage failure
+    }
+    try {
+      const savedSort = localStorage.getItem('alquileres.sortIndex');
+      if (savedSort !== null) {
+        const parsed = Number(savedSort);
+        if (parsed >= 0 && parsed <= 4) {
+          setFilters((prev) => ({ ...prev, sortIndex: parsed }));
+        }
+      }
+    } catch {
+      // ignore storage failure
+    }
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        e.key === '/' &&
+        !document.querySelector('dialog[open]') &&
+        !target?.matches('input,select,textarea')
+      ) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const refreshData = useCallback(async () => {
+    if (savingCount > 0) return;
+    setLoading(true);
+    setErrorMsg(null);
+    try {
+      const [listingsRes, photosRes] = await Promise.all([
+        fetch('/api/listings', { cache: 'no-store' }),
+        fetch('/api/photos', { cache: 'no-store' }),
+      ]);
+      if (!listingsRes.ok) throw new Error(`HTTP ${listingsRes.status}`);
+      const listingsJson = (await listingsRes.json()) as {
+        ok: boolean;
+        listings: RawListing[];
+      };
+      if (listingsJson.ok && Array.isArray(listingsJson.listings)) {
+        setRawListings(listingsJson.listings);
+      }
+      if (photosRes.ok) {
+        const photosJson = (await photosRes.json()) as {
+          ok: boolean;
+          photos: Record<string, string[]>;
+        };
+        if (photosJson.ok && photosJson.photos) {
+          setPhotosMap(photosJson.photos);
+        }
+      }
+      setStatusText(formatSyncTimestamp());
+    } catch (err) {
+      setErrorMsg(
+        `No se pudo actualizar desde Neon Postgres. ${
+          err instanceof Error ? err.message : ''
+        }`
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, [savingCount]);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (
+        !document.hidden &&
+        !document.querySelector('dialog[open]') &&
+        savingCount === 0
+      ) {
+        void refreshData();
+      }
+    }, 60000);
+    return () => clearInterval(id);
+  }, [refreshData, savingCount]);
+
+  const parsedListings = useMemo(
+    () => rawListings.map((r, i) => parseListing(r, i)),
+    [rawListings]
+  );
+
+  const todayUtc = getCostaRicaDayUtc();
+
+  const applyTrackingToRaw = useCallback((t: TrackingData) => {
+    setRawListings((prev) =>
+      prev.map((row) =>
+        row.id_hash === t.id_hash
+          ? {
+              ...row,
+              favorito: t.favorito_luis || t.favorito_brenda ? 'SI' : 'NO',
+              favorito_luis: t.favorito_luis ? 'SI' : 'NO',
+              favorito_brenda: t.favorito_brenda ? 'SI' : 'NO',
+              nota_luis: t.nota_luis,
+              nota_brenda: t.nota_brenda,
+              estado_llamada: t.estado_llamada || row.estado_llamada,
+            }
+          : row
+      )
+    );
+  }, []);
+
+  const patchTracking = useCallback(
+    async (
+      listing: ParsedListing,
+      payload:
+        | { key: 'favorito'; value: boolean }
+        | { key: 'estado_llamada'; value: string }
+        | { key: 'nota'; value: string; anterior: string },
+      actor: Person = PEOPLE[personIndex]
+    ): Promise<{ ok: boolean; error?: string }> => {
+      setSavingCount((n) => n + 1);
+      setStatusText('Guardando en Neon Postgres…');
+      setErrorMsg(null);
+      try {
+        const res = await fetch(
+          `/api/tracking/${encodeURIComponent(listing.id)}`,
+          {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ persona: actor, ...payload }),
+          }
+        );
+        const data = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          error?: string;
+          tracking?: TrackingData;
+        };
+        if (!res.ok || !data.ok || !data.tracking) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        applyTrackingToRaw(data.tracking);
+        setStatusText('Neon Postgres · Cambios guardados');
+        return { ok: true };
+      } catch (err) {
+        const message =
+          err instanceof Error
+            ? err.message
+            : 'No se pudo confirmar el cambio.';
+        setErrorMsg(message);
+        setStatusText(formatSyncTimestamp());
+        return { ok: false, error: message };
+      } finally {
+        setSavingCount((n) => Math.max(0, n - 1));
+      }
+    },
+    [applyTrackingToRaw, personIndex]
+  );
+
+  const isFavFor = useCallback(
+    (p: ParsedListing, idx: number) => (idx === 0 ? p.favLuis : p.favBrenda),
+    []
+  );
+  const isMatched = useCallback(
+    (p: ParsedListing) => p.favLuis && p.favBrenda,
+    []
+  );
+  const getVotesLabel = useCallback(
+    (p: ParsedListing) =>
+      p.favLuis && p.favBrenda
+        ? 'Ambos'
+        : p.favLuis
+          ? 'Luis'
+          : p.favBrenda
+            ? 'Brenda'
+            : 'Sin votos',
+    []
+  );
+  const getCallState = useCallback(
+    (p: ParsedListing) => Math.max(0, p.initialState),
+    []
+  );
+  const getNote = useCallback(
+    (p: ParsedListing, idx: number) => (idx === 0 ? p.notaLuis : p.notaBrenda),
+    []
+  );
+
+  const zoneOptions = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const p of parsedListings) {
+      for (const z of p.zones) {
+        counts.set(z, (counts.get(z) || 0) + 1);
+      }
+    }
+    return [...counts.entries()]
+      .sort(([a], [b]) => a.localeCompare(b, 'es'))
+      .map(([name, count]) => ({ name, count }));
+  }, [parsedListings]);
+
+  const roomOptions = useMemo(() => {
+    return [...new Set(parsedListings.map((p) => p.raw.cuartos).filter(Boolean))].sort(
+      (a, b) => Number(a) - Number(b)
+    );
+  }, [parsedListings]);
+
+  const counts = useMemo(() => {
+    let tAll = 0;
+    let tStrict = 0;
+    let tFlex = 0;
+    let tDead = 0;
+    let favCount = 0;
+    let bothCount = 0;
+    let freshCount = 0;
+    let contactedCount = 0;
+    let visitCount = 0;
+
+    for (const p of parsedListings) {
+      if (isNewListing(p, todayUtc)) freshCount++;
+      if (p.inactive) {
+        tDead++;
+        continue;
+      }
+      tAll++;
+      if (p.tier === 'FLEXIBLE') tFlex++;
+      else tStrict++;
+      if (isFavFor(p, personIndex)) favCount++;
+      if (isMatched(p)) bothCount++;
+      const s = getCallState(p);
+      if (s > 0 && s < 4) contactedCount++;
+      if (s === 3) visitCount++;
+    }
+
+    return {
+      tAll,
+      tStrict,
+      tFlex,
+      tDead,
+      favCount,
+      bothCount,
+      freshCount,
+      contactedCount,
+      visitCount,
+    };
+  }, [parsedListings, personIndex, todayUtc, isFavFor, isMatched, getCallState]);
+
+  const filtered = useMemo(() => {
+    const q = norm(filters.query);
+    const term = /^[+\d -]+$/.test(q) ? q.replace(/\D/g, '') : q;
+    const maxPrice = filters.unlimited ? Infinity : filters.limit;
+
+    const list = parsedListings.filter((p) => {
+      const tierOk =
+        filters.tier === 'inactivas'
+          ? p.inactive
+          : !p.inactive &&
+            (filters.tier === 'activas' ||
+              (filters.tier === 'estrictas'
+                ? p.tier === 'ESTRICTA'
+                : p.tier === 'FLEXIBLE'));
+      if (!tierOk) return false;
+      if (filters.mode === 'only' && !isFavFor(p, personIndex)) return false;
+      if (filters.mode === 'both' && !isMatched(p)) return false;
+      if (filters.mode === 'fresh' && !isNewListing(p, todayUtc)) return false;
+      if (filters.rooms && p.raw.cuartos !== filters.rooms) return false;
+      if (filters.hideDiscard && getCallState(p) === 4) return false;
+      if (p.price > maxPrice) return false;
+      if (
+        filters.selectedZones.length > 0 &&
+        !p.zones.some((z) => filters.selectedZones.includes(z))
+      ) {
+        return false;
+      }
+      if (filters.services && !p.included) return false;
+      if (filters.callState) {
+        const s = getCallState(p);
+        if (filters.callState === 'contact') {
+          if (![1, 2, 3].includes(s)) return false;
+        } else if (s !== Number(filters.callState)) {
+          return false;
+        }
+      }
+      if (
+        term &&
+        !p.search.includes(term) &&
+        !norm(`${p.notaLuis} ${p.notaBrenda}`).includes(term)
+      ) {
+        return false;
+      }
+      return true;
+    });
+
+    list.sort((a, b) => {
+      const primary = [
+        b.score - a.score,
+        b.secScore - a.secScore,
+        a.price - b.price,
+        b.time - a.time,
+        Number(isFavFor(b, personIndex)) - Number(isFavFor(a, personIndex)),
+      ][filters.sortIndex];
+      return (
+        primary ||
+        b.score - a.score ||
+        b.secScore - a.secScore ||
+        a.price - b.price ||
+        b.time - a.time ||
+        a.id.localeCompare(b.id)
+      );
+    });
+
+    return list;
+  }, [parsedListings, filters, personIndex, todayUtc, isFavFor, isMatched, getCallState]);
+
+  const visibleItems = useMemo(
+    () => filtered.slice(0, visibleCount),
+    [filtered, visibleCount]
+  );
+
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el || visibleCount >= filtered.length) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisibleCount((prev) => prev + 16);
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [visibleCount, filtered.length]);
+
+  const updateFilters = (patch: Partial<FilterState>) => {
+    if (patch.sortIndex !== undefined) {
+      try {
+        localStorage.setItem('alquileres.sortIndex', String(patch.sortIndex));
+      } catch {
+        // ignore
+      }
+    }
+    setFilters((prev) => ({ ...prev, ...patch }));
+    setVisibleCount(24);
+  };
+
+  const resetFilters = () => {
+    setFilters((prev) => ({ ...DEFAULT_FILTERS, sortIndex: prev.sortIndex }));
+    setVisibleCount(24);
+  };
+
+  const handlePersonChange = (nextPerson: Person) => {
+    const idx = PEOPLE.indexOf(nextPerson);
+    setPersonIndex(idx >= 0 ? idx : 0);
+    try {
+      sessionStorage.setItem('alquileres.person', nextPerson);
+    } catch {
+      // ignore
+    }
+    showToast(`Perfil activo · ${nextPerson}`);
+  };
+
+  const handleToggleFav = async (p: ParsedListing) => {
+    const actor = PEOPLE[personIndex];
+    const nextVal = !isFavFor(p, personIndex);
+    setRawListings((prev) =>
+      prev.map((row) =>
+        row.id_hash === p.id
+          ? {
+              ...row,
+              ...(personIndex === 0
+                ? { favorito_luis: nextVal ? 'SI' : 'NO' }
+                : { favorito_brenda: nextVal ? 'SI' : 'NO' }),
+            }
+          : row
+      )
+    );
+    const res = await patchTracking(
+      p,
+      { key: 'favorito', value: nextVal },
+      actor
+    );
+    if (!res.ok) {
+      void refreshData();
+    } else if (!nextVal && (filters.mode === 'only' || filters.mode === 'both')) {
+      showToast('Favorita eliminada', () => {
+        void patchTracking(p, { key: 'favorito', value: true }, actor);
+      });
+    }
+  };
+
+  const handleChangeCallState = async (p: ParsedListing, stateIndex: number) => {
+    const stateLabel = CALL_STATES[stateIndex] || 'Pendiente';
+    setRawListings((prev) =>
+      prev.map((row) =>
+        row.id_hash === p.id ? { ...row, estado_llamada: stateLabel } : row
+      )
+    );
+    const res = await patchTracking(p, {
+      key: 'estado_llamada',
+      value: stateLabel,
+    });
+    if (!res.ok) {
+      void refreshData();
+    }
+  };
+
+  const handleCopyPhone = async (phone506: string) => {
+    try {
+      await navigator.clipboard.writeText(`+${phone506}`);
+      showToast('✓ Teléfono copiado');
+    } catch {
+      showToast(`Copia el número: +${phone506}`);
+    }
+  };
+
+  const handleToggleCompare = (p: ParsedListing) => {
+    setCompareIds((prev) => {
+      if (prev.includes(p.id)) return prev.filter((id) => id !== p.id);
+      if (prev.length >= 4) {
+        showToast('Podés comparar hasta cuatro propiedades.');
+        return prev;
+      }
+      return [...prev, p.id];
+    });
+  };
+
+  const currentListing = useMemo(
+    () => (currentId ? parsedListings.find((p) => p.id === currentId) || null : null),
+    [currentId, parsedListings]
+  );
+
+  const currentFilteredIdx = currentListing
+    ? filtered.findIndex((p) => p.id === currentListing.id)
+    : -1;
+
+  const comparedItems = useMemo(
+    () =>
+      compareIds
+        .map((id) => parsedListings.find((p) => p.id === id))
+        .filter((x): x is ParsedListing => Boolean(x)),
+    [compareIds, parsedListings]
+  );
+
+  const activeStat =
+    filters.mode === 'only'
+      ? 1
+      : filters.callState === 'contact'
+        ? 2
+        : filters.callState === '3'
+          ? 3
+          : null;
+
+  return (
+    <div className={comparedItems.length > 0 ? 'has-tray' : undefined}>
+      <HeaderBar
+        statusText={statusText}
+        person={PEOPLE[personIndex]}
+        loading={loading}
+        hasListings={parsedListings.length > 0}
+        onPersonChange={handlePersonChange}
+        onRefresh={() => void refreshData()}
+      />
+
+      {errorMsg && (
+        <div className="alert-banner warn" role="alert">
+          {errorMsg}
+        </div>
+      )}
+
+      <main>
+        <StatsBar
+          activeCount={counts.tAll}
+          favoriteCount={counts.favCount}
+          contactedCount={counts.contactedCount}
+          visitCount={counts.visitCount}
+          activeStat={activeStat}
+          onStatClick={(idx) => {
+            resetFilters();
+            if (idx === 1) updateFilters({ mode: 'only' });
+            else if (idx === 2) updateFilters({ callState: 'contact' });
+            else if (idx === 3) updateFilters({ callState: '3' });
+          }}
+        />
+
+        <FilterBar
+          filters={filters}
+          zoneOptions={zoneOptions}
+          roomOptions={roomOptions}
+          counts={{
+            favCount: counts.favCount,
+            bothCount: counts.bothCount,
+            freshCount: counts.freshCount,
+            tAll: counts.tAll,
+            tStrict: counts.tStrict,
+            tFlex: counts.tFlex,
+            tDead: counts.tDead,
+          }}
+          searchInputRef={searchInputRef}
+          onChange={updateFilters}
+        />
+
+        <div className="wrap">
+          <div className="row between" id="results">
+            <h2 id="total" role="status">
+              {filtered.length} {filtered.length === 1 ? 'resultado' : 'resultados'}
+            </h2>
+            <button type="button" className="clear" onClick={resetFilters}>
+              <RotateCcw size={16} aria-hidden="true" /> Limpiar filtros
+            </button>
+          </div>
+
+          {filtered.length > 0 ? (
+            <>
+              <div className="grid" id="grid">
+                {visibleItems.map((p) => (
+                  <PropertyCard
+                    key={p.id}
+                    listing={p}
+                    photos={photosMap[p.id] || []}
+                    personIndex={personIndex}
+                    todayUtc={todayUtc}
+                    isFav={isFavFor(p, personIndex)}
+                    isOtherFav={isFavFor(p, 1 - personIndex)}
+                    isMatched={isMatched(p)}
+                    callStateIndex={getCallState(p)}
+                    isCompared={compareIds.includes(p.id)}
+                    onToggleFav={(item) => void handleToggleFav(item)}
+                    onChangeCallState={(item, s) =>
+                      void handleChangeCallState(item, s)
+                    }
+                    onCopyPhone={(phone) => void handleCopyPhone(phone)}
+                    onOpenDetail={(item) => setCurrentId(item.id)}
+                    onToggleCompare={handleToggleCompare}
+                  />
+                ))}
+              </div>
+              <div ref={sentinelRef} />
+              {visibleCount < filtered.length && (
+                <button
+                  id="more"
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + 16)}
+                >
+                  Cargar más <ChevronDown size={16} aria-hidden="true" />
+                </button>
+              )}
+            </>
+          ) : (
+            <div id="empty" className="surface">
+              <div className="big">
+                <Search size={34} aria-hidden="true" />
+              </div>
+              <h2>
+                {!parsedListings.length
+                  ? 'Todavía no hay propiedades'
+                  : filters.mode === 'only' && counts.favCount === 0
+                    ? 'Marca el corazón para guardar favoritas'
+                    : 'Sin resultados para estos filtros'}
+              </h2>
+              <button type="button" onClick={resetFilters}>
+                Ver todas
+              </button>
+            </div>
+          )}
+        </div>
+      </main>
+
+      <DetailDrawer
+        listing={currentListing}
+        photos={currentListing ? photosMap[currentListing.id] || [] : []}
+        positionText={
+          currentFilteredIdx < 0
+            ? 'Fuera del filtro'
+            : `${currentFilteredIdx + 1} de ${filtered.length}`
+        }
+        canPrev={currentFilteredIdx > 0}
+        canNext={
+          currentFilteredIdx >= 0 && currentFilteredIdx < filtered.length - 1
+        }
+        personIndex={personIndex}
+        isFav={currentListing ? isFavFor(currentListing, personIndex) : false}
+        votesLabel={currentListing ? getVotesLabel(currentListing) : ''}
+        myNote={currentListing ? getNote(currentListing, personIndex) : ''}
+        otherNote={currentListing ? getNote(currentListing, 1 - personIndex) : ''}
+        callStateIndex={currentListing ? getCallState(currentListing) : 0}
+        isCompared={
+          currentListing ? compareIds.includes(currentListing.id) : false
+        }
+        onPrev={() => {
+          if (currentFilteredIdx > 0) {
+            setCurrentId(filtered[currentFilteredIdx - 1].id);
+          }
+        }}
+        onNext={() => {
+          if (
+            currentFilteredIdx >= 0 &&
+            currentFilteredIdx < filtered.length - 1
+          ) {
+            setCurrentId(filtered[currentFilteredIdx + 1].id);
+          }
+        }}
+        onClose={() => setCurrentId(null)}
+        onToggleFav={(item) => void handleToggleFav(item)}
+        onToggleCompare={handleToggleCompare}
+        onChangeCallState={(item, s) => void handleChangeCallState(item, s)}
+        onCopyPhone={(phone) => void handleCopyPhone(phone)}
+        onSaveNote={async (item, value, anterior) => {
+          const res = await patchTracking(item, {
+            key: 'nota',
+            value,
+            anterior,
+          });
+          if (res.ok) showToast('Nota guardada');
+          else showToast('Nota sin guardar. Se conserva el borrador.');
+          return res;
+        }}
+      />
+
+      <ComparisonTray
+        items={comparedItems}
+        photosMap={photosMap}
+        onRemove={(id) => setCompareIds((prev) => prev.filter((x) => x !== id))}
+        onCompare={() => setComparisonOpen(true)}
+        onClear={() => setCompareIds([])}
+      />
+
+      <ComparisonModal
+        open={comparisonOpen}
+        items={comparedItems}
+        photosMap={photosMap}
+        getCallState={getCallState}
+        getVotesLabel={getVotesLabel}
+        getNote={getNote}
+        onRemove={(id) => {
+          setCompareIds((prev) => {
+            const next = prev.filter((x) => x !== id);
+            if (next.length < 2) setComparisonOpen(false);
+            return next;
+          });
+        }}
+        onInspect={(item) => setCurrentId(item.id)}
+        onClose={() => setComparisonOpen(false)}
+      />
+
+      {toast && (
+        <div id="toast" className="row" role="status">
+          <span>{toast.message}</span>
+          {toast.undo && (
+            <button
+              type="button"
+              onClick={() => {
+                const undoFn = toast.undo;
+                setToast(null);
+                undoFn?.();
+              }}
+            >
+              Deshacer
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

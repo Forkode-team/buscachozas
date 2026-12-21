@@ -1,0 +1,421 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { ChevronDown, MapPin, Search, SlidersHorizontal, X } from 'lucide-react';
+import { formatMoney } from '@/lib/parser';
+import { CALL_STATES } from '@/lib/types';
+
+export type QuickMode = 'all' | 'only' | 'both' | 'fresh';
+export type TierFilter = 'activas' | 'estrictas' | 'flexibles' | 'inactivas';
+
+export interface FilterState {
+  query: string;
+  mode: QuickMode;
+  tier: TierFilter;
+  selectedZones: string[];
+  limit: number;
+  unlimited: boolean;
+  services: boolean;
+  hideDiscard: boolean;
+  rooms: string;
+  callState: string;
+  sortIndex: number;
+}
+
+interface FilterBarProps {
+  filters: FilterState;
+  zoneOptions: Array<{ name: string; count: number }>;
+  roomOptions: string[];
+  counts: {
+    favCount: number;
+    bothCount: number;
+    freshCount: number;
+    tAll: number;
+    tStrict: number;
+    tFlex: number;
+    tDead: number;
+  };
+  searchInputRef: React.RefObject<HTMLInputElement | null>;
+  onChange: (patch: Partial<FilterState>) => void;
+}
+
+export function FilterBar({
+  filters,
+  zoneOptions,
+  roomOptions,
+  counts,
+  searchInputRef,
+  onChange,
+}: FilterBarProps) {
+  const zonesDialogRef = useRef<HTMLDialogElement>(null);
+  const sheetDialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 900px)');
+    const onMqChange = () => {
+      if (!mq.matches && sheetDialogRef.current?.open) {
+        sheetDialogRef.current.close();
+      }
+    };
+    mq.addEventListener('change', onMqChange);
+    return () => mq.removeEventListener('change', onMqChange);
+  }, []);
+
+  const chips: Array<{ key: string; label: string; remove: () => void }> = [];
+  for (const z of filters.selectedZones) {
+    chips.push({
+      key: `zone:${z}`,
+      label: z,
+      remove: () =>
+        onChange({
+          selectedZones: filters.selectedZones.filter((item) => item !== z),
+        }),
+    });
+  }
+  if (filters.query) {
+    chips.push({
+      key: 'query',
+      label: filters.query,
+      remove: () => onChange({ query: '' }),
+    });
+  }
+  if (!filters.unlimited && filters.limit !== 385000) {
+    chips.push({
+      key: 'budget',
+      label: `Hasta ${formatMoney(filters.limit)}`,
+      remove: () => onChange({ unlimited: true }),
+    });
+  }
+  if (filters.services) {
+    chips.push({
+      key: 'services',
+      label: 'Servicios',
+      remove: () => onChange({ services: false }),
+    });
+  }
+  if (filters.rooms) {
+    chips.push({
+      key: 'rooms',
+      label: `${filters.rooms} hab.`,
+      remove: () => onChange({ rooms: '' }),
+    });
+  }
+  if (filters.hideDiscard) {
+    chips.push({
+      key: 'hideDiscard',
+      label: 'Sin descartadas',
+      remove: () => onChange({ hideDiscard: false }),
+    });
+  }
+  if (filters.callState) {
+    const label =
+      filters.callState === 'contact'
+        ? 'Contactadas'
+        : CALL_STATES[Number(filters.callState)] || '';
+    if (label) {
+      chips.push({
+        key: 'callState',
+        label,
+        remove: () => onChange({ callState: '' }),
+      });
+    }
+  }
+
+  const toggleZone = (name: string) => {
+    const exists = filters.selectedZones.includes(name);
+    onChange({
+      selectedZones: exists
+        ? filters.selectedZones.filter((z) => z !== name)
+        : [...filters.selectedZones, name],
+    });
+  };
+
+  const renderFilterControls = (inSheet = false) => (
+    <div className={inSheet ? 'sheet-filters' : 'row filters-row'}>
+      <div className="group" id={inSheet ? undefined : 'tiers'} role="group" aria-label="Sección de coincidencia">
+        {(
+          [
+            ['activas', 'Activas', counts.tAll],
+            ['estrictas', 'Estrictas', counts.tStrict],
+            ['flexibles', 'Flexibles ≥60%', counts.tFlex],
+            ['inactivas', 'Caídas', counts.tDead],
+          ] as Array<[TierFilter, string, number]>
+        ).map(([tier, label, count]) => (
+          <button
+            key={tier}
+            type="button"
+            aria-pressed={filters.tier === tier}
+            onClick={() => onChange({ tier })}
+          >
+            {label} <span>{count}</span>
+          </button>
+        ))}
+      </div>
+
+      <button
+        id={inSheet ? undefined : 'zoneBtn'}
+        type="button"
+        onClick={() => zonesDialogRef.current?.showModal()}
+      >
+        <MapPin size={16} aria-hidden="true" />
+        <span>
+          {filters.selectedZones.length
+            ? `Zonas · ${filters.selectedZones.length}`
+            : 'Zona'}
+        </span>
+        <ChevronDown size={16} aria-hidden="true" />
+      </button>
+
+      <div className="row" id="budget">
+        <label htmlFor={inSheet ? 'limit-m' : 'limit'}>Máx. ₡</label>
+        <input
+          type="number"
+          id={inSheet ? 'limit-m' : 'limit'}
+          min={0}
+          max={385000}
+          value={filters.limit}
+          disabled={filters.unlimited}
+          onChange={(e) => {
+            const val = Number(e.target.value);
+            if (Number.isFinite(val)) {
+              onChange({
+                limit: Math.min(385000, Math.max(0, val)),
+                unlimited: false,
+              });
+            }
+          }}
+        />
+        <input
+          type="range"
+          aria-label="Presupuesto máximo en colones"
+          min={0}
+          max={385000}
+          step={5000}
+          value={filters.limit}
+          disabled={filters.unlimited}
+          onChange={(e) =>
+            onChange({ limit: Number(e.target.value), unlimited: false })
+          }
+        />
+        <label className="row">
+          <input
+            type="checkbox"
+            checked={filters.unlimited}
+            onChange={(e) => onChange({ unlimited: e.target.checked })}
+          />
+          Sin límite
+        </label>
+      </div>
+
+      <label className="row">
+        <input
+          type="checkbox"
+          checked={filters.services}
+          onChange={(e) => onChange({ services: e.target.checked })}
+        />
+        Incluye servicios
+      </label>
+
+      <label className="row">
+        <input
+          type="checkbox"
+          checked={filters.hideDiscard}
+          onChange={(e) => {
+            const checked = e.target.checked;
+            onChange({
+              hideDiscard: checked,
+              ...(checked && filters.callState === '4' ? { callState: '' } : {}),
+            });
+          }}
+        />
+        Ocultar descartadas
+      </label>
+
+      <select
+        aria-label="Cuartos"
+        value={filters.rooms}
+        onChange={(e) => onChange({ rooms: e.target.value })}
+      >
+        <option value="">Cuartos</option>
+        {roomOptions.map((n) => (
+          <option key={n} value={n}>
+            {n} hab.
+          </option>
+        ))}
+      </select>
+
+      <select
+        aria-label="Estado de llamada"
+        value={filters.callState}
+        onChange={(e) => {
+          const val = e.target.value;
+          onChange({
+            callState: val,
+            ...(val === '4' ? { hideDiscard: false } : {}),
+          });
+        }}
+      >
+        <option value="">Estado de llamada</option>
+        {CALL_STATES.map((s, i) => (
+          <option key={s} value={String(i)}>
+            {s}
+          </option>
+        ))}
+        <option value="contact">Contactadas</option>
+      </select>
+
+      <select
+        aria-label="Ordenar por"
+        value={String(filters.sortIndex)}
+        onChange={(e) => onChange({ sortIndex: Number(e.target.value) })}
+      >
+        <option value="0">Score ↓</option>
+        <option value="1">Seguridad ↓</option>
+        <option value="2">Precio ↑</option>
+        <option value="3">Más recientes</option>
+        <option value="4">Favoritas primero</option>
+      </select>
+    </div>
+  );
+
+  const handleBackdropClick = (
+    e: React.MouseEvent<HTMLDialogElement>,
+    ref: React.RefObject<HTMLDialogElement | null>
+  ) => {
+    const dlg = ref.current;
+    if (!dlg || e.target !== dlg) return;
+    const r = dlg.getBoundingClientRect();
+    if (
+      e.clientX < r.left ||
+      e.clientX > r.right ||
+      e.clientY < r.top ||
+      e.clientY > r.bottom
+    ) {
+      dlg.close();
+    }
+  };
+
+  return (
+    <>
+      <div className="sticky">
+        <div className="wrap">
+          <div className="row top">
+            <label className="input">
+              <Search size={18} aria-hidden="true" />
+              <input
+                ref={searchInputRef}
+                id="query"
+                type="search"
+                value={filters.query}
+                onChange={(e) => onChange({ query: e.target.value })}
+                placeholder="Buscar zona, seguridad, notas…"
+                aria-label="Buscar propiedades"
+              />
+            </label>
+            <div className="group" id="quick" aria-label="Selección de anuncios">
+              <button
+                type="button"
+                aria-pressed={filters.mode === 'all'}
+                onClick={() => onChange({ mode: 'all' })}
+              >
+                Todas
+              </button>
+              <button
+                type="button"
+                aria-pressed={filters.mode === 'only'}
+                onClick={() => onChange({ mode: 'only' })}
+              >
+                Mis favoritas <span>{counts.favCount}</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={filters.mode === 'both'}
+                onClick={() => onChange({ mode: 'both' })}
+              >
+                Ambos <span>{counts.bothCount}</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={filters.mode === 'fresh'}
+                title="Hoy y los dos días anteriores · Costa Rica"
+                onClick={() => onChange({ mode: 'fresh' })}
+              >
+                Nuevas <span>{counts.freshCount}</span>
+              </button>
+            </div>
+            <button
+              type="button"
+              className="mobile"
+              id="openFilters"
+              aria-label="Filtros y orden"
+              onClick={() => sheetDialogRef.current?.showModal()}
+            >
+              <SlidersHorizontal size={18} aria-hidden="true" />
+              <span>{chips.length || ''}</span>
+            </button>
+          </div>
+
+          <div className="desktop-filters">{renderFilterControls(false)}</div>
+
+          {chips.length > 0 && (
+            <div id="chips" className="row">
+              {chips.map((c) => (
+                <button key={c.key} type="button" onClick={c.remove}>
+                  {c.label} <X size={14} aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <dialog
+        ref={zonesDialogRef}
+        className="zones-dialog"
+        aria-label="Zonas"
+        onClick={(e) => handleBackdropClick(e, zonesDialogRef)}
+      >
+        <h2>Cantones y zonas</h2>
+        <div id="areas">
+          {zoneOptions.map((z) => (
+            <label key={z.name} className="row">
+              <input
+                type="checkbox"
+                checked={filters.selectedZones.includes(z.name)}
+                onChange={() => toggleZone(z.name)}
+              />
+              <span>{z.name}</span>
+              <small>{z.count}</small>
+            </label>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="primary"
+          onClick={() => zonesDialogRef.current?.close()}
+        >
+          Listo
+        </button>
+      </dialog>
+
+      <dialog
+        ref={sheetDialogRef}
+        id="sheet"
+        aria-label="Filtros y orden"
+        onClick={(e) => handleBackdropClick(e, sheetDialogRef)}
+      >
+        <div className="row between">
+          <h2>Filtros y orden</h2>
+          <button
+            type="button"
+            className="primary"
+            onClick={() => sheetDialogRef.current?.close()}
+          >
+            Ver resultados
+          </button>
+        </div>
+        {renderFilterControls(true)}
+      </dialog>
+    </>
+  );
+}

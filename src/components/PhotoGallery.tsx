@@ -1,0 +1,309 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
+
+interface PhotoGalleryProps {
+  urls: string[];
+  title: string;
+  originalUrl?: string;
+  initialIndex?: number;
+}
+
+export function PhotoGallery({
+  urls: inputUrls,
+  title,
+  originalUrl,
+  initialIndex = 0,
+}: PhotoGalleryProps) {
+  const [broken, setBroken] = useState<Set<string>>(() => new Set());
+  const [index, setIndex] = useState(initialIndex);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [scale, setScale] = useState(1);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const lightboxRef = useRef<HTMLDialogElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const gestureRef = useRef<{
+    x: number;
+    y: number;
+    ox: number;
+    oy: number;
+    s: number;
+    d: number;
+  } | null>(null);
+  const dragRef = useRef<{ x: number; y: number } | null>(null);
+
+  const urls = inputUrls.filter((u) => !broken.has(u));
+  const safeIndex = urls.length
+    ? ((index % urls.length) + urls.length) % urls.length
+    : 0;
+  const activeUrl = urls[safeIndex];
+
+  useEffect(() => {
+    setIndex(initialIndex);
+    setBroken(new Set());
+    setScale(1);
+    setOffset({ x: 0, y: 0 });
+  }, [title, initialIndex, inputUrls]);
+
+  const clampTransform = (nextScale: number, dx: number, dy: number) => {
+    const s = Math.max(1, Math.min(nextScale, 4));
+    const el = stageRef.current;
+    const maxX = el ? (el.clientWidth * (s - 1)) / 2 : 0;
+    const maxY = el ? (el.clientHeight * (s - 1)) / 2 : 0;
+    setScale(s);
+    setOffset({
+      x: Math.max(-maxX, Math.min(maxX, dx)),
+      y: Math.max(-maxY, Math.min(maxY, dy)),
+    });
+  };
+
+  const resetZoom = () => {
+    setScale(1);
+    setOffset({ x: 0, y: 0 });
+  };
+
+  const go = (delta: number) => {
+    if (urls.length < 2) return;
+    resetZoom();
+    setIndex((prev) => (prev + delta + urls.length) % urls.length);
+  };
+
+  const openLightbox = () => {
+    setLightboxOpen(true);
+    resetZoom();
+    lightboxRef.current?.showModal();
+  };
+
+  const closeLightbox = () => {
+    setLightboxOpen(false);
+    resetZoom();
+    if (lightboxRef.current?.open) {
+      lightboxRef.current.close();
+    }
+  };
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('input,select,textarea')) return;
+      if (e.key === 'Escape' && lightboxOpen) {
+        e.preventDefault();
+        closeLightbox();
+        return;
+      }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        if (urls.length > 1) {
+          e.preventDefault();
+          go(e.key === 'ArrowRight' ? 1 : -1);
+        }
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  });
+
+  if (!urls.length) {
+    return (
+      <section className="no-photo" aria-label="Fotografías del anuncio">
+        <span>Fotografías no disponibles</span>
+        {originalUrl && (
+          <a href={originalUrl} target="_blank" rel="noopener noreferrer">
+            Ver anuncio original
+          </a>
+        )}
+      </section>
+    );
+  }
+
+  const renderGalleryContent = (inLightbox: boolean) => (
+    <div className="gallery">
+      <div
+        ref={inLightbox ? stageRef : undefined}
+        className="stage"
+        onTouchStart={(e) => {
+          if ((e.target as HTMLElement).closest('button')) return;
+          const t = e.touches;
+          const dist =
+            t.length === 2
+              ? Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY)
+              : 0;
+          gestureRef.current = {
+            x: t[0].clientX,
+            y: t[0].clientY,
+            ox: offset.x,
+            oy: offset.y,
+            s: scale,
+            d: dist,
+          };
+        }}
+        onTouchMove={(e) => {
+          const g = gestureRef.current;
+          if (!g || !inLightbox) return;
+          const t = e.touches;
+          if (g.d && t.length === 2) {
+            const dist = Math.hypot(
+              t[0].clientX - t[1].clientX,
+              t[0].clientY - t[1].clientY
+            );
+            clampTransform((g.s * dist) / g.d, offset.x, offset.y);
+          } else if (!g.d && scale > 1) {
+            clampTransform(
+              scale,
+              g.ox + t[0].clientX - g.x,
+              g.oy + t[0].clientY - g.y
+            );
+          }
+        }}
+        onTouchCancel={() => {
+          gestureRef.current = null;
+        }}
+        onTouchEnd={(e) => {
+          const start = gestureRef.current;
+          gestureRef.current = null;
+          if (!start || start.d || scale > 1) return;
+          const dx = e.changedTouches[0].clientX - start.x;
+          const dy = e.changedTouches[0].clientY - start.y;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+            go(dx < 0 ? 1 : -1);
+          } else if (inLightbox && Math.abs(dy) > 85) {
+            closeLightbox();
+          }
+        }}
+        onPointerDown={(e) => {
+          if (e.pointerType !== 'mouse' || scale === 1 || !inLightbox) return;
+          if ((e.target as HTMLElement).tagName !== 'IMG') return;
+          dragRef.current = { x: e.clientX - offset.x, y: e.clientY - offset.y };
+          (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
+        }}
+        onPointerMove={(e) => {
+          if (!dragRef.current) return;
+          clampTransform(
+            scale,
+            e.clientX - dragRef.current.x,
+            e.clientY - dragRef.current.y
+          );
+        }}
+        onLostPointerCapture={() => {
+          dragRef.current = null;
+        }}
+      >
+        <img
+          src={activeUrl}
+          alt={`${title} · Foto ${safeIndex + 1} de ${urls.length}`}
+          referrerPolicy="no-referrer"
+          draggable={false}
+          className={inLightbox && scale > 1 ? 'zoomed' : undefined}
+          style={
+            inLightbox
+              ? {
+                  transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale})`,
+                }
+              : undefined
+          }
+          onClick={() => {
+            if (!inLightbox) openLightbox();
+          }}
+          onDoubleClick={() => {
+            if (inLightbox) {
+              clampTransform(scale > 1 ? 1 : 2, 0, 0);
+            }
+          }}
+          onError={() => {
+            setBroken((prev) => {
+              const next = new Set(prev);
+              next.add(activeUrl);
+              return next;
+            });
+          }}
+        />
+        {urls.length > 1 && (
+          <>
+            <button
+              type="button"
+              className="nav-prev"
+              aria-label="Foto anterior"
+              onClick={() => go(-1)}
+            >
+              <ChevronLeft size={20} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="nav-next"
+              aria-label="Foto siguiente"
+              onClick={() => go(1)}
+            >
+              <ChevronRight size={20} aria-hidden="true" />
+            </button>
+          </>
+        )}
+        {inLightbox && (
+          <button
+            type="button"
+            className="zoom"
+            aria-label={scale > 1 ? 'Reducir' : 'Acercar'}
+            onClick={() => clampTransform(scale > 1 ? 1 : 2, 0, 0)}
+          >
+            {scale > 1 ? '−' : '+'}
+          </button>
+        )}
+        <button
+          type="button"
+          className="expand"
+          aria-label={inLightbox ? 'Cerrar ampliación' : 'Ampliar fotografía'}
+          onClick={() => (inLightbox ? closeLightbox() : openLightbox())}
+        >
+          {inLightbox ? (
+            <X size={20} aria-hidden="true" />
+          ) : (
+            <Maximize2 size={18} aria-hidden="true" />
+          )}
+        </button>
+        <output aria-live="polite">
+          {safeIndex + 1} / {urls.length}
+        </output>
+      </div>
+
+      {urls.length > 1 && (
+        <div className="thumbs">
+          {urls.map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              aria-label={`Foto ${i + 1}`}
+              aria-current={i === safeIndex}
+              onClick={() => {
+                resetZoom();
+                setIndex(i);
+              }}
+            >
+              <img
+                src={src}
+                alt=""
+                loading="lazy"
+                referrerPolicy="no-referrer"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <section aria-label="Fotografías del anuncio">
+      {renderGalleryContent(false)}
+      <dialog
+        ref={lightboxRef}
+        id="lightbox"
+        aria-label="Fotografías ampliadas"
+        onCancel={(e) => {
+          e.preventDefault();
+          closeLightbox();
+        }}
+      >
+        {lightboxOpen && renderGalleryContent(true)}
+      </dialog>
+    </section>
+  );
+}
