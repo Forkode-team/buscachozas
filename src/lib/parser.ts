@@ -214,17 +214,25 @@ export function formatDeposit(value: string): string {
   return trimmed || 'Sin confirmar';
 }
 
-export type SecurityLevel = 'good' | 'mid' | 'warn' | 'high' | 'none';
+export type SecurityLevel = 'good' | 'warn' | 'high' | 'none';
 
 export function getSecurityLevel(secScore: number, secStr = ''): SecurityLevel {
   const s = norm(secStr);
-  if ((secScore > 0 && secScore < 5) || /\briesgo\s+alto\b/.test(s)) {
+  if (
+    /\briesgo\s+(?:alto|medio[\s-]*alto)\b/.test(s) ||
+    /\bmedio[\s-]*alto\b/.test(s) ||
+    (secScore > 0 && secScore < 6)
+  ) {
     return 'high';
   }
-  if ((secScore > 0 && secScore < 6) || /\bmedio-alto\b/.test(s)) {
+  if (
+    /\b(?:riesgo\s+(?:bajo|bajo[\s-]*medio|medio[\s-]*bajo)|bajo[\s-]*medio|medio[\s-]*bajo|segura)\b/.test(s) ||
+    secScore >= 7.2
+  ) {
+    return 'good';
+  }
+  if (/\briesgo\s+medio\b/.test(s) || secScore >= 6) {
     return 'warn';
   }
-  if (secScore >= 7.5) return 'good';
-  if (secScore >= 6) return 'mid';
   return 'none';
 }

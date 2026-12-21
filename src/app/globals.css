@@ -24,10 +24,14 @@
   --danger-ink: #991b1b;
   --danger-bg: #fef2f2;
   --danger-border: rgba(220, 38, 38, 0.36);
-  --safe: #0d9488;
-  --safe-bg: #f0fdfa;
-  --warn: #b45309;
-  --warn-bg: #fffbeb;
+  --safe: #16a34a;
+  --safe-ink: #166534;
+  --safe-bg: #f0fdf4;
+  --safe-border: rgba(22, 163, 74, 0.36);
+  --warn: #ca8a04;
+  --warn-ink: #854d0e;
+  --warn-bg: #fefce8;
+  --warn-border: rgba(202, 138, 4, 0.42);
 
   /* Elevation & Typography */
   --shadow: 0 4px 20px rgba(14, 29, 41, 0.06);
@@ -58,10 +62,14 @@
   --danger-ink: #fecaca;
   --danger-bg: rgba(220, 38, 38, 0.22);
   --danger-border: rgba(248, 113, 113, 0.5);
-  --safe: #2dd4bf;
-  --safe-bg: rgba(45, 212, 191, 0.14);
-  --warn: #fbbf24;
-  --warn-bg: rgba(251, 191, 36, 0.14);
+  --safe: #4ade80;
+  --safe-ink: #bbf7d0;
+  --safe-bg: rgba(34, 197, 94, 0.16);
+  --safe-border: rgba(74, 222, 128, 0.42);
+  --warn: #facc15;
+  --warn-ink: #fef08a;
+  --warn-bg: rgba(234, 179, 8, 0.16);
+  --warn-border: rgba(250, 204, 21, 0.44);
 
   --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
   --shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.52);
@@ -880,8 +888,18 @@ article.card-compared {
   color: var(--danger-ink);
 }
 
+.sec-good,
+.sec-warn,
+.sec-high {
+  border-radius: 9px;
+  padding: 6px 9px;
+  font-weight: 500;
+}
+
 .sec-good {
-  color: var(--safe);
+  color: var(--safe-ink);
+  background: var(--safe-bg);
+  border: 1px solid var(--safe-border);
 }
 
 .facts .sec-good svg {
@@ -893,7 +911,9 @@ article.card-compared {
 }
 
 .sec-warn {
-  color: var(--warn);
+  color: var(--warn-ink);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
 }
 
 .facts .sec-warn svg {
@@ -904,9 +924,6 @@ article.card-compared {
   color: var(--danger-ink);
   background: var(--danger-bg);
   border: 1px solid var(--danger-border);
-  border-radius: 9px;
-  padding: 6px 9px;
-  font-weight: 500;
 }
 
 .facts .sec-high svg {
@@ -926,6 +943,28 @@ article.card-compared {
 .sec-box a {
   color: var(--blue);
   word-break: break-all;
+}
+
+.sec-box.sec-box-good {
+  background: var(--safe-bg);
+  border: 1px solid var(--safe-border);
+  border-left: 4px solid var(--safe);
+}
+
+.sec-box.sec-box-good strong,
+.sec-box.sec-box-good a {
+  color: var(--safe-ink);
+}
+
+.sec-box.sec-box-warn {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-left: 4px solid var(--warn);
+}
+
+.sec-box.sec-box-warn strong,
+.sec-box.sec-box-warn a {
+  color: var(--warn-ink);
 }
 
 .sec-box.sec-box-high {
@@ -1964,6 +2003,18 @@ dd {
   background: rgba(2, 194, 226, 0.14);
   font-weight: 700;
   color: var(--text);
+}
+
+#comparison .sec-cell-good {
+  background: var(--safe-bg);
+  color: var(--safe-ink);
+  font-weight: 600;
+}
+
+#comparison .sec-cell-warn {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-weight: 600;
 }
 
 #comparison .sec-cell-high {

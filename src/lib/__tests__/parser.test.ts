@@ -71,8 +71,13 @@ describe('parser', () => {
   it('classifies security risk levels cleanly', () => {
     expect(getSecurityLevel(4.3, '4.3/10 · Riesgo Alto')).toBe('high');
     expect(getSecurityLevel(4.7, '4.7/10 · Riesgo Alto')).toBe('high');
-    expect(getSecurityLevel(5.6, '5.6/10 · Riesgo Medio-Alto')).toBe('warn');
-    expect(getSecurityLevel(6.8, '6.8/10 · Riesgo Medio')).toBe('mid');
+    expect(getSecurityLevel(5.6, '5.6/10 · Riesgo Medio-Alto')).toBe('high');
+    expect(getSecurityLevel(6.0, '6.0/10 · Riesgo Medio')).toBe('warn');
+    expect(getSecurityLevel(6.8, '6.8/10 · Riesgo Medio')).toBe('warn');
+    expect(getSecurityLevel(7.1, '7.1/10 · Riesgo Medio (Patrimonial)')).toBe('warn');
+    expect(getSecurityLevel(7.2, '7.2/10 · Riesgo Medio-Bajo')).toBe('good');
+    expect(getSecurityLevel(7.4, '7.4/10 · Riesgo Bajo-Medio')).toBe('good');
+    expect(getSecurityLevel(7.5, '7.5/10 · Riesgo Bajo-Medio')).toBe('good');
     expect(getSecurityLevel(8.2, '8.2/10 · Segura (Riesgo Bajo)')).toBe('good');
     expect(getSecurityLevel(0, '')).toBe('none');
   });

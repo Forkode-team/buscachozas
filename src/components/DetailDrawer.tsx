@@ -442,19 +442,18 @@ export function DetailDrawer({
           </div>
         </section>
 
-        {p.secStr && (
-          <div
-            className={`sec-box${
-              getSecurityLevel(p.secScore, p.secStr) === 'high'
-                ? ' sec-box-high'
-                : ''
-            }`}
-          >
-            <strong>Seguridad de la zona · {p.secStr}</strong>
-            <div>{p.secDetail}</div>
-            <small>Fuentes: {renderLinks(p.secSource)}</small>
-          </div>
-        )}
+        {p.secStr && (() => {
+          const secLevel = getSecurityLevel(p.secScore, p.secStr);
+          return (
+            <div
+              className={`sec-box${secLevel !== 'none' ? ` sec-box-${secLevel}` : ''}`}
+            >
+              <strong>Seguridad de la zona · {p.secStr}</strong>
+              <div>{p.secDetail}</div>
+              <small>Fuentes: {renderLinks(p.secSource)}</small>
+            </div>
+          );
+        })()}
 
         <div>
           <h3>Notas, pros y contras</h3>

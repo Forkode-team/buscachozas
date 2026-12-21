@@ -160,9 +160,10 @@ export function ComparisonModal({
                 <th scope="row">{field.label}</th>
                 {items.map((p) => {
                   const val = field.get(p);
-                  const isHighRisk =
-                    field.label === 'Seguridad' &&
-                    getSecurityLevel(p.secScore, p.secStr) === 'high';
+                  const secLevel =
+                    field.label === 'Seguridad'
+                      ? getSecurityLevel(p.secScore, p.secStr)
+                      : 'none';
                   const isBest =
                     (field.highlightMinPrice &&
                       Number.isFinite(minPrice) &&
@@ -171,14 +172,14 @@ export function ComparisonModal({
                       maxScore > 0 &&
                       p.score === maxScore) ||
                     (field.highlightMaxSec &&
-                      !isHighRisk &&
-                      maxSecScore >= 6 &&
+                      secLevel === 'good' &&
                       p.secScore === maxSecScore);
-                  const cellClass = isHighRisk
-                    ? 'sec-cell-high'
-                    : isBest
-                      ? 'best'
-                      : undefined;
+                  const cellClass =
+                    secLevel !== 'none'
+                      ? `sec-cell-${secLevel}`
+                      : isBest
+                        ? 'best'
+                        : undefined;
                   return (
                     <td key={p.id} className={cellClass}>
                       {val || (field.dashIfEmpty ? '—' : 'Sin confirmar')}

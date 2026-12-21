@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { getSecurityLevel } from './parser';
 import type { WeeklyReportItem, WeeklySummary } from './types';
 
 function escapeHtml(s: unknown): string {
@@ -39,11 +40,15 @@ function renderRows(
       const secText = String(x.indice_seguridad ?? '');
       const secNumMatch = secText.match(/(\d+(?:[.,]\d+)?)/);
       const secScore = secNumMatch ? Number(secNumMatch[1].replace(',', '.')) : 0;
-      const isHighRisk =
-        (secScore > 0 && secScore < 5) ||
-        /\briesgo\s+alto\b/i.test(extraText);
-      const extraHtml = isHighRisk
-        ? `<span style="color:#912018;font-weight:700">${escapeHtml(extraText)}</span>`
+      const secLevel = getSecurityLevel(secScore, secText || extraText);
+      const secColorMap: Record<string, string> = {
+        high: '#991b1b',
+        warn: '#854d0e',
+        good: '#166534',
+      };
+      const secColor = secColorMap[secLevel];
+      const extraHtml = secColor
+        ? `<span style="color:${secColor};font-weight:700">${escapeHtml(extraText)}</span>`
         : escapeHtml(extraText);
       return (
         `<tr>` +
