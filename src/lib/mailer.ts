@@ -1,5 +1,13 @@
 import nodemailer from 'nodemailer';
-import { getSecurityLevel } from './parser';
+import { getSecurityLevel, parseSecurityScore, type SecurityLevel } from './parser';
+import { formatSecurity } from './presentation';
+import {
+  HOMICIDE_ALERT_META,
+  formatShortDate,
+  getHomicideAlert,
+  homicideAlertText,
+  type HomicideAlertLevel,
+} from './security-alerts';
 import type { WeeklyReportItem, WeeklySummary } from './types';
 
 function escapeHtml(s: unknown): string {
@@ -30,26 +38,45 @@ function formatPriceCell(value: string | number | undefined): string {
   return `₡${escapeHtml(value ?? '')}`;
 }
 
+// Only higher incidence gets a color. A lower index is not "safe", so it stays
+// in the regular text color.
+const SEC_COLORS: Partial<Record<SecurityLevel, string>> = {
+  high: '#991b1b',
+  warn: '#854d0e',
+};
+const ALERT_COLORS: Record<HomicideAlertLevel, string> = {
+  fuerte: '#991b1b',
+  sobre_pais: '#854d0e',
+};
+
 function renderRows(
   items: WeeklyReportItem[],
-  extraCol: (item: WeeklyReportItem) => string
+  extraCol: (item: WeeklyReportItem) => string,
+  showSecurity = true
 ): string {
   return items
     .map((x) => {
       const extraText = extraCol(x);
+      // Read the score only from the security text, never from the phone or
+      // the fit percentage that share the cell.
       const secText = String(x.indice_seguridad ?? '');
-      const secNumMatch = secText.match(/(\d+(?:[.,]\d+)?)/);
-      const secScore = secNumMatch ? Number(secNumMatch[1].replace(',', '.')) : 0;
-      const secLevel = getSecurityLevel(secScore, secText || extraText);
-      const secColorMap: Record<string, string> = {
-        high: '#991b1b',
-        warn: '#854d0e',
-        good: '#166534',
-      };
-      const secColor = secColorMap[secLevel];
-      const extraHtml = secColor
+      const secLevel = showSecurity && secText
+        ? getSecurityLevel(parseSecurityScore(secText), secText)
+        : 'none';
+      const secColor = SEC_COLORS[secLevel];
+      const alert = showSecurity
+        ? getHomicideAlert({
+            secDetail: x.detalle_criminalidad,
+            zone: x.zona_exacta,
+            canton: x.canton,
+          })
+        : null;
+      const alertHtml = alert
+        ? `<br><strong style="color:${ALERT_COLORS[alert.level]}">⚠ ${escapeHtml(homicideAlertText(alert))} · ${escapeHtml(alert.district)}</strong>`
+        : '';
+      const extraHtml = (secColor
         ? `<span style="color:${secColor};font-weight:700">${escapeHtml(extraText)}</span>`
-        : escapeHtml(extraText);
+        : escapeHtml(extraText)) + alertHtml;
       return (
         `<tr>` +
         `<td style="padding:8px 10px;border:1px solid #d0d7de">${escapeHtml(x.zona_exacta)}</td>` +
@@ -93,7 +120,7 @@ export function buildWeeklyReportHtml(summary: WeeklySummary, appUrl: string): {
                <th style="padding:8px 10px;border:1px solid #d0d7de">Seguridad / Tel</th>
                <th style="padding:8px 10px;border:1px solid #d0d7de">Link</th>
              </tr></thead>
-             <tbody>${renderRows(est, (x) => `${x.indice_seguridad || ''} · ${x.telefono_contacto || ''}`)}</tbody>
+             <tbody>${renderRows(est, (x) => `${formatSecurity(x.indice_seguridad || '')} · ${x.telefono_contacto || ''}`)}</tbody>
            </table>`
         : ''
     }
@@ -107,7 +134,7 @@ export function buildWeeklyReportHtml(summary: WeeklySummary, appUrl: string): {
                <th style="padding:8px 10px;border:1px solid #d0d7de">Ajuste y Seguridad</th>
                <th style="padding:8px 10px;border:1px solid #d0d7de">Link</th>
              </tr></thead>
-             <tbody>${renderRows(flex, (x) => `${x.porcentaje_ajuste || ''} · ${x.indice_seguridad || ''}`)}</tbody>
+             <tbody>${renderRows(flex, (x) => `${x.porcentaje_ajuste || ''} · ${formatSecurity(x.indice_seguridad || '')}`)}</tbody>
            </table>`
         : ''
     }
@@ -121,12 +148,14 @@ export function buildWeeklyReportHtml(summary: WeeklySummary, appUrl: string): {
                <th style="padding:8px 10px;border:1px solid #d0d7de">Motivo</th>
                <th style="padding:8px 10px;border:1px solid #d0d7de">Link</th>
              </tr></thead>
-             <tbody>${renderRows(bajas, (x) => `${x.favorita ? '[FAVORITA] ' : ''}${x.motivo || 'Inactivo'}`)}</tbody>
+             <tbody>${renderRows(bajas, (x) => `${x.favorita ? '[FAVORITA] ' : ''}${x.motivo || 'Inactivo'}`, false)}</tbody>
            </table>`
         : ''
     }
     <p style="margin-top:20px;font-size:12px;color:#667085">
       Enviado desde Buscachozas (Next.js + Gmail SMTP) · Incidencia distrital · Índice interno de BuscaChozas con registros del OIJ y población base INEC 2022. Consultá el período y el método en el detalle de cada propiedad.
+      Una menor incidencia total no significa que la zona sea segura: el índice no mide violencia letal.
+      Las alertas de homicidios vienen de la auditoría del ${escapeHtml(formatShortDate(HOMICIDE_ALERT_META.audited))} y vencen el ${escapeHtml(formatShortDate(HOMICIDE_ALERT_META.expires))}.
     </p>
   </div>`;
 

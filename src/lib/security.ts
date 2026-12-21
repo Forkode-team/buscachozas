@@ -85,7 +85,7 @@ export function profiles(data: Snapshot) {
       'OIJ ' + data.year + ' · ' + d.total + ' registros · ' + d.rate.toFixed(1).replace('.', ',') + ' por 10.000 habitantes',
       'Población base INEC ' + population.year + ': ' + d.population.toLocaleString('es-CR'),
       categories.map((label, i) => label + ': ' + d.counts[i]).join(' · '),
-      'Corte verificado el ' + data.checked,
+      'Datos OIJ hasta 31-dic-' + data.year + ' · revisado ' + data.checked,
     ];
     values[districtKey(d.canton, d.district)] = {
       indice_seguridad: score + '/10 · Incidencia ' + band + ' · Índice interno',

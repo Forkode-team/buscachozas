@@ -1,6 +1,16 @@
 'use client';
 
-import { CONTACT_LABELS, formatScore, formatSecurity } from '@/lib/presentation';
+import {
+  CONTACT_LABELS,
+  formatScore,
+  formatSecurity,
+  formatSecurityDetail,
+} from '@/lib/presentation';
+import {
+  getHomicideAlert,
+  homicideAlertSummary,
+  homicideAlertValidity,
+} from '@/lib/security-alerts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Bath,
@@ -22,6 +32,7 @@ import {
   Plug,
   Shield,
   Star,
+  TriangleAlert,
   Wallet,
   X,
 } from 'lucide-react';
@@ -188,6 +199,11 @@ export function DetailDrawer({
   const otherPerson: Person = PEOPLE[1 - personIndex];
   const activePhone = p.tel[phoneIdx] || p.tel[0];
   const StatusIcon = STATUS_ICONS[callStateIndex] || Clock;
+  const homicideAlert = getHomicideAlert({
+    secDetail: p.secDetail,
+    zone: p.raw.zona_exacta,
+    canton: p.raw.canton,
+  });
 
   const waMsg = `¡Hola! Buen día. Vi su anuncio de alquiler${p.raw.zona_exacta ? ` en ${p.raw.zona_exacta}` : ''}${Number.isFinite(p.price) ? ` por ${formatMoney(p.price)}` : ''}. Quisiera saber si todavía está disponible y si sería posible coordinar una visita. ¡Muchas gracias!`;
 
@@ -365,11 +381,20 @@ export function DetailDrawer({
               <div className={`row ${secClass}`}>
                 <Shield size={16} aria-hidden="true" />
                 <span>
-                  <strong aria-label={`Seguridad: ${formatSecurity(p.secStr)}`}>{formatSecurity(p.secStr)}</strong>
+                  <strong aria-label={`Incidencia distrital: ${formatSecurity(p.secStr)}`}>{formatSecurity(p.secStr)}</strong>
                 </span>
               </div>
             );
           })()}
+          {homicideAlert && (
+            <div className={`row sec-alert sec-alert-${homicideAlert.level}`} role="note">
+              <TriangleAlert size={16} aria-hidden="true" />
+              <span>
+                <strong>{homicideAlert.label}</strong>
+                {homicideAlert.expired ? ' · revisión vencida' : ` · ${homicideAlert.district}`}
+              </span>
+            </div>
+          )}
         </div>
 
         <dl>
@@ -440,8 +465,18 @@ export function DetailDrawer({
               className={`sec-box${secLevel !== 'none' ? ` sec-box-${secLevel}` : ''}`}
             >
               <h3>Incidencia delictiva en el distrito</h3>
+              {homicideAlert && (
+                <div className={`sec-alert-detail sec-alert-${homicideAlert.level}`} role="note">
+                  <strong>
+                    <TriangleAlert size={16} aria-hidden="true" /> {homicideAlert.label}
+                  </strong>
+                  <p>{homicideAlertSummary(homicideAlert)}</p>
+                  {homicideAlert.note && <p>{homicideAlert.note}</p>}
+                  <small>{homicideAlertValidity(homicideAlert)}</small>
+                </div>
+              )}
               <strong>{formatSecurity(p.secStr)}</strong>
-              <div className="security-data">{p.secDetail}</div>
+              <div className="security-data">{formatSecurityDetail(p.secDetail)}</div>
               <details key={p.id}>
                 <summary>¿Cómo se calcula el índice?</summary>
                 <p>
@@ -453,6 +488,11 @@ export function DetailDrawer({
                   El puntaje es 10 × (distritos con tasa mayor + la mitad de los empatados)
                   / 55, redondeado a un decimal. Una cifra más alta indica menor incidencia
                   relativa. Hasta 3,3 es mayor, de 3,4 a 6,6 es media y desde 6,7 es menor.
+                </p>
+                <p>
+                  Una cifra alta no significa que la zona sea segura. Un homicidio pesa lo
+                  mismo que una tacha de vehículo, así que muchos hurtos pueden ocultar
+                  violencia letal. Por eso la alerta de homicidios se muestra aparte.
                 </p>
                 <p>
                   Es una comparación interna de registros, no una calificación oficial

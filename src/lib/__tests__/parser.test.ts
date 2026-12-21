@@ -6,6 +6,7 @@ import {
   getCostaRicaDayUtc,
   getSecurityLevel,
   isNewListing,
+  parseSecurityScore,
   parseListing,
   parsePrice,
 } from '../parser';
@@ -75,10 +76,21 @@ describe('parser', () => {
     expect(getSecurityLevel(6.0, '6.0/10 · Riesgo Medio')).toBe('warn');
     expect(getSecurityLevel(6.8, '6.8/10 · Riesgo Medio')).toBe('warn');
     expect(getSecurityLevel(7.1, '7.1/10 · Riesgo Medio (Patrimonial)')).toBe('warn');
-    expect(getSecurityLevel(7.2, '7.2/10 · Riesgo Medio-Bajo')).toBe('good');
-    expect(getSecurityLevel(7.4, '7.4/10 · Riesgo Bajo-Medio')).toBe('good');
-    expect(getSecurityLevel(7.5, '7.5/10 · Riesgo Bajo-Medio')).toBe('good');
-    expect(getSecurityLevel(8.2, '8.2/10 · Segura (Riesgo Bajo)')).toBe('good');
+    // Lower incidence is a neutral level, never a "good" (green) one.
+    expect(getSecurityLevel(7.2, '7.2/10 · Riesgo Medio-Bajo')).toBe('low');
+    expect(getSecurityLevel(7.4, '7.4/10 · Riesgo Bajo-Medio')).toBe('low');
+    expect(getSecurityLevel(7.5, '7.5/10 · Riesgo Bajo-Medio')).toBe('low');
+    expect(getSecurityLevel(8.2, '8.2/10 · Segura (Riesgo Bajo)')).toBe('low');
+    expect(getSecurityLevel(6.7, '6.7/10 · Incidencia menor · Índice interno')).toBe('low');
     expect(getSecurityLevel(0, '')).toBe('none');
+  });
+
+  it('reads the security score only from an explicit N/10', () => {
+    expect(parseSecurityScore('6.7/10 · Incidencia menor · Índice interno')).toBe(6.7);
+    expect(parseSecurityScore('8,2 / 10 · Segura')).toBe(8.2);
+    expect(parseSecurityScore('80% · 6.7/10 · Incidencia menor')).toBe(6.7);
+    expect(parseSecurityScore('Datos insuficientes')).toBe(0);
+    expect(parseSecurityScore('3 homicidios en 2025')).toBe(0);
+    expect(parseSecurityScore('12/10')).toBe(0);
   });
 });

@@ -24,6 +24,7 @@ import {
   Plug,
   Shield,
   Star,
+  TriangleAlert,
 } from 'lucide-react';
 import {
   animateCopySuccess,
@@ -40,6 +41,7 @@ import {
   getSecurityLevel,
   isNewListing,
 } from '@/lib/parser';
+import { getHomicideAlert } from '@/lib/security-alerts';
 import { PEOPLE, type ParsedListing, type Person } from '@/lib/types';
 
 const STATUS_ICONS = [Clock, Phone, PhoneMissed, CalendarCheck, CircleX];
@@ -415,7 +417,24 @@ export function PropertyCard({
             <div className={`row ${secClass}`}>
               <Shield size={16} aria-hidden="true" />
               <span>
-                <strong aria-label={`Seguridad: ${formatSecurity(p.secStr)}`}>{formatSecurity(p.secStr)}</strong>
+                <strong aria-label={`Incidencia distrital: ${formatSecurity(p.secStr)}`}>{formatSecurity(p.secStr)}</strong>
+              </span>
+            </div>
+          );
+        })()}
+        {(() => {
+          const alert = getHomicideAlert({
+            secDetail: p.secDetail,
+            zone: p.raw.zona_exacta,
+            canton: p.raw.canton,
+          });
+          if (!alert) return null;
+          return (
+            <div className={`row sec-alert sec-alert-${alert.level}`} role="note">
+              <TriangleAlert size={16} aria-hidden="true" />
+              <span>
+                <strong>{alert.label}</strong>
+                {alert.expired ? ' · revisión vencida' : ` · ${alert.district}`}
               </span>
             </div>
           );

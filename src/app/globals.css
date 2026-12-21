@@ -960,22 +960,68 @@ article.card-matched-flash {
   color: var(--danger-ink);
 }
 
-.sec-good,
+.sec-low,
 .sec-warn,
-.sec-high {
+.sec-high,
+.sec-alert {
   border-radius: 9px;
   padding: 6px 9px;
   font-weight: 500;
 }
 
-.sec-good {
-  color: var(--safe-ink);
-  background: var(--safe-bg);
-  border: 1px solid var(--safe-border);
+/* Lower total incidence is neutral, never green: it does not measure lethal violence. */
+.sec-low {
+  color: var(--text);
+  background: var(--wash);
+  border: 1px solid var(--line-strong);
 }
 
-.facts .sec-good svg {
-  color: var(--safe);
+.facts .sec-low svg {
+  color: var(--blue);
+}
+
+.sec-alert-fuerte {
+  color: var(--danger-ink);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-left: 4px solid var(--danger);
+}
+
+.sec-alert-sobre_pais {
+  color: var(--warn-ink);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-left: 4px solid var(--warn);
+}
+
+.sec-alert.sec-alert-fuerte svg {
+  color: var(--danger);
+}
+
+.sec-alert.sec-alert-sobre_pais svg {
+  color: var(--warn);
+}
+
+.sec-alert-detail {
+  display: grid;
+  gap: 4px;
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+
+.sec-alert-detail strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sec-alert-detail p {
+  margin: 0;
+}
+
+.sec-alert-detail small {
+  font-size: 12px;
+  opacity: 0.9;
 }
 
 .sec-mid {
@@ -1045,15 +1091,8 @@ article.card-matched-flash {
   text-underline-offset: 3px;
 }
 
-.sec-box.sec-box-good {
-  background: var(--safe-bg);
-  border: 1px solid var(--safe-border);
-  border-left: 4px solid var(--safe);
-}
-
-.sec-box.sec-box-good strong,
-.sec-box.sec-box-good a {
-  color: var(--safe-ink);
+.sec-box.sec-box-low {
+  border-left: 4px solid var(--line-strong);
 }
 
 .sec-box.sec-box-warn {
@@ -2312,10 +2351,34 @@ dd {
   color: var(--text);
 }
 
-#comparison .sec-cell-good {
-  background: var(--safe-bg);
-  color: var(--safe-ink);
+#comparison .sec-cell-low {
+  background: var(--wash);
+  color: var(--text);
   font-weight: 600;
+}
+
+#comparison .sec-cell-alert-fuerte {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  font-weight: 700;
+}
+
+#comparison .sec-cell-alert-sobre_pais {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-weight: 700;
+}
+
+#comparison td.worst {
+  box-shadow: inset 0 0 0 2px var(--danger);
+}
+
+#comparison .worst-tag {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--danger-ink);
 }
 
 #comparison .sec-cell-warn {

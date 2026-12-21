@@ -135,8 +135,7 @@ export function parseListing(raw: RawListing, index: number): ParsedListing {
   const inactive = adStatus.toUpperCase().startsWith('INACTIVO');
 
   const secStr = (raw.indice_seguridad || '').trim();
-  const secMatch = secStr.match(/(\d+(?:[.,]\d+)?)/);
-  const secScore = secMatch ? Number(secMatch[1].replace(',', '.')) : 0;
+  const secScore = parseSecurityScore(secStr);
   const secDetail = (raw.detalle_criminalidad || '').trim();
   const secSource = (raw.fuente_seguridad || '').trim();
 
@@ -214,7 +213,22 @@ export function formatDeposit(value: string): string {
   return trimmed || 'Sin confirmar';
 }
 
-export type SecurityLevel = 'good' | 'warn' | 'high' | 'none';
+/**
+ * Reads only an explicit "N/10" score. Any other number in the text, such as a
+ * fit percentage or a count, must never be taken as the security score.
+ */
+export function parseSecurityScore(secStr: string): number {
+  const match = String(secStr ?? '').match(/(?<![\d.,])(\d+(?:[.,]\d+)?)\s*\/\s*10(?!\d)/);
+  const value = match ? Number(match[1].replace(',', '.')) : 0;
+  return Number.isFinite(value) && value > 0 && value <= 10 ? value : 0;
+}
+
+/**
+ * 'low' means lower total incidence than the other districts in the group. It
+ * is a neutral level, never "safe": the index weighs a homicide like a vehicle
+ * break-in, so it does not measure lethal violence.
+ */
+export type SecurityLevel = 'low' | 'warn' | 'high' | 'none';
 
 export function getSecurityLevel(secScore: number, secStr = ''): SecurityLevel {
   const s = norm(secStr);
@@ -222,7 +236,7 @@ export function getSecurityLevel(secScore: number, secStr = ''): SecurityLevel {
   // Legacy scores below use a different scale.
   if (s.includes('incidencia mayor')) return 'high';
   if (s.includes('incidencia media')) return 'warn';
-  if (s.includes('incidencia menor')) return 'good';
+  if (s.includes('incidencia menor')) return 'low';
   if (s.includes('datos insuficientes')) return 'none';
   if (
     /\briesgo\s+(?:alto|medio[\s-]*alto)\b/.test(s) ||
@@ -235,7 +249,7 @@ export function getSecurityLevel(secScore: number, secStr = ''): SecurityLevel {
     /\b(?:riesgo\s+(?:bajo|bajo[\s-]*medio|medio[\s-]*bajo)|bajo[\s-]*medio|medio[\s-]*bajo|segura)\b/.test(s) ||
     secScore >= 7.2
   ) {
-    return 'good';
+    return 'low';
   }
   if (/\briesgo\s+medio\b/.test(s) || secScore >= 6) {
     return 'warn';

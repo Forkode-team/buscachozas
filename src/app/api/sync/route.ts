@@ -31,6 +31,9 @@ export async function POST(request: Request) {
         for (const item of list || []) {
           const row = rows.find(r => item.id_hash ? r.id_hash === item.id_hash : item.url && r.url === item.url);
           item.indice_seguridad = row?.indice_seguridad || 'Datos insuficientes';
+          // The homicide alert needs the district that produced the index.
+          item.detalle_criminalidad = row?.detalle_criminalidad || '';
+          item.canton = row?.canton || item.canton || '';
         }
       }
       emailInfo = await sendWeeklyReportEmail(summary, appUrl);

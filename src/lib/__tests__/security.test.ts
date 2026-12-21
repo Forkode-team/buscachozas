@@ -11,6 +11,8 @@ describe('Índice distrital', () => {
       expect(r.fuente_seguridad.split(' · ')).toHaveLength(4);
       expect(r.fuente_seguridad).not.toContain('pjenlinea3');
       expect(r.detalle_criminalidad).toContain('INEC 2022');
+      expect(r.detalle_criminalidad).toContain('Datos OIJ hasta 31-dic-' + baseline.year);
+      expect(r.detalle_criminalidad).not.toContain('Corte verificado');
       expect(r.indice_seguridad).toContain('Índice interno');
     }
   });
@@ -49,7 +51,7 @@ describe('Índice distrital', () => {
   });
 
   it('preserva el orden de incidencia incluso al cambiar la escala', () => {
-    expect(getSecurityLevel(6.7, '6.7/10 · Incidencia menor')).toBe('good');
+    expect(getSecurityLevel(6.7, '6.7/10 · Incidencia menor')).toBe('low');
     expect(getSecurityLevel(2.1, '2.1/10 · Incidencia mayor')).toBe('high');
   });
 });

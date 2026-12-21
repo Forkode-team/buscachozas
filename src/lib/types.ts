@@ -110,6 +110,8 @@ export interface WeeklyReportItem {
   portal_origen?: string;
   telefono_contacto?: string;
   indice_seguridad?: string;
+  detalle_criminalidad?: string;
+  canton?: string;
   porcentaje_ajuste?: string;
   favorita?: boolean;
   motivo?: string;

@@ -1,6 +1,14 @@
 'use client';
 
-import { CONTACT_LABELS, formatScore, formatSecurity, formatEntryCost } from '@/lib/presentation';
+import {
+  CONTACT_LABELS,
+  NO_HOMICIDE_ALERT,
+  formatEntryCost,
+  formatScore,
+  formatSecurity,
+  worstSecurityIds,
+} from '@/lib/presentation';
+import { getHomicideAlert, homicideAlertText } from '@/lib/security-alerts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { House, X } from 'lucide-react';
 import { animateModalExit, animateModalPop } from '@/lib/animations';
@@ -72,16 +80,17 @@ export function ComparisonModal({
 
   const minPrice = items.length ? Math.min(...items.map((p) => p.price)) : Infinity;
   const maxScore = items.length ? Math.max(...items.map((p) => p.score)) : 0;
-  const maxSecScore = items.length
-    ? Math.max(...items.map((p) => p.secScore))
-    : 0;
+  // Security never gets a "best" cell: mark the highest incidence instead.
+  const worstSec = worstSecurityIds(items);
+  const alertFor = (p: ParsedListing) =>
+    getHomicideAlert({ secDetail: p.secDetail, zone: p.raw.zona_exacta, canton: p.raw.canton });
 
   const fields: Array<{
     label: string;
     get: (p: ParsedListing) => string;
     highlightMinPrice?: boolean;
     highlightMaxScore?: boolean;
-    highlightMaxSec?: boolean;
+    security?: 'index' | 'homicide';
     dashIfEmpty?: boolean;
   }> = [
     { label: 'Alquiler', get: (p) => formatMoney(p.price), highlightMinPrice: true },
@@ -103,7 +112,12 @@ export function ComparisonModal({
     {
       label: 'Incidencia distrital',
       get: (p) => formatSecurity(p.secStr),
-      highlightMaxSec: true,
+      security: 'index',
+    },
+    {
+      label: 'Homicidios',
+      get: (p) => homicideAlertText(alertFor(p)) || NO_HOMICIDE_ALERT,
+      security: 'homicide',
     },
     { label: 'Ajuste', get: (p) => p.pctFit },
     { label: 'Favoritas', get: (p) => getVotesLabel(p) },
@@ -213,28 +227,40 @@ export function ComparisonModal({
               <tr key={field.label}>
                 <th scope="row">{field.label}</th>
                 {items.map((p) => {
-                  const secLevel =
-                    field.label === 'Incidencia distrital'
-                      ? getSecurityLevel(p.secScore, p.secStr)
-                      : 'none';
+                  if (field.security === 'index') {
+                    const secLevel = getSecurityLevel(p.secScore, p.secStr);
+                    const isWorst = worstSec.has(p.id);
+                    const cellClass = [
+                      secLevel !== 'none' ? `sec-cell-${secLevel}` : '',
+                      isWorst ? 'worst' : '',
+                    ].filter(Boolean).join(' ') || undefined;
+                    return (
+                      <td key={p.id} className={cellClass}>
+                        {cellText(field, p)}
+                        {isWorst && <span className="worst-tag">Mayor incidencia del grupo</span>}
+                      </td>
+                    );
+                  }
+                  if (field.security === 'homicide') {
+                    const alert = alertFor(p);
+                    return (
+                      <td
+                        key={p.id}
+                        className={alert ? `sec-cell-alert-${alert.level}` : undefined}
+                      >
+                        {cellText(field, p)}
+                      </td>
+                    );
+                  }
                   const isBest =
                     (field.highlightMinPrice &&
                       Number.isFinite(minPrice) &&
                       p.price === minPrice) ||
                     (field.highlightMaxScore &&
                       maxScore > 0 &&
-                      p.score === maxScore) ||
-                    (field.highlightMaxSec &&
-                      secLevel === 'good' &&
-                      p.secScore === maxSecScore);
-                  const cellClass =
-                    secLevel !== 'none'
-                      ? `sec-cell-${secLevel}`
-                      : isBest
-                        ? 'best'
-                        : undefined;
+                      p.score === maxScore);
                   return (
-                    <td key={p.id} className={cellClass}>
+                    <td key={p.id} className={isBest ? 'best' : undefined}>
                       {cellText(field, p)}
                     </td>
                   );

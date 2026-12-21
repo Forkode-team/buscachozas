@@ -1,0 +1,30 @@
+{
+  "version": "2026-12",
+  "auditada": "2026-12-21",
+  "vence": "2027-03-21",
+  "ventana": "ene-2023 a dic-2025 (36 meses)",
+  "fuente": "Registros de homicidio del OIJ (Datos Abiertos del Poder Judicial) y población INEC 2022. Bayes empírico Gamma-Poisson contra la tasa nacional. Auditoría research/security-audit, archivo out/distritos_modelos.csv.",
+  "criterios": {
+    "fuerte": "El límite inferior del intervalo del 90 % de la tasa de homicidios es al menos 1,5 veces la tasa nacional.",
+    "sobre_pais": "La tasa de homicidios estimada (mediana) supera la tasa nacional, pero la evidencia no alcanza el criterio de alerta fuerte."
+  },
+  "distritos": {
+    "san jose|carmen": { "distrito": "Carmen", "nivel": "fuerte", "homicidios": 12, "razon": 5.36, "nota": "Distrito comercial con poca población residente: la tasa por habitante exagera el riesgo, pero la violencia letal registrada es real." },
+    "san jose|merced": { "distrito": "Merced", "nivel": "fuerte", "homicidios": 44, "razon": 4.58, "nota": "Distrito comercial con poca población residente: la tasa por habitante exagera el riesgo, pero la violencia letal registrada es real." },
+    "san jose|hospital": { "distrito": "Hospital", "nivel": "fuerte", "homicidios": 40, "razon": 2.65, "nota": "Distrito comercial con poca población residente: la tasa por habitante exagera el riesgo, pero la violencia letal registrada es real." },
+    "san jose|catedral": { "distrito": "Catedral", "nivel": "fuerte", "homicidios": 20, "razon": 2.3, "nota": "Distrito comercial. Con la población 2025 del INEC baja de alerta fuerte a precaución alta." },
+    "san jose|hatillo": { "distrito": "Hatillo", "nivel": "fuerte", "homicidios": 89, "razon": 2.56, "nota": "Los homicidios anuales crecieron de 2023 a 2025." },
+    "la union|rio azul": { "distrito": "Río Azul", "nivel": "fuerte", "homicidios": 17, "razon": 2.38, "nota": "Con la población 2025 del INEC baja de alerta fuerte a precaución alta." },
+    "san jose|uruca": { "distrito": "Uruca", "nivel": "sobre_pais", "homicidios": 36, "razon": 1.33 },
+    "san jose|pavas": { "distrito": "Pavas", "nivel": "sobre_pais", "homicidios": 76, "razon": 1.59 },
+    "san jose|san sebastian": { "distrito": "San Sebastián", "nivel": "sobre_pais", "homicidios": 46, "razon": 1.59 },
+    "desamparados|san juan de dios": { "distrito": "San Juan de Dios", "nivel": "sobre_pais", "homicidios": 16, "razon": 1.39, "nota": "En los últimos 12 meses los homicidios superan el doble de la tasa nacional." },
+    "desamparados|san rafael arriba": { "distrito": "San Rafael Arriba", "nivel": "sobre_pais", "homicidios": 18, "razon": 1.28 },
+    "desamparados|san rafael abajo": { "distrito": "San Rafael Abajo", "nivel": "sobre_pais", "homicidios": 20, "razon": 1.59 },
+    "desamparados|gravilias": { "distrito": "Gravilias", "nivel": "sobre_pais", "homicidios": 10, "razon": 1.08 },
+    "goicoechea|purral": { "distrito": "Purral", "nivel": "sobre_pais", "homicidios": 32, "razon": 1.6 },
+    "tibas|cinco esquinas": { "distrito": "Cinco Esquinas", "nivel": "sobre_pais", "homicidios": 4, "razon": 1.14, "nota": "Pocos casos: la estimación es muy incierta." },
+    "curridabat|tirrases": { "distrito": "Tirrases", "nivel": "sobre_pais", "homicidios": 12, "razon": 1.25 },
+    "la union|san rafael": { "distrito": "San Rafael", "nivel": "sobre_pais", "homicidios": 12, "razon": 1.41 }
+  }
+}
