@@ -2,7 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, RotateCcw, Search } from 'lucide-react';
-import { animateGridEntrance, animateToastEnter } from '@/lib/animations';
+import {
+  animateCardReveal,
+  animateGridEntrance,
+  animateToastEnter,
+  animateToastExit,
+  animateToastProgress,
+} from '@/lib/animations';
 import {
   getCostaRicaClock,
   getCostaRicaDayUtc,
@@ -71,23 +77,41 @@ export function AlquileresApp({
   const [currentId, setCurrentId] = useState<string | null>(null);
   const [toast, setToast] = useState<{
     message: string;
+    durationMs: number;
     undo?: () => void;
   } | null>(null);
 
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const toastRef = useRef<HTMLDivElement | null>(null);
+  const toastBarRef = useRef<HTMLSpanElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
-  const showToast = useCallback((message: string, undo?: () => void) => {
-    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-    setToast({ message, undo });
-    toastTimerRef.current = setTimeout(
-      () => setToast(null),
-      undo ? 5000 : 3000
-    );
+  const dismissToast = useCallback(() => {
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = null;
+    }
+    const el = toastRef.current;
+    if (el) {
+      void animateToastExit(el).then(() => setToast(null));
+    } else {
+      setToast(null);
+    }
   }, []);
+
+  const showToast = useCallback(
+    (message: string, undo?: () => void) => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      const durationMs = undo ? 5000 : 3000;
+      setToast({ message, durationMs, undo });
+      toastTimerRef.current = setTimeout(() => {
+        dismissToast();
+      }, durationMs);
+    },
+    [dismissToast]
+  );
 
   useEffect(() => {
     const currentTheme = document.documentElement.dataset.theme;
@@ -578,10 +602,35 @@ export function AlquileresApp({
   }, [filterAnimKey]);
 
   useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || typeof IntersectionObserver === 'undefined') return;
+    const unrevealed = Array.from(
+      grid.querySelectorAll<HTMLElement>('article:not([data-revealed="1"])')
+    );
+    if (!unrevealed.length) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            obs.unobserve(el);
+            animateCardReveal(el);
+          }
+        }
+      },
+      { rootMargin: '40px 0px' }
+    );
+    for (const el of unrevealed) obs.observe(el);
+    return () => obs.disconnect();
+  }, [visibleItems.length, filterAnimKey]);
+
+  useEffect(() => {
     if (!toast) return;
-    const anim = animateToastEnter(toastRef.current);
+    const enterAnim = animateToastEnter(toastRef.current);
+    const barAnim = animateToastProgress(toastBarRef.current, toast.durationMs);
     return () => {
-      anim?.cancel();
+      enterAnim?.cancel();
+      barAnim?.cancel();
     };
   }, [toast]);
 
@@ -791,13 +840,14 @@ export function AlquileresApp({
               type="button"
               onClick={() => {
                 const undoFn = toast.undo;
-                setToast(null);
+                dismissToast();
                 undoFn?.();
               }}
             >
               Deshacer
             </button>
           )}
+          <span ref={toastBarRef} className="toast-progress" aria-hidden="true" />
         </div>
       )}
     </div>

@@ -2,7 +2,11 @@
 
 import { useEffect, useRef } from 'react';
 import { Download, House, Moon, RefreshCw, Sun } from 'lucide-react';
-import { animateSkyline } from '@/lib/animations';
+import {
+  animateSkyline,
+  animateSlidingIndicator,
+  animateThemeIcon,
+} from '@/lib/animations';
 import { PEOPLE, type Person } from '@/lib/types';
 
 interface HeaderBarProps {
@@ -27,10 +31,35 @@ export function HeaderBar({
   onRefresh,
 }: HeaderBarProps) {
   const skyRef = useRef<SVGSVGElement | null>(null);
+  const switchRef = useRef<HTMLDivElement | null>(null);
+  const indicatorRef = useRef<HTMLSpanElement | null>(null);
+  const themeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const didMeasureRef = useRef(false);
 
   useEffect(() => {
     return animateSkyline(skyRef.current);
   }, []);
+
+  useEffect(() => {
+    const instant = !didMeasureRef.current;
+    didMeasureRef.current = true;
+    animateSlidingIndicator(
+      switchRef.current,
+      indicatorRef.current,
+      'button[aria-pressed="true"]',
+      instant
+    );
+    const onResize = () => {
+      animateSlidingIndicator(
+        switchRef.current,
+        indicatorRef.current,
+        'button[aria-pressed="true"]',
+        true
+      );
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, [person]);
 
   return (
     <header>
@@ -60,7 +89,17 @@ export function HeaderBar({
           </div>
         </div>
         <div className="row">
-          <div className="person-switch" role="group" aria-label="Perfil activo">
+          <div
+            ref={switchRef}
+            className="person-switch has-indicator"
+            role="group"
+            aria-label="Perfil activo"
+          >
+            <span
+              ref={indicatorRef}
+              className="pill-indicator"
+              aria-hidden="true"
+            />
             {PEOPLE.map((p) => (
               <button
                 key={p}
@@ -74,11 +113,15 @@ export function HeaderBar({
             ))}
           </div>
           <button
+            ref={themeBtnRef}
             type="button"
             className="theme-toggle"
             aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
             title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
-            onClick={onToggleTheme}
+            onClick={() => {
+              animateThemeIcon(themeBtnRef.current);
+              onToggleTheme();
+            }}
           >
             {theme === 'dark' ? (
               <Sun size={18} aria-hidden="true" />

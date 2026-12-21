@@ -2,7 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
-import { animatePhotoSwap } from '@/lib/animations';
+import {
+  animatePhotoSnapBack,
+  animatePhotoSwap,
+  triggerHaptic,
+} from '@/lib/animations';
 
 interface PhotoGalleryProps {
   urls: string[];
@@ -37,6 +41,9 @@ export function PhotoGallery({
     oy: number;
     s: number;
     d: number;
+    lockedAxis: 'x' | 'y' | null;
+    appliedX: number;
+    appliedY: number;
   } | null>(null);
   const dragRef = useRef<{ x: number; y: number } | null>(null);
 
@@ -180,39 +187,91 @@ export function PhotoGallery({
             oy: offset.y,
             s: scale,
             d: dist,
+            lockedAxis: null,
+            appliedX: 0,
+            appliedY: 0,
           };
         }}
         onTouchMove={(e) => {
           const g = gestureRef.current;
-          if (!g || !inLightbox) return;
+          if (!g) return;
           const t = e.touches;
-          if (g.d && t.length === 2) {
+          if (inLightbox && g.d && t.length === 2) {
             const dist = Math.hypot(
               t[0].clientX - t[1].clientX,
               t[0].clientY - t[1].clientY
             );
             clampTransform((g.s * dist) / g.d, offset.x, offset.y);
-          } else if (!g.d && scale > 1) {
+            return;
+          }
+          if (inLightbox && !g.d && scale > 1) {
             clampTransform(
               scale,
               g.ox + t[0].clientX - g.x,
               g.oy + t[0].clientY - g.y
             );
+            return;
+          }
+          if (!g.d && scale === 1 && t.length === 1) {
+            const dx = t[0].clientX - g.x;
+            const dy = t[0].clientY - g.y;
+            if (!g.lockedAxis) {
+              if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                g.lockedAxis = 'x';
+              } else if (inLightbox && dy > 10 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+                g.lockedAxis = 'y';
+              } else if (!inLightbox && Math.abs(dy) > 10) {
+                gestureRef.current = null;
+                return;
+              } else {
+                return;
+              }
+            }
+            const activeImg = inLightbox ? lightboxImgRef.current : inlineImgRef.current;
+            if (g.lockedAxis === 'x' && activeImg) {
+              const resistance = urls.length > 1 ? 0.85 : 0.28;
+              const ax = dx * resistance;
+              g.appliedX = ax;
+              activeImg.style.transform = `translateX(${ax}px)`;
+            } else if (g.lockedAxis === 'y' && inLightbox && dy > 0 && activeImg) {
+              g.appliedY = dy;
+              const sc = Math.max(0.84, 1 - dy / 700);
+              activeImg.style.transform = `translateY(${dy}px) scale(${sc})`;
+              if (lightboxRef.current) {
+                lightboxRef.current.style.opacity = String(Math.max(0.5, 1 - dy / 520));
+              }
+            }
           }
         }}
         onTouchCancel={() => {
+          const g = gestureRef.current;
           gestureRef.current = null;
+          const activeImg = inLightbox ? lightboxImgRef.current : inlineImgRef.current;
+          if (g && activeImg) animatePhotoSnapBack(activeImg, g.appliedX);
+          if (lightboxRef.current) lightboxRef.current.style.opacity = '';
         }}
         onTouchEnd={(e) => {
-          const start = gestureRef.current;
+          const g = gestureRef.current;
           gestureRef.current = null;
-          if (!start || start.d || scale > 1) return;
-          const dx = e.changedTouches[0].clientX - start.x;
-          const dy = e.changedTouches[0].clientY - start.y;
-          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          if (!g || g.d || scale > 1) return;
+          const dx = e.changedTouches[0].clientX - g.x;
+          const dy = e.changedTouches[0].clientY - g.y;
+          const activeImg = inLightbox ? lightboxImgRef.current : inlineImgRef.current;
+          if (lightboxRef.current) lightboxRef.current.style.opacity = '';
+          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) && urls.length > 1) {
+            if (activeImg) activeImg.style.transform = '';
+            triggerHaptic(8);
             go(dx < 0 ? 1 : -1);
-          } else if (inLightbox && Math.abs(dy) > 85) {
+          } else if (inLightbox && dy > 85 && g.lockedAxis === 'y') {
+            if (activeImg) activeImg.style.transform = '';
+            triggerHaptic(8);
             closeLightbox();
+          } else if (activeImg) {
+            if (g.lockedAxis === 'y') {
+              activeImg.style.transform = '';
+            } else if (Math.abs(g.appliedX) > 1) {
+              animatePhotoSnapBack(activeImg, g.appliedX);
+            }
           }
         }}
         onPointerDown={(e) => {

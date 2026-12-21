@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { House, X } from 'lucide-react';
-import { animateModalPop } from '@/lib/animations';
+import { animateModalExit, animateModalPop } from '@/lib/animations';
 import { formatDeposit, formatMoney, getSecurityLevel } from '@/lib/parser';
 import { CALL_STATES, type ParsedListing } from '@/lib/types';
 
@@ -30,6 +30,17 @@ export function ComparisonModal({
   onClose,
 }: ComparisonModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const closingRef = useRef(false);
+
+  const requestClose = useCallback(() => {
+    const dlg = dialogRef.current;
+    if (!dlg || !dlg.open || closingRef.current) return;
+    closingRef.current = true;
+    void animateModalExit(dlg).then(() => {
+      if (dlg.open) dlg.close();
+      closingRef.current = false;
+    });
+  }, []);
 
   useEffect(() => {
     const dlg = dialogRef.current;
@@ -89,6 +100,10 @@ export function ComparisonModal({
       ref={dialogRef}
       id="comparison"
       aria-label="Comparar propiedades"
+      onCancel={(e) => {
+        e.preventDefault();
+        requestClose();
+      }}
       onClose={onClose}
       onClick={(e) => {
         const dlg = dialogRef.current;
@@ -100,7 +115,7 @@ export function ComparisonModal({
           e.clientY < r.top ||
           e.clientY > r.bottom
         ) {
-          dlg.close();
+          requestClose();
         }
       }}
     >
@@ -110,7 +125,7 @@ export function ComparisonModal({
           type="button"
           className="square"
           aria-label="Cerrar comparación"
-          onClick={() => dialogRef.current?.close()}
+          onClick={requestClose}
         >
           <X size={18} aria-hidden="true" />
         </button>

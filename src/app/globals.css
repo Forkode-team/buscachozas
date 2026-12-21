@@ -394,6 +394,7 @@ header #reload.is-loading svg {
 }
 
 .person-switch {
+  position: relative;
   display: inline-flex;
   align-items: center;
   padding: 3px;
@@ -404,6 +405,8 @@ header #reload.is-loading svg {
 }
 
 .person-switch button {
+  position: relative;
+  z-index: 1;
   min-height: 32px;
   height: 32px;
   padding: 0 12px;
@@ -424,6 +427,49 @@ header #reload.is-loading svg {
   background: var(--cyan);
   color: var(--ink);
   box-shadow: 0 2px 10px rgba(2, 194, 226, 0.32);
+}
+
+.person-switch.has-indicator button[aria-pressed='true'] {
+  background: transparent;
+  box-shadow: none;
+}
+
+.pill-indicator {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: transform, width;
+}
+
+.person-switch .pill-indicator {
+  background: var(--cyan);
+  box-shadow: 0 2px 10px rgba(2, 194, 226, 0.32);
+}
+
+.group.has-indicator {
+  position: relative;
+}
+
+.group.has-indicator button {
+  position: relative;
+  z-index: 1;
+}
+
+.group.has-indicator button[aria-pressed='true'] {
+  background: transparent;
+}
+
+.group .pill-indicator {
+  background: var(--ink);
+}
+
+[data-theme='dark'] .group .pill-indicator {
+  background: var(--cyan);
 }
 
 :disabled,
@@ -558,6 +604,17 @@ article,
   border-block: 1px solid var(--line);
   box-shadow: var(--shadow);
   padding: 10px 0;
+}
+
+.scroll-progress {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  will-change: transform;
 }
 
 .input {
@@ -832,6 +889,13 @@ article.card-compared {
   box-shadow: 0 0 0 2px rgba(2, 194, 226, 0.24), var(--shadow);
 }
 
+article.card-matched-flash {
+  border-color: var(--cyan) !important;
+  box-shadow:
+    0 0 0 3px rgba(2, 194, 226, 0.42),
+    0 12px 32px rgba(2, 194, 226, 0.24) !important;
+}
+
 @media (hover: hover) {
   article:hover {
     transform: translateY(-3px);
@@ -987,10 +1051,27 @@ article.card-compared {
 }
 
 .fav {
+  position: relative;
   border-radius: 50%;
   border-color: var(--line);
   background: var(--surface);
   color: var(--text);
+  overflow: visible;
+}
+
+.heart-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--cyan);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.6);
+  will-change: transform, opacity;
+}
+
+.copied {
+  color: var(--safe) !important;
 }
 
 .fav svg {
@@ -1640,6 +1721,18 @@ dd {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
   min-width: min(320px, 92vw);
   justify-content: space-between;
+  overflow: hidden;
+}
+
+.toast-progress {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: var(--cyan);
+  transform-origin: left center;
+  transform: scaleX(1);
+  pointer-events: none;
+  will-change: transform;
 }
 
 #toast button {
@@ -2061,8 +2154,31 @@ dd {
   max-width: 100%;
   max-height: 92dvh;
   overflow: auto;
-  border-radius: 18px 18px 0 0;
-  padding: 20px 16px max(20px, env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+  border-radius: 20px 20px 0 0;
+  padding: 6px 16px max(20px, env(safe-area-inset-bottom));
+}
+
+.sheet-handle-zone {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0 12px;
+  margin: 0 -16px 2px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.sheet-handle {
+  width: 44px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--gray);
+  opacity: 0.72;
+}
+
+[data-theme='dark'] .sheet-handle {
+  background: rgba(193, 194, 195, 0.45);
 }
 
 /* ==================== RESPONSIVE ==================== */

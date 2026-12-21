@@ -1,10 +1,47 @@
 'use client';
 
-import { animate, createScope, stagger, type JSAnimation } from 'animejs';
+import {
+  animate,
+  createScope,
+  createTimeline,
+  spring,
+  stagger,
+  svg,
+  waapi,
+  type JSAnimation,
+  type WAAPIAnimation,
+} from 'animejs';
+
+export type AnyAnim = JSAnimation | WAAPIAnimation | null;
+
+export const SPRINGS = {
+  snappy: () => spring({ bounce: 0.16, duration: 320 }),
+  tactile: () => spring({ bounce: 0.42, duration: 420 }),
+  gentle: () => spring({ bounce: 0.1, duration: 280 }),
+};
 
 export function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+export function isMobileViewport(): boolean {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  return window.matchMedia('(max-width: 719px)').matches;
+}
+
+export function triggerHaptic(ms = 8): void {
+  if (
+    typeof navigator !== 'undefined' &&
+    typeof navigator.vibrate === 'function' &&
+    !prefersReducedMotion()
+  ) {
+    try {
+      navigator.vibrate(ms);
+    } catch {
+      // ignore unsupported or blocked vibration
+    }
+  }
 }
 
 function resetStyles(elements: ArrayLike<Element> | Element | null) {
@@ -14,9 +51,23 @@ function resetStyles(elements: ArrayLike<Element> | Element | null) {
     if (el instanceof HTMLElement || el instanceof SVGElement) {
       el.style.opacity = '';
       el.style.transform = '';
+      el.style.translate = '';
+      el.style.scale = '';
+      el.style.rotate = '';
     }
   }
 }
+
+export function cancelAnim(anim: AnyAnim): void {
+  if (!anim) return;
+  try {
+    anim.cancel();
+  } catch {
+    // ignore already cancelled
+  }
+}
+
+/* ==================== PHASE 1: GPU WAAPI + SVG DRAW + EXITS ==================== */
 
 export function animateSkyline(svgEl: SVGSVGElement | null): () => void {
   if (!svgEl || prefersReducedMotion()) return () => {};
@@ -27,9 +78,23 @@ export function animateSkyline(svgEl: SVGSVGElement | null): () => void {
     if (!ctx || ctx.matches.reduceMotion) return;
     const shapes = svgEl.querySelectorAll('path, circle');
     if (!shapes.length) return;
-    animate(shapes, {
+    try {
+      const drawables = svg.createDrawable(shapes);
+      if (drawables.length) {
+        animate(drawables, {
+          draw: ['0 0', '0 1'],
+          duration: 1100,
+          delay: stagger(160),
+          ease: 'outCubic',
+        });
+        return;
+      }
+    } catch {
+      // fall through to opacity reveal
+    }
+    waapi.animate(shapes, {
       opacity: [0, 1],
-      translateY: [8, 0],
+      translate: ['0 8px', '0 0'],
       duration: 620,
       delay: stagger(140),
       ease: 'outCubic',
@@ -40,14 +105,22 @@ export function animateSkyline(svgEl: SVGSVGElement | null): () => void {
 
 export function animateStatsEntrance(container: HTMLElement | null): () => void {
   if (!container || prefersReducedMotion()) return () => {};
-  const scope = createScope({ root: container }).add(() => {
-    const cards = container.querySelectorAll('.stat');
+  const scope = createScope({
+    root: container,
+    mediaQueries: {
+      isMobile: '(max-width: 719px)',
+      reduceMotion: '(prefers-reduced-motion: reduce)',
+    },
+  }).add((ctx) => {
+    if (!ctx || ctx.matches.reduceMotion) return;
+    const cards = container.querySelectorAll<HTMLElement>('.stat');
     if (!cards.length) return;
-    animate(cards, {
-      y: [10, 0],
+    const mobile = ctx.matches.isMobile;
+    waapi.animate(cards, {
+      translate: [mobile ? '0 8px' : '0 12px', '0 0'],
       opacity: [0, 1],
-      delay: stagger(55),
-      duration: 320,
+      delay: stagger(mobile ? 35 : 55),
+      duration: mobile ? 240 : 320,
       ease: 'outCubic',
     });
   });
@@ -60,14 +133,19 @@ export function animateNumberValue(
   to: number
 ): JSAnimation | null {
   if (!el) return null;
-  if (prefersReducedMotion() || from === to || !Number.isFinite(from) || !Number.isFinite(to)) {
+  if (
+    prefersReducedMotion() ||
+    from === to ||
+    !Number.isFinite(from) ||
+    !Number.isFinite(to)
+  ) {
     el.textContent = String(to);
     return null;
   }
   const counter = { val: from };
   return animate(counter, {
     val: to,
-    duration: 380,
+    duration: 360,
     ease: 'outQuart',
     onUpdate: () => {
       el.textContent = String(Math.round(counter.val));
@@ -80,19 +158,25 @@ export function animateNumberValue(
 
 export function animateGridEntrance(gridEl: HTMLElement | null): () => void {
   if (!gridEl) return () => {};
-  const allCards = Array.from(gridEl.querySelectorAll('article'));
+  const allCards = Array.from(gridEl.querySelectorAll<HTMLElement>('article'));
   if (!allCards.length) return () => {};
+
   if (prefersReducedMotion()) {
+    for (const c of allCards) c.dataset.revealed = '1';
     resetStyles(allCards);
     return () => {};
   }
 
-  const batch = allCards.slice(0, 16);
-  const anim = animate(batch, {
-    y: [14, 0],
+  const mobile = isMobileViewport();
+  const batchSize = mobile ? 10 : 16;
+  const batch = allCards.slice(0, batchSize);
+  for (const c of batch) c.dataset.revealed = '1';
+
+  const anim = waapi.animate(batch, {
+    translate: [mobile ? '0 10px' : '0 14px', '0 0'],
     opacity: [0, 1],
-    delay: stagger(24),
-    duration: 280,
+    delay: stagger(mobile ? 18 : 24),
+    duration: mobile ? 230 : 280,
     ease: 'outCubic',
     onComplete: () => {
       resetStyles(batch);
@@ -100,60 +184,150 @@ export function animateGridEntrance(gridEl: HTMLElement | null): () => void {
   });
 
   return () => {
-    anim.cancel();
+    cancelAnim(anim);
     resetStyles(batch);
   };
+}
+
+export function animateCardReveal(cardEl: HTMLElement | null): AnyAnim {
+  if (!cardEl || cardEl.dataset.revealed === '1') return null;
+  cardEl.dataset.revealed = '1';
+  if (prefersReducedMotion()) {
+    resetStyles(cardEl);
+    return null;
+  }
+  return waapi.animate(cardEl, {
+    translate: ['0 14px', '0 0'],
+    opacity: [0, 1],
+    duration: 240,
+    ease: 'outCubic',
+    onComplete: () => {
+      resetStyles(cardEl);
+    },
+  });
 }
 
 export function animatePhotoSwap(
   imgEl: HTMLElement | null,
   direction: 1 | -1
-): JSAnimation | null {
+): AnyAnim {
   if (!imgEl || prefersReducedMotion()) return null;
-  return animate(imgEl, {
-    x: [direction * 16, 0],
-    opacity: [0.35, 1],
-    duration: 220,
-    ease: 'outQuart',
+  return waapi.animate(imgEl, {
+    translate: [`${direction * 18}px 0`, '0 0'],
+    opacity: [0.42, 1],
+    ease: SPRINGS.gentle(),
     onComplete: () => {
-      imgEl.style.opacity = '';
-      imgEl.style.transform = '';
+      resetStyles(imgEl);
     },
   });
 }
 
-export function animateHeartPop(btnEl: HTMLElement | null): JSAnimation | null {
-  if (!btnEl || prefersReducedMotion()) return null;
-  return animate(btnEl, {
-    scale: [1, 1.32, 0.92, 1],
-    duration: 360,
-    ease: 'outBack',
+export function animatePhotoSnapBack(
+  imgEl: HTMLElement | null,
+  fromX: number
+): AnyAnim {
+  if (!imgEl) return null;
+  if (prefersReducedMotion() || Math.abs(fromX) < 1) {
+    imgEl.style.transform = '';
+    imgEl.style.translate = '';
+    return null;
+  }
+  imgEl.style.transform = '';
+  return waapi.animate(imgEl, {
+    translate: [`${fromX}px 0`, '0 0'],
+    ease: SPRINGS.snappy(),
     onComplete: () => {
-      btnEl.style.transform = '';
+      resetStyles(imgEl);
     },
   });
 }
 
-export function animateDrawerEnter(dialogEl: HTMLElement | null): JSAnimation | null {
+export function animateDrawerEnter(dialogEl: HTMLElement | null): AnyAnim {
   if (!dialogEl || prefersReducedMotion()) return null;
-  return animate(dialogEl, {
-    x: ['100%', '0%'],
-    duration: 280,
-    ease: 'outExpo',
+  resetStyles(dialogEl);
+  return waapi.animate(dialogEl, {
+    translate: ['100% 0', '0% 0'],
+    ease: SPRINGS.snappy(),
     onComplete: () => {
-      dialogEl.style.transform = '';
+      resetStyles(dialogEl);
     },
+  });
+}
+
+export function animateDrawerExit(dialogEl: HTMLElement | null): Promise<void> {
+  if (!dialogEl || prefersReducedMotion()) {
+    resetStyles(dialogEl);
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      resetStyles(dialogEl);
+      resolve();
+    };
+    const timer = setTimeout(done, 260);
+    waapi.animate(dialogEl, {
+      translate: ['0% 0', '100% 0'],
+      opacity: [1, 0.85],
+      duration: 200,
+      ease: 'inCubic',
+      onComplete: () => {
+        clearTimeout(timer);
+        done();
+      },
+    });
+  });
+}
+
+export function animateSheetEnter(dialogEl: HTMLElement | null): AnyAnim {
+  if (!dialogEl || prefersReducedMotion()) return null;
+  resetStyles(dialogEl);
+  return waapi.animate(dialogEl, {
+    translate: ['0 100%', '0 0%'],
+    ease: SPRINGS.snappy(),
+    onComplete: () => {
+      resetStyles(dialogEl);
+    },
+  });
+}
+
+export function animateSheetExit(dialogEl: HTMLElement | null): Promise<void> {
+  if (!dialogEl || prefersReducedMotion()) {
+    resetStyles(dialogEl);
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      resetStyles(dialogEl);
+      resolve();
+    };
+    const timer = setTimeout(done, 260);
+    waapi.animate(dialogEl, {
+      translate: [dialogEl.style.transform ? '0 0' : '0 0%', '0 100%'],
+      opacity: [1, 0.7],
+      duration: 200,
+      ease: 'inCubic',
+      onComplete: () => {
+        clearTimeout(timer);
+        done();
+      },
+    });
   });
 }
 
 export function animateDetailContentSwap(detailEl: HTMLElement | null): () => void {
   if (!detailEl || prefersReducedMotion()) return () => {};
-  const children = Array.from(detailEl.children).slice(0, 8);
+  const children = Array.from(detailEl.children).slice(0, 8) as HTMLElement[];
   if (!children.length) return () => {};
-  const anim = animate(children, {
-    y: [8, 0],
+  const anim = waapi.animate(children, {
+    translate: ['0 8px', '0 0'],
     opacity: [0, 1],
-    delay: stagger(20),
+    delay: stagger(18),
     duration: 220,
     ease: 'outCubic',
     onComplete: () => {
@@ -161,64 +335,438 @@ export function animateDetailContentSwap(detailEl: HTMLElement | null): () => vo
     },
   });
   return () => {
-    anim.cancel();
+    cancelAnim(anim);
     resetStyles(children);
   };
 }
 
-export function animateTrayEnter(trayEl: HTMLElement | null): JSAnimation | null {
+export function animateTrayEnter(trayEl: HTMLElement | null): AnyAnim {
   if (!trayEl || prefersReducedMotion()) return null;
-  return animate(trayEl, {
-    y: [28, 0],
+  return waapi.animate(trayEl, {
+    translate: ['0 28px', '0 0'],
     opacity: [0, 1],
     scale: [0.95, 1],
-    duration: 280,
-    ease: 'outBack',
+    ease: SPRINGS.tactile(),
     onComplete: () => {
-      trayEl.style.opacity = '';
-      trayEl.style.transform = '';
+      resetStyles(trayEl);
     },
   });
 }
 
-export function animateTrayItemPop(el: HTMLElement | null): JSAnimation | null {
+export function animateTrayItemPop(el: HTMLElement | null): AnyAnim {
   if (!el || prefersReducedMotion()) return null;
-  return animate(el, {
+  return waapi.animate(el, {
     scale: [0.7, 1.08, 1],
     opacity: [0, 1],
-    duration: 260,
-    ease: 'outBack',
+    ease: SPRINGS.tactile(),
     onComplete: () => {
-      el.style.opacity = '';
-      el.style.transform = '';
+      resetStyles(el);
     },
   });
 }
 
-export function animateModalPop(dialogEl: HTMLElement | null): JSAnimation | null {
+export function animateModalPop(dialogEl: HTMLElement | null): AnyAnim {
   if (!dialogEl || prefersReducedMotion()) return null;
-  return animate(dialogEl, {
-    scale: [0.96, 1],
+  resetStyles(dialogEl);
+  return waapi.animate(dialogEl, {
+    scale: [0.95, 1],
     opacity: [0, 1],
-    duration: 240,
-    ease: 'outQuart',
+    ease: SPRINGS.gentle(),
     onComplete: () => {
-      dialogEl.style.opacity = '';
-      dialogEl.style.transform = '';
+      resetStyles(dialogEl);
     },
   });
 }
 
-export function animateToastEnter(toastEl: HTMLElement | null): JSAnimation | null {
+export function animateModalExit(dialogEl: HTMLElement | null): Promise<void> {
+  if (!dialogEl || prefersReducedMotion()) {
+    resetStyles(dialogEl);
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      resetStyles(dialogEl);
+      resolve();
+    };
+    const timer = setTimeout(done, 210);
+    waapi.animate(dialogEl, {
+      scale: [1, 0.96],
+      opacity: [1, 0],
+      duration: 160,
+      ease: 'inCubic',
+      onComplete: () => {
+        clearTimeout(timer);
+        done();
+      },
+    });
+  });
+}
+
+export function animateToastEnter(toastEl: HTMLElement | null): AnyAnim {
   if (!toastEl || prefersReducedMotion()) return null;
-  return animate(toastEl, {
-    y: [16, 0],
+  return waapi.animate(toastEl, {
+    translate: ['0 16px', '0 0'],
     opacity: [0, 1],
-    duration: 240,
-    ease: 'outBack',
+    ease: SPRINGS.snappy(),
     onComplete: () => {
-      toastEl.style.opacity = '';
-      toastEl.style.transform = '';
+      resetStyles(toastEl);
     },
   });
+}
+
+export function animateToastExit(toastEl: HTMLElement | null): Promise<void> {
+  if (!toastEl || prefersReducedMotion()) {
+    resetStyles(toastEl);
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      resetStyles(toastEl);
+      resolve();
+    };
+    const timer = setTimeout(done, 200);
+    waapi.animate(toastEl, {
+      translate: ['0 0', '0 14px'],
+      opacity: [1, 0],
+      duration: 160,
+      ease: 'inCubic',
+      onComplete: () => {
+        clearTimeout(timer);
+        done();
+      },
+    });
+  });
+}
+
+export function animateToastProgress(
+  barEl: HTMLElement | null,
+  durationMs: number
+): AnyAnim {
+  if (!barEl || prefersReducedMotion()) return null;
+  return waapi.animate(barEl, {
+    scale: ['1 1', '0 1'],
+    duration: durationMs,
+    ease: 'linear',
+  });
+}
+
+/* ==================== PHASE 2: MOBILE DRAG-TO-DISMISS ==================== */
+
+export function attachSheetDragToDismiss(
+  dialogEl: HTMLElement | null,
+  handleEl: HTMLElement | null,
+  onDismiss: () => void
+): () => void {
+  if (!dialogEl || !handleEl) return () => {};
+  let startY = 0;
+  let lastY = 0;
+  let lastTime = 0;
+  let velocity = 0;
+  let dragging = false;
+
+  const onTouchStart = (e: TouchEvent) => {
+    if (e.touches.length !== 1) return;
+    if (e.target !== handleEl && !handleEl.contains(e.target as Node)) {
+      return;
+    }
+    startY = e.touches[0].clientY;
+    lastY = startY;
+    lastTime = performance.now();
+    velocity = 0;
+    dragging = true;
+    dialogEl.style.transition = 'none';
+  };
+
+  const onTouchMove = (e: TouchEvent) => {
+    if (!dragging || e.touches.length !== 1) return;
+    const y = e.touches[0].clientY;
+    const dy = Math.max(0, y - startY);
+    const now = performance.now();
+    const dt = now - lastTime;
+    if (dt > 0) velocity = (y - lastY) / dt;
+    lastY = y;
+    lastTime = now;
+    if (dy > 0) {
+      e.preventDefault();
+      dialogEl.style.transform = `translateY(${dy}px)`;
+      dialogEl.style.opacity = String(Math.max(0.55, 1 - dy / 480));
+    }
+  };
+
+  const onTouchEnd = () => {
+    if (!dragging) return;
+    dragging = false;
+    dialogEl.style.transition = '';
+    const dy = Math.max(0, lastY - startY);
+    const threshold = Math.min(120, dialogEl.clientHeight * 0.28);
+    if (dy > threshold || (dy > 45 && velocity > 0.55)) {
+      triggerHaptic(8);
+      onDismiss();
+    } else if (dy > 2) {
+      const fromY = dy;
+      dialogEl.style.transform = '';
+      dialogEl.style.opacity = '';
+      if (!prefersReducedMotion()) {
+        waapi.animate(dialogEl, {
+          translate: [`0 ${fromY}px`, '0 0'],
+          opacity: [Math.max(0.55, 1 - fromY / 480), 1],
+          ease: SPRINGS.snappy(),
+          onComplete: () => resetStyles(dialogEl),
+        });
+      }
+    } else {
+      resetStyles(dialogEl);
+    }
+  };
+
+  handleEl.addEventListener('touchstart', onTouchStart, { passive: true });
+  handleEl.addEventListener('touchmove', onTouchMove, { passive: false });
+  handleEl.addEventListener('touchend', onTouchEnd, { passive: true });
+  handleEl.addEventListener('touchcancel', onTouchEnd, { passive: true });
+
+  return () => {
+    handleEl.removeEventListener('touchstart', onTouchStart);
+    handleEl.removeEventListener('touchmove', onTouchMove);
+    handleEl.removeEventListener('touchend', onTouchEnd);
+    handleEl.removeEventListener('touchcancel', onTouchEnd);
+  };
+}
+
+export function attachDrawerSwipeDismiss(
+  dialogEl: HTMLElement | null,
+  headerEl: HTMLElement | null,
+  onDismiss: () => void
+): () => void {
+  if (!dialogEl || !headerEl) return () => {};
+  let startX = 0;
+  let startY = 0;
+  let lastX = 0;
+  let lastTime = 0;
+  let velocity = 0;
+  let lockedHorizontal = false;
+  let tracking = false;
+
+  const onTouchStart = (e: TouchEvent) => {
+    if (e.touches.length !== 1) return;
+    if ((e.target as HTMLElement).closest('button')) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    lastX = startX;
+    lastTime = performance.now();
+    velocity = 0;
+    lockedHorizontal = false;
+    tracking = true;
+  };
+
+  const onTouchMove = (e: TouchEvent) => {
+    if (!tracking || e.touches.length !== 1) return;
+    const x = e.touches[0].clientX;
+    const y = e.touches[0].clientY;
+    const dx = x - startX;
+    const dy = y - startY;
+    if (!lockedHorizontal) {
+      if (Math.abs(dx) > 10 && dx > 0 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        lockedHorizontal = true;
+      } else if (Math.abs(dy) > 10) {
+        tracking = false;
+        return;
+      }
+    }
+    if (lockedHorizontal && dx > 0) {
+      e.preventDefault();
+      const now = performance.now();
+      const dt = now - lastTime;
+      if (dt > 0) velocity = (x - lastX) / dt;
+      lastX = x;
+      lastTime = now;
+      dialogEl.style.transform = `translateX(${dx}px)`;
+      dialogEl.style.opacity = String(Math.max(0.65, 1 - dx / 600));
+    }
+  };
+
+  const onTouchEnd = () => {
+    if (!tracking) return;
+    tracking = false;
+    if (!lockedHorizontal) return;
+    const dx = Math.max(0, lastX - startX);
+    if (dx > Math.min(130, dialogEl.clientWidth * 0.3) || (dx > 50 && velocity > 0.5)) {
+      triggerHaptic(8);
+      onDismiss();
+    } else if (dx > 2) {
+      dialogEl.style.transform = '';
+      dialogEl.style.opacity = '';
+      if (!prefersReducedMotion()) {
+        waapi.animate(dialogEl, {
+          translate: [`${dx}px 0`, '0 0'],
+          opacity: [Math.max(0.65, 1 - dx / 600), 1],
+          ease: SPRINGS.snappy(),
+          onComplete: () => resetStyles(dialogEl),
+        });
+      }
+    } else {
+      resetStyles(dialogEl);
+    }
+  };
+
+  headerEl.addEventListener('touchstart', onTouchStart, { passive: true });
+  headerEl.addEventListener('touchmove', onTouchMove, { passive: false });
+  headerEl.addEventListener('touchend', onTouchEnd, { passive: true });
+  headerEl.addEventListener('touchcancel', onTouchEnd, { passive: true });
+
+  return () => {
+    headerEl.removeEventListener('touchstart', onTouchStart);
+    headerEl.removeEventListener('touchmove', onTouchMove);
+    headerEl.removeEventListener('touchend', onTouchEnd);
+    headerEl.removeEventListener('touchcancel', onTouchEnd);
+  };
+}
+
+/* ==================== PHASE 3: CHOREOGRAPHED MICRO-INTERACTIONS ==================== */
+
+export function animateHeartBurst(
+  btnEl: HTMLElement | null,
+  isNowFav: boolean,
+  isNowMatch = false
+): void {
+  if (!btnEl) return;
+  triggerHaptic(isNowMatch ? 14 : 8);
+  if (prefersReducedMotion()) return;
+
+  const ring = btnEl.querySelector<HTMLElement>('.heart-ring');
+  const tl = createTimeline({ defaults: { ease: 'outCubic' } });
+  tl.add(btnEl, {
+    scale: isNowFav ? [1, 1.34, 0.92, 1] : [1, 0.86, 1],
+    duration: isNowFav ? 380 : 220,
+    ease: isNowFav ? SPRINGS.tactile() : 'outQuad',
+    onComplete: () => {
+      btnEl.style.transform = '';
+      btnEl.style.scale = '';
+    },
+  });
+
+  if (ring && isNowFav) {
+    tl.add(
+      ring,
+      {
+        scale: [0.6, 1.85],
+        opacity: [0.85, 0],
+        duration: 440,
+        ease: 'outQuart',
+        onComplete: () => {
+          ring.style.opacity = '';
+          ring.style.transform = '';
+        },
+      },
+      0
+    );
+  }
+}
+
+export function animateMatchCelebration(cardEl: HTMLElement | null): void {
+  if (!cardEl || prefersReducedMotion()) return;
+  cardEl.classList.add('card-matched-flash');
+  const flag = cardEl.querySelector<HTMLElement>('.match-flag');
+  const tl = createTimeline();
+  if (flag) {
+    tl.add(flag, {
+      scale: [0.8, 1.18, 1],
+      duration: 420,
+      ease: SPRINGS.tactile(),
+      onComplete: () => {
+        flag.style.transform = '';
+      },
+    });
+  }
+  setTimeout(() => {
+    cardEl.classList.remove('card-matched-flash');
+  }, 620);
+}
+
+export function animateThemeIcon(btnEl: HTMLElement | null): AnyAnim {
+  if (!btnEl || prefersReducedMotion()) return null;
+  triggerHaptic(6);
+  const icon = btnEl.querySelector('svg') || btnEl;
+  return waapi.animate(icon, {
+    rotate: ['-48deg', '0deg'],
+    scale: [0.72, 1],
+    ease: SPRINGS.tactile(),
+    onComplete: () => {
+      resetStyles(icon);
+    },
+  });
+}
+
+export function animateCopySuccess(btnEl: HTMLElement | null): AnyAnim {
+  triggerHaptic(8);
+  if (!btnEl || prefersReducedMotion()) return null;
+  return waapi.animate(btnEl, {
+    scale: [1, 1.24, 1],
+    ease: SPRINGS.tactile(),
+    onComplete: () => {
+      resetStyles(btnEl);
+    },
+  });
+}
+
+export function animateSlidingIndicator(
+  containerEl: HTMLElement | null,
+  indicatorEl: HTMLElement | null,
+  activeSelector: string,
+  instant = false
+): void {
+  if (!containerEl || !indicatorEl) return;
+  const active = containerEl.querySelector<HTMLElement>(activeSelector);
+  if (!active || active.offsetWidth === 0) {
+    indicatorEl.style.opacity = '0';
+    return;
+  }
+  const left = active.offsetLeft;
+  const width = active.offsetWidth;
+  indicatorEl.style.opacity = '1';
+
+  if (instant || prefersReducedMotion()) {
+    indicatorEl.style.width = `${width}px`;
+    indicatorEl.style.transform = `translateX(${left}px)`;
+    return;
+  }
+
+  animate(indicatorEl, {
+    x: left,
+    width,
+    ease: SPRINGS.snappy(),
+  });
+}
+
+export function attachScrollProgress(barEl: HTMLElement | null): () => void {
+  if (!barEl || typeof window === 'undefined') return () => {};
+  let rafId = 0;
+
+  const update = () => {
+    rafId = 0;
+    const maxScroll =
+      document.documentElement.scrollHeight - window.innerHeight;
+    const progress =
+      maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
+    barEl.style.transform = `scaleX(${progress.toFixed(4)})`;
+  };
+
+  const onScrollEvent = () => {
+    if (!rafId) rafId = requestAnimationFrame(update);
+  };
+
+  update();
+  window.addEventListener('scroll', onScrollEvent, { passive: true });
+  window.addEventListener('resize', onScrollEvent, { passive: true });
+
+  return () => {
+    if (rafId) cancelAnimationFrame(rafId);
+    window.removeEventListener('scroll', onScrollEvent);
+    window.removeEventListener('resize', onScrollEvent);
+  };
 }

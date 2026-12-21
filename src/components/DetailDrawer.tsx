@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Bath,
   BedDouble,
   CalendarCheck,
+  Check,
   ChevronLeft,
   ChevronRight,
   CircleCheck,
@@ -24,9 +25,12 @@ import {
   X,
 } from 'lucide-react';
 import {
+  animateCopySuccess,
   animateDetailContentSwap,
   animateDrawerEnter,
-  animateHeartPop,
+  animateDrawerExit,
+  animateHeartBurst,
+  attachDrawerSwipeDismiss,
 } from '@/lib/animations';
 import {
   formatCrPhone,
@@ -103,15 +107,41 @@ export function DetailDrawer({
   onSaveNote,
 }: DetailDrawerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
   const detailRef = useRef<HTMLDivElement>(null);
   const favBtnRef = useRef<HTMLButtonElement>(null);
+  const copyBtnRef = useRef<HTMLButtonElement>(null);
+  const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const closingRef = useRef(false);
   const wasOpenRef = useRef(false);
   const prevIdRef = useRef<string | null>(null);
   const [phoneIdx, setPhoneIdx] = useState(0);
+  const [copied, setCopied] = useState(false);
   const [draft, setDraft] = useState('');
   const [originalNote, setOriginalNote] = useState('');
   const [savingNote, setSavingNote] = useState(false);
   const [noteHint, setNoteHint] = useState('');
+
+  const requestClose = useCallback(() => {
+    const dlg = dialogRef.current;
+    if (!dlg || !dlg.open || closingRef.current) return;
+    closingRef.current = true;
+    void animateDrawerExit(dlg).then(() => {
+      if (dlg.open) dlg.close();
+      closingRef.current = false;
+      wasOpenRef.current = false;
+    });
+  }, []);
+
+  useEffect(() => {
+    return attachDrawerSwipeDismiss(dialogRef.current, barRef.current, requestClose);
+  }, [p, requestClose]);
+
+  useEffect(() => {
+    return () => {
+      if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const dlg = dialogRef.current;
@@ -196,6 +226,10 @@ export function DetailDrawer({
       ref={dialogRef}
       id="drawer"
       aria-label="Detalle de la propiedad"
+      onCancel={(e) => {
+        e.preventDefault();
+        requestClose();
+      }}
       onClose={onClose}
       onClick={(e) => {
         const dlg = dialogRef.current;
@@ -207,11 +241,11 @@ export function DetailDrawer({
           e.clientY < r.top ||
           e.clientY > r.bottom
         ) {
-          dlg.close();
+          requestClose();
         }
       }}
     >
-      <div className="row bar">
+      <div ref={barRef} className="row bar">
         <button
           type="button"
           className="square"
@@ -236,7 +270,7 @@ export function DetailDrawer({
           className="square"
           style={{ marginLeft: 'auto' }}
           aria-label="Cerrar"
-          onClick={() => dialogRef.current?.close()}
+          onClick={requestClose}
         >
           <X size={18} aria-hidden="true" />
         </button>
@@ -277,10 +311,11 @@ export function DetailDrawer({
             aria-pressed={isFav}
             disabled={!p.id}
             onClick={() => {
-              animateHeartPop(favBtnRef.current);
+              animateHeartBurst(favBtnRef.current, !isFav);
               onToggleFav(p);
             }}
           >
+            <span className="heart-ring" aria-hidden="true" />
             <Heart size={20} aria-hidden="true" />
           </button>
         </div>
@@ -489,13 +524,25 @@ export function DetailDrawer({
             )}
           </div>
           <button
+            ref={copyBtnRef}
             type="button"
-            className="plain square"
+            className={`plain square${copied ? ' copied' : ''}`}
             aria-label="Copiar teléfono"
             disabled={!activePhone}
-            onClick={() => activePhone && onCopyPhone(activePhone)}
+            onClick={() => {
+              if (!activePhone) return;
+              onCopyPhone(activePhone);
+              setCopied(true);
+              animateCopySuccess(copyBtnRef.current);
+              if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+              copiedTimerRef.current = setTimeout(() => setCopied(false), 1400);
+            }}
           >
-            <Copy size={16} aria-hidden="true" />
+            {copied ? (
+              <Check size={16} aria-hidden="true" />
+            ) : (
+              <Copy size={16} aria-hidden="true" />
+            )}
           </button>
         </div>
 

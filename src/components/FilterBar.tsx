@@ -1,7 +1,16 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { ChevronDown, MapPin, Search, SlidersHorizontal, X } from 'lucide-react';
+import {
+  animateModalExit,
+  animateModalPop,
+  animateSheetEnter,
+  animateSheetExit,
+  animateSlidingIndicator,
+  attachScrollProgress,
+  attachSheetDragToDismiss,
+} from '@/lib/animations';
 import { formatMoney } from '@/lib/parser';
 import { CALL_STATES } from '@/lib/types';
 
@@ -49,6 +58,50 @@ export function FilterBar({
 }: FilterBarProps) {
   const zonesDialogRef = useRef<HTMLDialogElement>(null);
   const sheetDialogRef = useRef<HTMLDialogElement>(null);
+  const sheetHandleRef = useRef<HTMLDivElement>(null);
+  const scrollProgressRef = useRef<HTMLDivElement>(null);
+  const quickGroupRef = useRef<HTMLDivElement>(null);
+  const quickIndicatorRef = useRef<HTMLSpanElement>(null);
+  const tiersGroupRef = useRef<HTMLDivElement>(null);
+  const tiersIndicatorRef = useRef<HTMLSpanElement>(null);
+  const closingSheetRef = useRef(false);
+  const closingZonesRef = useRef(false);
+  const quickMountedRef = useRef(false);
+  const tiersMountedRef = useRef(false);
+
+  const openZonesModal = () => {
+    const dlg = zonesDialogRef.current;
+    if (!dlg || dlg.open) return;
+    dlg.showModal();
+    animateModalPop(dlg);
+  };
+
+  const closeZonesModal = useCallback(() => {
+    const dlg = zonesDialogRef.current;
+    if (!dlg || !dlg.open || closingZonesRef.current) return;
+    closingZonesRef.current = true;
+    void animateModalExit(dlg).then(() => {
+      if (dlg.open) dlg.close();
+      closingZonesRef.current = false;
+    });
+  }, []);
+
+  const openSheet = () => {
+    const dlg = sheetDialogRef.current;
+    if (!dlg || dlg.open) return;
+    dlg.showModal();
+    animateSheetEnter(dlg);
+  };
+
+  const closeSheet = useCallback(() => {
+    const dlg = sheetDialogRef.current;
+    if (!dlg || !dlg.open || closingSheetRef.current) return;
+    closingSheetRef.current = true;
+    void animateSheetExit(dlg).then(() => {
+      if (dlg.open) dlg.close();
+      closingSheetRef.current = false;
+    });
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 900px)');
@@ -60,6 +113,60 @@ export function FilterBar({
     mq.addEventListener('change', onMqChange);
     return () => mq.removeEventListener('change', onMqChange);
   }, []);
+
+  useEffect(() => {
+    return attachScrollProgress(scrollProgressRef.current);
+  }, []);
+
+  useEffect(() => {
+    return attachSheetDragToDismiss(
+      sheetDialogRef.current,
+      sheetHandleRef.current,
+      closeSheet
+    );
+  }, [closeSheet]);
+
+  useEffect(() => {
+    const instant = !quickMountedRef.current;
+    quickMountedRef.current = true;
+    animateSlidingIndicator(
+      quickGroupRef.current,
+      quickIndicatorRef.current,
+      'button[aria-pressed="true"]',
+      instant
+    );
+    const onResize = () => {
+      animateSlidingIndicator(
+        quickGroupRef.current,
+        quickIndicatorRef.current,
+        'button[aria-pressed="true"]',
+        true
+      );
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, [filters.mode, counts.favCount, counts.bothCount, counts.freshCount]);
+
+  useEffect(() => {
+    const instant = !tiersMountedRef.current;
+    tiersMountedRef.current = true;
+    animateSlidingIndicator(
+      tiersGroupRef.current,
+      tiersIndicatorRef.current,
+      'button[aria-pressed="true"]',
+      instant
+    );
+    const onResize = () => {
+      animateSlidingIndicator(
+        tiersGroupRef.current,
+        tiersIndicatorRef.current,
+        'button[aria-pressed="true"]',
+        true
+      );
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, [filters.tier, counts.tAll, counts.tStrict, counts.tFlex, counts.tDead]);
 
   const chips: Array<{ key: string; label: string; remove: () => void }> = [];
   for (const z of filters.selectedZones) {
@@ -132,7 +239,20 @@ export function FilterBar({
 
   const renderFilterControls = (inSheet = false) => (
     <div className={inSheet ? 'sheet-filters' : 'row filters-row'}>
-      <div className="group" id={inSheet ? undefined : 'tiers'} role="group" aria-label="Sección de coincidencia">
+      <div
+        ref={inSheet ? undefined : tiersGroupRef}
+        className={`group${inSheet ? '' : ' has-indicator'}`}
+        id={inSheet ? undefined : 'tiers'}
+        role="group"
+        aria-label="Sección de coincidencia"
+      >
+        {!inSheet && (
+          <span
+            ref={tiersIndicatorRef}
+            className="pill-indicator"
+            aria-hidden="true"
+          />
+        )}
         {(
           [
             ['activas', 'Activas', counts.tAll],
@@ -155,7 +275,7 @@ export function FilterBar({
       <button
         id={inSheet ? undefined : 'zoneBtn'}
         type="button"
-        onClick={() => zonesDialogRef.current?.showModal()}
+        onClick={openZonesModal}
       >
         <MapPin size={16} aria-hidden="true" />
         <span>
@@ -280,7 +400,8 @@ export function FilterBar({
 
   const handleBackdropClick = (
     e: React.MouseEvent<HTMLDialogElement>,
-    ref: React.RefObject<HTMLDialogElement | null>
+    ref: React.RefObject<HTMLDialogElement | null>,
+    closeFn: () => void
   ) => {
     const dlg = ref.current;
     if (!dlg || e.target !== dlg) return;
@@ -291,7 +412,7 @@ export function FilterBar({
       e.clientY < r.top ||
       e.clientY > r.bottom
     ) {
-      dlg.close();
+      closeFn();
     }
   };
 
@@ -329,7 +450,17 @@ export function FilterBar({
                 </kbd>
               )}
             </label>
-            <div className="group" id="quick" aria-label="Selección de anuncios">
+            <div
+              ref={quickGroupRef}
+              className="group has-indicator"
+              id="quick"
+              aria-label="Selección de anuncios"
+            >
+              <span
+                ref={quickIndicatorRef}
+                className="pill-indicator"
+                aria-hidden="true"
+              />
               <button
                 type="button"
                 aria-pressed={filters.mode === 'all'}
@@ -365,7 +496,7 @@ export function FilterBar({
               className="mobile"
               id="openFilters"
               aria-label="Filtros y orden"
-              onClick={() => sheetDialogRef.current?.showModal()}
+              onClick={openSheet}
             >
               <SlidersHorizontal size={18} aria-hidden="true" />
               {chips.length > 0 && (
@@ -386,13 +517,18 @@ export function FilterBar({
             </div>
           )}
         </div>
+        <div ref={scrollProgressRef} className="scroll-progress" aria-hidden="true" />
       </div>
 
       <dialog
         ref={zonesDialogRef}
         className="zones-dialog"
         aria-label="Zonas"
-        onClick={(e) => handleBackdropClick(e, zonesDialogRef)}
+        onCancel={(e) => {
+          e.preventDefault();
+          closeZonesModal();
+        }}
+        onClick={(e) => handleBackdropClick(e, zonesDialogRef, closeZonesModal)}
       >
         <h2>Cantones y zonas</h2>
         <div id="areas">
@@ -421,7 +557,7 @@ export function FilterBar({
           <button
             type="button"
             className="primary"
-            onClick={() => zonesDialogRef.current?.close()}
+            onClick={closeZonesModal}
           >
             Listo
           </button>
@@ -432,14 +568,21 @@ export function FilterBar({
         ref={sheetDialogRef}
         id="sheet"
         aria-label="Filtros y orden"
-        onClick={(e) => handleBackdropClick(e, sheetDialogRef)}
+        onCancel={(e) => {
+          e.preventDefault();
+          closeSheet();
+        }}
+        onClick={(e) => handleBackdropClick(e, sheetDialogRef, closeSheet)}
       >
+        <div ref={sheetHandleRef} className="sheet-handle-zone" aria-hidden="true">
+          <span className="sheet-handle" />
+        </div>
         <div className="row between">
           <h2>Filtros y orden</h2>
           <button
             type="button"
             className="primary"
-            onClick={() => sheetDialogRef.current?.close()}
+            onClick={closeSheet}
           >
             Ver resultados
           </button>
