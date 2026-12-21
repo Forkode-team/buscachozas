@@ -1012,9 +1012,37 @@ article.card-matched-flash {
   font: 13.5px/1.45 var(--font-ui);
 }
 
-.sec-box a {
-  color: var(--blue);
-  word-break: break-all;
+.security-data {
+  white-space: pre-line;
+  line-height: 1.65;
+}
+
+.sec-box summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 8px 0;
+}
+
+.sec-box details p {
+  margin: 6px 0 12px;
+}
+
+.security-links {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.security-links a {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .sec-box.sec-box-good {

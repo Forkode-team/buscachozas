@@ -218,6 +218,12 @@ export type SecurityLevel = 'good' | 'warn' | 'high' | 'none';
 
 export function getSecurityLevel(secScore: number, secStr = ''): SecurityLevel {
   const s = norm(secStr);
+  // The new index compares reported incidence within the reference group.
+  // Legacy scores below use a different scale.
+  if (s.includes('incidencia mayor')) return 'high';
+  if (s.includes('incidencia media')) return 'warn';
+  if (s.includes('incidencia menor')) return 'good';
+  if (s.includes('datos insuficientes')) return 'none';
   if (
     /\briesgo\s+(?:alto|medio[\s-]*alto)\b/.test(s) ||
     /\bmedio[\s-]*alto\b/.test(s) ||

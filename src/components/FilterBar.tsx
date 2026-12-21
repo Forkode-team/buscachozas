@@ -413,7 +413,7 @@ export function FilterBar({
         onChange={(e) => onChange({ sortIndex: Number(e.target.value) })}
       >
         <option value="0">Mejor puntaje</option>
-        <option value="1">Mayor seguridad</option>
+        <option value="1">Menor incidencia</option>
         <option value="2">Menor precio</option>
         <option value="3">Más recientes</option>
         <option value="4">Favoritas primero</option>

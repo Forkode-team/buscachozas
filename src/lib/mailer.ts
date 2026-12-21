@@ -126,7 +126,7 @@ export function buildWeeklyReportHtml(summary: WeeklySummary, appUrl: string): {
         : ''
     }
     <p style="margin-top:20px;font-size:12px;color:#667085">
-      Enviado desde Buscachozas (Next.js + Gmail SMTP) · Fuentes de seguridad: OIJ Estadísticas Policiales &amp; Sembremos Seguridad MSP.
+      Enviado desde Buscachozas (Next.js + Gmail SMTP) · Incidencia distrital · Índice interno de BuscaChozas con registros del OIJ y población base INEC 2022. Consultá el período y el método en el detalle de cada propiedad.
     </p>
   </div>`;
 

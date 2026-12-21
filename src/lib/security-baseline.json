@@ -1,0 +1,447 @@
+{
+  "year": 2025,
+  "checked": "2026-12-21",
+  "digest": "2f7d87690f4978b51327e0e63d6cc6ae49166549348eccba6f97d176e6511454",
+  "counts": {
+    "san jose|san jose|carmen": [
+      609,
+      337,
+      42,
+      73,
+      119,
+      5
+    ],
+    "san jose|san jose|merced": [
+      663,
+      496,
+      38,
+      37,
+      61,
+      21
+    ],
+    "san jose|san jose|hospital": [
+      663,
+      530,
+      66,
+      38,
+      82,
+      12
+    ],
+    "san jose|san jose|catedral": [
+      732,
+      449,
+      84,
+      47,
+      83,
+      4
+    ],
+    "san jose|san jose|zapote": [
+      80,
+      78,
+      34,
+      32,
+      49,
+      2
+    ],
+    "san jose|san jose|san francisco de dos rios": [
+      41,
+      74,
+      20,
+      64,
+      37,
+      4
+    ],
+    "san jose|san jose|uruca": [
+      107,
+      173,
+      52,
+      44,
+      56,
+      10
+    ],
+    "san jose|san jose|mata redonda": [
+      167,
+      107,
+      39,
+      45,
+      88,
+      1
+    ],
+    "san jose|san jose|pavas": [
+      125,
+      318,
+      37,
+      141,
+      158,
+      40
+    ],
+    "san jose|san jose|hatillo": [
+      67,
+      162,
+      50,
+      92,
+      59,
+      46
+    ],
+    "san jose|san jose|san sebastian": [
+      76,
+      187,
+      29,
+      72,
+      90,
+      22
+    ],
+    "san jose|desamparados|desamparados": [
+      75,
+      84,
+      31,
+      50,
+      46,
+      6
+    ],
+    "san jose|desamparados|san miguel": [
+      26,
+      55,
+      15,
+      28,
+      13,
+      2
+    ],
+    "san jose|desamparados|san juan de dios": [
+      17,
+      18,
+      3,
+      5,
+      7,
+      7
+    ],
+    "san jose|desamparados|san rafael arriba": [
+      15,
+      18,
+      5,
+      17,
+      34,
+      3
+    ],
+    "san jose|desamparados|san antonio": [
+      12,
+      23,
+      7,
+      13,
+      23,
+      0
+    ],
+    "san jose|desamparados|frailes": [
+      2,
+      3,
+      9,
+      2,
+      0,
+      0
+    ],
+    "san jose|desamparados|patarra": [
+      5,
+      6,
+      4,
+      5,
+      4,
+      0
+    ],
+    "san jose|desamparados|san cristobal": [
+      1,
+      0,
+      5,
+      3,
+      2,
+      0
+    ],
+    "san jose|desamparados|rosario": [
+      0,
+      3,
+      2,
+      2,
+      2,
+      0
+    ],
+    "san jose|desamparados|damas": [
+      10,
+      4,
+      1,
+      11,
+      1,
+      2
+    ],
+    "san jose|desamparados|san rafael abajo": [
+      31,
+      52,
+      6,
+      25,
+      17,
+      7
+    ],
+    "san jose|desamparados|gravilias": [
+      11,
+      20,
+      10,
+      23,
+      11,
+      3
+    ],
+    "san jose|desamparados|los guido": [
+      21,
+      14,
+      5,
+      11,
+      6,
+      1
+    ],
+    "san jose|goicoechea|guadalupe": [
+      77,
+      77,
+      51,
+      50,
+      69,
+      2
+    ],
+    "san jose|goicoechea|san francisco": [
+      7,
+      5,
+      7,
+      6,
+      4,
+      0
+    ],
+    "san jose|goicoechea|calle blancos": [
+      24,
+      32,
+      14,
+      17,
+      15,
+      3
+    ],
+    "san jose|goicoechea|mata de platano": [
+      12,
+      23,
+      16,
+      8,
+      6,
+      0
+    ],
+    "san jose|goicoechea|ipis": [
+      21,
+      27,
+      28,
+      21,
+      9,
+      4
+    ],
+    "san jose|goicoechea|rancho redondo": [
+      3,
+      7,
+      3,
+      1,
+      2,
+      0
+    ],
+    "san jose|goicoechea|purral": [
+      32,
+      59,
+      19,
+      16,
+      32,
+      7
+    ],
+    "san jose|tibas|san juan": [
+      55,
+      68,
+      24,
+      57,
+      65,
+      3
+    ],
+    "san jose|tibas|cinco esquinas": [
+      8,
+      28,
+      8,
+      10,
+      5,
+      1
+    ],
+    "san jose|tibas|anselmo llorente": [
+      10,
+      15,
+      11,
+      11,
+      17,
+      0
+    ],
+    "san jose|tibas|leon xiii": [
+      11,
+      16,
+      1,
+      10,
+      8,
+      0
+    ],
+    "san jose|tibas|colima": [
+      25,
+      27,
+      7,
+      24,
+      21,
+      1
+    ],
+    "san jose|moravia|san vicente": [
+      68,
+      54,
+      23,
+      52,
+      56,
+      1
+    ],
+    "san jose|moravia|san jeronimo": [
+      8,
+      4,
+      4,
+      8,
+      1,
+      0
+    ],
+    "san jose|moravia|la trinidad": [
+      8,
+      18,
+      15,
+      23,
+      8,
+      4
+    ],
+    "san jose|montes de oca|san pedro": [
+      183,
+      182,
+      51,
+      86,
+      99,
+      3
+    ],
+    "san jose|montes de oca|sabanilla": [
+      13,
+      19,
+      19,
+      17,
+      13,
+      0
+    ],
+    "san jose|montes de oca|mercedes": [
+      12,
+      16,
+      13,
+      10,
+      8,
+      0
+    ],
+    "san jose|montes de oca|san rafael": [
+      7,
+      9,
+      9,
+      6,
+      3,
+      0
+    ],
+    "san jose|curridabat|curridabat": [
+      65,
+      102,
+      35,
+      48,
+      113,
+      4
+    ],
+    "san jose|curridabat|granadilla": [
+      17,
+      4,
+      7,
+      6,
+      5,
+      0
+    ],
+    "san jose|curridabat|sanchez": [
+      15,
+      29,
+      4,
+      7,
+      44,
+      0
+    ],
+    "san jose|curridabat|tirrases": [
+      9,
+      8,
+      2,
+      5,
+      11,
+      11
+    ],
+    "cartago|la union|tres rios": [
+      37,
+      24,
+      14,
+      9,
+      17,
+      1
+    ],
+    "cartago|la union|san diego": [
+      33,
+      36,
+      29,
+      18,
+      7,
+      5
+    ],
+    "cartago|la union|san juan": [
+      13,
+      22,
+      5,
+      18,
+      15,
+      0
+    ],
+    "cartago|la union|san rafael": [
+      10,
+      11,
+      8,
+      24,
+      7,
+      7
+    ],
+    "cartago|la union|concepcion": [
+      19,
+      16,
+      32,
+      12,
+      9,
+      1
+    ],
+    "cartago|la union|dulce nombre": [
+      1,
+      6,
+      8,
+      4,
+      3,
+      2
+    ],
+    "cartago|la union|san ramon": [
+      8,
+      4,
+      6,
+      2,
+      1,
+      0
+    ],
+    "cartago|la union|rio azul": [
+      5,
+      11,
+      2,
+      4,
+      4,
+      4
+    ]
+  }
+}

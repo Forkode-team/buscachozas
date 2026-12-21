@@ -1,0 +1,337 @@
+{
+  "url": "https://admin.inec.cr/sites/default/files/2023-11/reResultadosEstimacionPoblacionVivienda2022_3.xlsx",
+  "year": 2022,
+  "sha256": "4b0f322a473fb31bf775cbd2d7a74c773691d2771bd50c749f0394608f4eb453",
+  "districts": [
+    {
+      "province": "San José",
+      "canton": "San José",
+      "district": "Carmen",
+      "population": 2759
+    },
+    {
+      "province": "San José",
+      "canton": "San José",
+      "district": "Merced",
+      "population": 15804
+    },
+    {
+      "province": "San José",
+      "canton": "San José",
+      "district": "Hospital",
+      "population": 25619
+    },
+    {
+      "province": "San José",
+      "canton": "San José",
+      "district": "Catedral",
+      "population": 14355
+    },
+    {
+      "province": "San José",
+      "canton": "San José",
+      "district": "Zapote",
+      "population": 19684
+    },
+    {
+      "province": "San José",
+      "canton": "San José",
+      "district": "San Francisco de Dos Ríos",
+      "population": 21682
+    },
+    {
+      "province": "San José",
+      "canton": "San José",
+      "district": "Uruca",
+      "population": 46829
+    },
+    {
+      "province": "San José",
+      "canton": "San José",
+      "district": "Mata Redonda",
+      "population": 11491
+    },
+    {
+      "province": "San José",
+      "canton": "San José",
+      "district": "Pavas",
+      "population": 83573
+    },
+    {
+      "province": "San José",
+      "canton": "San José",
+      "district": "Hatillo",
+      "population": 60363
+    },
+    {
+      "province": "San José",
+      "canton": "San José",
+      "district": "San Sebastián",
+      "population": 50222
+    },
+    {
+      "province": "San José",
+      "canton": "Desamparados",
+      "district": "Desamparados",
+      "population": 31783
+    },
+    {
+      "province": "San José",
+      "canton": "Desamparados",
+      "district": "San Miguel",
+      "population": 38194
+    },
+    {
+      "province": "San José",
+      "canton": "Desamparados",
+      "district": "San Juan de Dios",
+      "population": 19583
+    },
+    {
+      "province": "San José",
+      "canton": "Desamparados",
+      "district": "San Rafael Arriba",
+      "population": 24008
+    },
+    {
+      "province": "San José",
+      "canton": "Desamparados",
+      "district": "San Antonio",
+      "population": 9360
+    },
+    {
+      "province": "San José",
+      "canton": "Desamparados",
+      "district": "Frailes",
+      "population": 4111
+    },
+    {
+      "province": "San José",
+      "canton": "Desamparados",
+      "district": "Patarrá",
+      "population": 12756
+    },
+    {
+      "province": "San José",
+      "canton": "Desamparados",
+      "district": "San Cristóbal",
+      "population": 4755
+    },
+    {
+      "province": "San José",
+      "canton": "Desamparados",
+      "district": "Rosario",
+      "population": 3465
+    },
+    {
+      "province": "San José",
+      "canton": "Desamparados",
+      "district": "Damas",
+      "population": 13475
+    },
+    {
+      "province": "San José",
+      "canton": "Desamparados",
+      "district": "San Rafael Abajo",
+      "population": 21408
+    },
+    {
+      "province": "San José",
+      "canton": "Desamparados",
+      "district": "Gravilias",
+      "population": 15666
+    },
+    {
+      "province": "San José",
+      "canton": "Desamparados",
+      "district": "Los Guido",
+      "population": 24662
+    },
+    {
+      "province": "San José",
+      "canton": "Goicoechea",
+      "district": "Guadalupe",
+      "population": 20913
+    },
+    {
+      "province": "San José",
+      "canton": "Goicoechea",
+      "district": "San Francisco",
+      "population": 2379
+    },
+    {
+      "province": "San José",
+      "canton": "Goicoechea",
+      "district": "Calle Blancos",
+      "population": 16894
+    },
+    {
+      "province": "San José",
+      "canton": "Goicoechea",
+      "district": "Mata de Plátano",
+      "population": 22461
+    },
+    {
+      "province": "San José",
+      "canton": "Goicoechea",
+      "district": "Ipís",
+      "population": 31762
+    },
+    {
+      "province": "San José",
+      "canton": "Goicoechea",
+      "district": "Rancho Redondo",
+      "population": 3325
+    },
+    {
+      "province": "San José",
+      "canton": "Goicoechea",
+      "district": "Purral",
+      "population": 34370
+    },
+    {
+      "province": "San José",
+      "canton": "Tibás",
+      "district": "San Juan",
+      "population": 25978
+    },
+    {
+      "province": "San José",
+      "canton": "Tibás",
+      "district": "Cinco Esquinas",
+      "population": 5527
+    },
+    {
+      "province": "San José",
+      "canton": "Tibás",
+      "district": "Anselmo Llorente",
+      "population": 10521
+    },
+    {
+      "province": "San José",
+      "canton": "Tibás",
+      "district": "León XIII",
+      "population": 17219
+    },
+    {
+      "province": "San José",
+      "canton": "Tibás",
+      "district": "Colima",
+      "population": 15347
+    },
+    {
+      "province": "San José",
+      "canton": "Moravia",
+      "district": "San Vicente",
+      "population": 29397
+    },
+    {
+      "province": "San José",
+      "canton": "Moravia",
+      "district": "San Jerónimo",
+      "population": 8002
+    },
+    {
+      "province": "San José",
+      "canton": "Moravia",
+      "district": "La Trinidad",
+      "population": 22147
+    },
+    {
+      "province": "San José",
+      "canton": "Montes de Oca",
+      "district": "San Pedro",
+      "population": 23774
+    },
+    {
+      "province": "San José",
+      "canton": "Montes de Oca",
+      "district": "Sabanilla",
+      "population": 11712
+    },
+    {
+      "province": "San José",
+      "canton": "Montes de Oca",
+      "district": "Mercedes",
+      "population": 4189
+    },
+    {
+      "province": "San José",
+      "canton": "Montes de Oca",
+      "district": "San Rafael",
+      "population": 14187
+    },
+    {
+      "province": "San José",
+      "canton": "Curridabat",
+      "district": "Curridabat",
+      "population": 30574
+    },
+    {
+      "province": "San José",
+      "canton": "Curridabat",
+      "district": "Granadilla",
+      "population": 17359
+    },
+    {
+      "province": "San José",
+      "canton": "Curridabat",
+      "district": "Sánchez",
+      "population": 6942
+    },
+    {
+      "province": "San José",
+      "canton": "Curridabat",
+      "district": "Tirrases",
+      "population": 16151
+    },
+    {
+      "province": "Cartago",
+      "canton": "La Unión",
+      "district": "Tres Ríos",
+      "population": 7480
+    },
+    {
+      "province": "Cartago",
+      "canton": "La Unión",
+      "district": "San Diego",
+      "population": 22714
+    },
+    {
+      "province": "Cartago",
+      "canton": "La Unión",
+      "district": "San Juan",
+      "population": 13956
+    },
+    {
+      "province": "Cartago",
+      "canton": "La Unión",
+      "district": "San Rafael",
+      "population": 14201
+    },
+    {
+      "province": "Cartago",
+      "canton": "La Unión",
+      "district": "Concepción",
+      "population": 17755
+    },
+    {
+      "province": "Cartago",
+      "canton": "La Unión",
+      "district": "Dulce Nombre",
+      "population": 7177
+    },
+    {
+      "province": "Cartago",
+      "canton": "La Unión",
+      "district": "San Ramón",
+      "population": 4639
+    },
+    {
+      "province": "Cartago",
+      "canton": "La Unión",
+      "district": "Río Azul",
+      "population": 11617
+    }
+  ]
+}

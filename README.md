@@ -8,13 +8,15 @@ Explorador y gestor compartido de alquileres independientes en Costa Rica (**Lui
 
 **Producción:** [https://buscachozas-one.vercel.app/](https://buscachozas-one.vercel.app/)
 
+**Para continuar el desarrollo**, consultá el [hand-off técnico para agentes](./HANDOFF.md). Incluye los cambios de UI/UX, los contratos de datos, las pruebas de regresión y el procedimiento de publicación.
+
 ---
 
 ## Características principales
 
 - **Catálogo curado e independiente:** Filtra apartamentos y casas 100% independientes (`>= 2` cuartos, cocina y baño privados) clasificados por coincidencia `ESTRICTA` / `FLEXIBLE`, presupuesto, zonas, servicios incluidos y estado de llamada.
-- **Índice de seguridad OIJ / MSP:** Muestra puntaje y detalle por zona; las áreas de **Riesgo Alto** (`< 5.0`) se resaltan en rojo de alto contraste en tarjetas, detalle, tabla comparativa y correos.
-- **Seguimiento compartido en pareja:** Selector rápido segmentado **`Luis | Brenda`** (sin login), favoritas individuales, coincidencias `♥ Ambos`, estado de llamada y notas con bloqueo optimista (`409 Conflict`).
+- **Incidencia distrital:** Índice interno comparativo de 55 distritos. Usa [registros anuales del OIJ](https://datosabiertospj.poder-judicial.go.cr/dataset/estadisticas-policiales) y población base del INEC 2022. El detalle muestra metodología, seis tipos de registros, período y enlaces. Sin distrito identificable se presenta «Datos insuficientes».
+- **Seguimiento compartido en pareja:** Selector **`Luis | Brenda`** sin login, favoritas propias y exclusivas de la pareja, coincidencias `♥ Ambos`, estado de contacto con opción de deshacer y notas con borradores por pestaña y control de conflictos (`409 Conflict`).
 - **Galería y comparador:** Carrusel en portada con indicadores de paginación y gestos táctiles, cajón de detalles con especificaciones 2×2, lightbox pantalla completa (`1x`–`4x` zoom/paneo) y tabla comparativa de hasta 4 propiedades resaltando mejor precio, puntaje y seguridad.
 - **Diseño ForKode + Modo Claro/Oscuro:** Paleta `#0e1d29`, `#1172a1`, `#02c2e2`, `#c1c2c3`, `#ffffff` con toggle persistente en `localStorage`, tipografías **IBM Plex Sans** + **Inter** (`tabular-nums`) y animaciones **anime.js v5** respetando `prefers-reduced-motion`.
 - **Automatización semanal y exportación:** Revalidación automática de anuncios vía Vercel Cron (`0 14 * * 1` UTC — lunes 8:00 AM Costa Rica), reportes HTML por Gmail SMTP (`nodemailer`) y descarga CSV UTF-8 con BOM protegida contra formula injection.
@@ -81,10 +83,11 @@ Copia `.env.example` a `.env.local` (y configúralas en **Vercel → Project Set
 | Método y ruta | Auth | Propósito |
 | --- | --- | --- |
 | `GET /api/listings` | Pública | Lista propiedades + tracking (`?format=json` devuelve matriz compatible con el orquestador Python) |
+| `GET /api/security` | Pública | Último corte distrital validado, equivalencias y huella SHA-256 del CSV, sin datos de anuncios o personas |
 | `GET /api/photos` | Pública | Mapa agrupado de fotos por propiedad (prioriza fotos `manual`) |
 | `PATCH /api/tracking/[id]` | Pública | Actualiza favorita, estado de llamada o nota (validación Zod + optimistic lock) |
 | `POST /api/sync` | `Bearer` / `syncKey` | Upsert de propiedades y fotos + envío opcional de reporte HTML |
-| `GET /api/cron/revalidate` | `CRON_SECRET` | Revalida vigencia HTTP de anuncios activos (cron semanal) |
+| `GET /api/cron/revalidate` | `CRON_SECRET` | Revalida anuncios y actualiza las estadísticas distritales (cron semanal) |
 | `GET /api/export` | Pública | Exporta el catálogo actualizado en CSV UTF-8 con BOM |
 
 ---

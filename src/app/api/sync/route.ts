@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { verifySyncKey } from '@/lib/auth';
 import { sendWeeklyReportEmail } from '@/lib/mailer';
-import { syncCatalog } from '@/lib/queries';
+import { getListingsWithTracking, syncCatalog } from '@/lib/queries';
 import type { SyncPayload } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -25,7 +25,15 @@ export async function POST(request: Request) {
       const appUrl =
         process.env.NEXT_PUBLIC_APP_URL ||
         (origin.startsWith('http://localhost') ? origin : origin);
-      emailInfo = await sendWeeklyReportEmail(body.summary || {}, appUrl);
+      const rows = await getListingsWithTracking();
+      const summary = body.summary || {};
+      for (const list of [summary.nuevas_estrictas, summary.nuevas_flexibles]) {
+        for (const item of list || []) {
+          const row = rows.find(r => item.id_hash ? r.id_hash === item.id_hash : item.url && r.url === item.url);
+          item.indice_seguridad = row?.indice_seguridad || 'Datos insuficientes';
+        }
+      }
+      emailInfo = await sendWeeklyReportEmail(summary, appUrl);
       notified = true;
     }
 

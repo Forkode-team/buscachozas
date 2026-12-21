@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { verifyCronSecret } from '@/lib/auth';
 import { sendWeeklyReportEmail } from '@/lib/mailer';
+import { refreshSecurity } from '@/lib/security-store';
 import { revalidateActiveListings } from '@/lib/revalidator';
 
 export const dynamic = 'force-dynamic';
@@ -17,7 +18,13 @@ export async function GET(request: Request) {
 
     const url = new URL(request.url);
     const force = url.searchParams.get('force') === '1';
-    const { checked, bajas } = await revalidateActiveListings();
+    const [security, { checked, bajas }] = await Promise.all([
+      refreshSecurity(true).catch((err) => {
+        console.error('Error al verificar fuentes de seguridad', err);
+        return null;
+      }),
+      revalidateActiveListings(),
+    ]);
 
     let notified = false;
     if (bajas.length > 0 || force) {
@@ -34,11 +41,12 @@ export async function GET(request: Request) {
     }
 
     return NextResponse.json({
-      ok: true,
+      ok: Boolean(security),
+      security,
       checked,
       bajasCount: bajas.length,
       notified,
-    });
+    }, { status: security ? 200 : 503 });
   } catch (err) {
     console.error('GET /api/cron/revalidate error:', err);
     return NextResponse.json(

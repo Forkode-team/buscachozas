@@ -1,4 +1,6 @@
 import { eq, inArray, sql } from 'drizzle-orm';
+import { lookup, profiles } from './security';
+import { latestSnapshot } from './security-store';
 import { getDb } from '@/db';
 import { executions, photos, properties, tracking } from '@/db/schema';
 import {
@@ -147,6 +149,7 @@ export async function syncCatalog(payload: SyncPayload): Promise<{
     throw new Error('Las columnas no coinciden con las 20 o 26 columnas oficiales.');
   }
 
+  const security = profiles(await latestSnapshot());
   const seenIds = new Set<string>();
   const propValues = table.slice(1).map((rawArr) => {
     const arr = rawArr.map((v) => String(v ?? ''));
@@ -167,6 +170,8 @@ export async function syncCatalog(payload: SyncPayload): Promise<{
     CSV_COLUMNS.forEach((col, i) => {
       record[col] = i === 0 ? idHash : padded[i];
     });
+    // Recompute even for legacy uploads, so stale CSV values cannot restore old scores.
+    Object.assign(record, lookup(security, record.zona_exacta, record.canton));
     return propertyRowToValues(record);
   });
 
@@ -268,7 +273,7 @@ export async function syncCatalog(payload: SyncPayload): Promise<{
   }
 
   await db.insert(executions).values({
-    source: payload.agente || 'AGY',
+    source: payload.agente?.startsWith('security:') ? 'AGY' : payload.agente || 'AGY',
     detail: `${propValues.length} propiedades, ${photosUpdated} fotos`,
   });
 

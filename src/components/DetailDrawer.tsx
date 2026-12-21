@@ -75,17 +75,18 @@ interface DetailDrawerProps {
   ) => Promise<{ ok: boolean; error?: string }>;
 }
 
-function renderLinks(text: string) {
-  const safeText = text || 'Sin fuente';
-  const parts = safeText.split(/(https:\/\/[^\s)]+)/g);
-  return parts.map((part, idx) =>
-    part.startsWith('https://') ? (
-      <a key={idx} href={part} target="_blank" rel="noopener noreferrer">
-        {part}
-      </a>
-    ) : (
-      <span key={idx}>{part}</span>
-    )
+function SecurityLinks({ sources }: { sources: string }) {
+  const links = sources.split(' · ').filter(url => url.startsWith('https://'));
+  return (
+    <nav className="security-links" aria-label="Fuentes de incidencia delictiva">
+      {links.map(url => {
+        const label = url.endsWith('.csv') ? 'Registros OIJ (CSV)'
+          : url.endsWith('.xlsx') ? 'Población INEC (Excel)'
+          : url.includes('observatorio.mj.go.cr') ? 'Atlas 2025'
+          : 'Catálogo del Poder Judicial';
+        return <a key={url} href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>;
+      })}
+    </nav>
   );
 }
 
@@ -438,9 +439,29 @@ export function DetailDrawer({
             <div
               className={`sec-box${secLevel !== 'none' ? ` sec-box-${secLevel}` : ''}`}
             >
-              <strong>Seguridad de la zona · {formatSecurity(p.secStr)}</strong>
-              <div>{p.secDetail}</div>
-              <small>Fuentes: {renderLinks(p.secSource)}</small>
+              <h3>Incidencia delictiva en el distrito</h3>
+              <strong>{formatSecurity(p.secStr)}</strong>
+              <div className="security-data">{p.secDetail}</div>
+              <details key={p.id}>
+                <summary>¿Cómo se calcula el índice?</summary>
+                <p>
+                  BuscaChozas compara 55 distritos de ocho cantones. Suma los seis tipos de
+                  registros del OIJ con el mismo peso y divide el total entre la población
+                  del INEC de 2022, multiplicando por 10.000. Se usa una base fija para comparar.
+                </p>
+                <p>
+                  El puntaje es 10 × (distritos con tasa mayor + la mitad de los empatados)
+                  / 55, redondeado a un decimal. Una cifra más alta indica menor incidencia
+                  relativa. Hasta 3,3 es mayor, de 3,4 a 6,6 es media y desde 6,7 es menor.
+                </p>
+                <p>
+                  Es una comparación interna de registros, no una calificación oficial
+                  ni una predicción para esta vivienda. El tránsito de visitantes y las
+                  diferencias en las denuncias pueden afectar las tasas. Sin distrito
+                  identificable o sin cobertura, dejamos la propiedad sin puntaje.
+                </p>
+              </details>
+              <SecurityLinks sources={p.secSource} />
             </div>
           );
         })()}

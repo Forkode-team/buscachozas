@@ -101,7 +101,7 @@ export function ComparisonModal({
       highlightMaxScore: true,
     },
     {
-      label: 'Seguridad',
+      label: 'Incidencia distrital',
       get: (p) => formatSecurity(p.secStr),
       highlightMaxSec: true,
     },
@@ -214,7 +214,7 @@ export function ComparisonModal({
                 <th scope="row">{field.label}</th>
                 {items.map((p) => {
                   const secLevel =
-                    field.label === 'Seguridad'
+                    field.label === 'Incidencia distrital'
                       ? getSecurityLevel(p.secScore, p.secStr)
                       : 'none';
                   const isBest =
