@@ -27,6 +27,7 @@ import {
   formatCrPhone,
   formatDeposit,
   formatMoney,
+  getSecurityLevel,
 } from '@/lib/parser';
 import { CALL_STATES, PEOPLE, type ParsedListing, type Person } from '@/lib/types';
 import { PhotoGallery } from './PhotoGallery';
@@ -305,22 +306,18 @@ export function DetailDrawer({
             <CircleCheck size={16} aria-hidden="true" />
             <span>{p.privacy}</span>
           </div>
-          {p.secStr && (
-            <div
-              className={`row ${
-                p.secScore >= 7.5
-                  ? 'sec-good'
-                  : p.secScore >= 6
-                    ? 'sec-mid'
-                    : 'sec-warn'
-              }`}
-            >
-              <Shield size={16} aria-hidden="true" />
-              <span>
-                Seguridad · <strong>{p.secStr}</strong>
-              </span>
-            </div>
-          )}
+          {p.secStr && (() => {
+            const secLevel = getSecurityLevel(p.secScore, p.secStr);
+            const secClass = secLevel !== 'none' ? `sec-${secLevel}` : '';
+            return (
+              <div className={`row ${secClass}`}>
+                <Shield size={16} aria-hidden="true" />
+                <span>
+                  Seguridad · <strong>{p.secStr}</strong>
+                </span>
+              </div>
+            );
+          })()}
           <div className="row">
             <Wallet size={16} aria-hidden="true" />
             <span>Depósito · {formatDeposit(p.raw.deposito || '')}</span>
@@ -385,7 +382,13 @@ export function DetailDrawer({
         </section>
 
         {p.secStr && (
-          <div className="sec-box">
+          <div
+            className={`sec-box${
+              getSecurityLevel(p.secScore, p.secStr) === 'high'
+                ? ' sec-box-high'
+                : ''
+            }`}
+          >
             <strong>Seguridad de la zona · {p.secStr}</strong>
             <div>{p.secDetail}</div>
             <small>Fuentes: {renderLinks(p.secSource)}</small>

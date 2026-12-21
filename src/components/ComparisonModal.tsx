@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { House, X } from 'lucide-react';
-import { formatDeposit, formatMoney } from '@/lib/parser';
+import { formatDeposit, formatMoney, getSecurityLevel } from '@/lib/parser';
 import { CALL_STATES, type ParsedListing } from '@/lib/types';
 
 interface ComparisonModalProps {
@@ -146,8 +146,16 @@ export function ComparisonModal({
                     field.highlightMinPrice &&
                     Number.isFinite(minPrice) &&
                     p.price === minPrice;
+                  const isHighRisk =
+                    field.label === 'Seguridad' &&
+                    getSecurityLevel(p.secScore, p.secStr) === 'high';
+                  const cellClass = isBest
+                    ? 'best'
+                    : isHighRisk
+                      ? 'sec-cell-high'
+                      : undefined;
                   return (
-                    <td key={p.id} className={isBest ? 'best' : undefined}>
+                    <td key={p.id} className={cellClass}>
                       {val || (field.dashIfEmpty ? '—' : 'Sin confirmar')}
                     </td>
                   );

@@ -4,6 +4,7 @@ import {
   extractPhones,
   formatMoney,
   getCostaRicaDayUtc,
+  getSecurityLevel,
   isNewListing,
   parseListing,
   parsePrice,
@@ -65,5 +66,14 @@ describe('parser', () => {
     expect(escapeCsvFormula('+506 8710-0173')).toBe('+506 8710-0173');
     expect(escapeCsvFormula('=SUM(A1:A2)')).toBe("'=SUM(A1:A2)");
     expect(escapeCsvFormula('@cmd')).toBe("'@cmd");
+  });
+
+  it('classifies security risk levels cleanly', () => {
+    expect(getSecurityLevel(4.3, '4.3/10 · Riesgo Alto')).toBe('high');
+    expect(getSecurityLevel(4.7, '4.7/10 · Riesgo Alto')).toBe('high');
+    expect(getSecurityLevel(5.6, '5.6/10 · Riesgo Medio-Alto')).toBe('warn');
+    expect(getSecurityLevel(6.8, '6.8/10 · Riesgo Medio')).toBe('mid');
+    expect(getSecurityLevel(8.2, '8.2/10 · Segura (Riesgo Bajo)')).toBe('good');
+    expect(getSecurityLevel(0, '')).toBe('none');
   });
 });

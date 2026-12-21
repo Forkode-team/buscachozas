@@ -3,6 +3,10 @@
   --blue: #1172a1;
   --cyan: #02c2e2;
   --gray: #c1c2c3;
+  --danger: #b42318;
+  --danger-ink: #912018;
+  --danger-bg: #fef3f2;
+  --danger-border: #f0443855;
   --line: #0e1d2928;
   --wash: #1172a110;
   --muted: #0e1d29bc;
@@ -514,12 +518,33 @@ article {
   color: #0f766e;
 }
 
+.facts .sec-good svg {
+  color: #0f766e;
+}
+
 .sec-mid {
   color: var(--blue);
 }
 
 .sec-warn {
   color: #b45309;
+}
+
+.facts .sec-warn svg {
+  color: #b45309;
+}
+
+.sec-high {
+  color: var(--danger-ink);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: 9px;
+  padding: 5px 9px;
+  font-weight: 500;
+}
+
+.facts .sec-high svg {
+  color: var(--danger);
 }
 
 .sec-box {
@@ -534,6 +559,17 @@ article {
 .sec-box a {
   color: var(--blue);
   word-break: break-all;
+}
+
+.sec-box.sec-box-high {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-left: 4px solid var(--danger);
+}
+
+.sec-box.sec-box-high strong,
+.sec-box.sec-box-high a {
+  color: var(--danger-ink);
 }
 
 .fav,
@@ -1337,6 +1373,12 @@ dd {
 #comparison .best {
   background: #02c2e21c;
   font-weight: 700;
+}
+
+#comparison .sec-cell-high {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  font-weight: 600;
 }
 
 #comparison .plain {

@@ -34,15 +34,26 @@ function renderRows(
   extraCol: (item: WeeklyReportItem) => string
 ): string {
   return items
-    .map(
-      (x) =>
+    .map((x) => {
+      const extraText = extraCol(x);
+      const secText = String(x.indice_seguridad ?? '');
+      const secNumMatch = secText.match(/(\d+(?:[.,]\d+)?)/);
+      const secScore = secNumMatch ? Number(secNumMatch[1].replace(',', '.')) : 0;
+      const isHighRisk =
+        (secScore > 0 && secScore < 5) ||
+        /\briesgo\s+alto\b/i.test(extraText);
+      const extraHtml = isHighRisk
+        ? `<span style="color:#912018;font-weight:700">${escapeHtml(extraText)}</span>`
+        : escapeHtml(extraText);
+      return (
         `<tr>` +
         `<td style="padding:8px 10px;border:1px solid #d0d7de">${escapeHtml(x.zona_exacta)}</td>` +
         `<td style="padding:8px 10px;border:1px solid #d0d7de;white-space:nowrap">${formatPriceCell(x.precio_crc)}</td>` +
-        `<td style="padding:8px 10px;border:1px solid #d0d7de">${escapeHtml(extraCol(x))}</td>` +
+        `<td style="padding:8px 10px;border:1px solid #d0d7de">${extraHtml}</td>` +
         `<td style="padding:8px 10px;border:1px solid #d0d7de;white-space:nowrap"><a href="${safeHref(x.url)}" style="color:#1172a1;font-weight:600">Ver anuncio</a></td>` +
         `</tr>`
-    )
+      );
+    })
     .join('');
 }
 
@@ -119,7 +130,7 @@ export function buildWeeklyReportHtml(summary: WeeklySummary, appUrl: string): {
 
 export async function sendWeeklyReportEmail(
   summary: WeeklySummary,
-  appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://buscachozas.vercel.app'
+  appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://buscachozas-one.vercel.app'
 ): Promise<{ accepted: string[]; messageId: string }> {
   const user = (process.env.GMAIL_USER || '').trim();
   const pass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');

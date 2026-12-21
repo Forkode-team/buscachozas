@@ -213,3 +213,18 @@ export function formatDeposit(value: string): string {
   if (/^\d+$/.test(trimmed)) return formatMoney(Number(trimmed));
   return trimmed || 'Sin confirmar';
 }
+
+export type SecurityLevel = 'good' | 'mid' | 'warn' | 'high' | 'none';
+
+export function getSecurityLevel(secScore: number, secStr = ''): SecurityLevel {
+  const s = norm(secStr);
+  if ((secScore > 0 && secScore < 5) || /\briesgo\s+alto\b/.test(s)) {
+    return 'high';
+  }
+  if ((secScore > 0 && secScore < 6) || /\bmedio-alto\b/.test(s)) {
+    return 'warn';
+  }
+  if (secScore >= 7.5) return 'good';
+  if (secScore >= 6) return 'mid';
+  return 'none';
+}

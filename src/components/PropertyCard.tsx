@@ -27,6 +27,7 @@ import {
   ageDays,
   formatCrPhone,
   formatMoney,
+  getSecurityLevel,
   isNewListing,
 } from '@/lib/parser';
 import { CALL_STATES, PEOPLE, type ParsedListing, type Person } from '@/lib/types';
@@ -250,22 +251,18 @@ export function PropertyCard({
             {p.raw.servicios_incluidos || 'Servicios sin confirmar'}
           </span>
         </div>
-        {p.secStr && (
-          <div
-            className={`row ${
-              p.secScore >= 7.5
-                ? 'sec-good'
-                : p.secScore >= 6
-                  ? 'sec-mid'
-                  : 'sec-warn'
-            }`}
-          >
-            <Shield size={16} aria-hidden="true" />
-            <span>
-              Seguridad · <strong>{p.secStr}</strong>
-            </span>
-          </div>
-        )}
+        {p.secStr && (() => {
+          const secLevel = getSecurityLevel(p.secScore, p.secStr);
+          const secClass = secLevel !== 'none' ? `sec-${secLevel}` : '';
+          return (
+            <div className={`row ${secClass}`}>
+              <Shield size={16} aria-hidden="true" />
+              <span>
+                Seguridad · <strong>{p.secStr}</strong>
+              </span>
+            </div>
+          );
+        })()}
       </div>
 
       <div className="bottom">
