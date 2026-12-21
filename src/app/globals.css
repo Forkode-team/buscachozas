@@ -890,10 +890,10 @@ article.card-compared {
 }
 
 article.card-matched-flash {
-  border-color: var(--cyan) !important;
+  border-color: #ff4d8d !important;
   box-shadow:
-    0 0 0 3px rgba(2, 194, 226, 0.42),
-    0 12px 32px rgba(2, 194, 226, 0.24) !important;
+    0 0 0 3px rgba(255, 77, 141, 0.34),
+    0 12px 32px rgba(2, 194, 226, 0.28) !important;
 }
 
 @media (hover: hover) {
@@ -1092,6 +1092,81 @@ article.card-matched-flash {
   color: var(--cyan);
 }
 
+.fav.is-matched,
+.cover .fav.is-matched {
+  background: linear-gradient(135deg, #2a1026, #0e1d29);
+  border: 1.5px solid rgba(255, 77, 141, 0.78);
+  box-shadow:
+    0 0 0 2px rgba(2, 194, 226, 0.26),
+    0 4px 14px rgba(255, 77, 141, 0.38);
+}
+
+.fav.is-matched svg,
+.cover .fav.is-matched svg {
+  fill: url(#matchHeartGrad);
+  stroke: url(#matchHeartGrad);
+}
+
+.match-burst-layer {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.match-burst-ring {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  margin-left: -21px;
+  margin-top: -21px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.match-burst-ring.ring-coral {
+  border: 2.5px solid #ff4d8d;
+}
+
+.match-burst-ring.ring-cyan {
+  border: 2px solid #02c2e2;
+}
+
+.match-spark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.match-spark.spark-star {
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  display: grid;
+  place-items: center;
+}
+
+.match-spark.spark-pill {
+  width: 10px;
+  height: 4px;
+  margin-left: -5px;
+  margin-top: -2px;
+  border-radius: 999px;
+}
+
+.match-spark.spark-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  border-radius: 50%;
+}
+
 /* ==================== COVER & CAROUSEL ==================== */
 .cover {
   margin: -15px -15px 2px;
@@ -1195,6 +1270,39 @@ article.card-matched-flash {
 .flags .new {
   background: var(--cyan);
   color: var(--ink);
+}
+
+.flags .match-flag {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #d9266d, #1172a1);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(217, 38, 109, 0.32);
+}
+
+.flags .match-flag::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+.flags .match-flag.is-shimmering::after {
+  animation: matchShimmer 0.62s ease-out forwards;
+}
+
+@keyframes matchShimmer {
+  to {
+    transform: translateX(130%);
+  }
 }
 
 .cover output {

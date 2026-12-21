@@ -51,6 +51,8 @@ interface DetailDrawerProps {
   canNext: boolean;
   personIndex: number;
   isFav: boolean;
+  isOtherFav: boolean;
+  isMatched: boolean;
   votesLabel: string;
   myNote: string;
   otherNote: string;
@@ -92,6 +94,8 @@ export function DetailDrawer({
   canNext,
   personIndex,
   isFav,
+  isOtherFav,
+  isMatched,
   votesLabel,
   myNote,
   otherNote,
@@ -306,12 +310,14 @@ export function DetailDrawer({
           <button
             ref={favBtnRef}
             type="button"
-            className="fav"
-            aria-label="Favorita"
+            className={isMatched ? 'fav is-matched' : 'fav'}
+            aria-label={isMatched ? 'Favorita de ambos' : 'Favorita'}
             aria-pressed={isFav}
             disabled={!p.id}
             onClick={() => {
-              animateHeartBurst(favBtnRef.current, !isFav);
+              const nextFav = !isFav;
+              const willMatch = nextFav && isOtherFav;
+              animateHeartBurst(favBtnRef.current, nextFav, willMatch);
               onToggleFav(p);
             }}
           >

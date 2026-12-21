@@ -30,14 +30,14 @@ export function isMobileViewport(): boolean {
   return window.matchMedia('(max-width: 719px)').matches;
 }
 
-export function triggerHaptic(ms = 8): void {
+export function triggerHaptic(pattern: number | number[] = 8): void {
   if (
     typeof navigator !== 'undefined' &&
     typeof navigator.vibrate === 'function' &&
     !prefersReducedMotion()
   ) {
     try {
-      navigator.vibrate(ms);
+      navigator.vibrate(pattern);
     } catch {
       // ignore unsupported or blocked vibration
     }
@@ -629,14 +629,128 @@ export function attachDrawerSwipeDismiss(
 
 /* ==================== PHASE 3: CHOREOGRAPHED MICRO-INTERACTIONS ==================== */
 
+function spawnMatchSparkBurst(btnEl: HTMLElement): void {
+  const rect = btnEl.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const host = btnEl.closest('dialog') || document.body;
+
+  const layer = document.createElement('div');
+  layer.className = 'match-burst-layer';
+  layer.style.left = `${cx}px`;
+  layer.style.top = `${cy}px`;
+  host.appendChild(layer);
+
+  // Double concentric rings (coral inner + cyan outer)
+  const ringInner = document.createElement('span');
+  ringInner.className = 'match-burst-ring ring-coral';
+  layer.appendChild(ringInner);
+
+  const ringOuter = document.createElement('span');
+  ringOuter.className = 'match-burst-ring ring-cyan';
+  layer.appendChild(ringOuter);
+
+  waapi.animate(ringInner, {
+    scale: [0.5, 2.15],
+    opacity: [0.95, 0],
+    duration: 460,
+    ease: 'outQuart',
+  });
+  waapi.animate(ringOuter, {
+    scale: [0.45, 2.6],
+    opacity: [0.85, 0],
+    delay: 70,
+    duration: 540,
+    ease: 'outQuart',
+  });
+
+  // 10 radial sparks alternating stars, pills, and glowing dots
+  const palette = ['#ff4d8d', '#02c2e2', '#facc15', '#ffffff', '#fb7185'];
+  const count = 10;
+  const svgNs = 'http://www.w3.org/2000/svg';
+
+  for (let i = 0; i < count; i++) {
+    const baseAngle = (Math.PI * 2 * i) / count;
+    const angle = baseAngle + (i % 2 === 0 ? -0.1 : 0.12);
+    const radius = 34 + (i % 3) * 11;
+    const tx = Math.cos(angle) * radius;
+    const ty = Math.sin(angle) * radius;
+    const color = palette[i % palette.length];
+    const kind = i % 3; // 0: star, 1: spark pill, 2: dot
+
+    const spark = document.createElement('span');
+    spark.className = 'match-spark';
+
+    if (kind === 0) {
+      spark.classList.add('spark-star');
+      const starSvg = document.createElementNS(svgNs, 'svg');
+      starSvg.setAttribute('viewBox', '0 0 24 24');
+      starSvg.style.width = '14px';
+      starSvg.style.height = '14px';
+      starSvg.style.fill = color;
+      starSvg.style.stroke = 'none';
+      const path = document.createElementNS(svgNs, 'path');
+      path.setAttribute(
+        'd',
+        'M12 1.5l2.35 7.45L21.8 11.3l-7.45 2.35L12 21.1l-2.35-7.45L2.2 11.3l7.45-2.35L12 1.5z'
+      );
+      starSvg.appendChild(path);
+      spark.appendChild(starSvg);
+    } else if (kind === 1) {
+      spark.classList.add('spark-pill');
+      spark.style.background = color;
+      spark.style.boxShadow = `0 0 8px ${color}99`;
+    } else {
+      spark.classList.add('spark-dot');
+      spark.style.background = color;
+      spark.style.boxShadow = `0 0 8px ${color}bb`;
+    }
+
+    layer.appendChild(spark);
+
+    const deg = (angle * 180) / Math.PI;
+    waapi.animate(spark, {
+      translate: ['0 0', `${tx.toFixed(1)}px ${ty.toFixed(1)}px`],
+      scale: [0.4, 1.18, 0],
+      rotate:
+        kind === 0
+          ? [`${deg - 45}deg`, `${deg + 75}deg`]
+          : [`${deg}deg`, `${deg}deg`],
+      opacity: [1, 1, 0],
+      duration: 540 + (i % 3) * 65,
+      delay: (i % 4) * 18,
+      ease: 'outExpo',
+    });
+  }
+
+  setTimeout(() => {
+    layer.remove();
+  }, 820);
+}
+
 export function animateHeartBurst(
   btnEl: HTMLElement | null,
   isNowFav: boolean,
   isNowMatch = false
 ): void {
   if (!btnEl) return;
-  triggerHaptic(isNowMatch ? 14 : 8);
+  triggerHaptic(isNowMatch ? [10, 45, 18] : 8);
   if (prefersReducedMotion()) return;
+
+  if (isNowFav && isNowMatch) {
+    // Celebratory double-beat (lub-dub) + multicolor radial spark burst
+    waapi.animate(btnEl, {
+      scale: [1, 1.42, 0.9, 1.2, 1],
+      duration: 520,
+      ease: SPRINGS.tactile(),
+      onComplete: () => {
+        btnEl.style.transform = '';
+        btnEl.style.scale = '';
+      },
+    });
+    spawnMatchSparkBurst(btnEl);
+    return;
+  }
 
   const ring = btnEl.querySelector<HTMLElement>('.heart-ring');
   const tl = createTimeline({ defaults: { ease: 'outCubic' } });
@@ -672,11 +786,12 @@ export function animateMatchCelebration(cardEl: HTMLElement | null): void {
   if (!cardEl || prefersReducedMotion()) return;
   cardEl.classList.add('card-matched-flash');
   const flag = cardEl.querySelector<HTMLElement>('.match-flag');
-  const tl = createTimeline();
   if (flag) {
+    flag.classList.add('is-shimmering');
+    const tl = createTimeline();
     tl.add(flag, {
-      scale: [0.8, 1.18, 1],
-      duration: 420,
+      scale: [0.78, 1.18, 1],
+      duration: 460,
       ease: SPRINGS.tactile(),
       onComplete: () => {
         flag.style.transform = '';
@@ -685,7 +800,8 @@ export function animateMatchCelebration(cardEl: HTMLElement | null): void {
   }
   setTimeout(() => {
     cardEl.classList.remove('card-matched-flash');
-  }, 620);
+    flag?.classList.remove('is-shimmering');
+  }, 780);
 }
 
 export function animateThemeIcon(btnEl: HTMLElement | null): AnyAnim {

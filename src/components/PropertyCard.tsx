@@ -293,8 +293,8 @@ export function PropertyCard({
         <button
           ref={favBtnRef}
           type="button"
-          className="fav"
-          aria-label="Favorita"
+          className={isMatched ? 'fav is-matched' : 'fav'}
+          aria-label={isMatched ? 'Favorita de ambos' : 'Favorita'}
           aria-pressed={isFav}
           disabled={!p.id}
           onMouseDown={preventRapidSelect}

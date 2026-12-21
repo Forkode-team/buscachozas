@@ -636,6 +636,20 @@ export function AlquileresApp({
 
   return (
     <div className={comparedItems.length > 0 ? 'has-tray' : undefined}>
+      <svg
+        width="0"
+        height="0"
+        aria-hidden="true"
+        style={{ position: 'absolute', width: 0, height: 0, pointerEvents: 'none' }}
+      >
+        <defs>
+          <linearGradient id="matchHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#ff4d8d" />
+            <stop offset="52%" stopColor="#f472b6" />
+            <stop offset="100%" stopColor="#02c2e2" />
+          </linearGradient>
+        </defs>
+      </svg>
       <HeaderBar
         statusText={statusText}
         person={PEOPLE[personIndex]}
@@ -769,6 +783,10 @@ export function AlquileresApp({
         }
         personIndex={personIndex}
         isFav={currentListing ? isFavFor(currentListing, personIndex) : false}
+        isOtherFav={
+          currentListing ? isFavFor(currentListing, 1 - personIndex) : false
+        }
+        isMatched={currentListing ? isMatched(currentListing) : false}
         votesLabel={currentListing ? getVotesLabel(currentListing) : ''}
         myNote={currentListing ? getNote(currentListing, personIndex) : ''}
         otherNote={currentListing ? getNote(currentListing, 1 - personIndex) : ''}
