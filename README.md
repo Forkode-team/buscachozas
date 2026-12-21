@@ -1,0 +1,97 @@
+# BuscaChozas
+
+[![Live on Vercel](https://img.shields.io/badge/Live-buscachozas--one.vercel.app-0e1d29?style=for-the-badge&logo=vercel&logoColor=02c2e2)](https://buscachozas-one.vercel.app/)
+[![Next.js 15](https://img.shields.io/badge/Next.js-15-1172a1?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![Neon Postgres](https://img.shields.io/badge/Neon-Postgres-02c2e2?style=for-the-badge&logo=postgresql&logoColor=0e1d29)](https://neon.tech/)
+
+Explorador y gestor compartido de alquileres independientes en Costa Rica (**Luis & Brenda**), construido con **Next.js 15**, **Neon Postgres (Drizzle ORM)**, **Gmail SMTP**, **anime.js v5** y desplegado en **Vercel**.
+
+**Producción:** [https://buscachozas-one.vercel.app/](https://buscachozas-one.vercel.app/)
+
+---
+
+## Características principales
+
+- **Catálogo curado e independiente:** Filtra apartamentos y casas 100% independientes (`>= 2` cuartos, cocina y baño privados) clasificados por coincidencia `ESTRICTA` / `FLEXIBLE`, presupuesto, zonas, servicios incluidos y estado de llamada.
+- **Índice de seguridad OIJ / MSP:** Muestra puntaje y detalle por zona; las áreas de **Riesgo Alto** (`< 5.0`) se resaltan en rojo de alto contraste en tarjetas, detalle, tabla comparativa y correos.
+- **Seguimiento compartido en pareja:** Selector rápido segmentado **`Luis | Brenda`** (sin login), favoritas individuales, coincidencias `♥ Ambos`, estado de llamada y notas con bloqueo optimista (`409 Conflict`).
+- **Galería y comparador:** Carrusel en portada con indicadores de paginación y gestos táctiles, cajón de detalles con especificaciones 2×2, lightbox pantalla completa (`1x`–`4x` zoom/paneo) y tabla comparativa de hasta 4 propiedades resaltando mejor precio, puntaje y seguridad.
+- **Diseño ForKode + Modo Claro/Oscuro:** Paleta `#0e1d29`, `#1172a1`, `#02c2e2`, `#c1c2c3`, `#ffffff` con toggle persistente en `localStorage`, tipografías **IBM Plex Sans** + **Inter** (`tabular-nums`) y animaciones **anime.js v5** respetando `prefers-reduced-motion`.
+- **Automatización semanal y exportación:** Revalidación automática de anuncios vía Vercel Cron (`0 14 * * 1` UTC — lunes 8:00 AM Costa Rica), reportes HTML por Gmail SMTP (`nodemailer`) y descarga CSV UTF-8 con BOM protegida contra formula injection.
+
+---
+
+## Stack tecnológico
+
+| Capa | Tecnología |
+| --- | --- |
+| Framework | Next.js 15 (App Router), React 19, TypeScript |
+| Base de datos | Neon Postgres + Drizzle ORM |
+| Animaciones e iconos | `animejs` v5, `lucide-react` |
+| Validación y parsing | `zod`, `papaparse` |
+| Correo | `nodemailer` (Gmail SMTP) |
+| Pruebas | Vitest |
+| Hosting & Cron | Vercel (`vercel.json`) |
+
+---
+
+## Inicio rápido (desarrollo local)
+
+```bash
+npm install
+cp .env.example .env.local
+# Completa las variables en .env.local
+
+npm run db:push   # Empuja el esquema Drizzle a Neon Postgres
+npm run db:seed   # Carga propiedades, fotos y tracking inicial (si aplica)
+npm run dev       # Inicia servidor local en http://localhost:3000
+```
+
+### Scripts disponibles
+
+| Comando | Descripción |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo Next.js |
+| `npm run build` | Build de producción + verificación de tipos |
+| `npm run start` | Ejecuta el build de producción |
+| `npm test` | Ejecuta suites de pruebas con Vitest |
+| `npm run db:push` | Aplica el esquema `src/db/schema.ts` en Neon |
+| `npm run db:seed` | Siembra datos iniciales en la base de datos |
+
+---
+
+## Variables de entorno
+
+Copia `.env.example` a `.env.local` (y configúralas en **Vercel → Project Settings → Environment Variables**). Nunca subas `.env.local` al repositorio.
+
+| Variable | Descripción |
+| --- | --- |
+| `DATABASE_URL` | Cadena de conexión de Neon Postgres (`sslmode=require`) |
+| `ALQUILERES_SYNC_KEY` | Clave secreta (>= 32 caracteres hex) para autorizar `POST /api/sync` |
+| `CRON_SECRET` | Secreto usado por Vercel Cron para `GET /api/cron/revalidate` |
+| `GMAIL_USER` | Cuenta Gmail remitente para reportes HTML |
+| `GMAIL_APP_PASSWORD` | Contraseña de aplicación de Gmail (16 caracteres) |
+| `REPORT_RECIPIENTS` | Destinatarios separados por coma para reportes semanales |
+| `NEXT_PUBLIC_APP_URL` | URL pública de la aplicación (`https://buscachozas-one.vercel.app`) |
+
+---
+
+## Endpoints API y Cron
+
+| Método y ruta | Auth | Propósito |
+| --- | --- | --- |
+| `GET /api/listings` | Pública | Lista propiedades + tracking (`?format=json` devuelve matriz compatible con el orquestador Python) |
+| `GET /api/photos` | Pública | Mapa agrupado de fotos por propiedad (prioriza fotos `manual`) |
+| `PATCH /api/tracking/[id]` | Pública | Actualiza favorita, estado de llamada o nota (validación Zod + optimistic lock) |
+| `POST /api/sync` | `Bearer` / `syncKey` | Upsert de propiedades y fotos + envío opcional de reporte HTML |
+| `GET /api/cron/revalidate` | `CRON_SECRET` | Revalida vigencia HTTP de anuncios activos (cron semanal) |
+| `GET /api/export` | Pública | Exporta el catálogo actualizado en CSV UTF-8 con BOM |
+
+---
+
+## Despliegue en Vercel
+
+El proyecto está configurado para producción en **[https://buscachozas-one.vercel.app/](https://buscachozas-one.vercel.app/)** bajo el equipo `forkodes-projects`.
+
+- **Configuración de cron:** definida en [`vercel.json`](./vercel.json) (`0 14 * * 1` UTC → `/api/cron/revalidate`).
+- **Build:** `npm run build` (framework preset: **Next.js**, root directory: `.`).
