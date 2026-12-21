@@ -2,7 +2,7 @@
   "version": "2026-12",
   "auditada": "2026-12-21",
   "vence": "2027-03-21",
-  "ventana": "ene-2023 a dic-2025 (36 meses)",
+  "ventana": "oct-2023 a set-2026 (36 meses)",
   "fuente": "Registros de homicidio del OIJ (Datos Abiertos del Poder Judicial) y población INEC 2022. Bayes empírico Gamma-Poisson contra la tasa nacional. Auditoría research/security-audit, archivo out/distritos_modelos.csv.",
   "criterios": {
     "fuerte": "El límite inferior del intervalo del 90 % de la tasa de homicidios es al menos 1,5 veces la tasa nacional.",
