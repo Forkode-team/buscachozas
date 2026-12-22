@@ -2,17 +2,15 @@
 
 import {
   CONTACT_LABELS,
-  NO_HOMICIDE_ALERT,
   formatEntryCost,
   formatScore,
-  formatSecurity,
   worstSecurityIds,
 } from '@/lib/presentation';
-import { getHomicideAlert, homicideAlertText } from '@/lib/security-alerts';
+import { dimText, type DimKey } from '@/lib/security-model';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { House, X } from 'lucide-react';
 import { animateModalExit, animateModalPop } from '@/lib/animations';
-import { formatDeposit, formatMoney, getSecurityLevel } from '@/lib/parser';
+import { formatDeposit, formatMoney } from '@/lib/parser';
 import { type ParsedListing } from '@/lib/types';
 
 interface ComparisonModalProps {
@@ -80,17 +78,20 @@ export function ComparisonModal({
 
   const minPrice = items.length ? Math.min(...items.map((p) => p.price)) : Infinity;
   const maxScore = items.length ? Math.max(...items.map((p) => p.score)) : 0;
-  // Security never gets a "best" cell: mark the highest incidence instead.
+  // Security never gets a "best" cell: mark the most severe verdict instead.
   const worstSec = worstSecurityIds(items);
-  const alertFor = (p: ParsedListing) =>
-    getHomicideAlert({ secDetail: p.secDetail, zone: p.raw.zona_exacta, canton: p.raw.canton });
+  const dimCell = (p: ParsedListing, k: DimKey) => {
+    const d = p.security.worst;
+    if (!d) return 'Sin distrito identificado';
+    return dimText(d, k) + (p.security.candidates.length > 1 ? ` (${d.distrito})` : '');
+  };
 
   const fields: Array<{
     label: string;
     get: (p: ParsedListing) => string;
     highlightMinPrice?: boolean;
     highlightMaxScore?: boolean;
-    security?: 'index' | 'homicide';
+    security?: 'verdict' | DimKey;
     dashIfEmpty?: boolean;
   }> = [
     { label: 'Alquiler', get: (p) => formatMoney(p.price), highlightMinPrice: true },
@@ -110,15 +111,13 @@ export function ComparisonModal({
       highlightMaxScore: true,
     },
     {
-      label: 'Incidencia distrital',
-      get: (p) => formatSecurity(p.secStr),
-      security: 'index',
+      label: 'Seguridad',
+      get: (p) => `${p.security.verdict} · ${p.security.reason}`,
+      security: 'verdict',
     },
-    {
-      label: 'Homicidios',
-      get: (p) => homicideAlertText(alertFor(p)) || NO_HOMICIDE_ALERT,
-      security: 'homicide',
-    },
+    { label: 'Homicidios', get: (p) => dimCell(p, 'hom'), security: 'hom' },
+    { label: 'Asaltos a personas', get: (p) => dimCell(p, 'asalto_p'), security: 'asalto_p' },
+    { label: 'Ubicación', get: (p) => p.security.precisionLabel },
     { label: 'Ajuste', get: (p) => p.pctFit },
     { label: 'Favoritas', get: (p) => getVotesLabel(p) },
     { label: 'Contacto', get: (p) => CONTACT_LABELS[getCallState(p)] || 'Pendiente' },
@@ -227,26 +226,24 @@ export function ComparisonModal({
               <tr key={field.label}>
                 <th scope="row">{field.label}</th>
                 {items.map((p) => {
-                  if (field.security === 'index') {
-                    const secLevel = getSecurityLevel(p.secScore, p.secStr);
+                  if (field.security === 'verdict') {
                     const isWorst = worstSec.has(p.id);
-                    const cellClass = [
-                      secLevel !== 'none' ? `sec-cell-${secLevel}` : '',
-                      isWorst ? 'worst' : '',
-                    ].filter(Boolean).join(' ') || undefined;
-                    return (
-                      <td key={p.id} className={cellClass}>
-                        {cellText(field, p)}
-                        {isWorst && <span className="worst-tag">Mayor incidencia del grupo</span>}
-                      </td>
-                    );
-                  }
-                  if (field.security === 'homicide') {
-                    const alert = alertFor(p);
                     return (
                       <td
                         key={p.id}
-                        className={alert ? `sec-cell-alert-${alert.level}` : undefined}
+                        className={`v-cell-${p.security.slug}${isWorst ? ' worst' : ''}`}
+                      >
+                        {cellText(field, p)}
+                        {isWorst && <span className="worst-tag">Peor del grupo</span>}
+                      </td>
+                    );
+                  }
+                  if (field.security) {
+                    const level = p.security.worst?.dims[field.security].nivel;
+                    return (
+                      <td
+                        key={p.id}
+                        className={level ? `lvl-${level.toLowerCase()}` : undefined}
                       >
                         {cellText(field, p)}
                       </td>

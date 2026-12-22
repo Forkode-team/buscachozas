@@ -1,16 +1,6 @@
 'use client';
 
-import {
-  CONTACT_LABELS,
-  formatScore,
-  formatSecurity,
-  formatSecurityDetail,
-} from '@/lib/presentation';
-import {
-  getHomicideAlert,
-  homicideAlertSummary,
-  homicideAlertValidity,
-} from '@/lib/security-alerts';
+import { CONTACT_LABELS, formatScore } from '@/lib/presentation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Bath,
@@ -30,9 +20,7 @@ import {
   Phone,
   PhoneMissed,
   Plug,
-  Shield,
   Star,
-  TriangleAlert,
   Wallet,
   X,
 } from 'lucide-react';
@@ -48,10 +36,10 @@ import {
   formatCrPhone,
   formatDeposit,
   formatMoney,
-  getSecurityLevel,
 } from '@/lib/parser';
 import { PEOPLE, type ParsedListing, type Person } from '@/lib/types';
 import { NoteEditor } from './NoteEditor';
+import { SecurityChip, SecurityDetail } from './SecurityPanel';
 import { PhotoGallery } from './PhotoGallery';
 
 const STATUS_ICONS = [Clock, Phone, PhoneMissed, CalendarCheck, CircleX];
@@ -84,21 +72,6 @@ interface DetailDrawerProps {
     value: string,
     anterior: string
   ) => Promise<{ ok: boolean; error?: string }>;
-}
-
-function SecurityLinks({ sources }: { sources: string }) {
-  const links = sources.split(' · ').filter(url => url.startsWith('https://'));
-  return (
-    <nav className="security-links" aria-label="Fuentes de incidencia delictiva">
-      {links.map(url => {
-        const label = url.endsWith('.csv') ? 'Registros OIJ (CSV)'
-          : url.endsWith('.xlsx') ? 'Población INEC (Excel)'
-          : url.includes('observatorio.mj.go.cr') ? 'Atlas 2025'
-          : 'Catálogo del Poder Judicial';
-        return <a key={url} href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>;
-      })}
-    </nav>
-  );
 }
 
 export function DetailDrawer({
@@ -199,11 +172,6 @@ export function DetailDrawer({
   const otherPerson: Person = PEOPLE[1 - personIndex];
   const activePhone = p.tel[phoneIdx] || p.tel[0];
   const StatusIcon = STATUS_ICONS[callStateIndex] || Clock;
-  const homicideAlert = getHomicideAlert({
-    secDetail: p.secDetail,
-    zone: p.raw.zona_exacta,
-    canton: p.raw.canton,
-  });
 
   const waMsg = `¡Hola! Buen día. Vi su anuncio de alquiler${p.raw.zona_exacta ? ` en ${p.raw.zona_exacta}` : ''}${Number.isFinite(p.price) ? ` por ${formatMoney(p.price)}` : ''}. Quisiera saber si todavía está disponible y si sería posible coordinar una visita. ¡Muchas gracias!`;
 
@@ -374,27 +342,7 @@ export function DetailDrawer({
             )}
             <span>{p.raw.servicios_incluidos || 'Servicios sin confirmar'}</span>
           </div>
-          {p.secStr && (() => {
-            const secLevel = getSecurityLevel(p.secScore, p.secStr);
-            const secClass = secLevel !== 'none' ? `sec-${secLevel}` : '';
-            return (
-              <div className={`row ${secClass}`}>
-                <Shield size={16} aria-hidden="true" />
-                <span>
-                  <strong aria-label={`Incidencia distrital: ${formatSecurity(p.secStr)}`}>{formatSecurity(p.secStr)}</strong>
-                </span>
-              </div>
-            );
-          })()}
-          {homicideAlert && (
-            <div className={`row sec-alert sec-alert-${homicideAlert.level}`} role="note">
-              <TriangleAlert size={16} aria-hidden="true" />
-              <span>
-                <strong>{homicideAlert.label}</strong>
-                {homicideAlert.expired ? ' · revisión vencida' : ` · ${homicideAlert.district}`}
-              </span>
-            </div>
-          )}
+          <SecurityChip a={p.security} />
         </div>
 
         <dl>
@@ -458,53 +406,7 @@ export function DetailDrawer({
           />
         </section>
 
-        {p.secStr && (() => {
-          const secLevel = getSecurityLevel(p.secScore, p.secStr);
-          return (
-            <div
-              className={`sec-box${secLevel !== 'none' ? ` sec-box-${secLevel}` : ''}`}
-            >
-              <h3>Incidencia delictiva en el distrito</h3>
-              {homicideAlert && (
-                <div className={`sec-alert-detail sec-alert-${homicideAlert.level}`} role="note">
-                  <strong>
-                    <TriangleAlert size={16} aria-hidden="true" /> {homicideAlert.label}
-                  </strong>
-                  <p>{homicideAlertSummary(homicideAlert)}</p>
-                  {homicideAlert.note && <p>{homicideAlert.note}</p>}
-                  <small>{homicideAlertValidity(homicideAlert)}</small>
-                </div>
-              )}
-              <strong>{formatSecurity(p.secStr)}</strong>
-              <div className="security-data">{formatSecurityDetail(p.secDetail)}</div>
-              <details key={p.id}>
-                <summary>¿Cómo se calcula el índice?</summary>
-                <p>
-                  BuscaChozas compara 55 distritos de ocho cantones. Suma los seis tipos de
-                  registros del OIJ con el mismo peso y divide el total entre la población
-                  del INEC de 2022, multiplicando por 10.000. Se usa una base fija para comparar.
-                </p>
-                <p>
-                  El puntaje es 10 × (distritos con tasa mayor + la mitad de los empatados)
-                  / 55, redondeado a un decimal. Una cifra más alta indica menor incidencia
-                  relativa. Hasta 3,3 es mayor, de 3,4 a 6,6 es media y desde 6,7 es menor.
-                </p>
-                <p>
-                  Una cifra alta no significa que la zona sea segura. Un homicidio pesa lo
-                  mismo que una tacha de vehículo, así que muchos hurtos pueden ocultar
-                  violencia letal. Por eso la alerta de homicidios se muestra aparte.
-                </p>
-                <p>
-                  Es una comparación interna de registros, no una calificación oficial
-                  ni una predicción para esta vivienda. El tránsito de visitantes y las
-                  diferencias en las denuncias pueden afectar las tasas. Sin distrito
-                  identificable o sin cobertura, dejamos la propiedad sin puntaje.
-                </p>
-              </details>
-              <SecurityLinks sources={p.secSource} />
-            </div>
-          );
-        })()}
+        <SecurityDetail a={p.security} />
 
         <div>
           <h3>Notas, pros y contras</h3>

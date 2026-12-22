@@ -1,6 +1,6 @@
 'use client';
 
-import { CONTACT_LABELS, formatScore, formatSecurity, fitReason } from '@/lib/presentation';
+import { CONTACT_LABELS, formatScore, fitReason } from '@/lib/presentation';
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
@@ -22,9 +22,7 @@ import {
   Phone,
   PhoneMissed,
   Plug,
-  Shield,
   Star,
-  TriangleAlert,
 } from 'lucide-react';
 import {
   animateCopySuccess,
@@ -38,10 +36,9 @@ import {
   ageDays,
   formatCrPhone,
   formatMoney,
-  getSecurityLevel,
   isNewListing,
 } from '@/lib/parser';
-import { getHomicideAlert } from '@/lib/security-alerts';
+import { SecurityChip } from './SecurityPanel';
 import { PEOPLE, type ParsedListing, type Person } from '@/lib/types';
 
 const STATUS_ICONS = [Clock, Phone, PhoneMissed, CalendarCheck, CircleX];
@@ -410,35 +407,7 @@ export function PropertyCard({
             {p.raw.servicios_incluidos || 'Servicios sin confirmar'}
           </span>
         </div>
-        {p.secStr && (() => {
-          const secLevel = getSecurityLevel(p.secScore, p.secStr);
-          const secClass = secLevel !== 'none' ? `sec-${secLevel}` : '';
-          return (
-            <div className={`row ${secClass}`}>
-              <Shield size={16} aria-hidden="true" />
-              <span>
-                <strong aria-label={`Incidencia distrital: ${formatSecurity(p.secStr)}`}>{formatSecurity(p.secStr)}</strong>
-              </span>
-            </div>
-          );
-        })()}
-        {(() => {
-          const alert = getHomicideAlert({
-            secDetail: p.secDetail,
-            zone: p.raw.zona_exacta,
-            canton: p.raw.canton,
-          });
-          if (!alert) return null;
-          return (
-            <div className={`row sec-alert sec-alert-${alert.level}`} role="note">
-              <TriangleAlert size={16} aria-hidden="true" />
-              <span>
-                <strong>{alert.label}</strong>
-                {alert.expired ? ' · revisión vencida' : ` · ${alert.district}`}
-              </span>
-            </div>
-          );
-        })()}
+        <SecurityChip a={p.security} />
       </div>
 
       <div className="bottom">

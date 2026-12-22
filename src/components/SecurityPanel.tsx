@@ -1,0 +1,160 @@
+import { CircleAlert, CircleHelp, Shield, TriangleAlert } from 'lucide-react';
+import {
+  DIM_LABELS,
+  DIM_ORDER,
+  MODEL_META,
+  formatRR,
+  formatRatio,
+  formatShortDate,
+  type DimLevel,
+  type SecurityAssessment,
+} from '@/lib/security-model';
+
+const ICONS = { alta: TriangleAlert, inter: CircleAlert, sin: CircleHelp, fav: Shield };
+const LEVEL_CLASS: Record<DimLevel, string> = {
+  Alta: 'lvl-alta',
+  Media: 'lvl-media',
+  Baja: 'lvl-baja',
+  Incierta: 'lvl-incierta',
+};
+
+export function SecurityChip({ a }: { a: SecurityAssessment }) {
+  const Icon = ICONS[a.slug];
+  return (
+    <div className={`row v-chip v-${a.slug}`}>
+      <Icon size={16} aria-hidden="true" />
+      <span>
+        <strong>{a.verdict}</strong> · {a.reason}
+        {a.excluded && <> · <b>Alerta fuerte de homicidios</b></>}
+      </span>
+    </div>
+  );
+}
+
+function SourceLinks() {
+  return (
+    <nav className="security-links" aria-label="Fuentes de los datos de seguridad">
+      {MODEL_META.sources.map((url) => (
+        <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+          {url.endsWith('.xlsx') ? 'Población INEC (Excel)' : 'Registros del OIJ (Poder Judicial)'} ↗
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+export function SecurityDetail({ a }: { a: SecurityAssessment }) {
+  const lethal = a.candidates.filter((d) => d.alerta_letal).map((d) => d.distrito);
+  const nat = MODEL_META.nationalRates;
+  return (
+    <section className={`sec-box v-box v-box-${a.slug}`} aria-label="Seguridad de la zona">
+      <h3>Seguridad de la zona</h3>
+      <SecurityChip a={a} />
+      {a.excluded && (
+        <p className="v-note">
+          Hay alerta fuerte de homicidios en {lethal.join(' y ')}: el límite inferior del intervalo
+          supera 1,5 veces la tasa nacional. Por eso esta propiedad se oculta del listado por defecto.
+        </p>
+      )}
+      {a.expired && (
+        <p className="v-note">
+          Estos datos vencieron el {formatShortDate(MODEL_META.expires)}. Hay que regenerar el modelo
+          con los registros más recientes del OIJ.
+        </p>
+      )}
+      <dl className="v-meta">
+        <dt>Ubicación</dt>
+        <dd>
+          {a.precisionLabel}. {a.evidence}
+        </dd>
+        <dt>Confianza</dt>
+        <dd>
+          {a.confidence}
+          {a.confidence === 'Baja' ? ' (ver avisos abajo)' : ''}
+        </dd>
+        <dt>Datos</dt>
+        <dd>
+          OIJ {MODEL_META.window.texto} ({MODEL_META.window.meses} meses) · actualizado el{' '}
+          {formatShortDate(MODEL_META.generated)}
+        </dd>
+      </dl>
+
+      {a.candidates.map((d) => (
+        <div key={d.key} className="v-district">
+          <h4>
+            {d.distrito} · {d.canton} <small>{d.veredicto}</small>
+          </h4>
+          <div className="v-table-wrap">
+            <table className="v-dims">
+              <thead>
+                <tr>
+                  <th scope="col">Dimensión</th>
+                  <th scope="col">Nivel</th>
+                  <th scope="col">Casos</th>
+                  <th scope="col">Frente al país</th>
+                </tr>
+              </thead>
+              <tbody>
+                {DIM_ORDER.map((k) => {
+                  const s = d.dims[k];
+                  return (
+                    <tr key={k} className={LEVEL_CLASS[s.nivel]}>
+                      <th scope="row">{DIM_LABELS[k]}</th>
+                      <td>{s.nivel}</td>
+                      <td>{s.n}</td>
+                      <td>{formatRR(s.rr)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="v-trend">
+            Tendencia de homicidios y asaltos (últimos 12 meses frente a los 24 previos): {d.tendencia}
+          </p>
+        </div>
+      ))}
+
+      {a.alerts.length > 0 && (
+        <ul className="v-alerts">
+          {a.alerts.map((text) => (
+            <li key={text}>{text}</li>
+          ))}
+        </ul>
+      )}
+
+      <details>
+        <summary>¿Cómo se calcula?</summary>
+        <p>{MODEL_META.method}</p>
+        <p>
+          «Frente al país» es la tasa del distrito dividida entre la tasa nacional: 1× es igual al
+          país. El primer número es la estimación central y el rango es un intervalo del 90 %. Con
+          pocos casos el rango es amplio y el nivel queda «Incierta».
+        </p>
+        <ul>
+          <li>Alta: {MODEL_META.criteria.alta}</li>
+          <li>Baja: {MODEL_META.criteria.baja}</li>
+          <li>Incierta: {MODEL_META.criteria.incierta}</li>
+          <li>Alerta fuerte de homicidios: {MODEL_META.criteria.alerta_letal}</li>
+        </ul>
+        <p>
+          «Precaución alta» sale con alerta de homicidios, con homicidios o asaltos a personas altos,
+          o con un pico reciente de homicidios. «Favorable relativo» exige homicidios y asaltos bajos,
+          ninguna dimensión alta, sin empeoramiento y que el resultado se sostenga con otra población
+          y otra ventana. Si la ubicación es ambigua, se usa el peor distrito posible.
+        </p>
+        <p>
+          Tasas nacionales por 100.000 habitantes al año: homicidios {formatRatio(nat.hom)}, asaltos a
+          personas {formatRatio(nat.asalto_p)}, delitos contra viviendas {formatRatio(nat.vivienda)},
+          robo y tacha de motos {formatRatio(nat.moto)}.
+        </p>
+        <p>
+          No mide: la hora de los hechos, los delitos que no se denuncian ni la calle exacta. La
+          unidad es el distrito, no la vivienda. Población: {MODEL_META.population}.
+          «Favorable relativo» compara con el país y no significa que la zona sea segura.
+        </p>
+      </details>
+      <SourceLinks />
+    </section>
+  );
+}

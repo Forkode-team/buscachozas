@@ -1,0 +1,302 @@
+import model from './security-model.json';
+
+// Local copies avoid a circular import with parser.ts, which calls this module.
+const norm = (v: unknown): string =>
+  String(v ?? '')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, ' ');
+
+const costaRicaDateIso = (date: Date): string =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Costa_Rica' }).format(date);
+
+/**
+ * Audited security model (C2) from research/security-audit.
+ *
+ * The statistics are not recomputed here. `security-model.json` is generated
+ * by `research/security-audit/src/export_web.py` and is the single source of
+ * truth. This module only ports the per-listing rules of `catalog.py`:
+ * resolve the location, take the worst candidate district, and never call an
+ * ambiguous or near-boundary location "favorable".
+ */
+
+export type Verdict =
+  | 'Precaución alta'
+  | 'Sin evidencia suficiente'
+  | 'Intermedia'
+  | 'Favorable relativo';
+
+export type Precision =
+  | 'barrio_verificado'
+  | 'distrito_declarado'
+  | 'cerca_limite'
+  | 'ambigua'
+  | 'sin_distrito';
+
+export type DimKey = 'hom' | 'asalto_p' | 'peaton' | 'vivienda' | 'vehiculo' | 'moto';
+export type DimLevel = 'Alta' | 'Media' | 'Baja' | 'Incierta';
+
+export interface DimStat {
+  nivel: DimLevel;
+  n: number;
+  rr: [number, number, number];
+}
+
+export interface DistrictModel {
+  key: string;
+  distrito: string;
+  canton: string;
+  provincia: string;
+  poblacion: number;
+  veredicto: Verdict;
+  alerta_letal: boolean;
+  dims: Record<DimKey, DimStat>;
+  tendencia: string;
+  pico12: boolean;
+  pico_anual: boolean;
+  favorable_fragil: boolean;
+  sensible: boolean;
+  comercial: number;
+  alertas: string[];
+}
+
+export interface SecurityAssessment {
+  verdict: Verdict;
+  slug: 'alta' | 'sin' | 'inter' | 'fav';
+  reason: string;
+  precision: Precision;
+  precisionLabel: string;
+  evidence: string;
+  candidates: DistrictModel[];
+  worst: DistrictModel | null;
+  /** Strong lethal-violence alert in any candidate district: hidden by default. */
+  excluded: boolean;
+  confidence: 'Media' | 'Baja';
+  alerts: string[];
+  expired: boolean;
+}
+
+type Location = { canton: string; fragmento: string; candidatos: string[]; precision: string; evidencia: string };
+
+const DISTRICTS: Record<string, DistrictModel> = Object.fromEntries(
+  Object.entries(model.distritos).map(([key, d]) => [key, { key, ...(d as Omit<DistrictModel, 'key'>) }])
+);
+const LOCATIONS = model.ubicaciones as Location[];
+const ALIASES = model.alias as Record<string, string>;
+
+export const SEVERITY: Record<Verdict, number> = {
+  'Precaución alta': 3,
+  'Sin evidencia suficiente': 2,
+  Intermedia: 1,
+  'Favorable relativo': 0,
+};
+
+const SLUGS: Record<Verdict, SecurityAssessment['slug']> = {
+  'Precaución alta': 'alta',
+  'Sin evidencia suficiente': 'sin',
+  Intermedia: 'inter',
+  'Favorable relativo': 'fav',
+};
+
+export const PRECISION_LABELS: Record<Precision, string> = {
+  barrio_verificado: 'Barrio verificado en fuentes oficiales',
+  distrito_declarado: 'Distrito según el anuncio (barrio sin verificar)',
+  cerca_limite: 'Cerca de un límite entre distritos',
+  ambigua: 'Ubicación ambigua entre distritos',
+  sin_distrito: 'Distrito no identificado',
+};
+
+export const DIM_LABELS = model.dimensiones as Record<DimKey, string>;
+export const DIM_ORDER: DimKey[] = ['hom', 'asalto_p', 'peaton', 'vivienda', 'moto', 'vehiculo'];
+
+export const MODEL_META = {
+  version: model.version,
+  generated: model.generado,
+  expires: model.vence,
+  window: model.ventana,
+  population: model.poblacion,
+  method: model.metodo,
+  criteria: model.criterios,
+  nationalRates: model.tasas_nacionales_100k as Record<DimKey, number>,
+  sources: model.fuentes,
+};
+
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
+
+export function formatShortDate(iso: string): string {
+  const m = String(iso ?? '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${Number(m[3])}-${MONTHS[Number(m[2]) - 1]}-${m[1]}` : iso;
+}
+
+export function formatRatio(value: number): string {
+  return value.toLocaleString('es-CR', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+}
+
+/** "2,56× [2,14–3,03]": median and 90 % interval against the national rate. */
+export function formatRR(rr: [number, number, number]): string {
+  return `${formatRatio(rr[1])}× [${formatRatio(rr[0])}–${formatRatio(rr[2])}]`;
+}
+
+export function getDistrict(key: string): DistrictModel | undefined {
+  return DISTRICTS[key];
+}
+
+/** Port of catalog.resolve(): curated locations first, then the declared district. */
+export function resolveLocation(
+  zone: string,
+  canton: string
+): { candidates: string[]; precision: Precision; evidence: string } {
+  const z = norm(zone);
+  const c = norm(canton);
+  for (const loc of LOCATIONS) {
+    if (loc.canton === c && z.startsWith(loc.fragmento)) {
+      return { candidates: loc.candidatos, precision: loc.precision as Precision, evidence: loc.evidencia };
+    }
+  }
+  const district = norm(String(zone ?? '').split('(')[0]);
+  if (!district || district === c) {
+    return {
+      candidates: [],
+      precision: 'sin_distrito',
+      evidence: 'La zona solo nombra el cantón: no identifica un distrito.',
+    };
+  }
+  let key = `${c}|${district}`;
+  key = ALIASES[key] || key;
+  if (key.endsWith('|desamparados centro')) key = 'desamparados|desamparados';
+  if (!DISTRICTS[key]) {
+    return {
+      candidates: [],
+      precision: 'sin_distrito',
+      evidence: `«${String(zone).split('(')[0].trim()}» no coincide con ningún distrito con datos en ${canton || 'ese cantón'}.`,
+    };
+  }
+  return {
+    candidates: [key],
+    precision: 'distrito_declarado',
+    evidence: 'Distrito tomado del texto del anuncio, sin barrio verificable.',
+  };
+}
+
+function highDims(d: DistrictModel): DimKey[] {
+  return DIM_ORDER.filter((k) => d.dims[k].nivel === 'Alta');
+}
+
+function reasonFor(verdict: Verdict, worst: DistrictModel | null, precision: Precision, multi: boolean): string {
+  const where = worst && multi ? ` (${worst.distrito})` : '';
+  if (!worst) return 'No se pudo identificar el distrito';
+  const hom = worst.dims.hom;
+  if (verdict === 'Precaución alta') {
+    if (worst.alerta_letal) return `Homicidios ${formatRatio(hom.rr[1])}× el país${where}`;
+    const high = highDims(worst);
+    if (high.length) {
+      const k = high[0];
+      return `${DIM_LABELS[k]} ${formatRatio(worst.dims[k].rr[1])}× el país${where}`;
+    }
+    if (worst.pico_anual) return `Pico reciente de homicidios${where}`;
+    return `Violencia contra personas alta${where}`;
+  }
+  if (verdict === 'Sin evidencia suficiente') {
+    if (precision === 'ambigua' || precision === 'sin_distrito') return 'Ubicación sin confirmar';
+    return `Pocos casos para concluir${where}`;
+  }
+  if (verdict === 'Intermedia') {
+    if (worst.favorable_fragil) return `Favorable frágil: no se sostiene con otros supuestos${where}`;
+    if (precision === 'cerca_limite' && worst.veredicto === 'Favorable relativo') return 'Cerca de un límite distrital';
+    if (worst.pico12) return `Homicidios de los últimos 12 meses altos${where}`;
+    const high = highDims(worst);
+    if (high.length) return `${DIM_LABELS[high[0]]} altos${where}`;
+    if (worst.tendencia === 'Empeorando') return `Violencia contra personas en aumento${where}`;
+    return `Homicidios ${formatRatio(hom.rr[1])}× el país; no hay evidencia de que sean bajos${where}`;
+  }
+  return 'Homicidios y asaltos bajo la tasa nacional (no significa seguro)';
+}
+
+/** Port of catalog.property_verdict() plus confidence, alerts and exclusion. */
+export function assessSecurity(zone: string, canton: string, now = new Date()): SecurityAssessment {
+  const { candidates: keys, precision, evidence } = resolveLocation(zone, canton);
+  const candidates = keys.map((k) => DISTRICTS[k]).filter((d): d is DistrictModel => Boolean(d));
+  const expired = costaRicaDateIso(now) > MODEL_META.expires;
+
+  if (!candidates.length) {
+    return {
+      verdict: 'Sin evidencia suficiente',
+      slug: 'sin',
+      reason: 'No se pudo identificar el distrito',
+      precision,
+      precisionLabel: PRECISION_LABELS[precision],
+      evidence,
+      candidates: [],
+      worst: null,
+      excluded: false,
+      confidence: 'Baja',
+      alerts: ['No se identificó un distrito'],
+      expired,
+    };
+  }
+
+  // Worst candidate. On ties keep the first one, like numpy.argmax.
+  let worst = candidates[0];
+  for (const d of candidates) {
+    if (SEVERITY[d.veredicto] > SEVERITY[worst.veredicto]) worst = d;
+  }
+  let verdict: Verdict = worst.veredicto;
+  if ((precision === 'ambigua' || precision === 'sin_distrito') && verdict === 'Favorable relativo') {
+    verdict = 'Sin evidencia suficiente';
+  }
+  if (precision === 'cerca_limite' && verdict === 'Favorable relativo') verdict = 'Intermedia';
+
+  const multi = candidates.length > 1;
+  const alerts: string[] = [];
+  if (precision === 'ambigua') alerts.push('Ubicación ambigua entre distritos con evidencia oficial');
+  if (precision === 'sin_distrito') alerts.push('Distrito no identificable: se consideran todos los distritos posibles');
+  if (precision === 'cerca_limite') alerts.push('Cerca de un límite distrital');
+  for (const d of candidates) {
+    for (const a of d.alertas) alerts.push(multi ? `${d.distrito}: ${a}` : a);
+  }
+
+  const weak =
+    precision === 'ambigua' ||
+    precision === 'sin_distrito' ||
+    precision === 'cerca_limite' ||
+    candidates.some(
+      (d) =>
+        d.dims.hom.nivel === 'Incierta' ||
+        d.dims.asalto_p.nivel === 'Incierta' ||
+        d.comercial >= 0.25 ||
+        d.sensible ||
+        d.favorable_fragil
+    );
+
+  return {
+    verdict,
+    slug: SLUGS[verdict],
+    reason: reasonFor(verdict, worst, precision, multi),
+    precision,
+    precisionLabel: PRECISION_LABELS[precision],
+    evidence,
+    candidates,
+    worst,
+    excluded: candidates.some((d) => d.alerta_letal),
+    confidence: weak ? 'Baja' : 'Media',
+    alerts: [...new Set(alerts)],
+    expired,
+  };
+}
+
+export function securitySeverity(a: Pick<SecurityAssessment, 'verdict'>): number {
+  return SEVERITY[a.verdict];
+}
+
+/** One-line text for the email and plain-text contexts. */
+export function securityText(a: SecurityAssessment): string {
+  return `${a.verdict} · ${a.reason}${a.excluded ? ' · Alerta fuerte de homicidios' : ''}`;
+}
+
+/** "Homicidios: Alta · 89 casos · 2,56× [2,14–3,03] el país". */
+export function dimText(d: DistrictModel, k: DimKey): string {
+  const s = d.dims[k];
+  return `${s.nivel} · ${s.n} ${s.n === 1 ? 'caso' : 'casos'} · ${formatRR(s.rr)}`;
+}

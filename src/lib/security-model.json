@@ -1,0 +1,4717 @@
+{
+ "version": "2026-12-21",
+ "generado": "2026-12-21",
+ "vence": "2027-03-21",
+ "ventana": {
+  "desde": "2023-10",
+  "hasta": "2026-09",
+  "meses": 36,
+  "texto": "oct-2023 a set-2026"
+ },
+ "poblacion": "Estimación INEC 2022 por distrito (la misma base que el índice anterior)",
+ "fuentes": [
+  "https://datosabiertospj.poder-judicial.go.cr/dataset/estadisticas-policiales",
+  "https://admin.inec.cr/sites/default/files/2023-11/reResultadosEstimacionPoblacionVivienda2022_3.xlsx"
+ ],
+ "metodo": "Bayes empírico Gamma-Poisson por dimensión con todos los distritos del país como referencia. Cada dimensión se compara con la tasa nacional mediante un intervalo del 90 %. El veredicto lo fija la peor dimensión (no se compensan delitos entre sí).",
+ "criterios": {
+  "alerta_letal": "El límite inferior del intervalo del 90 % de la tasa de homicidios es al menos 1,5 veces la nacional.",
+  "alta": "Mediana al menos 1,5 veces la nacional y límite inferior por encima de la nacional.",
+  "baja": "Límite superior por debajo de la nacional y al menos 5 casos esperados.",
+  "incierta": "El intervalo es demasiado amplio (pocos casos) para concluir."
+ },
+ "dimensiones": {
+  "hom": "Homicidios",
+  "asalto_p": "Asaltos a personas",
+  "peaton": "Asaltos y hurtos a peatones y pasajeros",
+  "vivienda": "Delitos contra viviendas",
+  "vehiculo": "Robo y tacha de vehículos",
+  "moto": "Robo y tacha de motos"
+ },
+ "tasas_nacionales_100k": {
+  "hom": 18.89,
+  "asalto_p": 146.15,
+  "peaton": 207.66,
+  "vivienda": 143.19,
+  "vehiculo": 178.41,
+  "moto": 49.57
+ },
+ "distritos": {
+  "san jose|carmen": {
+   "distrito": "Carmen",
+   "canton": "San José",
+   "provincia": "San José",
+   "poblacion": 2759,
+   "veredicto": "Precaución alta",
+   "alerta_letal": true,
+   "dims": {
+    "hom": {
+     "nivel": "Alta",
+     "n": 12,
+     "rr": [
+      3.24,
+      5.36,
+      8.26
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 1038,
+     "rr": [
+      80.7,
+      84.97,
+      89.38
+     ]
+    },
+    "peaton": {
+     "nivel": "Alta",
+     "n": 1519,
+     "rr": [
+      84.23,
+      87.89,
+      91.65
+     ]
+    },
+    "vivienda": {
+     "nivel": "Alta",
+     "n": 69,
+     "rr": [
+      4.13,
+      5.06,
+      6.11
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 516,
+     "rr": [
+      31.29,
+      33.66,
+      36.16
+     ]
+    },
+    "moto": {
+     "nivel": "Alta",
+     "n": 49,
+     "rr": [
+      7.24,
+      9.23,
+      11.54
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": true,
+   "pico_anual": true,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.316,
+   "alertas": [
+    "ALERTA FUERTE: el límite inferior del intervalo del 90 % de la tasa de homicidios (36 m) es ≥1,5× la nacional",
+    "Asaltos a personas altos",
+    "Delitos contra peatones/pasajeros altos",
+    "Delitos contra viviendas altos",
+    "Robo/tacha de motos alto",
+    "Zona con mucha actividad comercial: la tasa por residente es poco representativa"
+   ]
+  },
+  "san jose|merced": {
+   "distrito": "Merced",
+   "canton": "San José",
+   "provincia": "San José",
+   "poblacion": 15804,
+   "veredicto": "Precaución alta",
+   "alerta_letal": true,
+   "dims": {
+    "hom": {
+     "nivel": "Alta",
+     "n": 44,
+     "rr": [
+      3.54,
+      4.58,
+      5.8
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 1594,
+     "rr": [
+      22.03,
+      22.96,
+      23.92
+     ]
+    },
+    "peaton": {
+     "nivel": "Alta",
+     "n": 2900,
+     "rr": [
+      28.54,
+      29.43,
+      30.33
+     ]
+    },
+    "vivienda": {
+     "nivel": "Alta",
+     "n": 107,
+     "rr": [
+      1.32,
+      1.55,
+      1.81
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 298,
+     "rr": [
+      3.18,
+      3.5,
+      3.85
+     ]
+    },
+    "moto": {
+     "nivel": "Alta",
+     "n": 51,
+     "rr": [
+      1.65,
+      2.09,
+      2.61
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": true,
+   "pico_anual": true,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.122,
+   "alertas": [
+    "ALERTA FUERTE: el límite inferior del intervalo del 90 % de la tasa de homicidios (36 m) es ≥1,5× la nacional",
+    "Asaltos a personas altos",
+    "Delitos contra peatones/pasajeros altos",
+    "Delitos contra viviendas altos",
+    "Robo/tacha de motos alto"
+   ]
+  },
+  "san jose|hospital": {
+   "distrito": "Hospital",
+   "canton": "San José",
+   "provincia": "San José",
+   "poblacion": 25619,
+   "veredicto": "Precaución alta",
+   "alerta_letal": true,
+   "dims": {
+    "hom": {
+     "nivel": "Alta",
+     "n": 40,
+     "rr": [
+      2.02,
+      2.65,
+      3.39
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 1702,
+     "rr": [
+      14.54,
+      15.13,
+      15.75
+     ]
+    },
+    "peaton": {
+     "nivel": "Alta",
+     "n": 2860,
+     "rr": [
+      17.36,
+      17.91,
+      18.46
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 158,
+     "rr": [
+      1.25,
+      1.42,
+      1.62
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 327,
+     "rr": [
+      2.17,
+      2.38,
+      2.6
+     ]
+    },
+    "moto": {
+     "nivel": "Alta",
+     "n": 73,
+     "rr": [
+      1.54,
+      1.88,
+      2.26
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": true,
+   "pico_anual": true,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.159,
+   "alertas": [
+    "ALERTA FUERTE: el límite inferior del intervalo del 90 % de la tasa de homicidios (36 m) es ≥1,5× la nacional",
+    "Asaltos a personas altos",
+    "Delitos contra peatones/pasajeros altos",
+    "Robo/tacha de motos alto"
+   ]
+  },
+  "san jose|catedral": {
+   "distrito": "Catedral",
+   "canton": "San José",
+   "provincia": "San José",
+   "poblacion": 14355,
+   "veredicto": "Precaución alta",
+   "alerta_letal": true,
+   "dims": {
+    "hom": {
+     "nivel": "Alta",
+     "n": 20,
+     "rr": [
+      1.56,
+      2.3,
+      3.24
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 1437,
+     "rr": [
+      21.81,
+      22.79,
+      23.79
+     ]
+    },
+    "peaton": {
+     "nivel": "Alta",
+     "n": 2284,
+     "rr": [
+      24.64,
+      25.51,
+      26.4
+     ]
+    },
+    "vivienda": {
+     "nivel": "Alta",
+     "n": 184,
+     "rr": [
+      2.57,
+      2.91,
+      3.28
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 480,
+     "rr": [
+      5.75,
+      6.2,
+      6.68
+     ]
+    },
+    "moto": {
+     "nivel": "Alta",
+     "n": 88,
+     "rr": [
+      3.28,
+      3.93,
+      4.65
+     ]
+    }
+   },
+   "tendencia": "Mejorando",
+   "pico12": false,
+   "pico_anual": true,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.258,
+   "alertas": [
+    "ALERTA FUERTE: el límite inferior del intervalo del 90 % de la tasa de homicidios (36 m) es ≥1,5× la nacional",
+    "Asaltos a personas altos",
+    "Delitos contra peatones/pasajeros altos",
+    "Delitos contra viviendas altos",
+    "Robo/tacha de motos alto",
+    "Zona con mucha actividad comercial: la tasa por residente es poco representativa"
+   ]
+  },
+  "san jose|zapote": {
+   "distrito": "Zapote",
+   "canton": "San José",
+   "provincia": "San José",
+   "poblacion": 19684,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 2,
+     "rr": [
+      0.06,
+      0.2,
+      0.5
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 177,
+     "rr": [
+      1.8,
+      2.05,
+      2.31
+     ]
+    },
+    "peaton": {
+     "nivel": "Alta",
+     "n": 260,
+     "rr": [
+      1.91,
+      2.12,
+      2.34
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 112,
+     "rr": [
+      1.12,
+      1.31,
+      1.53
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 220,
+     "rr": [
+      1.86,
+      2.08,
+      2.32
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 32,
+     "rr": [
+      0.8,
+      1.08,
+      1.42
+     ]
+    }
+   },
+   "tendencia": "Empeorando",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.151,
+   "alertas": [
+    "Asaltos a personas altos",
+    "Delitos contra peatones/pasajeros altos",
+    "Violencia contra personas en aumento (12 m vs 24 m previos)"
+   ]
+  },
+  "san jose|san francisco de dos rios": {
+   "distrito": "San Francisco de Dos Ríos",
+   "canton": "San José",
+   "provincia": "San José",
+   "poblacion": 21682,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 4,
+     "rr": [
+      0.14,
+      0.34,
+      0.68
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 162,
+     "rr": [
+      1.49,
+      1.7,
+      1.93
+     ]
+    },
+    "peaton": {
+     "nivel": "Media",
+     "n": 155,
+     "rr": [
+      1.0,
+      1.14,
+      1.3
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 80,
+     "rr": [
+      0.71,
+      0.86,
+      1.02
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 229,
+     "rr": [
+      1.76,
+      1.97,
+      2.19
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 30,
+     "rr": [
+      0.68,
+      0.92,
+      1.22
+     ]
+    }
+   },
+   "tendencia": "Mejorando",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.171,
+   "alertas": [
+    "Asaltos a personas altos"
+   ]
+  },
+  "san jose|uruca": {
+   "distrito": "Uruca",
+   "canton": "San José",
+   "provincia": "San José",
+   "poblacion": 46829,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Media",
+     "n": 36,
+     "rr": [
+      1.0,
+      1.33,
+      1.73
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 384,
+     "rr": [
+      1.72,
+      1.87,
+      2.03
+     ]
+    },
+    "peaton": {
+     "nivel": "Alta",
+     "n": 489,
+     "rr": [
+      1.55,
+      1.67,
+      1.8
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 146,
+     "rr": [
+      0.63,
+      0.73,
+      0.83
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Media",
+     "n": 277,
+     "rr": [
+      1.0,
+      1.1,
+      1.22
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 60,
+     "rr": [
+      0.69,
+      0.86,
+      1.05
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.121,
+   "alertas": [
+    "Asaltos a personas altos",
+    "Delitos contra peatones/pasajeros altos",
+    "Distrito grande (≥40.000 hab.): probable heterogeneidad interna"
+   ]
+  },
+  "san jose|mata redonda": {
+   "distrito": "Mata Redonda",
+   "canton": "San José",
+   "provincia": "San José",
+   "poblacion": 11491,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 1,
+     "rr": [
+      0.04,
+      0.2,
+      0.6
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 293,
+     "rr": [
+      5.26,
+      5.8,
+      6.37
+     ]
+    },
+    "peaton": {
+     "nivel": "Alta",
+     "n": 530,
+     "rr": [
+      6.88,
+      7.39,
+      7.93
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 70,
+     "rr": [
+      1.14,
+      1.39,
+      1.68
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 376,
+     "rr": [
+      5.56,
+      6.06,
+      6.59
+     ]
+    },
+    "moto": {
+     "nivel": "Alta",
+     "n": 37,
+     "rr": [
+      1.56,
+      2.06,
+      2.66
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.17,
+   "alertas": [
+    "Asaltos a personas altos",
+    "Delitos contra peatones/pasajeros altos",
+    "Robo/tacha de motos alto"
+   ]
+  },
+  "san jose|pavas": {
+   "distrito": "Pavas",
+   "canton": "San José",
+   "provincia": "San José",
+   "poblacion": 83573,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Alta",
+     "n": 76,
+     "rr": [
+      1.31,
+      1.59,
+      1.91
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 558,
+     "rr": [
+      1.42,
+      1.52,
+      1.63
+     ]
+    },
+    "peaton": {
+     "nivel": "Media",
+     "n": 594,
+     "rr": [
+      1.07,
+      1.14,
+      1.22
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 287,
+     "rr": [
+      0.72,
+      0.8,
+      0.88
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 717,
+     "rr": [
+      1.51,
+      1.6,
+      1.7
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 127,
+     "rr": [
+      0.88,
+      1.02,
+      1.17
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": true,
+   "comercial": 0.108,
+   "alertas": [
+    "Homicidios altos frente a la tasa nacional",
+    "Asaltos a personas altos",
+    "Distrito grande (≥40.000 hab.): probable heterogeneidad interna",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
+  },
+  "san jose|hatillo": {
+   "distrito": "Hatillo",
+   "canton": "San José",
+   "provincia": "San José",
+   "poblacion": 60363,
+   "veredicto": "Precaución alta",
+   "alerta_letal": true,
+   "dims": {
+    "hom": {
+     "nivel": "Alta",
+     "n": 89,
+     "rr": [
+      2.14,
+      2.56,
+      3.03
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 409,
+     "rr": [
+      1.42,
+      1.54,
+      1.67
+     ]
+    },
+    "peaton": {
+     "nivel": "Media",
+     "n": 392,
+     "rr": [
+      0.96,
+      1.04,
+      1.13
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 149,
+     "rr": [
+      0.5,
+      0.58,
+      0.66
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Media",
+     "n": 408,
+     "rr": [
+      1.16,
+      1.26,
+      1.37
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 127,
+     "rr": [
+      1.21,
+      1.41,
+      1.62
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": true,
+   "pico_anual": true,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.078,
+   "alertas": [
+    "ALERTA FUERTE: el límite inferior del intervalo del 90 % de la tasa de homicidios (36 m) es ≥1,5× la nacional",
+    "Asaltos a personas altos",
+    "Distrito grande (≥40.000 hab.): probable heterogeneidad interna"
+   ]
+  },
+  "san jose|san sebastian": {
+   "distrito": "San Sebastián",
+   "canton": "San José",
+   "provincia": "San José",
+   "poblacion": 50222,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Alta",
+     "n": 46,
+     "rr": [
+      1.24,
+      1.59,
+      2.0
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 571,
+     "rr": [
+      2.42,
+      2.59,
+      2.77
+     ]
+    },
+    "peaton": {
+     "nivel": "Alta",
+     "n": 560,
+     "rr": [
+      1.67,
+      1.79,
+      1.92
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 135,
+     "rr": [
+      0.54,
+      0.63,
+      0.72
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Media",
+     "n": 379,
+     "rr": [
+      1.29,
+      1.41,
+      1.53
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 86,
+     "rr": [
+      0.95,
+      1.14,
+      1.36
+     ]
+    }
+   },
+   "tendencia": "Mejorando",
+   "pico12": true,
+   "pico_anual": true,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.11,
+   "alertas": [
+    "Homicidios altos frente a la tasa nacional",
+    "Pico reciente de homicidios (algún año ≥3× la tasa nacional)",
+    "Homicidios de los últimos 12 meses ≥2× la tasa nacional",
+    "Asaltos a personas altos",
+    "Delitos contra peatones/pasajeros altos",
+    "Distrito grande (≥40.000 hab.): probable heterogeneidad interna"
+   ]
+  },
+  "desamparados|desamparados": {
+   "distrito": "Desamparados",
+   "canton": "Desamparados",
+   "provincia": "San José",
+   "poblacion": 31783,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Media",
+     "n": 18,
+     "rr": [
+      0.65,
+      0.98,
+      1.41
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 230,
+     "rr": [
+      1.48,
+      1.65,
+      1.83
+     ]
+    },
+    "peaton": {
+     "nivel": "Media",
+     "n": 218,
+     "rr": [
+      0.98,
+      1.1,
+      1.23
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 109,
+     "rr": [
+      0.68,
+      0.8,
+      0.93
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 305,
+     "rr": [
+      1.63,
+      1.79,
+      1.96
+     ]
+    },
+    "moto": {
+     "nivel": "Alta",
+     "n": 93,
+     "rr": [
+      1.62,
+      1.93,
+      2.28
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.146,
+   "alertas": [
+    "Asaltos a personas altos",
+    "Robo/tacha de motos alto"
+   ]
+  },
+  "desamparados|san miguel": {
+   "distrito": "San Miguel",
+   "canton": "Desamparados",
+   "provincia": "San José",
+   "poblacion": 38194,
+   "veredicto": "Favorable relativo",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 7,
+     "rr": [
+      0.17,
+      0.33,
+      0.57
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 100,
+     "rr": [
+      0.5,
+      0.6,
+      0.7
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 95,
+     "rr": [
+      0.33,
+      0.4,
+      0.47
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 47,
+     "rr": [
+      0.23,
+      0.29,
+      0.37
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 119,
+     "rr": [
+      0.5,
+      0.58,
+      0.67
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 67,
+     "rr": [
+      0.95,
+      1.17,
+      1.42
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.099,
+   "alertas": []
+  },
+  "desamparados|san juan de dios": {
+   "distrito": "San Juan de Dios",
+   "canton": "Desamparados",
+   "provincia": "San José",
+   "poblacion": 19583,
+   "veredicto": "Intermedia",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Media",
+     "n": 16,
+     "rr": [
+      0.9,
+      1.39,
+      2.03
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 48,
+     "rr": [
+      0.43,
+      0.56,
+      0.7
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 36,
+     "rr": [
+      0.22,
+      0.29,
+      0.38
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 32,
+     "rr": [
+      0.29,
+      0.39,
+      0.51
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 64,
+     "rr": [
+      0.49,
+      0.61,
+      0.74
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 29,
+     "rr": [
+      0.72,
+      0.99,
+      1.31
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": true,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": true,
+   "comercial": 0.135,
+   "alertas": [
+    "Homicidios de los últimos 12 meses ≥2× la tasa nacional",
+    "Población incierta: la proyección INEC 2025 difiere +25 % de la estimación 2022",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
+  },
+  "desamparados|san rafael arriba": {
+   "distrito": "San Rafael Arriba",
+   "canton": "Desamparados",
+   "provincia": "San José",
+   "poblacion": 24008,
+   "veredicto": "Intermedia",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Media",
+     "n": 18,
+     "rr": [
+      0.85,
+      1.28,
+      1.84
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 64,
+     "rr": [
+      0.49,
+      0.61,
+      0.74
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 57,
+     "rr": [
+      0.3,
+      0.38,
+      0.47
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 28,
+     "rr": [
+      0.21,
+      0.28,
+      0.38
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 94,
+     "rr": [
+      0.61,
+      0.73,
+      0.86
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 23,
+     "rr": [
+      0.45,
+      0.65,
+      0.89
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": true,
+   "comercial": 0.116,
+   "alertas": [
+    "Población incierta: la proyección INEC 2025 difiere -24 % de la estimación 2022",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
+  },
+  "desamparados|san antonio": {
+   "distrito": "San Antonio",
+   "canton": "Desamparados",
+   "provincia": "San José",
+   "poblacion": 9360,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 0,
+     "rr": [
+      0.0,
+      0.08,
+      0.41
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 62,
+     "rr": [
+      1.21,
+      1.5,
+      1.84
+     ]
+    },
+    "peaton": {
+     "nivel": "Media",
+     "n": 62,
+     "rr": [
+      0.85,
+      1.06,
+      1.29
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 32,
+     "rr": [
+      0.59,
+      0.8,
+      1.05
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 88,
+     "rr": [
+      1.45,
+      1.74,
+      2.06
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 18,
+     "rr": [
+      0.83,
+      1.25,
+      1.78
+     ]
+    }
+   },
+   "tendencia": "Mejorando",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": true,
+   "comercial": 0.169,
+   "alertas": [
+    "Asaltos a personas altos",
+    "Población incierta: la proyección INEC 2025 difiere +21 % de la estimación 2022",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
+  },
+  "desamparados|frailes": {
+   "distrito": "Frailes",
+   "canton": "Desamparados",
+   "provincia": "San José",
+   "poblacion": 4111,
+   "veredicto": "Sin evidencia suficiente",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Incierta",
+     "n": 0,
+     "rr": [
+      0.01,
+      0.15,
+      0.81
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 4,
+     "rr": [
+      0.08,
+      0.21,
+      0.44
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 1,
+     "rr": [
+      0.0,
+      0.03,
+      0.12
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 6,
+     "rr": [
+      0.21,
+      0.4,
+      0.67
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 9,
+     "rr": [
+      0.23,
+      0.41,
+      0.67
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 6,
+     "rr": [
+      0.47,
+      0.94,
+      1.65
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.222,
+   "alertas": [
+    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)"
+   ]
+  },
+  "desamparados|patarra": {
+   "distrito": "Patarrá",
+   "canton": "Desamparados",
+   "provincia": "San José",
+   "poblacion": 12756,
+   "veredicto": "Intermedia",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 1,
+     "rr": [
+      0.03,
+      0.18,
+      0.54
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 30,
+     "rr": [
+      0.39,
+      0.53,
+      0.71
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 26,
+     "rr": [
+      0.23,
+      0.32,
+      0.44
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 26,
+     "rr": [
+      0.35,
+      0.49,
+      0.66
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 34,
+     "rr": [
+      0.37,
+      0.5,
+      0.65
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 8,
+     "rr": [
+      0.24,
+      0.44,
+      0.73
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": true,
+   "sensible": true,
+   "comercial": 0.102,
+   "alertas": [
+    "Sería «Favorable relativo», pero no se sostiene con otra ventana o denominador: se muestra como Intermedia",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
+  },
+  "desamparados|san cristobal": {
+   "distrito": "San Cristóbal",
+   "canton": "Desamparados",
+   "provincia": "San José",
+   "poblacion": 4755,
+   "veredicto": "Sin evidencia suficiente",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Incierta",
+     "n": 0,
+     "rr": [
+      0.0,
+      0.13,
+      0.73
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 1,
+     "rr": [
+      0.0,
+      0.04,
+      0.15
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 3,
+     "rr": [
+      0.03,
+      0.09,
+      0.22
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 19,
+     "rr": [
+      0.63,
+      0.92,
+      1.3
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 17,
+     "rr": [
+      0.43,
+      0.66,
+      0.96
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 6,
+     "rr": [
+      0.42,
+      0.83,
+      1.46
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.16,
+   "alertas": [
+    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)"
+   ]
+  },
+  "desamparados|rosario": {
+   "distrito": "Rosario",
+   "canton": "Desamparados",
+   "provincia": "San José",
+   "poblacion": 3465,
+   "veredicto": "Sin evidencia suficiente",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Incierta",
+     "n": 0,
+     "rr": [
+      0.01,
+      0.17,
+      0.92
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 6,
+     "rr": [
+      0.18,
+      0.38,
+      0.7
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 2,
+     "rr": [
+      0.02,
+      0.08,
+      0.23
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 7,
+     "rr": [
+      0.28,
+      0.52,
+      0.86
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 10,
+     "rr": [
+      0.31,
+      0.54,
+      0.86
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 6,
+     "rr": [
+      0.54,
+      1.08,
+      1.9
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.303,
+   "alertas": [
+    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
+    "Zona con mucha actividad comercial: la tasa por residente es poco representativa"
+   ]
+  },
+  "desamparados|damas": {
+   "distrito": "Damas",
+   "canton": "Desamparados",
+   "provincia": "San José",
+   "poblacion": 13475,
+   "veredicto": "Sin evidencia suficiente",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Incierta",
+     "n": 5,
+     "rr": [
+      0.29,
+      0.65,
+      1.21
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 19,
+     "rr": [
+      0.21,
+      0.32,
+      0.45
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 20,
+     "rr": [
+      0.16,
+      0.24,
+      0.33
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 26,
+     "rr": [
+      0.33,
+      0.46,
+      0.62
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 34,
+     "rr": [
+      0.35,
+      0.47,
+      0.62
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 11,
+     "rr": [
+      0.34,
+      0.56,
+      0.87
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.036,
+   "alertas": [
+    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)"
+   ]
+  },
+  "desamparados|san rafael abajo": {
+   "distrito": "San Rafael Abajo",
+   "canton": "Desamparados",
+   "provincia": "San José",
+   "poblacion": 21408,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Alta",
+     "n": 20,
+     "rr": [
+      1.08,
+      1.59,
+      2.23
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Media",
+     "n": 97,
+     "rr": [
+      0.87,
+      1.03,
+      1.21
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 90,
+     "rr": [
+      0.56,
+      0.67,
+      0.8
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 58,
+     "rr": [
+      0.51,
+      0.64,
+      0.78
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Media",
+     "n": 117,
+     "rr": [
+      0.87,
+      1.02,
+      1.18
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 32,
+     "rr": [
+      0.74,
+      0.99,
+      1.31
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": true,
+   "comercial": 0.147,
+   "alertas": [
+    "Homicidios altos frente a la tasa nacional",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
+  },
+  "desamparados|gravilias": {
+   "distrito": "Gravilias",
+   "canton": "Desamparados",
+   "provincia": "San José",
+   "poblacion": 15666,
+   "veredicto": "Intermedia",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Media",
+     "n": 10,
+     "rr": [
+      0.62,
+      1.08,
+      1.73
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 43,
+     "rr": [
+      0.48,
+      0.62,
+      0.79
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 33,
+     "rr": [
+      0.25,
+      0.34,
+      0.44
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 35,
+     "rr": [
+      0.4,
+      0.53,
+      0.69
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Media",
+     "n": 81,
+     "rr": [
+      0.8,
+      0.96,
+      1.15
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 6,
+     "rr": [
+      0.14,
+      0.28,
+      0.5
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.115,
+   "alertas": []
+  },
+  "desamparados|los guido": {
+   "distrito": "Los Guido",
+   "canton": "Desamparados",
+   "provincia": "San José",
+   "poblacion": 24662,
+   "veredicto": "Favorable relativo",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 3,
+     "rr": [
+      0.08,
+      0.23,
+      0.5
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 30,
+     "rr": [
+      0.2,
+      0.28,
+      0.37
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 43,
+     "rr": [
+      0.21,
+      0.28,
+      0.35
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 38,
+     "rr": [
+      0.28,
+      0.37,
+      0.47
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 44,
+     "rr": [
+      0.26,
+      0.33,
+      0.42
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 27,
+     "rr": [
+      0.53,
+      0.74,
+      0.99
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.032,
+   "alertas": [
+    "Población incierta: la proyección INEC 2025 difiere +26 % de la estimación 2022"
+   ]
+  },
+  "goicoechea|guadalupe": {
+   "distrito": "Guadalupe",
+   "canton": "Goicoechea",
+   "provincia": "San José",
+   "poblacion": 20913,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 6,
+     "rr": [
+      0.25,
+      0.51,
+      0.91
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 152,
+     "rr": [
+      1.44,
+      1.65,
+      1.88
+     ]
+    },
+    "peaton": {
+     "nivel": "Media",
+     "n": 176,
+     "rr": [
+      1.19,
+      1.35,
+      1.52
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 88,
+     "rr": [
+      0.82,
+      0.98,
+      1.16
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 288,
+     "rr": [
+      2.32,
+      2.56,
+      2.82
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 44,
+     "rr": [
+      1.07,
+      1.39,
+      1.76
+     ]
+    }
+   },
+   "tendencia": "Mejorando",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.237,
+   "alertas": [
+    "Asaltos a personas altos"
+   ]
+  },
+  "goicoechea|san francisco": {
+   "distrito": "San Francisco",
+   "canton": "Goicoechea",
+   "provincia": "San José",
+   "poblacion": 2379,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Incierta",
+     "n": 0,
+     "rr": [
+      0.01,
+      0.22,
+      1.19
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 21,
+     "rr": [
+      1.34,
+      1.97,
+      2.77
+     ]
+    },
+    "peaton": {
+     "nivel": "Alta",
+     "n": 24,
+     "rr": [
+      1.11,
+      1.59,
+      2.19
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 9,
+     "rr": [
+      0.51,
+      0.87,
+      1.39
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Media",
+     "n": 18,
+     "rr": [
+      0.91,
+      1.37,
+      1.97
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 5,
+     "rr": [
+      0.58,
+      1.23,
+      2.25
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.3,
+   "alertas": [
+    "Asaltos a personas altos",
+    "Delitos contra peatones/pasajeros altos",
+    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
+    "Zona con mucha actividad comercial: la tasa por residente es poco representativa"
+   ]
+  },
+  "goicoechea|calle blancos": {
+   "distrito": "Calle Blancos",
+   "canton": "Goicoechea",
+   "provincia": "San José",
+   "poblacion": 16894,
+   "veredicto": "Intermedia",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Media",
+     "n": 7,
+     "rr": [
+      0.37,
+      0.72,
+      1.24
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 56,
+     "rr": [
+      0.6,
+      0.75,
+      0.93
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 74,
+     "rr": [
+      0.57,
+      0.7,
+      0.84
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 47,
+     "rr": [
+      0.51,
+      0.65,
+      0.82
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Media",
+     "n": 110,
+     "rr": [
+      1.03,
+      1.21,
+      1.41
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 10,
+     "rr": [
+      0.24,
+      0.42,
+      0.66
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": true,
+   "comercial": 0.212,
+   "alertas": [
+    "Población incierta: la proyección INEC 2025 difiere +39 % de la estimación 2022",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
+  },
+  "goicoechea|mata de platano": {
+   "distrito": "Mata de Plátano",
+   "canton": "Goicoechea",
+   "provincia": "San José",
+   "poblacion": 22461,
+   "veredicto": "Favorable relativo",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 0,
+     "rr": [
+      0.0,
+      0.03,
+      0.19
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 49,
+     "rr": [
+      0.39,
+      0.49,
+      0.62
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 50,
+     "rr": [
+      0.28,
+      0.36,
+      0.44
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 39,
+     "rr": [
+      0.32,
+      0.41,
+      0.53
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 56,
+     "rr": [
+      0.37,
+      0.47,
+      0.58
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 12,
+     "rr": [
+      0.23,
+      0.37,
+      0.57
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.095,
+   "alertas": []
+  },
+  "goicoechea|ipis": {
+   "distrito": "Ipís",
+   "canton": "Goicoechea",
+   "provincia": "San José",
+   "poblacion": 31762,
+   "veredicto": "Favorable relativo",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 8,
+     "rr": [
+      0.24,
+      0.45,
+      0.75
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 72,
+     "rr": [
+      0.42,
+      0.52,
+      0.62
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 79,
+     "rr": [
+      0.33,
+      0.4,
+      0.48
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 60,
+     "rr": [
+      0.36,
+      0.45,
+      0.55
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 93,
+     "rr": [
+      0.46,
+      0.55,
+      0.65
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 29,
+     "rr": [
+      0.45,
+      0.62,
+      0.82
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.141,
+   "alertas": []
+  },
+  "goicoechea|rancho redondo": {
+   "distrito": "Rancho Redondo",
+   "canton": "Goicoechea",
+   "provincia": "San José",
+   "poblacion": 3325,
+   "veredicto": "Sin evidencia suficiente",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Incierta",
+     "n": 2,
+     "rr": [
+      0.26,
+      0.92,
+      2.25
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 9,
+     "rr": [
+      0.33,
+      0.6,
+      0.99
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 10,
+     "rr": [
+      0.26,
+      0.47,
+      0.76
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 7,
+     "rr": [
+      0.29,
+      0.54,
+      0.89
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Media",
+     "n": 14,
+     "rr": [
+      0.49,
+      0.78,
+      1.16
+     ]
+    },
+    "moto": {
+     "nivel": "Incierta",
+     "n": 4,
+     "rr": [
+      0.35,
+      0.8,
+      1.53
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.087,
+   "alertas": [
+    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)"
+   ]
+  },
+  "goicoechea|purral": {
+   "distrito": "Purral",
+   "canton": "Goicoechea",
+   "provincia": "San José",
+   "poblacion": 34370,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Alta",
+     "n": 32,
+     "rr": [
+      1.18,
+      1.6,
+      2.11
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Media",
+     "n": 134,
+     "rr": [
+      0.77,
+      0.89,
+      1.02
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 137,
+     "rr": [
+      0.55,
+      0.64,
+      0.73
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 74,
+     "rr": [
+      0.42,
+      0.51,
+      0.61
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 117,
+     "rr": [
+      0.54,
+      0.64,
+      0.74
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 35,
+     "rr": [
+      0.52,
+      0.69,
+      0.89
+     ]
+    }
+   },
+   "tendencia": "Mejorando",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": true,
+   "comercial": 0.053,
+   "alertas": [
+    "Homicidios altos frente a la tasa nacional",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
+  },
+  "tibas|san juan": {
+   "distrito": "San Juan",
+   "canton": "Tibás",
+   "provincia": "San José",
+   "poblacion": 25978,
+   "veredicto": "Intermedia",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Media",
+     "n": 10,
+     "rr": [
+      0.39,
+      0.67,
+      1.08
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Media",
+     "n": 120,
+     "rr": [
+      0.9,
+      1.05,
+      1.22
+     ]
+    },
+    "peaton": {
+     "nivel": "Media",
+     "n": 146,
+     "rr": [
+      0.78,
+      0.9,
+      1.03
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 60,
+     "rr": [
+      0.44,
+      0.54,
+      0.67
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 326,
+     "rr": [
+      2.13,
+      2.34,
+      2.56
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 24,
+     "rr": [
+      0.44,
+      0.63,
+      0.85
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.168,
+   "alertas": []
+  },
+  "tibas|cinco esquinas": {
+   "distrito": "Cinco Esquinas",
+   "canton": "Tibás",
+   "provincia": "San José",
+   "poblacion": 5527,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Incierta",
+     "n": 4,
+     "rr": [
+      0.47,
+      1.14,
+      2.27
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 46,
+     "rr": [
+      1.46,
+      1.88,
+      2.37
+     ]
+    },
+    "peaton": {
+     "nivel": "Media",
+     "n": 52,
+     "rr": [
+      1.18,
+      1.5,
+      1.87
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 26,
+     "rr": [
+      0.77,
+      1.07,
+      1.44
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 55,
+     "rr": [
+      1.46,
+      1.83,
+      2.27
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 13,
+     "rr": [
+      0.91,
+      1.47,
+      2.21
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": true,
+   "comercial": 0.145,
+   "alertas": [
+    "Asaltos a personas altos",
+    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
+    "Población incierta: la proyección INEC 2025 difiere +57 % de la estimación 2022",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
+  },
+  "tibas|anselmo llorente": {
+   "distrito": "Anselmo Llorente",
+   "canton": "Tibás",
+   "provincia": "San José",
+   "poblacion": 10521,
+   "veredicto": "Intermedia",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 2,
+     "rr": [
+      0.1,
+      0.36,
+      0.88
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Media",
+     "n": 44,
+     "rr": [
+      0.73,
+      0.95,
+      1.2
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 48,
+     "rr": [
+      0.57,
+      0.73,
+      0.91
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 33,
+     "rr": [
+      0.55,
+      0.74,
+      0.96
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 87,
+     "rr": [
+      1.28,
+      1.53,
+      1.82
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 4,
+     "rr": [
+      0.13,
+      0.29,
+      0.57
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": true,
+   "comercial": 0.147,
+   "alertas": [
+    "Población incierta: la proyección INEC 2025 difiere +23 % de la estimación 2022",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
+  },
+  "tibas|leon xiii": {
+   "distrito": "León XIII",
+   "canton": "Tibás",
+   "provincia": "San José",
+   "poblacion": 17219,
+   "veredicto": "Favorable relativo",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 3,
+     "rr": [
+      0.12,
+      0.33,
+      0.7
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 26,
+     "rr": [
+      0.24,
+      0.34,
+      0.46
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 34,
+     "rr": [
+      0.23,
+      0.31,
+      0.41
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 16,
+     "rr": [
+      0.15,
+      0.23,
+      0.34
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 46,
+     "rr": [
+      0.39,
+      0.5,
+      0.63
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 15,
+     "rr": [
+      0.38,
+      0.59,
+      0.87
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.046,
+   "alertas": [
+    "Población incierta: la proyección INEC 2025 difiere +22 % de la estimación 2022"
+   ]
+  },
+  "tibas|colima": {
+   "distrito": "Colima",
+   "canton": "Tibás",
+   "provincia": "San José",
+   "poblacion": 15347,
+   "veredicto": "Intermedia",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 3,
+     "rr": [
+      0.13,
+      0.36,
+      0.78
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 37,
+     "rr": [
+      0.41,
+      0.55,
+      0.71
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 44,
+     "rr": [
+      0.35,
+      0.46,
+      0.58
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 29,
+     "rr": [
+      0.33,
+      0.45,
+      0.6
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Media",
+     "n": 110,
+     "rr": [
+      1.13,
+      1.33,
+      1.55
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 13,
+     "rr": [
+      0.36,
+      0.58,
+      0.87
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": true,
+   "sensible": true,
+   "comercial": 0.215,
+   "alertas": [
+    "Sería «Favorable relativo», pero no se sostiene con otra ventana o denominador: se muestra como Intermedia",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
+  },
+  "moravia|san vicente": {
+   "distrito": "San Vicente",
+   "canton": "Moravia",
+   "provincia": "San José",
+   "poblacion": 29397,
+   "veredicto": "Intermedia",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 3,
+     "rr": [
+      0.07,
+      0.2,
+      0.43
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Media",
+     "n": 116,
+     "rr": [
+      0.77,
+      0.9,
+      1.04
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 131,
+     "rr": [
+      0.62,
+      0.71,
+      0.82
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 72,
+     "rr": [
+      0.47,
+      0.57,
+      0.69
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 276,
+     "rr": [
+      1.58,
+      1.75,
+      1.93
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 31,
+     "rr": [
+      0.52,
+      0.71,
+      0.94
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.22,
+   "alertas": []
+  },
+  "moravia|san jeronimo": {
+   "distrito": "San Jerónimo",
+   "canton": "Moravia",
+   "provincia": "San José",
+   "poblacion": 8002,
+   "veredicto": "Sin evidencia suficiente",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Incierta",
+     "n": 3,
+     "rr": [
+      0.23,
+      0.65,
+      1.4
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 16,
+     "rr": [
+      0.29,
+      0.45,
+      0.66
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 17,
+     "rr": [
+      0.22,
+      0.34,
+      0.49
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 26,
+     "rr": [
+      0.55,
+      0.76,
+      1.02
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 22,
+     "rr": [
+      0.35,
+      0.51,
+      0.71
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 6,
+     "rr": [
+      0.27,
+      0.53,
+      0.93
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.092,
+   "alertas": [
+    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)"
+   ]
+  },
+  "moravia|la trinidad": {
+   "distrito": "La Trinidad",
+   "canton": "Moravia",
+   "provincia": "San José",
+   "poblacion": 22147,
+   "veredicto": "Intermedia",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 6,
+     "rr": [
+      0.23,
+      0.48,
+      0.87
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 35,
+     "rr": [
+      0.27,
+      0.36,
+      0.47
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 38,
+     "rr": [
+      0.21,
+      0.27,
+      0.35
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 48,
+     "rr": [
+      0.4,
+      0.51,
+      0.64
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 77,
+     "rr": [
+      0.53,
+      0.65,
+      0.78
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 18,
+     "rr": [
+      0.37,
+      0.55,
+      0.79
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": true,
+   "sensible": true,
+   "comercial": 0.112,
+   "alertas": [
+    "Sería «Favorable relativo», pero no se sostiene con otra ventana o denominador: se muestra como Intermedia",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
+  },
+  "montes de oca|san pedro": {
+   "distrito": "San Pedro",
+   "canton": "Montes de Oca",
+   "provincia": "San José",
+   "poblacion": 23774,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 6,
+     "rr": [
+      0.22,
+      0.45,
+      0.81
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 446,
+     "rr": [
+      3.95,
+      4.27,
+      4.61
+     ]
+    },
+    "peaton": {
+     "nivel": "Alta",
+     "n": 567,
+     "rr": [
+      3.57,
+      3.82,
+      4.09
+     ]
+    },
+    "vivienda": {
+     "nivel": "Alta",
+     "n": 189,
+     "rr": [
+      1.62,
+      1.83,
+      2.06
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 520,
+     "rr": [
+      3.78,
+      4.07,
+      4.37
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 49,
+     "rr": [
+      1.07,
+      1.36,
+      1.71
+     ]
+    }
+   },
+   "tendencia": "Mejorando",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.198,
+   "alertas": [
+    "Asaltos a personas altos",
+    "Delitos contra peatones/pasajeros altos",
+    "Delitos contra viviendas altos"
+   ]
+  },
+  "montes de oca|sabanilla": {
+   "distrito": "Sabanilla",
+   "canton": "Montes de Oca",
+   "provincia": "San José",
+   "poblacion": 11712,
+   "veredicto": "Intermedia",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 1,
+     "rr": [
+      0.04,
+      0.19,
+      0.59
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Media",
+     "n": 49,
+     "rr": [
+      0.74,
+      0.95,
+      1.19
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 50,
+     "rr": [
+      0.53,
+      0.68,
+      0.85
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 63,
+     "rr": [
+      1.0,
+      1.24,
+      1.51
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 107,
+     "rr": [
+      1.44,
+      1.7,
+      1.98
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 4,
+     "rr": [
+      0.12,
+      0.27,
+      0.51
+     ]
+    }
+   },
+   "tendencia": "Mejorando",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": true,
+   "comercial": 0.096,
+   "alertas": [
+    "Población incierta: la proyección INEC 2025 difiere +20 % de la estimación 2022",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
+  },
+  "montes de oca|mercedes": {
+   "distrito": "Mercedes",
+   "canton": "Montes de Oca",
+   "provincia": "San José",
+   "poblacion": 4189,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Incierta",
+     "n": 0,
+     "rr": [
+      0.01,
+      0.15,
+      0.8
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 57,
+     "rr": [
+      2.45,
+      3.07,
+      3.79
+     ]
+    },
+    "peaton": {
+     "nivel": "Alta",
+     "n": 61,
+     "rr": [
+      1.86,
+      2.32,
+      2.84
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 25,
+     "rr": [
+      0.95,
+      1.33,
+      1.8
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 56,
+     "rr": [
+      1.95,
+      2.45,
+      3.02
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 9,
+     "rr": [
+      0.75,
+      1.32,
+      2.13
+     ]
+    }
+   },
+   "tendencia": "Mejorando",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.176,
+   "alertas": [
+    "Asaltos a personas altos",
+    "Delitos contra peatones/pasajeros altos",
+    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
+    "Población incierta: la proyección INEC 2025 difiere +44 % de la estimación 2022"
+   ]
+  },
+  "montes de oca|san rafael": {
+   "distrito": "San Rafael",
+   "canton": "Montes de Oca",
+   "provincia": "San José",
+   "poblacion": 14187,
+   "veredicto": "Favorable relativo",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 3,
+     "rr": [
+      0.14,
+      0.39,
+      0.84
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 21,
+     "rr": [
+      0.23,
+      0.33,
+      0.47
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 23,
+     "rr": [
+      0.18,
+      0.26,
+      0.36
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 21,
+     "rr": [
+      0.25,
+      0.36,
+      0.5
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 36,
+     "rr": [
+      0.36,
+      0.47,
+      0.62
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 2,
+     "rr": [
+      0.04,
+      0.13,
+      0.3
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.058,
+   "alertas": []
+  },
+  "curridabat|curridabat": {
+   "distrito": "Curridabat",
+   "canton": "Curridabat",
+   "provincia": "San José",
+   "poblacion": 30574,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 7,
+     "rr": [
+      0.21,
+      0.41,
+      0.71
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 219,
+     "rr": [
+      1.46,
+      1.63,
+      1.82
+     ]
+    },
+    "peaton": {
+     "nivel": "Media",
+     "n": 212,
+     "rr": [
+      0.99,
+      1.11,
+      1.24
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 156,
+     "rr": [
+      1.03,
+      1.18,
+      1.34
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 435,
+     "rr": [
+      2.45,
+      2.65,
+      2.86
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 34,
+     "rr": [
+      0.56,
+      0.75,
+      0.98
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.152,
+   "alertas": [
+    "Asaltos a personas altos"
+   ]
+  },
+  "curridabat|granadilla": {
+   "distrito": "Granadilla",
+   "canton": "Curridabat",
+   "provincia": "San José",
+   "poblacion": 17359,
+   "veredicto": "Favorable relativo",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 3,
+     "rr": [
+      0.12,
+      0.32,
+      0.7
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 22,
+     "rr": [
+      0.2,
+      0.29,
+      0.4
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 24,
+     "rr": [
+      0.15,
+      0.22,
+      0.3
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 49,
+     "rr": [
+      0.52,
+      0.66,
+      0.83
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 47,
+     "rr": [
+      0.39,
+      0.51,
+      0.64
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 10,
+     "rr": [
+      0.24,
+      0.4,
+      0.64
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.113,
+   "alertas": []
+  },
+  "curridabat|sanchez": {
+   "distrito": "Sánchez",
+   "canton": "Curridabat",
+   "provincia": "San José",
+   "poblacion": 6942,
+   "veredicto": "Sin evidencia suficiente",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Incierta",
+     "n": 2,
+     "rr": [
+      0.15,
+      0.52,
+      1.26
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Media",
+     "n": 38,
+     "rr": [
+      0.93,
+      1.24,
+      1.6
+     ]
+    },
+    "peaton": {
+     "nivel": "Media",
+     "n": 37,
+     "rr": [
+      0.64,
+      0.85,
+      1.1
+     ]
+    },
+    "vivienda": {
+     "nivel": "Alta",
+     "n": 47,
+     "rr": [
+      1.2,
+      1.53,
+      1.91
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 104,
+     "rr": [
+      2.34,
+      2.76,
+      3.23
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 8,
+     "rr": [
+      0.42,
+      0.77,
+      1.27
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": true,
+   "comercial": 0.085,
+   "alertas": [
+    "Delitos contra viviendas altos",
+    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
+  },
+  "curridabat|tirrases": {
+   "distrito": "Tirrases",
+   "canton": "Curridabat",
+   "provincia": "San José",
+   "poblacion": 16151,
+   "veredicto": "Intermedia",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Media",
+     "n": 12,
+     "rr": [
+      0.76,
+      1.25,
+      1.93
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 22,
+     "rr": [
+      0.21,
+      0.31,
+      0.43
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 23,
+     "rr": [
+      0.16,
+      0.23,
+      0.31
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 26,
+     "rr": [
+      0.28,
+      0.39,
+      0.52
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 37,
+     "rr": [
+      0.32,
+      0.43,
+      0.55
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 15,
+     "rr": [
+      0.41,
+      0.63,
+      0.93
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": true,
+   "comercial": 0.15,
+   "alertas": [
+    "Población incierta: la proyección INEC 2025 difiere +39 % de la estimación 2022",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
+  },
+  "la union|tres rios": {
+   "distrito": "Tres Ríos",
+   "canton": "La Unión",
+   "provincia": "Cartago",
+   "poblacion": 7480,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Incierta",
+     "n": 1,
+     "rr": [
+      0.05,
+      0.29,
+      0.87
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 57,
+     "rr": [
+      1.38,
+      1.73,
+      2.13
+     ]
+    },
+    "peaton": {
+     "nivel": "Alta",
+     "n": 82,
+     "rr": [
+      1.45,
+      1.75,
+      2.09
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 42,
+     "rr": [
+      0.99,
+      1.28,
+      1.62
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 77,
+     "rr": [
+      1.57,
+      1.9,
+      2.28
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 12,
+     "rr": [
+      0.64,
+      1.04,
+      1.59
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.263,
+   "alertas": [
+    "Asaltos a personas altos",
+    "Delitos contra peatones/pasajeros altos",
+    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
+    "Zona con mucha actividad comercial: la tasa por residente es poco representativa"
+   ]
+  },
+  "la union|san diego": {
+   "distrito": "San Diego",
+   "canton": "La Unión",
+   "provincia": "Cartago",
+   "poblacion": 22714,
+   "veredicto": "Intermedia",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 7,
+     "rr": [
+      0.28,
+      0.54,
+      0.94
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 77,
+     "rr": [
+      0.63,
+      0.77,
+      0.92
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 94,
+     "rr": [
+      0.56,
+      0.66,
+      0.78
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 76,
+     "rr": [
+      0.64,
+      0.78,
+      0.94
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 92,
+     "rr": [
+      0.63,
+      0.76,
+      0.89
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 30,
+     "rr": [
+      0.65,
+      0.88,
+      1.17
+     ]
+    }
+   },
+   "tendencia": "Mejorando",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": true,
+   "sensible": true,
+   "comercial": 0.178,
+   "alertas": [
+    "Sería «Favorable relativo», pero no se sostiene con otra ventana o denominador: se muestra como Intermedia",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
+  },
+  "la union|san juan": {
+   "distrito": "San Juan",
+   "canton": "La Unión",
+   "provincia": "Cartago",
+   "poblacion": 13956,
+   "veredicto": "Favorable relativo",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 0,
+     "rr": [
+      0.0,
+      0.05,
+      0.29
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 21,
+     "rr": [
+      0.23,
+      0.34,
+      0.48
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 28,
+     "rr": [
+      0.23,
+      0.32,
+      0.43
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 36,
+     "rr": [
+      0.46,
+      0.61,
+      0.79
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Media",
+     "n": 83,
+     "rr": [
+      0.92,
+      1.11,
+      1.32
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 5,
+     "rr": [
+      0.13,
+      0.27,
+      0.5
+     ]
+    }
+   },
+   "tendencia": "Mejorando",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.17,
+   "alertas": []
+  },
+  "la union|san rafael": {
+   "distrito": "San Rafael",
+   "canton": "La Unión",
+   "provincia": "Cartago",
+   "poblacion": 14201,
+   "veredicto": "Intermedia",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Media",
+     "n": 12,
+     "rr": [
+      0.85,
+      1.41,
+      2.18
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 19,
+     "rr": [
+      0.2,
+      0.3,
+      0.43
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 21,
+     "rr": [
+      0.16,
+      0.23,
+      0.33
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 37,
+     "rr": [
+      0.47,
+      0.61,
+      0.79
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 56,
+     "rr": [
+      0.58,
+      0.73,
+      0.91
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 6,
+     "rr": [
+      0.16,
+      0.31,
+      0.55
+     ]
+    }
+   },
+   "tendencia": "Mejorando",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.119,
+   "alertas": []
+  },
+  "la union|concepcion": {
+   "distrito": "Concepción",
+   "canton": "La Unión",
+   "provincia": "Cartago",
+   "poblacion": 17755,
+   "veredicto": "Intermedia",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Baja",
+     "n": 5,
+     "rr": [
+      0.23,
+      0.5,
+      0.94
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 27,
+     "rr": [
+      0.25,
+      0.34,
+      0.46
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 38,
+     "rr": [
+      0.26,
+      0.34,
+      0.44
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 65,
+     "rr": [
+      0.69,
+      0.85,
+      1.04
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 64,
+     "rr": [
+      0.54,
+      0.67,
+      0.82
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 11,
+     "rr": [
+      0.26,
+      0.43,
+      0.67
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": true,
+   "sensible": false,
+   "comercial": 0.151,
+   "alertas": [
+    "Sería «Favorable relativo», pero no se sostiene con otra ventana o denominador: se muestra como Intermedia"
+   ]
+  },
+  "la union|dulce nombre": {
+   "distrito": "Dulce Nombre",
+   "canton": "La Unión",
+   "provincia": "Cartago",
+   "poblacion": 7177,
+   "veredicto": "Sin evidencia suficiente",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Incierta",
+     "n": 4,
+     "rr": [
+      0.38,
+      0.92,
+      1.83
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 11,
+     "rr": [
+      0.2,
+      0.34,
+      0.54
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 16,
+     "rr": [
+      0.23,
+      0.35,
+      0.52
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 23,
+     "rr": [
+      0.53,
+      0.75,
+      1.03
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 25,
+     "rr": [
+      0.46,
+      0.65,
+      0.88
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 8,
+     "rr": [
+      0.41,
+      0.75,
+      1.24
+     ]
+    }
+   },
+   "tendencia": "Mejorando",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.124,
+   "alertas": [
+    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
+    "Población incierta: la proyección INEC 2025 difiere +30 % de la estimación 2022"
+   ]
+  },
+  "la union|san ramon": {
+   "distrito": "San Ramón",
+   "canton": "La Unión",
+   "provincia": "Cartago",
+   "poblacion": 4639,
+   "veredicto": "Sin evidencia suficiente",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Incierta",
+     "n": 2,
+     "rr": [
+      0.21,
+      0.72,
+      1.75
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 8,
+     "rr": [
+      0.2,
+      0.38,
+      0.65
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 8,
+     "rr": [
+      0.14,
+      0.27,
+      0.46
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 16,
+     "rr": [
+      0.53,
+      0.81,
+      1.16
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 14,
+     "rr": [
+      0.35,
+      0.56,
+      0.84
+     ]
+    },
+    "moto": {
+     "nivel": "Incierta",
+     "n": 4,
+     "rr": [
+      0.26,
+      0.61,
+      1.17
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.179,
+   "alertas": [
+    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)"
+   ]
+  },
+  "la union|rio azul": {
+   "distrito": "Río Azul",
+   "canton": "La Unión",
+   "provincia": "Cartago",
+   "poblacion": 11617,
+   "veredicto": "Precaución alta",
+   "alerta_letal": true,
+   "dims": {
+    "hom": {
+     "nivel": "Alta",
+     "n": 17,
+     "rr": [
+      1.56,
+      2.38,
+      3.44
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Baja",
+     "n": 20,
+     "rr": [
+      0.26,
+      0.39,
+      0.55
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 23,
+     "rr": [
+      0.22,
+      0.31,
+      0.44
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 24,
+     "rr": [
+      0.35,
+      0.5,
+      0.67
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Baja",
+     "n": 33,
+     "rr": [
+      0.39,
+      0.53,
+      0.7
+     ]
+    },
+    "moto": {
+     "nivel": "Baja",
+     "n": 9,
+     "rr": [
+      0.3,
+      0.54,
+      0.87
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": true,
+   "pico_anual": true,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.009,
+   "alertas": [
+    "ALERTA FUERTE: el límite inferior del intervalo del 90 % de la tasa de homicidios (36 m) es ≥1,5× la nacional",
+    "Población incierta: la proyección INEC 2025 difiere +30 % de la estimación 2022"
+   ]
+  }
+ },
+ "alias": {
+  "san jose|la uruca": "san jose|uruca",
+  "tibas|llorente": "tibas|anselmo llorente",
+  "curridabat|curridabat centro": "curridabat|curridabat",
+  "curridabat|ciudad curridabat": "curridabat|curridabat",
+  "desamparados|desamparados centro": "desamparados|desamparados",
+  "desamparados|damas / dos cercas": "desamparados|damas"
+ },
+ "ubicaciones": [
+  {
+   "canton": "curridabat",
+   "fragmento": "tirrases (lomas de ayarco)",
+   "candidatos": [
+    "curridabat|curridabat",
+    "curridabat|sanchez",
+    "curridabat|tirrases"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): «Lomas de Ayarco» tiene 8 puntos en Curridabat y 32 en Sánchez, y ninguno en Tirrases."
+  },
+  {
+   "canton": "curridabat",
+   "fragmento": "sanchez (lomas de ayarco sur)",
+   "candidatos": [
+    "curridabat|sanchez"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): «Urbanización Lomas de Ayarco Sur» está en Sánchez (29 puntos)."
+  },
+  {
+   "canton": "curridabat",
+   "fragmento": "sanchez (lomas de ayarco)",
+   "candidatos": [
+    "curridabat|sanchez",
+    "curridabat|curridabat"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): «Lomas de Ayarco» se reparte entre Sánchez (32) y Curridabat (8)."
+  },
+  {
+   "canton": "curridabat",
+   "fragmento": "sanchez (cerca de ciudad del este)",
+   "candidatos": [
+    "curridabat|sanchez",
+    "curridabat|tirrases"
+   ],
+   "precision": "cerca_limite",
+   "evidencia": "OSM + polígono INEC: «Ciudad del Este» queda a unos 39 m del límite de Sánchez."
+  },
+  {
+   "canton": "curridabat",
+   "fragmento": "granadilla (guayabos)",
+   "candidatos": [
+    "curridabat|curridabat",
+    "curridabat|granadilla"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): «Guayabos» tiene 9 puntos en el distrito Curridabat y 1 en Granadilla."
+  },
+  {
+   "canton": "curridabat",
+   "fragmento": "granadilla (granadilla norte)",
+   "candidatos": [
+    "curridabat|granadilla"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Granadilla Norte está en Granadilla."
+  },
+  {
+   "canton": "curridabat",
+   "fragmento": "ciudad curridabat (residencial paso real)",
+   "candidatos": [
+    "la union|san diego",
+    "montes de oca|sabanilla",
+    "la union|san juan",
+    "montes de oca|mercedes"
+   ],
+   "precision": "sin_distrito",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones) + OSM: «Paso Real» aparece en San Diego/San Juan (La Unión) y en Sabanilla/Mercedes (Montes de Oca), pero no en el cantón Curridabat. «Ciudad Curridabat» no es un distrito."
+  },
+  {
+   "canton": "curridabat",
+   "fragmento": "curridabat (125m sur de plaza cristal)",
+   "candidatos": [
+    "curridabat|curridabat"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "OSM + polígono INEC: Plaza Cristal está en el distrito Curridabat, a 469 m del borde."
+  },
+  {
+   "canton": "curridabat",
+   "fragmento": "curridabat (barrio san jose)",
+   "candidatos": [
+    "curridabat|curridabat"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Barrio San José está en el distrito Curridabat (6)."
+  },
+  {
+   "canton": "curridabat",
+   "fragmento": "curridabat (condominio el corral)",
+   "candidatos": [
+    "curridabat|curridabat"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): El Corral está en el distrito Curridabat."
+  },
+  {
+   "canton": "curridabat",
+   "fragmento": "curridabat (condominio jose maria zeledon)",
+   "candidatos": [
+    "curridabat|curridabat"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): José María Zeledón está en el distrito Curridabat (43)."
+  },
+  {
+   "canton": "curridabat",
+   "fragmento": "curridabat (la lia)",
+   "candidatos": [
+    "curridabat|curridabat"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): La Lía está en el distrito Curridabat (10)."
+  },
+  {
+   "canton": "curridabat",
+   "fragmento": "jose maria zeledon",
+   "candidatos": [
+    "curridabat|curridabat"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): José María Zeledón está en el distrito Curridabat (43)."
+  },
+  {
+   "canton": "curridabat",
+   "fragmento": "curridabat centro (apartamentos aldas)",
+   "candidatos": [
+    "curridabat|curridabat"
+   ],
+   "precision": "distrito_declarado",
+   "evidencia": "«Curridabat Centro» se toma como distrito Curridabat; el edificio no se verificó."
+  },
+  {
+   "canton": "desamparados",
+   "fragmento": "damas (calle fallas)",
+   "candidatos": [
+    "desamparados|damas",
+    "desamparados|desamparados"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): «Calle Fallas» tiene 12 puntos en el distrito Desamparados y 2 en Frailes."
+  },
+  {
+   "canton": "desamparados",
+   "fragmento": "desamparados (calle fallas",
+   "candidatos": [
+    "desamparados|desamparados"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Calle Fallas está en el distrito Desamparados."
+  },
+  {
+   "canton": "desamparados",
+   "fragmento": "desamparados (villanueva",
+   "candidatos": [
+    "desamparados|gravilias",
+    "desamparados|desamparados"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): «Villa Nueva» está en Gravilias (9); el Megasúper de OSM cae en Gravilias, a 87 m del borde."
+  },
+  {
+   "canton": "desamparados",
+   "fragmento": "loma linda",
+   "candidatos": [
+    "desamparados|desamparados"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Loma Linda está en el distrito Desamparados (11). Hoy figura como «Datos insuficientes»."
+  },
+  {
+   "canton": "desamparados",
+   "fragmento": "san rafael arriba (barrio las lomas)",
+   "candidatos": [
+    "desamparados|san rafael arriba",
+    "desamparados|san miguel"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): «Barrio las Lomas» está en San Miguel (5), no en San Rafael Arriba."
+  },
+  {
+   "canton": "desamparados",
+   "fragmento": "san rafael abajo (santa cecilia)",
+   "candidatos": [
+    "desamparados|san rafael abajo"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Santa Cecilia está en San Rafael Abajo."
+  },
+  {
+   "canton": "desamparados",
+   "fragmento": "gravilias (el porvenir)",
+   "candidatos": [
+    "desamparados|gravilias"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): El Porvenir está en Gravilias (25)."
+  },
+  {
+   "canton": "desamparados",
+   "fragmento": "san miguel (higuito",
+   "candidatos": [
+    "desamparados|san miguel"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Higuito y Veracruz están en San Miguel."
+  },
+  {
+   "canton": "desamparados",
+   "fragmento": "damas / dos cercas",
+   "candidatos": [
+    "desamparados|damas"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Dos Cercas está en Damas (41). El alias de producción es correcto."
+  },
+  {
+   "canton": "goicoechea",
+   "fragmento": "guadalupe (alto de guadalupe)",
+   "candidatos": [
+    "goicoechea|guadalupe",
+    "goicoechea|ipis"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): «El Alto» tiene 10 puntos en Guadalupe y 6 en Ipís."
+  },
+  {
+   "canton": "goicoechea",
+   "fragmento": "guadalupe (el alto)",
+   "candidatos": [
+    "goicoechea|guadalupe",
+    "goicoechea|ipis"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): «El Alto» tiene 10 puntos en Guadalupe y 6 en Ipís."
+  },
+  {
+   "canton": "goicoechea",
+   "fragmento": "guadalupe (residencial las magnolias)",
+   "candidatos": [
+    "goicoechea|guadalupe",
+    "goicoechea|ipis"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): «Las Magnolias» tiene 1 punto en Guadalupe y 2 en Ipís."
+  },
+  {
+   "canton": "goicoechea",
+   "fragmento": "mata de platano (el carmen",
+   "candidatos": [
+    "goicoechea|mata de platano"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): El Carmen está en Mata de Plátano."
+  },
+  {
+   "canton": "goicoechea",
+   "fragmento": "purral (urb. el oasis)",
+   "candidatos": [
+    "goicoechea|purral"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): El Oasis está en Purral."
+  },
+  {
+   "canton": "la union",
+   "fragmento": "concepcion (calle salitrillo)",
+   "candidatos": [
+    "la union|concepcion",
+    "la union|dulce nombre",
+    "la union|tres rios"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Salitrillo tiene 11 puntos en Concepción, 3 en Dulce Nombre y 1 en Tres Ríos (73 % < 90 %). [Corregido tras el red team]"
+  },
+  {
+   "canton": "la union",
+   "fragmento": "san diego (urb. la mecanizada)",
+   "candidatos": [
+    "la union|san diego"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): La Mecanizada está en San Diego."
+  },
+  {
+   "canton": "la union",
+   "fragmento": "san juan (urb. loma verde",
+   "candidatos": [
+    "la union|san juan",
+    "curridabat|sanchez"
+   ],
+   "precision": "cerca_limite",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Loma Verde está en San Juan, y hay otro punto «Loma Verde» en Sánchez. El Walmart de OSM queda a 114 m del límite con Sánchez. [Vecino agregado tras el red team]"
+  },
+  {
+   "canton": "la union",
+   "fragmento": "san rafael (el fierro",
+   "candidatos": [
+    "la union|san rafael"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): El Fierro está en San Rafael (12)."
+  },
+  {
+   "canton": "la union",
+   "fragmento": "tres rios (carpintera)",
+   "candidatos": [
+    "la union|tres rios",
+    "la union|san rafael"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): «Carpintera» tiene 14 puntos en Tres Ríos y 19 en San Rafael."
+  },
+  {
+   "canton": "la union",
+   "fragmento": "tres rios (invu tres rios)",
+   "candidatos": [
+    "la union|tres rios"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): El INVU está en Tres Ríos (7)."
+  },
+  {
+   "canton": "la union",
+   "fragmento": "tres rios (la pitahaya)",
+   "candidatos": [
+    "la union|tres rios",
+    "la union|san diego",
+    "la union|san juan",
+    "la union|san rafael",
+    "la union|concepcion",
+    "la union|dulce nombre",
+    "la union|san ramon",
+    "la union|rio azul"
+   ],
+   "precision": "sin_distrito",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): no hay ninguna «Pitahaya» en La Unión. «Tres Ríos» puede referirse a todo el cantón."
+  },
+  {
+   "canton": "la union",
+   "fragmento": "tres rios (montfar",
+   "candidatos": [
+    "la union|san diego",
+    "la union|san juan"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Montufar tiene 18 puntos en San Diego y 2 en San Juan; ninguno en el distrito Tres Ríos."
+  },
+  {
+   "canton": "la union",
+   "fragmento": "tres rios (montufar",
+   "candidatos": [
+    "la union|san diego",
+    "la union|san juan"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Montufar tiene 18 puntos en San Diego y 2 en San Juan; ninguno en el distrito Tres Ríos."
+  },
+  {
+   "canton": "la union",
+   "fragmento": "tres rios",
+   "candidatos": [
+    "la union|tres rios",
+    "la union|san diego",
+    "la union|san juan",
+    "la union|san rafael",
+    "la union|concepcion",
+    "la union|dulce nombre",
+    "la union|san ramon",
+    "la union|rio azul"
+   ],
+   "precision": "sin_distrito",
+   "evidencia": "«Tres Ríos» se usa también como nombre del cantón La Unión. Sin un barrio no se confirma el distrito; se consideran los 8 distritos del cantón. [Corregido tras el red team]"
+  },
+  {
+   "canton": "la union",
+   "fragmento": "concepcion (tres rios)",
+   "candidatos": [
+    "la union|concepcion"
+   ],
+   "precision": "distrito_declarado",
+   "evidencia": "Se declara Concepción; «Tres Ríos» describe el cantón."
+  },
+  {
+   "canton": "la union",
+   "fragmento": "concepcion (frente a terminal cenbus",
+   "candidatos": [
+    "la union|concepcion"
+   ],
+   "precision": "distrito_declarado",
+   "evidencia": "Terminal no verificada en las capas oficiales."
+  },
+  {
+   "canton": "montes de oca",
+   "fragmento": "san pedro (cedros)",
+   "candidatos": [
+    "montes de oca|sabanilla",
+    "montes de oca|san pedro"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): «Cedros» está en Sabanilla (10 puntos), no en San Pedro."
+  },
+  {
+   "canton": "montes de oca",
+   "fragmento": "san pedro (monterrey)",
+   "candidatos": [
+    "montes de oca|san pedro"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Monterrey está en San Pedro (15)."
+  },
+  {
+   "canton": "montes de oca",
+   "fragmento": "san pedro (barrio pinto)",
+   "candidatos": [
+    "montes de oca|san pedro"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Barrio Pinto está en San Pedro."
+  },
+  {
+   "canton": "montes de oca",
+   "fragmento": "san pedro (cerca ucr",
+   "candidatos": [
+    "montes de oca|san pedro",
+    "montes de oca|mercedes"
+   ],
+   "precision": "cerca_limite",
+   "evidencia": "Polígono INEC: el campus principal de la UCR cae en Mercedes. «Cerca UCR» puede quedar en Mercedes o en San Pedro."
+  },
+  {
+   "canton": "montes de oca",
+   "fragmento": "san rafael (altos de sabanilla)",
+   "candidatos": [
+    "montes de oca|san rafael",
+    "montes de oca|sabanilla"
+   ],
+   "precision": "cerca_limite",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Altos de Sabanilla está en San Rafael, junto al límite con Sabanilla."
+  },
+  {
+   "canton": "montes de oca",
+   "fragmento": "san rafael (calle mansiones)",
+   "candidatos": [
+    "montes de oca|san rafael"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Mansiones está en San Rafael."
+  },
+  {
+   "canton": "montes de oca",
+   "fragmento": "sabanilla (cerca",
+   "candidatos": [
+    "montes de oca|sabanilla",
+    "montes de oca|san rafael",
+    "montes de oca|mercedes",
+    "montes de oca|san pedro"
+   ],
+   "precision": "cerca_limite",
+   "evidencia": "OSM + polígono INEC: «El Cristo» de Sabanilla cae en San Rafael, a 29 m del límite. El texto también nombra la UCR (Mercedes) y Fidélitas (San Pedro). [Candidatos agregados tras el red team]"
+  },
+  {
+   "canton": "moravia",
+   "fragmento": "san jeronimo (paracito)",
+   "candidatos": [
+    "moravia|san jeronimo"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Paracito está en San Jerónimo."
+  },
+  {
+   "canton": "moravia",
+   "fragmento": "san vicente (entre moravia y guadalupe)",
+   "candidatos": [
+    "moravia|san vicente",
+    "goicoechea|guadalupe"
+   ],
+   "precision": "cerca_limite",
+   "evidencia": "La descripción ubica la propiedad entre dos cantones."
+  },
+  {
+   "canton": "san jose",
+   "fragmento": "mata redonda (residencial roma",
+   "candidatos": [
+    "san jose|mata redonda",
+    "san jose|pavas"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): «Roma» tiene 2 puntos en Mata Redonda (Urbanización Roma) y 10 en Pavas (Residencial Roma Oeste)."
+  },
+  {
+   "canton": "san jose",
+   "fragmento": "pavas (residencial roma)",
+   "candidatos": [
+    "san jose|pavas",
+    "san jose|mata redonda"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): «Roma» tiene 2 puntos en Mata Redonda (Urbanización Roma) y 10 en Pavas (Residencial Roma Oeste)."
+  },
+  {
+   "canton": "san jose",
+   "fragmento": "pavas (rohrmoser",
+   "candidatos": [
+    "san jose|pavas"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Rohrmoser tiene 40 puntos en Pavas y 3 en Mata Redonda. Pavas es el distrito más poblado del estudio y muy heterogéneo."
+  },
+  {
+   "canton": "san jose",
+   "fragmento": "carmen (parque morazan",
+   "candidatos": [
+    "san jose|carmen",
+    "san jose|catedral"
+   ],
+   "precision": "cerca_limite",
+   "evidencia": "La descripción menciona Carmen y Catedral. Aranjuez está en Carmen (19)."
+  },
+  {
+   "canton": "san jose",
+   "fragmento": "catedral (barrio",
+   "candidatos": [
+    "san jose|catedral"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): La Cruz y Naciones Unidas están en Catedral."
+  },
+  {
+   "canton": "san jose",
+   "fragmento": "hatillo (",
+   "candidatos": [
+    "san jose|hatillo"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Hatillo 3 y Sagrada Familia están en Hatillo."
+  },
+  {
+   "canton": "san jose",
+   "fragmento": "la uruca (urbanizacion carranza)",
+   "candidatos": [
+    "san jose|uruca"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Carranza está en Uruca."
+  },
+  {
+   "canton": "san jose",
+   "fragmento": "san francisco de dos rios (",
+   "candidatos": [
+    "san jose|san francisco de dos rios"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Los Sauces y Caribe están en San Francisco de Dos Ríos."
+  },
+  {
+   "canton": "san jose",
+   "fragmento": "san sebastian (paso ancho",
+   "candidatos": [
+    "san jose|san sebastian"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Paso Ancho y San Gerardo están en San Sebastián."
+  },
+  {
+   "canton": "san jose",
+   "fragmento": "san sebastian (lopez mateos)",
+   "candidatos": [
+    "san jose|san sebastian"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): López Mateos está en San Sebastián."
+  },
+  {
+   "canton": "san jose",
+   "fragmento": "zapote (quesada duran)",
+   "candidatos": [
+    "san jose|zapote"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Quesada Durán está en Zapote."
+  },
+  {
+   "canton": "tibas",
+   "fragmento": "cuatro reinas",
+   "candidatos": [
+    "tibas|colima"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Cuatro Reinas tiene 51 puntos en Colima. Hoy figura como «Datos insuficientes»."
+  },
+  {
+   "canton": "tibas",
+   "fragmento": "san juan (urb. las rosas)",
+   "candidatos": [
+    "tibas|san juan",
+    "tibas|colima"
+   ],
+   "precision": "ambigua",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): «Barrio las Rosas» tiene 26 puntos en San Juan, pero «Urbanización las Rosas» está en Colima. [Corregido tras el red team]"
+  }
+ ]
+}

@@ -26,6 +26,8 @@ export interface FilterState {
   unlimited: boolean;
   services: boolean;
   hideDiscard: boolean;
+  /** Show listings excluded by a strong lethal-violence alert. */
+  showExcluded: boolean;
   rooms: string;
   callState: string;
   sortIndex: number;
@@ -46,6 +48,7 @@ interface FilterBarProps {
     tStrict: number;
     tFlex: number;
     tDead: number;
+    excludedCount: number;
   };
   searchInputRef: React.RefObject<HTMLInputElement | null>;
   onChange: (patch: Partial<FilterState>) => void;
@@ -237,6 +240,13 @@ export function FilterBar({
       remove: () => onChange({ hideDiscard: false }),
     });
   }
+  if (filters.showExcluded && counts.excludedCount > 0) {
+    chips.push({
+      key: 'showExcluded',
+      label: 'Con alerta de homicidios',
+      remove: () => onChange({ showExcluded: false }),
+    });
+  }
   if (filters.callState) {
     const label =
       filters.callState === 'contact'
@@ -374,6 +384,21 @@ export function FilterBar({
         Ocultar descartadas
       </label>
 
+      {counts.excludedCount > 0 && (
+        <label
+          className="toggle-chip"
+          data-checked={filters.showExcluded}
+          title="Distritos donde el límite inferior de la tasa de homicidios supera 1,5 veces la nacional"
+        >
+          <input
+            type="checkbox"
+            checked={filters.showExcluded}
+            onChange={(e) => onChange({ showExcluded: e.target.checked })}
+          />
+          Mostrar con alerta de homicidios ({counts.excludedCount})
+        </label>
+      )}
+
       <select
         aria-label="Cuartos"
         value={filters.rooms}
@@ -413,7 +438,7 @@ export function FilterBar({
         onChange={(e) => onChange({ sortIndex: Number(e.target.value) })}
       >
         <option value="0">Mejor puntaje</option>
-        <option value="1">Menor incidencia</option>
+        <option value="1">Seguridad (precaución al final)</option>
         <option value="2">Menor precio</option>
         <option value="3">Más recientes</option>
         <option value="4">Favoritas primero</option>

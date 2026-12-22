@@ -1,3 +1,5 @@
+import type { SecurityAssessment } from './security-model';
+
 export const CSV_COLUMNS = [
   'id_hash',
   'fecha_hallazgo',
@@ -84,6 +86,8 @@ export interface ParsedListing {
   secScore: number;
   secDetail: string;
   secSource: string;
+  /** Audited model verdict. The stored 0–10 index (secStr) is no longer shown. */
+  security: SecurityAssessment;
   search: string;
   initialState: number;
   favLuis: boolean;
@@ -110,7 +114,6 @@ export interface WeeklyReportItem {
   portal_origen?: string;
   telefono_contacto?: string;
   indice_seguridad?: string;
-  detalle_criminalidad?: string;
   canton?: string;
   porcentaje_ajuste?: string;
   favorita?: boolean;

@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { CALL_STATES } from '../types';
 import { formatMoney } from '../parser';
 import {
-  CONTACT_LABELS, LOW_INCIDENCE_LABEL, fitReason, formatEntryCost, formatScore, formatSecurity,
-  formatSecurityDetail, worstSecurityIds,
+  CONTACT_LABELS, fitReason, formatEntryCost, formatScore, worstSecurityIds,
 } from '../presentation';
+import { assessSecurity } from '../security-model';
 
 describe('Presentación de alquileres', () => {
   it('mantiene el estado de contacto usado por el backend', () => {
@@ -18,60 +18,25 @@ describe('Presentación de alquileres', () => {
     expect(fitReason('80%')).toBe('');
   });
 
-  it('unifica decimales y conserva el nivel de riesgo', () => {
+  it('unifica decimales del puntaje', () => {
     expect(formatScore(9)).toBe('9,0/10');
-    expect(formatSecurity('8.2/10 · Segura (Riesgo Bajo)')).toBe('8,2/10 · Riesgo Bajo');
-    expect(formatSecurity('5.6/10 · Riesgo Medio-Alto')).toBe('5,6/10 · Riesgo Medio-Alto');
   });
 
-  it('nunca muestra «segura» ni «Incidencia menor» sin calificador', () => {
-    const shown = formatSecurity('8.3/10 · Incidencia menor · Índice interno');
-    expect(shown).toBe(`8,3/10 · ${LOW_INCIDENCE_LABEL} · Índice interno`);
-    expect(shown).toContain('no mide violencia letal');
-    expect(shown).not.toMatch(/Incidencia menor/);
-    expect(formatSecurity('8.2/10 · Segura')).toBe('8,2/10 · Riesgo Bajo');
-    expect(formatSecurity('4.3/10 · Incidencia media · Índice interno'))
-      .toBe('4,3/10 · Incidencia media · Índice interno');
-  });
-
-  it('muestra el período de los datos en lugar de «Corte verificado»', () => {
-    const stored = [
-      'Tirrases · Curridabat · San José',
-      'OIJ 2025 · 210 registros · 130,0 por 10.000 habitantes',
-      'Corte verificado el 2026-12-21',
-    ].join('\n');
-    const shown = formatSecurityDetail(stored);
-    expect(shown).toContain('Datos OIJ hasta 31-dic-2025 · revisado 21-dic-2026');
-    expect(shown).not.toContain('Corte verificado');
-    expect(formatSecurityDetail('Sin distrito')).toBe('Sin distrito');
-  });
-
-  describe('comparador de incidencia', () => {
-    const item = (id: string, secScore: number, secStr: string) => ({ id, secScore, secStr });
+  describe('comparador de seguridad', () => {
+    const item = (id: string, zone: string, canton: string) => ({ id, security: assessSecurity(zone, canton) });
 
     it('marca la peor celda, nunca la mejor', () => {
       const worst = worstSecurityIds([
-        item('a', 8.3, '8.3/10 · Incidencia menor · Índice interno'),
-        item('b', 2.1, '2.1/10 · Incidencia mayor · Índice interno'),
-        item('c', 5.0, '5.0/10 · Incidencia media · Índice interno'),
+        item('a', 'San Rafael (Calle Mansiones)', 'Montes de Oca'),
+        item('b', 'Hatillo', 'San José'),
+        item('c', 'Tirrases', 'Curridabat'),
       ]);
       expect([...worst]).toEqual(['b']);
     });
 
-    it('ignora propiedades sin puntaje y no marca nada si no hay contraste', () => {
-      expect(worstSecurityIds([
-        item('a', 8.3, '8.3/10 · Incidencia menor'),
-        item('b', 0, 'Datos insuficientes'),
-      ]).size).toBe(0);
-      expect(worstSecurityIds([
-        item('a', 4.0, '4.0/10 · Incidencia media'),
-        item('b', 4.0, '4.0/10 · Incidencia media'),
-      ]).size).toBe(0);
-      expect([...worstSecurityIds([
-        item('a', 3.0, '3.0/10 · Incidencia mayor'),
-        item('b', 3.0, '3.0/10 · Incidencia mayor'),
-        item('c', 9.0, '9.0/10 · Incidencia menor'),
-      ])].sort()).toEqual(['a', 'b']);
+    it('no marca nada si todos empatan o si hay una sola propiedad', () => {
+      expect(worstSecurityIds([item('a', 'Hatillo', 'San José'), item('b', 'Merced', 'San José')]).size).toBe(0);
+      expect(worstSecurityIds([item('a', 'Hatillo', 'San José')]).size).toBe(0);
     });
   });
 

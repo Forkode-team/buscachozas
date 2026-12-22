@@ -25,6 +25,7 @@ import {
   type TrackingData,
 } from '@/lib/types';
 import { CONTACT_LABELS } from '@/lib/presentation';
+import { securitySeverity } from '@/lib/security-model';
 import { ComparisonModal } from './ComparisonModal';
 import { ComparisonTray } from './ComparisonTray';
 import { DetailDrawer } from './DetailDrawer';
@@ -48,6 +49,7 @@ const DEFAULT_FILTERS: FilterState = {
   unlimited: true,
   services: false,
   hideDiscard: false,
+  showExcluded: false,
   rooms: '',
   callState: '',
   sortIndex: 0,
@@ -348,6 +350,7 @@ export function AlquileresApp({
     let freshCount = 0;
     let contactedCount = 0;
     let visitCount = 0;
+    let excludedCount = 0;
 
     for (const p of parsedListings) {
       if (isNewListing(p, todayUtc)) freshCount++;
@@ -356,6 +359,7 @@ export function AlquileresApp({
         continue;
       }
       tAll++;
+      if (p.security.excluded) excludedCount++;
       if (p.tier === 'FLEXIBLE') tFlex++;
       else tStrict++;
       if (isFavFor(p, personIndex)) favCount++;
@@ -377,6 +381,7 @@ export function AlquileresApp({
       freshCount,
       contactedCount,
       visitCount,
+      excludedCount,
     };
   }, [parsedListings, personIndex, todayUtc, isFavFor, isMatched, getCallState]);
 
@@ -403,6 +408,8 @@ export function AlquileresApp({
       if (filters.mode === 'fresh' && !isNewListing(p, todayUtc)) return false;
       if (filters.rooms && p.raw.cuartos !== filters.rooms) return false;
       if (filters.hideDiscard && getCallState(p) === 4) return false;
+      // Strong lethal-violence alert: hidden by default, shown only on request.
+      if (p.security.excluded && !filters.showExcluded) return false;
       if (p.price > maxPrice) return false;
       if (
         filters.selectedZones.length > 0 &&
@@ -430,9 +437,10 @@ export function AlquileresApp({
     });
 
     list.sort((a, b) => {
+      const secOrder = securitySeverity(a.security) - securitySeverity(b.security);
       const primary = [
         b.score - a.score,
-        b.secScore - a.secScore,
+        secOrder,
         a.price - b.price,
         b.time - a.time,
         Number(isFavFor(b, personIndex)) - Number(isFavFor(a, personIndex)),
@@ -440,7 +448,7 @@ export function AlquileresApp({
       return (
         primary ||
         b.score - a.score ||
-        b.secScore - a.secScore ||
+        secOrder ||
         a.price - b.price ||
         b.time - a.time ||
         a.id.localeCompare(b.id)

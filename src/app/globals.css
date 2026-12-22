@@ -960,92 +960,54 @@ article.card-matched-flash {
   color: var(--danger-ink);
 }
 
-.sec-low,
-.sec-warn,
-.sec-high,
-.sec-alert {
+/* Security verdict (audited model). "Favorable relativo" is brand blue, never
+   green: it compares with the national rate and does not mean safe. */
+.v-chip {
   border-radius: 9px;
   padding: 6px 9px;
   font-weight: 500;
+  align-items: flex-start;
 }
 
-/* Lower total incidence is neutral, never green: it does not measure lethal violence. */
-.sec-low {
+.v-chip svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.v-alta {
+  color: var(--danger-ink);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+}
+
+.v-alta svg {
+  color: var(--danger);
+}
+
+.v-inter {
+  color: var(--warn-ink);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+}
+
+.v-inter svg {
+  color: var(--warn);
+}
+
+.v-sin {
+  color: var(--text);
+  background: var(--surface-subtle);
+  border: 1px dashed var(--line-strong);
+}
+
+.v-fav {
   color: var(--text);
   background: var(--wash);
   border: 1px solid var(--line-strong);
 }
 
-.facts .sec-low svg {
+.v-fav svg {
   color: var(--blue);
-}
-
-.sec-alert-fuerte {
-  color: var(--danger-ink);
-  background: var(--danger-bg);
-  border: 1px solid var(--danger-border);
-  border-left: 4px solid var(--danger);
-}
-
-.sec-alert-sobre_pais {
-  color: var(--warn-ink);
-  background: var(--warn-bg);
-  border: 1px solid var(--warn-border);
-  border-left: 4px solid var(--warn);
-}
-
-.sec-alert.sec-alert-fuerte svg {
-  color: var(--danger);
-}
-
-.sec-alert.sec-alert-sobre_pais svg {
-  color: var(--warn);
-}
-
-.sec-alert-detail {
-  display: grid;
-  gap: 4px;
-  border-radius: 9px;
-  padding: 10px 12px;
-}
-
-.sec-alert-detail strong {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.sec-alert-detail p {
-  margin: 0;
-}
-
-.sec-alert-detail small {
-  font-size: 12px;
-  opacity: 0.9;
-}
-
-.sec-mid {
-  color: var(--blue);
-}
-
-.sec-warn {
-  color: var(--warn-ink);
-  background: var(--warn-bg);
-  border: 1px solid var(--warn-border);
-}
-
-.facts .sec-warn svg {
-  color: var(--warn);
-}
-
-.sec-high {
-  color: var(--danger-ink);
-  background: var(--danger-bg);
-  border: 1px solid var(--danger-border);
-}
-
-.facts .sec-high svg {
-  color: var(--danger);
 }
 
 .sec-box {
@@ -1054,13 +1016,128 @@ article.card-matched-flash {
   border-radius: 12px;
   padding: 12px 14px;
   display: grid;
-  gap: 6px;
+  gap: 8px;
   font: 13.5px/1.45 var(--font-ui);
+  min-width: 0;
 }
 
-.security-data {
-  white-space: pre-line;
-  line-height: 1.65;
+.sec-box h3,
+.sec-box h4,
+.sec-box p {
+  margin: 0;
+}
+
+.v-box-alta {
+  border-left: 4px solid var(--danger);
+}
+
+.v-box-inter {
+  border-left: 4px solid var(--warn);
+}
+
+.v-box-sin,
+.v-box-fav {
+  border-left: 4px solid var(--line-strong);
+}
+
+.v-note {
+  font-weight: 600;
+}
+
+.v-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  margin: 0;
+}
+
+.v-meta dt {
+  font-weight: 600;
+}
+
+.v-meta dd {
+  margin: 0;
+}
+
+.v-district {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.v-district h4 {
+  font-size: 14px;
+}
+
+.v-district h4 small {
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.v-table-wrap {
+  overflow-x: auto;
+}
+
+.v-dims {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.v-dims th,
+.v-dims td {
+  text-align: left;
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.v-dims thead th {
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.v-dims tbody th {
+  font-weight: 500;
+}
+
+.v-dims thead th,
+.v-dims td {
+  white-space: nowrap;
+}
+
+.v-dims tbody th {
+  width: 100%;
+  min-width: 9em;
+}
+
+.v-dims .lvl-alta td:nth-child(2),
+#comparison td.lvl-alta {
+  color: var(--danger-ink);
+  font-weight: 700;
+}
+
+.v-dims .lvl-media td:nth-child(2),
+#comparison td.lvl-media {
+  color: var(--warn-ink);
+  font-weight: 600;
+}
+
+.v-dims .lvl-incierta td:nth-child(2),
+#comparison td.lvl-incierta {
+  font-style: italic;
+}
+
+.v-trend {
+  font-size: 12.5px;
+  opacity: 0.9;
+}
+
+.v-alerts {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 3px;
 }
 
 .sec-box summary {
@@ -1069,8 +1146,9 @@ article.card-matched-flash {
   padding: 8px 0;
 }
 
-.sec-box details p {
-  margin: 6px 0 12px;
+.sec-box details p,
+.sec-box details ul {
+  margin: 6px 0 10px;
 }
 
 .security-links {
@@ -1091,30 +1169,15 @@ article.card-matched-flash {
   text-underline-offset: 3px;
 }
 
-.sec-box.sec-box-low {
-  border-left: 4px solid var(--line-strong);
-}
+@media (max-width: 480px) {
+  .v-dims tbody th {
+    min-width: 7em;
+  }
 
-.sec-box.sec-box-warn {
-  background: var(--warn-bg);
-  border: 1px solid var(--warn-border);
-  border-left: 4px solid var(--warn);
-}
-
-.sec-box.sec-box-warn strong,
-.sec-box.sec-box-warn a {
-  color: var(--warn-ink);
-}
-
-.sec-box.sec-box-high {
-  background: var(--danger-bg);
-  border: 1px solid var(--danger-border);
-  border-left: 4px solid var(--danger);
-}
-
-.sec-box.sec-box-high strong,
-.sec-box.sec-box-high a {
-  color: var(--danger-ink);
+  .v-dims td:last-child {
+    white-space: normal;
+    min-width: 6.5em;
+  }
 }
 
 .fav,
@@ -2351,22 +2414,23 @@ dd {
   color: var(--text);
 }
 
-#comparison .sec-cell-low {
-  background: var(--wash);
-  color: var(--text);
-  font-weight: 600;
-}
-
-#comparison .sec-cell-alert-fuerte {
+#comparison .v-cell-alta {
   background: var(--danger-bg);
   color: var(--danger-ink);
   font-weight: 700;
 }
 
-#comparison .sec-cell-alert-sobre_pais {
+#comparison .v-cell-inter {
   background: var(--warn-bg);
   color: var(--warn-ink);
-  font-weight: 700;
+  font-weight: 600;
+}
+
+#comparison .v-cell-sin,
+#comparison .v-cell-fav {
+  background: var(--wash);
+  color: var(--text);
+  font-weight: 600;
 }
 
 #comparison td.worst {
@@ -2379,18 +2443,6 @@ dd {
   font-size: 12px;
   font-weight: 700;
   color: var(--danger-ink);
-}
-
-#comparison .sec-cell-warn {
-  background: var(--warn-bg);
-  color: var(--warn-ink);
-  font-weight: 600;
-}
-
-#comparison .sec-cell-high {
-  background: var(--danger-bg);
-  color: var(--danger-ink);
-  font-weight: 600;
 }
 
 #comparison .plain {

@@ -1,3 +1,4 @@
+import { assessSecurity } from './security-model';
 import { CALL_STATES, type ParsedListing, type RawListing } from './types';
 
 export const norm = (v: unknown): string =>
@@ -138,6 +139,7 @@ export function parseListing(raw: RawListing, index: number): ParsedListing {
   const secScore = parseSecurityScore(secStr);
   const secDetail = (raw.detalle_criminalidad || '').trim();
   const secSource = (raw.fuente_seguridad || '').trim();
+  const security = assessSecurity(zonaExacta, canton);
 
   let url = '';
   try {
@@ -176,6 +178,7 @@ export function parseListing(raw: RawListing, index: number): ParsedListing {
     secScore,
     secDetail,
     secSource,
+    security,
     search: norm(
       [
         location,
@@ -184,7 +187,8 @@ export function parseListing(raw: RawListing, index: number): ParsedListing {
         raw.telefono_contacto,
         tier,
         pctFit,
-        secStr,
+        security.verdict,
+        security.reason,
         secDetail,
         ...tel,
       ].join(' ')
