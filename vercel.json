@@ -3,6 +3,10 @@
     {
       "path": "/api/cron/revalidate",
       "schedule": "0 14 * * 1"
+    },
+    {
+      "path": "/api/cron/security-check",
+      "schedule": "0 13 * * *"
     }
   ]
 }

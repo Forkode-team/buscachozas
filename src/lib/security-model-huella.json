@@ -1,0 +1,662 @@
+{
+ "version": "2026-12-21",
+ "ventana": {
+  "desde": "2023-10",
+  "hasta": "2026-09",
+  "meses": 36,
+  "texto": "oct-2023 a set-2026"
+ },
+ "n": {
+  "san jose|carmen": {
+   "hom": 12,
+   "asalto_p": 1038,
+   "peaton": 1519,
+   "vivienda": 69,
+   "vehiculo": 516,
+   "moto": 49
+  },
+  "san jose|merced": {
+   "hom": 44,
+   "asalto_p": 1594,
+   "peaton": 2900,
+   "vivienda": 107,
+   "vehiculo": 298,
+   "moto": 51
+  },
+  "san jose|hospital": {
+   "hom": 40,
+   "asalto_p": 1702,
+   "peaton": 2860,
+   "vivienda": 158,
+   "vehiculo": 327,
+   "moto": 73
+  },
+  "san jose|catedral": {
+   "hom": 20,
+   "asalto_p": 1437,
+   "peaton": 2284,
+   "vivienda": 184,
+   "vehiculo": 480,
+   "moto": 88
+  },
+  "san jose|zapote": {
+   "hom": 2,
+   "asalto_p": 177,
+   "peaton": 260,
+   "vivienda": 112,
+   "vehiculo": 220,
+   "moto": 32
+  },
+  "san jose|san francisco de dos rios": {
+   "hom": 4,
+   "asalto_p": 162,
+   "peaton": 155,
+   "vivienda": 80,
+   "vehiculo": 229,
+   "moto": 30
+  },
+  "san jose|uruca": {
+   "hom": 36,
+   "asalto_p": 384,
+   "peaton": 489,
+   "vivienda": 146,
+   "vehiculo": 277,
+   "moto": 60
+  },
+  "san jose|mata redonda": {
+   "hom": 1,
+   "asalto_p": 293,
+   "peaton": 530,
+   "vivienda": 70,
+   "vehiculo": 376,
+   "moto": 37
+  },
+  "san jose|pavas": {
+   "hom": 76,
+   "asalto_p": 558,
+   "peaton": 594,
+   "vivienda": 287,
+   "vehiculo": 717,
+   "moto": 127
+  },
+  "san jose|hatillo": {
+   "hom": 89,
+   "asalto_p": 409,
+   "peaton": 392,
+   "vivienda": 149,
+   "vehiculo": 408,
+   "moto": 127
+  },
+  "san jose|san sebastian": {
+   "hom": 46,
+   "asalto_p": 571,
+   "peaton": 560,
+   "vivienda": 135,
+   "vehiculo": 379,
+   "moto": 86
+  },
+  "desamparados|desamparados": {
+   "hom": 18,
+   "asalto_p": 230,
+   "peaton": 218,
+   "vivienda": 109,
+   "vehiculo": 305,
+   "moto": 93
+  },
+  "desamparados|san miguel": {
+   "hom": 7,
+   "asalto_p": 100,
+   "peaton": 95,
+   "vivienda": 47,
+   "vehiculo": 119,
+   "moto": 67
+  },
+  "desamparados|san juan de dios": {
+   "hom": 16,
+   "asalto_p": 48,
+   "peaton": 36,
+   "vivienda": 32,
+   "vehiculo": 64,
+   "moto": 29
+  },
+  "desamparados|san rafael arriba": {
+   "hom": 18,
+   "asalto_p": 64,
+   "peaton": 57,
+   "vivienda": 28,
+   "vehiculo": 94,
+   "moto": 23
+  },
+  "desamparados|san antonio": {
+   "hom": 0,
+   "asalto_p": 62,
+   "peaton": 62,
+   "vivienda": 32,
+   "vehiculo": 88,
+   "moto": 18
+  },
+  "desamparados|frailes": {
+   "hom": 0,
+   "asalto_p": 4,
+   "peaton": 1,
+   "vivienda": 6,
+   "vehiculo": 9,
+   "moto": 6
+  },
+  "desamparados|patarra": {
+   "hom": 1,
+   "asalto_p": 30,
+   "peaton": 26,
+   "vivienda": 26,
+   "vehiculo": 34,
+   "moto": 8
+  },
+  "desamparados|san cristobal": {
+   "hom": 0,
+   "asalto_p": 1,
+   "peaton": 3,
+   "vivienda": 19,
+   "vehiculo": 17,
+   "moto": 6
+  },
+  "desamparados|rosario": {
+   "hom": 0,
+   "asalto_p": 6,
+   "peaton": 2,
+   "vivienda": 7,
+   "vehiculo": 10,
+   "moto": 6
+  },
+  "desamparados|damas": {
+   "hom": 5,
+   "asalto_p": 19,
+   "peaton": 20,
+   "vivienda": 26,
+   "vehiculo": 34,
+   "moto": 11
+  },
+  "desamparados|san rafael abajo": {
+   "hom": 20,
+   "asalto_p": 97,
+   "peaton": 90,
+   "vivienda": 58,
+   "vehiculo": 117,
+   "moto": 32
+  },
+  "desamparados|gravilias": {
+   "hom": 10,
+   "asalto_p": 43,
+   "peaton": 33,
+   "vivienda": 35,
+   "vehiculo": 81,
+   "moto": 6
+  },
+  "desamparados|los guido": {
+   "hom": 3,
+   "asalto_p": 30,
+   "peaton": 43,
+   "vivienda": 38,
+   "vehiculo": 44,
+   "moto": 27
+  },
+  "goicoechea|guadalupe": {
+   "hom": 6,
+   "asalto_p": 152,
+   "peaton": 176,
+   "vivienda": 88,
+   "vehiculo": 288,
+   "moto": 44
+  },
+  "goicoechea|san francisco": {
+   "hom": 0,
+   "asalto_p": 21,
+   "peaton": 24,
+   "vivienda": 9,
+   "vehiculo": 18,
+   "moto": 5
+  },
+  "goicoechea|calle blancos": {
+   "hom": 7,
+   "asalto_p": 56,
+   "peaton": 74,
+   "vivienda": 47,
+   "vehiculo": 110,
+   "moto": 10
+  },
+  "goicoechea|mata de platano": {
+   "hom": 0,
+   "asalto_p": 49,
+   "peaton": 50,
+   "vivienda": 39,
+   "vehiculo": 56,
+   "moto": 12
+  },
+  "goicoechea|ipis": {
+   "hom": 8,
+   "asalto_p": 72,
+   "peaton": 79,
+   "vivienda": 60,
+   "vehiculo": 93,
+   "moto": 29
+  },
+  "goicoechea|rancho redondo": {
+   "hom": 2,
+   "asalto_p": 9,
+   "peaton": 10,
+   "vivienda": 7,
+   "vehiculo": 14,
+   "moto": 4
+  },
+  "goicoechea|purral": {
+   "hom": 32,
+   "asalto_p": 134,
+   "peaton": 137,
+   "vivienda": 74,
+   "vehiculo": 117,
+   "moto": 35
+  },
+  "tibas|san juan": {
+   "hom": 10,
+   "asalto_p": 120,
+   "peaton": 146,
+   "vivienda": 60,
+   "vehiculo": 326,
+   "moto": 24
+  },
+  "tibas|cinco esquinas": {
+   "hom": 4,
+   "asalto_p": 46,
+   "peaton": 52,
+   "vivienda": 26,
+   "vehiculo": 55,
+   "moto": 13
+  },
+  "tibas|anselmo llorente": {
+   "hom": 2,
+   "asalto_p": 44,
+   "peaton": 48,
+   "vivienda": 33,
+   "vehiculo": 87,
+   "moto": 4
+  },
+  "tibas|leon xiii": {
+   "hom": 3,
+   "asalto_p": 26,
+   "peaton": 34,
+   "vivienda": 16,
+   "vehiculo": 46,
+   "moto": 15
+  },
+  "tibas|colima": {
+   "hom": 3,
+   "asalto_p": 37,
+   "peaton": 44,
+   "vivienda": 29,
+   "vehiculo": 110,
+   "moto": 13
+  },
+  "moravia|san vicente": {
+   "hom": 3,
+   "asalto_p": 116,
+   "peaton": 131,
+   "vivienda": 72,
+   "vehiculo": 276,
+   "moto": 31
+  },
+  "moravia|san jeronimo": {
+   "hom": 3,
+   "asalto_p": 16,
+   "peaton": 17,
+   "vivienda": 26,
+   "vehiculo": 22,
+   "moto": 6
+  },
+  "moravia|la trinidad": {
+   "hom": 6,
+   "asalto_p": 35,
+   "peaton": 38,
+   "vivienda": 48,
+   "vehiculo": 77,
+   "moto": 18
+  },
+  "montes de oca|san pedro": {
+   "hom": 6,
+   "asalto_p": 446,
+   "peaton": 567,
+   "vivienda": 189,
+   "vehiculo": 520,
+   "moto": 49
+  },
+  "montes de oca|sabanilla": {
+   "hom": 1,
+   "asalto_p": 49,
+   "peaton": 50,
+   "vivienda": 63,
+   "vehiculo": 107,
+   "moto": 4
+  },
+  "montes de oca|mercedes": {
+   "hom": 0,
+   "asalto_p": 57,
+   "peaton": 61,
+   "vivienda": 25,
+   "vehiculo": 56,
+   "moto": 9
+  },
+  "montes de oca|san rafael": {
+   "hom": 3,
+   "asalto_p": 21,
+   "peaton": 23,
+   "vivienda": 21,
+   "vehiculo": 36,
+   "moto": 2
+  },
+  "curridabat|curridabat": {
+   "hom": 7,
+   "asalto_p": 219,
+   "peaton": 212,
+   "vivienda": 156,
+   "vehiculo": 435,
+   "moto": 34
+  },
+  "curridabat|granadilla": {
+   "hom": 3,
+   "asalto_p": 22,
+   "peaton": 24,
+   "vivienda": 49,
+   "vehiculo": 47,
+   "moto": 10
+  },
+  "curridabat|sanchez": {
+   "hom": 2,
+   "asalto_p": 38,
+   "peaton": 37,
+   "vivienda": 47,
+   "vehiculo": 104,
+   "moto": 8
+  },
+  "curridabat|tirrases": {
+   "hom": 12,
+   "asalto_p": 22,
+   "peaton": 23,
+   "vivienda": 26,
+   "vehiculo": 37,
+   "moto": 15
+  },
+  "la union|tres rios": {
+   "hom": 1,
+   "asalto_p": 57,
+   "peaton": 82,
+   "vivienda": 42,
+   "vehiculo": 77,
+   "moto": 12
+  },
+  "la union|san diego": {
+   "hom": 7,
+   "asalto_p": 77,
+   "peaton": 94,
+   "vivienda": 76,
+   "vehiculo": 92,
+   "moto": 30
+  },
+  "la union|san juan": {
+   "hom": 0,
+   "asalto_p": 21,
+   "peaton": 28,
+   "vivienda": 36,
+   "vehiculo": 83,
+   "moto": 5
+  },
+  "la union|san rafael": {
+   "hom": 12,
+   "asalto_p": 19,
+   "peaton": 21,
+   "vivienda": 37,
+   "vehiculo": 56,
+   "moto": 6
+  },
+  "la union|concepcion": {
+   "hom": 5,
+   "asalto_p": 27,
+   "peaton": 38,
+   "vivienda": 65,
+   "vehiculo": 64,
+   "moto": 11
+  },
+  "la union|dulce nombre": {
+   "hom": 4,
+   "asalto_p": 11,
+   "peaton": 16,
+   "vivienda": 23,
+   "vehiculo": 25,
+   "moto": 8
+  },
+  "la union|san ramon": {
+   "hom": 2,
+   "asalto_p": 8,
+   "peaton": 8,
+   "vivienda": 16,
+   "vehiculo": 14,
+   "moto": 4
+  },
+  "la union|rio azul": {
+   "hom": 17,
+   "asalto_p": 20,
+   "peaton": 23,
+   "vivienda": 24,
+   "vehiculo": 33,
+   "moto": 9
+  }
+ },
+ "archivos": {
+  "2023": {
+   "url": "https://pjcrdatosabiertos.blob.core.windows.net/datosabiertos/PJCROD_POLICIALES_V1/PJCROD_POLICIALES_V1-2023.csv",
+   "sha256": "f1e89fea00e6ab6ae82743797d21e53bf5dbb865a81724d8c4cf7b5f6d53f249",
+   "bytes": 7423302,
+   "last_modified": "Sat, 10 Oct 2026 10:05:42 GMT"
+  },
+  "2024": {
+   "url": "https://pjcrdatosabiertos.blob.core.windows.net/datosabiertos/PJCROD_POLICIALES_V1/PJCROD_POLICIALES_V1-2024.csv",
+   "sha256": "437dcd81ec40fec9528fdf43d0fefb0055e7f83709a70643c5ce9fed24413685",
+   "bytes": 6688472,
+   "last_modified": "Sat, 10 Oct 2026 10:04:26 GMT"
+  },
+  "2025": {
+   "url": "https://pjcrdatosabiertos.blob.core.windows.net/datosabiertos/PJCROD_POLICIALES_V1/PJCROD_POLICIALES_V1-2025.csv",
+   "sha256": "2f7d87690f4978b51327e0e63d6cc6ae49166549348eccba6f97d176e6511454",
+   "bytes": 6131974,
+   "last_modified": "Sat, 10 Oct 2026 10:05:56 GMT"
+  },
+  "2026": {
+   "url": "https://pjcrdatosabiertos.blob.core.windows.net/datosabiertos/PJCROD_POLICIALES_V1/PJCROD_POLICIALES_V1-2026.csv",
+   "sha256": "6e6522f820924180f0b914f6a18f5f5415b61416952a0ebb859a0efeffa79e2e",
+   "bytes": 4285005,
+   "last_modified": "Sat, 10 Oct 2026 10:03:51 GMT"
+  }
+ },
+ "fecha_max": "2026-10-08",
+ "filas_ventana": 120923,
+ "nacional": {
+  "hom": 2877,
+  "asalto_p": 22486,
+  "peaton": 32068,
+  "vivienda": 21840,
+  "vehiculo": 27334,
+  "moto": 7596
+ },
+ "nombres_oij": {
+  "san jose|carmen": [
+   "san jose|san jose|carmen"
+  ],
+  "san jose|merced": [
+   "san jose|san jose|merced"
+  ],
+  "san jose|hospital": [
+   "san jose|san jose|hospital"
+  ],
+  "san jose|catedral": [
+   "san jose|san jose|catedral"
+  ],
+  "san jose|zapote": [
+   "san jose|san jose|zapote"
+  ],
+  "san jose|san francisco de dos rios": [
+   "san jose|san jose|san francisco de dos rios"
+  ],
+  "san jose|uruca": [
+   "san jose|san jose|uruca"
+  ],
+  "san jose|mata redonda": [
+   "san jose|san jose|mata redonda"
+  ],
+  "san jose|pavas": [
+   "san jose|san jose|pavas"
+  ],
+  "san jose|hatillo": [
+   "san jose|san jose|hatillo"
+  ],
+  "san jose|san sebastian": [
+   "san jose|san jose|san sebastian"
+  ],
+  "desamparados|desamparados": [
+   "san jose|desamparados|desamparados"
+  ],
+  "desamparados|san miguel": [
+   "san jose|desamparados|san miguel"
+  ],
+  "desamparados|san juan de dios": [
+   "san jose|desamparados|san juan de dios"
+  ],
+  "desamparados|san rafael arriba": [
+   "san jose|desamparados|san rafael arriba"
+  ],
+  "desamparados|san antonio": [
+   "san jose|desamparados|san antonio"
+  ],
+  "desamparados|frailes": [
+   "san jose|desamparados|frailes"
+  ],
+  "desamparados|patarra": [
+   "san jose|desamparados|patarra"
+  ],
+  "desamparados|san cristobal": [
+   "san jose|desamparados|san cristobal"
+  ],
+  "desamparados|rosario": [
+   "san jose|desamparados|rosario"
+  ],
+  "desamparados|damas": [
+   "san jose|desamparados|damas"
+  ],
+  "desamparados|san rafael abajo": [
+   "san jose|desamparados|san rafael abajo"
+  ],
+  "desamparados|gravilias": [
+   "san jose|desamparados|gravilias"
+  ],
+  "desamparados|los guido": [
+   "san jose|desamparados|los guido"
+  ],
+  "goicoechea|guadalupe": [
+   "san jose|goicoechea|guadalupe"
+  ],
+  "goicoechea|san francisco": [
+   "san jose|goicoechea|san francisco"
+  ],
+  "goicoechea|calle blancos": [
+   "san jose|goicoechea|calle blancos"
+  ],
+  "goicoechea|mata de platano": [
+   "san jose|goicoechea|mata platano"
+  ],
+  "goicoechea|ipis": [
+   "san jose|goicoechea|ipis"
+  ],
+  "goicoechea|rancho redondo": [
+   "san jose|goicoechea|rancho redondo"
+  ],
+  "goicoechea|purral": [
+   "san jose|goicoechea|purral"
+  ],
+  "tibas|san juan": [
+   "san jose|tibas|san juan"
+  ],
+  "tibas|cinco esquinas": [
+   "san jose|tibas|cinco esquinas"
+  ],
+  "tibas|anselmo llorente": [
+   "san jose|tibas|anselmo llorente"
+  ],
+  "tibas|leon xiii": [
+   "san jose|tibas|leon xiii"
+  ],
+  "tibas|colima": [
+   "san jose|tibas|colima"
+  ],
+  "moravia|san vicente": [
+   "san jose|moravia|san vicente"
+  ],
+  "moravia|san jeronimo": [
+   "san jose|moravia|san jeronimo"
+  ],
+  "moravia|la trinidad": [
+   "san jose|moravia|la trinidad"
+  ],
+  "montes de oca|san pedro": [
+   "san jose|montes de oca|san pedro"
+  ],
+  "montes de oca|sabanilla": [
+   "san jose|montes de oca|sabanilla"
+  ],
+  "montes de oca|mercedes": [
+   "san jose|montes de oca|mercedes"
+  ],
+  "montes de oca|san rafael": [
+   "san jose|montes de oca|san rafael"
+  ],
+  "curridabat|curridabat": [
+   "san jose|curridabat|curridabat"
+  ],
+  "curridabat|granadilla": [
+   "san jose|curridabat|granadilla"
+  ],
+  "curridabat|sanchez": [
+   "san jose|curridabat|sanchez"
+  ],
+  "curridabat|tirrases": [
+   "san jose|curridabat|tirrases"
+  ],
+  "la union|tres rios": [
+   "cartago|la union|tres rios"
+  ],
+  "la union|san diego": [
+   "cartago|la union|san diego"
+  ],
+  "la union|san juan": [
+   "cartago|la union|san juan"
+  ],
+  "la union|san rafael": [
+   "cartago|la union|san rafael"
+  ],
+  "la union|concepcion": [
+   "cartago|la union|concepcion"
+  ],
+  "la union|dulce nombre": [
+   "cartago|la union|dulce nombre"
+  ],
+  "la union|san ramon": [
+   "cartago|la union|san ramon"
+  ],
+  "la union|rio azul": [
+   "cartago|la union|rio azul"
+  ]
+ },
+ "subvictimas": {
+  "peaton": [
+   "ESTUDIANTE [PERSONA]",
+   "PASAJERO DE TRANSPORTE PUBLICO [PERSONA]",
+   "PEATON [PERSONA]"
+  ],
+  "moto": "MOTOCICLETA [VEHICULO]"
+ }
+}

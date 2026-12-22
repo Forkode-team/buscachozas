@@ -28,6 +28,7 @@ import { CONTACT_LABELS } from '@/lib/presentation';
 import { securitySeverity } from '@/lib/security-model';
 import { ComparisonModal } from './ComparisonModal';
 import { ComparisonTray } from './ComparisonTray';
+import type { FreshnessReport } from '@/lib/security-freshness';
 import { DetailDrawer } from './DetailDrawer';
 import { FilterBar, type FilterState } from './FilterBar';
 import { HeaderBar } from './HeaderBar';
@@ -38,6 +39,8 @@ interface AlquileresAppProps {
   initialListings: RawListing[];
   initialPhotos: Record<string, string[]>;
   initialError?: string | null;
+  freshness?: FreshnessReport | null;
+  freshnessNotice?: string | null;
 }
 
 const DEFAULT_FILTERS: FilterState = {
@@ -64,6 +67,8 @@ export function AlquileresApp({
   initialListings,
   initialPhotos,
   initialError = null,
+  freshness = null,
+  freshnessNotice = null,
 }: AlquileresAppProps) {
   const [rawListings, setRawListings] = useState<RawListing[]>(initialListings);
   const [photosMap, setPhotosMap] = useState<Record<string, string[]>>(initialPhotos);
@@ -728,6 +733,12 @@ export function AlquileresApp({
         </div>
       )}
 
+      {freshnessNotice && (
+        <div className="alert-banner data-notice" role="status">
+          {freshnessNotice}
+        </div>
+      )}
+
       <main>
         <StatsBar
           activeCount={counts.tAll}
@@ -821,6 +832,7 @@ export function AlquileresApp({
 
       <DetailDrawer
         toast={toastContent}
+        freshness={freshness}
         listing={currentListing}
         photos={currentListing ? photosMap[currentListing.id] || [] : []}
         positionText={

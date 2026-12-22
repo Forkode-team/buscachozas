@@ -9,6 +9,7 @@ import {
   type DimLevel,
   type SecurityAssessment,
 } from '@/lib/security-model';
+import { changesFor, formatYearMonth, type FreshnessReport } from '@/lib/security-freshness';
 
 const ICONS = { alta: TriangleAlert, inter: CircleAlert, sin: CircleHelp, fav: Shield };
 const LEVEL_CLASS: Record<DimLevel, string> = {
@@ -43,8 +44,40 @@ function SourceLinks() {
   );
 }
 
-export function SecurityDetail({ a }: { a: SecurityAssessment }) {
+function VerifiedLine({ r }: { r: FreshnessReport | null }) {
+  if (!r) return <> · sin verificación automática todavía</>;
+  if (r.status === 'error') {
+    return (
+      <>
+        {' '}
+        · la última verificación contra el OIJ falló
+        {r.ultimoOk ? ` (la última correcta fue el ${formatShortDate(r.ultimoOk)})` : ''}
+      </>
+    );
+  }
+  return (
+    <>
+      {' '}
+      · verificado contra el OIJ el {formatShortDate(r.checkedAt)}
+      {r.status === 'al_dia' ? ': sin cambios' : ''}
+    </>
+  );
+}
+
+export function SecurityDetail({
+  a,
+  freshness = null,
+}: {
+  a: SecurityAssessment;
+  freshness?: FreshnessReport | null;
+}) {
   const lethal = a.candidates.filter((d) => d.alerta_letal).map((d) => d.distrito);
+  const current = freshness && freshness.modelVersion === MODEL_META.version ? freshness : null;
+  const revised = changesFor(
+    freshness,
+    a.candidates.map((d) => d.key),
+    MODEL_META.version
+  );
   const nat = MODEL_META.nationalRates;
   return (
     <section className={`sec-box v-box v-box-${a.slug}`} aria-label="Seguridad de la zona">
@@ -62,6 +95,21 @@ export function SecurityDetail({ a }: { a: SecurityAssessment }) {
           con los registros más recientes del OIJ.
         </p>
       )}
+      {revised.length > 0 && (
+        <div className="v-note v-revised">
+          <p>
+            El OIJ revisó datos de {revised.length === 1 ? 'este distrito' : 'estos distritos'} después
+            de calcular el veredicto. Está pendiente de recalcular:
+          </p>
+          <ul>
+            {revised.map((c) => (
+              <li key={c.key + c.dim}>
+                {c.distrito}, {DIM_LABELS[c.dim].toLowerCase()}: {c.antes} → {c.ahora} casos
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <dl className="v-meta">
         <dt>Ubicación</dt>
         <dd>
@@ -76,6 +124,10 @@ export function SecurityDetail({ a }: { a: SecurityAssessment }) {
         <dd>
           OIJ {MODEL_META.window.texto} ({MODEL_META.window.meses} meses) · actualizado el{' '}
           {formatShortDate(MODEL_META.generated)}
+          <VerifiedLine r={freshness} />
+          {current && current.mesesNuevos > 0 && (
+            <> · el OIJ ya tiene datos hasta {formatYearMonth(current.ultimoMesCompleto)}</>
+          )}
         </dd>
       </dl>
 

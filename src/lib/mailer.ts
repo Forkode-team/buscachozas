@@ -1,8 +1,11 @@
 import nodemailer from 'nodemailer';
+import { formatYearMonth, type FreshnessReport } from './security-freshness';
 import {
+  DIM_LABELS,
   MODEL_META,
   assessSecurity,
   formatShortDate,
+  type DimKey,
   type SecurityAssessment,
 } from './security-model';
 import type { WeeklyReportItem, WeeklySummary } from './types';
@@ -150,10 +153,7 @@ export function buildWeeklyReportHtml(summary: WeeklySummary, appUrl: string): {
   return { subject, html };
 }
 
-export async function sendWeeklyReportEmail(
-  summary: WeeklySummary,
-  appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://buscachozas-one.vercel.app'
-): Promise<{ accepted: string[]; messageId: string }> {
+function mailConfig() {
   const user = (process.env.GMAIL_USER || '').trim();
   const pass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
   const recipients = (process.env.REPORT_RECIPIENTS || user)
@@ -167,9 +167,11 @@ export async function sendWeeklyReportEmail(
   if (!recipients.length) {
     throw new Error('REPORT_RECIPIENTS no tiene destinatarios válidos.');
   }
+  return { user, pass, recipients };
+}
 
-  const { subject, html } = buildWeeklyReportHtml(summary, appUrl);
-
+async function sendMail(subject: string, html: string): Promise<{ accepted: string[]; messageId: string }> {
+  const { user, pass, recipients } = mailConfig();
   const transporter = nodemailer.createTransport({
     host: 'smtp.gmail.com',
     port: 465,
@@ -188,4 +190,78 @@ export async function sendWeeklyReportEmail(
     accepted: (info.accepted || []).map(String),
     messageId: info.messageId || '',
   };
+}
+
+export async function sendWeeklyReportEmail(
+  summary: WeeklySummary,
+  appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://buscachozas-one.vercel.app'
+): Promise<{ accepted: string[]; messageId: string }> {
+  const { subject, html } = buildWeeklyReportHtml(summary, appUrl);
+  return sendMail(subject, html);
+}
+
+const MAX_CHANGE_ROWS = 40;
+
+export function buildSecurityFreshnessHtml(r: FreshnessReport, appUrl: string): {
+  subject: string;
+  html: string;
+} {
+  const revised = r.cambios.length > 0 || r.nacional.length > 0;
+  const subject = revised
+    ? 'BuscaChozas: el OIJ revisó datos que usan los veredictos de seguridad'
+    : `BuscaChozas: hay datos nuevos del OIJ hasta ${formatYearMonth(r.ultimoMesCompleto)}`;
+  // Homicides and assaults first: they decide the verdict.
+  const order: DimKey[] = ['hom', 'asalto_p', 'peaton', 'vivienda', 'moto', 'vehiculo'];
+  const rows = [...r.cambios]
+    .sort((a, b) => order.indexOf(a.dim) - order.indexOf(b.dim) || a.distrito.localeCompare(b.distrito))
+    .slice(0, MAX_CHANGE_ROWS);
+  const cell = 'padding:6px 10px;border:1px solid #d0d7de';
+  const html = `
+  <div style="font-family:Inter,Arial,sans-serif;color:#0e1d29;max-width:760px;line-height:1.45">
+    <h2 style="margin:0 0 8px;color:#0e1d29">Datos de seguridad: hay que recalcular</h2>
+    <p style="margin:0 0 10px">
+      Los veredictos de la app usan registros del OIJ de <strong>${escapeHtml(MODEL_META.window.texto)}</strong>.
+      La verificación automática del ${escapeHtml(formatShortDate(r.checkedAt))} encontró:
+    </p>
+    <ul style="margin:0 0 14px;padding-left:20px">
+      ${r.mesesNuevos > 0 ? `<li>Datos nuevos hasta <strong>${escapeHtml(formatYearMonth(r.ultimoMesCompleto))}</strong> (${r.mesesNuevos} ${r.mesesNuevos === 1 ? 'mes completo' : 'meses completos'} más). Último registro: ${escapeHtml(formatShortDate(r.fechaMax || ''))}.</li>` : ''}
+      ${revised ? `<li><strong>Revisiones del OIJ</strong> en meses que ya usa el modelo: ${r.cambios.length} conteos distintos en los distritos del catálogo${r.nacional.length ? ` y ${r.nacional.length} totales nacionales distintos` : ''}. Mientras no se recalcule, la app lo indica en cada propiedad afectada.</li>` : ''}
+    </ul>
+    ${
+      rows.length
+        ? `<table style="border-collapse:collapse;width:100%;font-size:14px;margin-bottom:12px">
+             <thead><tr style="background:#f0f6f9;text-align:left">
+               <th style="${cell}">Distrito</th><th style="${cell}">Delito</th>
+               <th style="${cell}">Usado</th><th style="${cell}">OIJ hoy</th>
+             </tr></thead>
+             <tbody>${rows
+               .map(
+                 (c) => `<tr><td style="${cell}">${escapeHtml(c.distrito)}</td><td style="${cell}">${escapeHtml(DIM_LABELS[c.dim])}</td><td style="${cell}">${c.antes}</td><td style="${cell}">${c.ahora}</td></tr>`
+               )
+               .join('')}</tbody>
+           </table>${r.cambios.length > rows.length ? `<p style="margin:0 0 12px;color:#475467">Y ${r.cambios.length - rows.length} cambios más.</p>` : ''}`
+        : ''
+    }
+    <p style="margin:0 0 14px">
+      <strong>Cómo actualizar:</strong> en <code>research/security-audit</code>, poner el último mes completo en
+      <code>END_YEAR</code>/<code>END_MONTH</code> de <code>src/catalog.py</code>, correr <code>python -I run_all.py</code>,
+      hacer commit de <code>security-model.json</code> y <code>security-model-huella.json</code> y desplegar con
+      <code>vercel deploy --prod</code>.
+    </p>
+    <p style="margin:0 0 20px">
+      <a href="${safeHref(appUrl)}" style="background:#1172a1;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block">Abrir BuscaChozas</a>
+    </p>
+    <p style="margin-top:20px;font-size:12px;color:#667085">
+      Aviso automático de BuscaChozas. Solo se envía cuando aparece algo nuevo; las fallas de descarga se muestran en la app.
+    </p>
+  </div>`;
+  return { subject, html };
+}
+
+export async function sendSecurityFreshnessEmail(
+  report: FreshnessReport,
+  appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://buscachozas-one.vercel.app'
+): Promise<{ accepted: string[]; messageId: string }> {
+  const { subject, html } = buildSecurityFreshnessHtml(report, appUrl);
+  return sendMail(subject, html);
 }

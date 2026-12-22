@@ -39,6 +39,7 @@ import {
 } from '@/lib/parser';
 import { PEOPLE, type ParsedListing, type Person } from '@/lib/types';
 import { NoteEditor } from './NoteEditor';
+import type { FreshnessReport } from '@/lib/security-freshness';
 import { SecurityChip, SecurityDetail } from './SecurityPanel';
 import { PhotoGallery } from './PhotoGallery';
 
@@ -46,6 +47,7 @@ const STATUS_ICONS = [Clock, Phone, PhoneMissed, CalendarCheck, CircleX];
 
 interface DetailDrawerProps {
   listing: ParsedListing | null;
+  freshness?: FreshnessReport | null;
   toast: React.ReactNode;
   photos: string[];
   positionText: string;
@@ -76,6 +78,7 @@ interface DetailDrawerProps {
 
 export function DetailDrawer({
   listing: p,
+  freshness = null,
   toast,
   photos,
   positionText,
@@ -406,7 +409,7 @@ export function DetailDrawer({
           />
         </section>
 
-        <SecurityDetail a={p.security} />
+        <SecurityDetail a={p.security} freshness={freshness} />
 
         <div>
           <h3>Notas, pros y contras</h3>
