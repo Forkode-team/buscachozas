@@ -1,0 +1,111 @@
+name: Actualizar modelo de seguridad
+
+# Regenera el modelo C2 cuando el OIJ publica meses nuevos o revisa datos ya usados.
+# Corre a las 5:00 (Costa Rica), antes de la verificación diaria de la app (7:00).
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Regenerar aunque no haya datos nuevos"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: security-model
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Dependencias de Python (versiones del modelo auditado)
+        run: pip install pandas==2.3.1 numpy==2.3.1 scipy==1.18.1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Pruebas de los controles
+        run: python -I -m unittest discover -s model -v
+
+      - name: Descargar datos del OIJ y regenerar si hace falta
+        id: model
+        run: |
+          set -o pipefail
+          mkdir -p model/.cache
+          python -I model/update.py ${{ inputs.force && '--force' || '' }} | tee model/.cache/update.log
+          if grep -q '"changed": true' model/.cache/update.log; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verificar que la app recuenta lo mismo que el modelo
+        if: steps.model.outputs.changed == 'true'
+        run: npx tsx model/verify.ts
+
+      - name: Pruebas, tipos y build
+        if: steps.model.outputs.changed == 'true'
+        run: |
+          npx vitest run
+          npx tsc --noEmit
+          npx next build
+
+      - name: Publicar el modelo nuevo
+        if: steps.model.outputs.changed == 'true'
+        run: |
+          git config user.name "buscachozas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/lib/security-model.json src/lib/security-model-huella.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios en los archivos del modelo."
+            exit 0
+          fi
+          {
+            echo "chore(security): update the audited model with new OIJ data"
+            echo
+            cat model/.cache/summary.md
+          } > model/.cache/commit.txt
+          git commit -F model/.cache/commit.txt
+          git push origin HEAD:main
+
+      # Si el proyecto de Vercel está conectado a GitHub, el push ya despliega y este paso se omite.
+      # Si no, se despliega con un token guardado como secreto VERCEL_TOKEN.
+      - name: Desplegar en Vercel (solo con VERCEL_TOKEN)
+        if: steps.model.outputs.changed == 'true' && env.VERCEL_TOKEN != ''
+        env:
+          VERCEL_ORG_ID: team_GzEPZIiLKntWYvcPSlESqQU7
+          VERCEL_PROJECT_ID: prj_6i4YNMVgUpIwxx1Q6rO1HBtRzYl4
+        run: npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
+
+      - name: Avisar si algo falló
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="No se pudo actualizar el modelo de seguridad"
+          body="La actualización automática falló o un control la bloqueó. Los veredictos siguen con el modelo anterior y la app lo indica. Registro: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
