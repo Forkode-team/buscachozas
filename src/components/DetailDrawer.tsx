@@ -157,12 +157,17 @@ export function DetailDrawer({
       return;
     }
     const switchedProperty = prevIdRef.current !== null && prevIdRef.current !== p.id;
+    const justOpened = prevIdRef.current === null;
     prevIdRef.current = p.id;
     setPhoneIdx(0);
     if (detailRef.current) {
       detailRef.current.scrollTop = 0;
       if (switchedProperty) {
         return animateDetailContentSwap(detailRef.current);
+      }
+      // Seguimiento: al abrir, el contenido llega un poco después del panel.
+      if (justOpened) {
+        return animateDetailContentSwap(detailRef.current, 90);
       }
     }
   }, [p?.id, personIndex]);

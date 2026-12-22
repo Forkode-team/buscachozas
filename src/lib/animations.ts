@@ -175,7 +175,7 @@ export function animateGridEntrance(gridEl: HTMLElement | null): () => void {
   const anim = waapi.animate(batch, {
     translate: [mobile ? '0 10px' : '0 14px', '0 0'],
     opacity: [0, 1],
-    delay: stagger(mobile ? 18 : 24),
+    delay: stagger(mobile ? 40 : 50),
     duration: mobile ? 230 : 280,
     ease: 'outCubic',
     onComplete: () => {
@@ -267,11 +267,11 @@ export function animateDrawerExit(dialogEl: HTMLElement | null): Promise<void> {
       resetStyles(dialogEl);
       resolve();
     };
-    const timer = setTimeout(done, 260);
+    const timer = setTimeout(done, 220);
     waapi.animate(dialogEl, {
       translate: ['0% 0', '100% 0'],
       opacity: [1, 0.85],
-      duration: 200,
+      duration: 170,
       ease: 'inCubic',
       onComplete: () => {
         clearTimeout(timer);
@@ -306,11 +306,11 @@ export function animateSheetExit(dialogEl: HTMLElement | null): Promise<void> {
       resetStyles(dialogEl);
       resolve();
     };
-    const timer = setTimeout(done, 260);
+    const timer = setTimeout(done, 220);
     waapi.animate(dialogEl, {
       translate: [dialogEl.style.transform ? '0 0' : '0 0%', '0 100%'],
       opacity: [1, 0.7],
-      duration: 200,
+      duration: 170,
       ease: 'inCubic',
       onComplete: () => {
         clearTimeout(timer);
@@ -320,14 +320,17 @@ export function animateSheetExit(dialogEl: HTMLElement | null): Promise<void> {
   });
 }
 
-export function animateDetailContentSwap(detailEl: HTMLElement | null): () => void {
+export function animateDetailContentSwap(
+  detailEl: HTMLElement | null,
+  startDelay = 0
+): () => void {
   if (!detailEl || prefersReducedMotion()) return () => {};
   const children = Array.from(detailEl.children).slice(0, 8) as HTMLElement[];
   if (!children.length) return () => {};
   const anim = waapi.animate(children, {
     translate: ['0 8px', '0 0'],
     opacity: [0, 1],
-    delay: stagger(18),
+    delay: stagger(40, { start: startDelay }),
     duration: 220,
     ease: 'outCubic',
     onComplete: () => {
@@ -346,7 +349,7 @@ export function animateTrayEnter(trayEl: HTMLElement | null): AnyAnim {
     translate: ['0 28px', '0 0'],
     opacity: [0, 1],
     scale: [0.95, 1],
-    ease: SPRINGS.tactile(),
+    ease: SPRINGS.gentle(),
     onComplete: () => {
       resetStyles(trayEl);
     },
@@ -356,9 +359,10 @@ export function animateTrayEnter(trayEl: HTMLElement | null): AnyAnim {
 export function animateTrayItemPop(el: HTMLElement | null): AnyAnim {
   if (!el || prefersReducedMotion()) return null;
   return waapi.animate(el, {
-    scale: [0.7, 1.08, 1],
+    scale: [0.95, 1],
     opacity: [0, 1],
-    ease: SPRINGS.tactile(),
+    duration: 200,
+    ease: 'outCubic',
     onComplete: () => {
       resetStyles(el);
     },
@@ -371,7 +375,8 @@ export function animateModalPop(dialogEl: HTMLElement | null): AnyAnim {
   return waapi.animate(dialogEl, {
     scale: [0.95, 1],
     opacity: [0, 1],
-    ease: SPRINGS.gentle(),
+    duration: 200,
+    ease: 'outCubic',
     onComplete: () => {
       resetStyles(dialogEl);
     },
@@ -810,8 +815,8 @@ export function animateThemeIcon(btnEl: HTMLElement | null): AnyAnim {
   const icon = btnEl.querySelector('svg') || btnEl;
   return waapi.animate(icon, {
     rotate: ['-48deg', '0deg'],
-    scale: [0.72, 1],
-    ease: SPRINGS.tactile(),
+    scale: [0.9, 1],
+    ease: SPRINGS.gentle(),
     onComplete: () => {
       resetStyles(icon);
     },
@@ -822,8 +827,9 @@ export function animateCopySuccess(btnEl: HTMLElement | null): AnyAnim {
   triggerHaptic(8);
   if (!btnEl || prefersReducedMotion()) return null;
   return waapi.animate(btnEl, {
-    scale: [1, 1.24, 1],
-    ease: SPRINGS.tactile(),
+    scale: [1, 1.1, 1],
+    duration: 220,
+    ease: 'inOutQuad',
     onComplete: () => {
       resetStyles(btnEl);
     },
