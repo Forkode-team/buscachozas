@@ -296,6 +296,13 @@ export function PropertyCard({
           type="button"
           className={isMatched ? 'fav is-matched' : 'fav'}
           aria-label={isMatched ? 'Favorita de ambos' : 'Favorita'}
+          title={
+            isMatched
+              ? 'Favorita de ambos'
+              : isFav
+                ? 'Tu favorita · toca para quitarla'
+                : 'Marcar como favorita'
+          }
           aria-pressed={isFav}
           disabled={!p.id}
           onMouseDown={preventRapidSelect}
@@ -358,6 +365,7 @@ export function PropertyCard({
         </div>
         <span
           className={`badge ${p.score >= 9 ? 'high' : p.score >= 8 ? 'mid' : ''}`}
+          title="Puntaje general del anuncio, de 0 a 10"
         >
           <Star size={14} aria-hidden="true" />
           {formatScore(p.score)}
@@ -377,6 +385,13 @@ export function PropertyCard({
             className={`badge ${
               p.inactive ? 'dead-badge' : p.tier === 'FLEXIBLE' ? 'flex-badge' : ''
             }`}
+            title={
+              p.inactive
+                ? 'El anuncio ya no está disponible'
+                : p.tier === 'ESTRICTA'
+                  ? 'Cumple todos los requisitos de la búsqueda'
+                  : `Cumple el ${(p.pctFit || '').split(' ')[0]} de los requisitos; lo que falta se indica abajo`
+            }
           >
             {p.inactive
               ? 'Inactiva'

@@ -1,6 +1,6 @@
 'use client';
 
-import { CONTACT_LABELS, formatScore } from '@/lib/presentation';
+import { CONTACT_LABELS, formatScore, sentenceCase } from '@/lib/presentation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Bath,
@@ -348,18 +348,6 @@ export function DetailDrawer({
           <SecurityChip a={p.security} />
         </div>
 
-        <dl>
-          <dt>Precio original</dt>
-          <dd>{p.raw.precio_original || 'Sin confirmar'}</dd>
-          <dt>Coincidencia</dt>
-          <dd>
-            {p.tier}
-            {p.pctFit ? ` · ${p.pctFit}` : ''}
-          </dd>
-          <dt>Vigencia</dt>
-          <dd>{p.adStatus}</dd>
-        </dl>
-
         <div className="row between">
           <strong>Favorita · {votesLabel}</strong>
           <button
@@ -444,12 +432,12 @@ export function DetailDrawer({
               p.raw.telefono_contacto || 'Sin teléfono'
             )}
           </div>
+          {activePhone && (
           <button
             ref={copyBtnRef}
             type="button"
             className={`plain square${copied ? ' copied' : ''}`}
             aria-label="Copiar teléfono"
-            disabled={!activePhone}
             onClick={() => {
               if (!activePhone) return;
               onCopyPhone(activePhone);
@@ -465,6 +453,7 @@ export function DetailDrawer({
               <Copy size={16} aria-hidden="true" />
             )}
           </button>
+          )}
         </div>
 
         <div className="row">
@@ -485,8 +474,6 @@ export function DetailDrawer({
         </div>
 
         <dl>
-          <dt>Teléfono original</dt>
-          <dd>{p.raw.telefono_contacto || 'Sin confirmar'}</dd>
           <dt>
             {(p.raw.privacidad_confirmada || '').endsWith('_independiente')
               ? 'Tipo de vivienda'
@@ -495,23 +482,40 @@ export function DetailDrawer({
           <dd>{privacyLabel}</dd>
           <dt>Portal</dt>
           <dd>{p.raw.portal_origen || 'Sin confirmar'}</dd>
-          {p.raw.nivel_verificacion && (
-            <>
-              <dt>Verificación</dt>
-              <dd>
-                {p.raw.nivel_verificacion === 'VERIFICADO_HTTP'
-                  ? 'Verificado por HTTP'
-                  : p.raw.nivel_verificacion}
-              </dd>
-            </>
-          )}
-          <dt>Orquestador</dt>
-          <dd>{p.raw.orquestador || 'Sin confirmar'}</dd>
-          <dt>Hallazgo</dt>
-          <dd>{p.raw.fecha_hallazgo || 'Sin confirmar'}</dd>
-          <dt>ID</dt>
-          <dd>{p.id}</dd>
         </dl>
+
+        <details className="tech-details">
+          <summary>Datos técnicos</summary>
+          <dl>
+            <dt>Precio original</dt>
+            <dd>{p.raw.precio_original || 'Sin confirmar'}</dd>
+            <dt>Coincidencia</dt>
+            <dd>
+              {sentenceCase(p.tier)}
+              {p.pctFit ? ` · ${p.pctFit}` : ''}
+            </dd>
+            <dt>Vigencia</dt>
+            <dd>{sentenceCase(p.adStatus)}</dd>
+            <dt>Teléfono original</dt>
+            <dd>{p.raw.telefono_contacto || 'Sin confirmar'}</dd>
+            {p.raw.nivel_verificacion && (
+              <>
+                <dt>Verificación</dt>
+                <dd>
+                  {p.raw.nivel_verificacion === 'VERIFICADO_HTTP'
+                    ? 'Verificado por HTTP'
+                    : p.raw.nivel_verificacion}
+                </dd>
+              </>
+            )}
+            <dt>Orquestador</dt>
+            <dd>{p.raw.orquestador || 'Sin confirmar'}</dd>
+            <dt>Hallazgo</dt>
+            <dd>{p.raw.fecha_hallazgo || 'Sin confirmar'}</dd>
+            <dt>ID</dt>
+            <dd>{p.id}</dd>
+          </dl>
+        </details>
       </div>
 
       {toast}

@@ -58,6 +58,22 @@ const DEFAULT_FILTERS: FilterState = {
   sortIndex: 0,
 };
 
+/** Filters that differ from the defaults. The sort order is not a filter. */
+function countActiveFilters(f: FilterState): number {
+  let n = 0;
+  if (f.query.trim()) n++;
+  if (f.mode !== DEFAULT_FILTERS.mode) n++;
+  if (f.tier !== DEFAULT_FILTERS.tier) n++;
+  n += f.selectedZones.length;
+  if (!f.unlimited) n++;
+  if (f.services) n++;
+  if (f.hideDiscard) n++;
+  if (f.showExcluded) n++;
+  if (f.rooms) n++;
+  if (f.callState) n++;
+  return n;
+}
+
 function formatSyncTimestamp(date = new Date()): string {
   const c = getCostaRicaClock(date);
   return `Actualizado a las ${c.hour}:${c.minute}`;
@@ -495,6 +511,8 @@ export function AlquileresApp({
     setVisibleCount(24);
   };
 
+  const activeFilterCount = countActiveFilters(filters);
+
   const resetFilters = () => {
     setFilters((prev) => ({ ...DEFAULT_FILTERS, sortIndex: prev.sortIndex }));
     setVisibleCount(24);
@@ -769,9 +787,11 @@ export function AlquileresApp({
             <h2 id="total" role="status">
               {filtered.length} {filtered.length === 1 ? 'resultado' : 'resultados'}
             </h2>
-            <button type="button" className="clear" onClick={resetFilters}>
-              <RotateCcw size={16} aria-hidden="true" /> Limpiar filtros
-            </button>
+            {activeFilterCount > 0 && (
+              <button type="button" className="clear" onClick={resetFilters}>
+                <RotateCcw size={16} aria-hidden="true" /> Limpiar filtros ({activeFilterCount})
+              </button>
+            )}
           </div>
 
           {filtered.length > 0 ? (
@@ -822,9 +842,24 @@ export function AlquileresApp({
                     ? 'Marca el corazón para guardar favoritas'
                     : 'Sin resultados para estos filtros'}
               </h2>
-              <button type="button" onClick={resetFilters}>
-                Ver todas
-              </button>
+              {parsedListings.length > 0 && activeFilterCount > 0 && (
+                <p className="empty-hint">
+                  {activeFilterCount === 1
+                    ? 'Hay 1 filtro activo.'
+                    : `Hay ${activeFilterCount} filtros activos.`}
+                  {filters.query.trim() ? ` La búsqueda es «${filters.query.trim()}».` : ''}
+                </p>
+              )}
+              <div className="empty-actions">
+                {filters.query.trim() && activeFilterCount > 1 && (
+                  <button type="button" onClick={() => updateFilters({ query: '' })}>
+                    Quitar la búsqueda
+                  </button>
+                )}
+                <button type="button" onClick={resetFilters}>
+                  {activeFilterCount > 0 ? 'Limpiar todos los filtros' : 'Ver todas'}
+                </button>
+              </div>
             </div>
           )}
         </div>

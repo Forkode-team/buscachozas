@@ -9,7 +9,7 @@ export const norm = (v: unknown): string =>
     .trim()
     .replace(/\s+/g, ' ');
 
-const numFmt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+const numFmt = new Intl.NumberFormat('es-CR', { maximumFractionDigits: 0 });
 
 export const formatMoney = (v: number): string =>
   Number.isFinite(v) ? `₡${numFmt.format(v)}` : 'Consultar precio';

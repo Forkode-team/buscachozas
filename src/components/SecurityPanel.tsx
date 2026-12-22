@@ -32,12 +32,19 @@ export function SecurityChip({ a }: { a: SecurityAssessment }) {
   );
 }
 
+function sourceLabel(url: string) {
+  if (/inec\.cr/i.test(url)) {
+    return url.endsWith('.xlsx') ? 'Población INEC (Excel)' : 'Proyección de población (INEC)';
+  }
+  return 'Registros del OIJ (Poder Judicial)';
+}
+
 function SourceLinks() {
   return (
     <nav className="security-links" aria-label="Fuentes de los datos de seguridad">
       {MODEL_META.sources.map((url) => (
         <a key={url} href={url} target="_blank" rel="noopener noreferrer">
-          {url.endsWith('.xlsx') ? 'Población INEC (Excel)' : 'Registros del OIJ (Poder Judicial)'} ↗
+          {sourceLabel(url)} ↗
         </a>
       ))}
     </nav>

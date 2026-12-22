@@ -404,10 +404,10 @@ export function FilterBar({
         value={filters.rooms}
         onChange={(e) => onChange({ rooms: e.target.value })}
       >
-        <option value="">Cuartos</option>
+        <option value="">Cuartos: todos</option>
         {roomOptions.map((n) => (
           <option key={n} value={n}>
-            {n} hab.
+            Cuartos: {n}
           </option>
         ))}
       </select>
@@ -423,13 +423,13 @@ export function FilterBar({
           });
         }}
       >
-        <option value="">Estado de contacto</option>
+        <option value="">Contacto: todos</option>
         {CONTACT_LABELS.map((s, i) => (
           <option key={s} value={String(i)}>
-            {s}
+            Contacto: {s}
           </option>
         ))}
-        <option value="contact">Contactadas</option>
+        <option value="contact">Contacto: contactadas</option>
       </select>
 
       <select
@@ -437,11 +437,11 @@ export function FilterBar({
         value={String(filters.sortIndex)}
         onChange={(e) => onChange({ sortIndex: Number(e.target.value) })}
       >
-        <option value="0">Mejor puntaje</option>
-        <option value="1">Seguridad (precaución al final)</option>
-        <option value="2">Menor precio</option>
-        <option value="3">Más recientes</option>
-        <option value="4">Favoritas primero</option>
+        <option value="0">Orden: mejor puntaje</option>
+        <option value="1">Orden: seguridad (precaución al final)</option>
+        <option value="2">Orden: menor precio</option>
+        <option value="3">Orden: más recientes</option>
+        <option value="4">Orden: favoritas primero</option>
       </select>
     </div>
   );

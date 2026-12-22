@@ -635,6 +635,37 @@ article,
   gap: 8px;
 }
 
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.tech-details {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--muted, inherit);
+}
+
+.tech-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 0;
+}
+
+#empty .empty-hint {
+  margin: 0;
+  color: var(--muted, inherit);
+}
+
+#empty .empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
 input[type='search'] {
   border: none;
   flex: 1;

@@ -14,7 +14,9 @@ describe('Presentación de alquileres', () => {
 
   it('muestra motivos sin cortar aclaraciones ni inventar datos', () => {
     expect(fitReason('60% (Zona conexa (Tibás), Cocina por confirmar)'))
-      .toBe('Zona conexa (Tibás), Cocina por confirmar');
+      .toBe('Zona vecina: Tibás · Cocina por confirmar');
+    expect(fitReason('60% (Contacto en portal, Fecha >45d o sin fecha visible)'))
+      .toBe('Contacto en portal · Publicado hace más de 45 días o sin fecha');
     expect(fitReason('80%')).toBe('');
   });
 

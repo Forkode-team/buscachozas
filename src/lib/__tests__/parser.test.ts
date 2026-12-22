@@ -18,7 +18,7 @@ describe('parser', () => {
     expect(parsePrice('₡330,000')).toBe(330000);
     expect(parsePrice('350.000 CRC')).toBe(350000);
     expect(parsePrice('Consultar')).toBe(Infinity);
-    expect(formatMoney(250000)).toBe('₡250,000');
+    expect(formatMoney(250000)).toBe('₡250\u00a0000');
   });
 
   it('extracts unique Costa Rica +506 phone numbers', () => {

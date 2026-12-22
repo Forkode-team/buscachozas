@@ -25,8 +25,47 @@ export function worstSecurityIds(
   return new Set(items.filter((_, i) => sev[i] === max).map((p) => p.id));
 }
 
+export function sentenceCase(value: string) {
+  const text = (value || '').trim();
+  if (!text || text !== text.toUpperCase()) return text;
+  return text.charAt(0) + text.slice(1).toLowerCase();
+}
+
+const REASON_LABELS: Array<[RegExp, (m: RegExpMatchArray) => string]> = [
+  [/^Fecha\s*>\s*45d o sin fecha visible$/i, () => 'Publicado hace más de 45 días o sin fecha'],
+  [/^Zona conexa\s*\((.+)\)$/i, (m) => `Zona vecina: ${m[1]}`],
+  [/^Zona conexa$/i, () => 'Zona vecina'],
+];
+
+/** Plain-language version of one reason written by the catalog's classifier. */
+export function humanizeReason(part: string) {
+  const text = part.trim();
+  for (const [re, label] of REASON_LABELS) {
+    const m = text.match(re);
+    if (m) return label(m);
+  }
+  return text;
+}
+
 export function fitReason(value: string) {
-  return value.match(/^\d+%\s*\((.+)\)$/)?.[1] || '';
+  const raw = value.match(/^\d+%\s*\((.+)\)$/)?.[1] || '';
+  if (!raw) return '';
+  // Split on commas that are outside parentheses so inner details stay together.
+  const parts: string[] = [];
+  let depth = 0;
+  let current = '';
+  for (const ch of raw) {
+    if (ch === '(') depth++;
+    if (ch === ')') depth = Math.max(0, depth - 1);
+    if (ch === ',' && depth === 0) {
+      parts.push(current);
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  parts.push(current);
+  return parts.map(humanizeReason).filter(Boolean).join(' · ');
 }
 
 export function formatEntryCost(rent: number, deposit: string) {
