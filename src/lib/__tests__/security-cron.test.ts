@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GET } from '@/app/api/cron/revalidate/route';
-import { refreshSecurity } from '../security-store';
+import { syncSecurityColumns } from '../security-store';
 import { revalidateActiveListings } from '../revalidator';
 import { sendWeeklyReportEmail } from '../mailer';
 
-vi.mock('../security-store', () => ({ refreshSecurity: vi.fn() }));
+vi.mock('../security-store', () => ({ syncSecurityColumns: vi.fn() }));
 vi.mock('../revalidator', () => ({ revalidateActiveListings: vi.fn() }));
 vi.mock('../mailer', () => ({ sendWeeklyReportEmail: vi.fn() }));
 
@@ -24,25 +24,25 @@ afterEach(() => {
 describe('Revisión semanal de fuentes y anuncios', () => {
   it('protege las dos operaciones mediante el secreto del cron', async () => {
     expect((await GET(request(false))).status).toBe(401);
-    expect(refreshSecurity).not.toHaveBeenCalled();
+    expect(syncSecurityColumns).not.toHaveBeenCalled();
     expect(revalidateActiveListings).not.toHaveBeenCalled();
   });
 
-  it('actualiza el índice incluso cuando no hay bajas', async () => {
-    vi.mocked(refreshSecurity).mockResolvedValueOnce({
-      year: 2025, checked: '2026-12-21', total: 5, covered: 4, updated: 5,
+  it('alinea las columnas de seguridad con el modelo auditado aunque no haya bajas', async () => {
+    vi.mocked(syncSecurityColumns).mockResolvedValueOnce({
+      model: '2026-12-21', total: 5, pending: 4, updated: 4,
     });
     vi.mocked(revalidateActiveListings).mockResolvedValueOnce({ checked: 4, bajas: [] });
     const result = await GET(request());
     expect(result.status).toBe(200);
-    expect((await result.json()).security.covered).toBe(4);
-    expect(refreshSecurity).toHaveBeenCalledWith(true);
+    expect((await result.json()).security.updated).toBe(4);
+    expect(syncSecurityColumns).toHaveBeenCalledWith(true);
     expect(sendWeeklyReportEmail).not.toHaveBeenCalled();
   });
 
   it('señala que falló la fuente sin perder el reporte de bajas', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    vi.mocked(refreshSecurity).mockRejectedValueOnce(new Error('CSV incompleto'));
+    vi.mocked(syncSecurityColumns).mockRejectedValueOnce(new Error('CSV incompleto'));
     vi.mocked(revalidateActiveListings).mockResolvedValueOnce({
       checked: 4, bajas: [{ id_hash: 'test', motivo: 'HTTP 410' }],
     });

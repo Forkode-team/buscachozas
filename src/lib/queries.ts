@@ -1,6 +1,5 @@
 import { eq, inArray, sql } from 'drizzle-orm';
-import { lookup, profiles } from './security';
-import { latestSnapshot } from './security-store';
+import { securityColumnsFor } from './security-model';
 import { getDb } from '@/db';
 import { executions, photos, properties, tracking } from '@/db/schema';
 import {
@@ -56,6 +55,8 @@ export async function getListingsWithTracking(): Promise<RawListing[]> {
     const t = trackById.get(p.idHash);
     const favLuis = t ? t.favoritoLuis : false;
     const favBrenda = t ? t.favoritoBrenda : false;
+    // Always the audited verdict of the deployed model, whatever the row stored.
+    const sec = securityColumnsFor(p.zonaExacta, p.canton);
     return {
       id_hash: p.idHash,
       fecha_hallazgo: p.fechaHallazgo,
@@ -80,9 +81,9 @@ export async function getListingsWithTracking(): Promise<RawListing[]> {
       tipo_coincidencia: p.tipoCoincidencia,
       porcentaje_ajuste: p.porcentajeAjuste,
       estado_anuncio: p.estadoAnuncio,
-      indice_seguridad: p.indiceSeguridad,
-      detalle_criminalidad: p.detalleCriminalidad,
-      fuente_seguridad: p.fuenteSeguridad,
+      indice_seguridad: sec.indice_seguridad,
+      detalle_criminalidad: sec.detalle_criminalidad,
+      fuente_seguridad: sec.fuente_seguridad,
       favorito: favLuis || favBrenda ? 'SI' : 'NO',
       favorito_luis: favLuis ? 'SI' : 'NO',
       favorito_brenda: favBrenda ? 'SI' : 'NO',
@@ -149,7 +150,6 @@ export async function syncCatalog(payload: SyncPayload): Promise<{
     throw new Error('Las columnas no coinciden con las 20 o 26 columnas oficiales.');
   }
 
-  const security = profiles(await latestSnapshot());
   const seenIds = new Set<string>();
   const propValues = table.slice(1).map((rawArr) => {
     const arr = rawArr.map((v) => String(v ?? ''));
@@ -171,7 +171,7 @@ export async function syncCatalog(payload: SyncPayload): Promise<{
       record[col] = i === 0 ? idHash : padded[i];
     });
     // Recompute even for legacy uploads, so stale CSV values cannot restore old scores.
-    Object.assign(record, lookup(security, record.zona_exacta, record.canton));
+    Object.assign(record, securityColumnsFor(record.zona_exacta, record.canton));
     return propertyRowToValues(record);
   });
 

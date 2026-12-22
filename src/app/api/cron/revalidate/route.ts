@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { verifyCronSecret } from '@/lib/auth';
 import { sendWeeklyReportEmail } from '@/lib/mailer';
-import { refreshSecurity } from '@/lib/security-store';
+import { syncSecurityColumns } from '@/lib/security-store';
 import { revalidateActiveListings } from '@/lib/revalidator';
 
 export const dynamic = 'force-dynamic';
@@ -19,8 +19,8 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const force = url.searchParams.get('force') === '1';
     const [security, { checked, bajas }] = await Promise.all([
-      refreshSecurity(true).catch((err) => {
-        console.error('Error al verificar fuentes de seguridad', err);
+      syncSecurityColumns(true).catch((err) => {
+        console.error('Error al actualizar las columnas de seguridad', err);
         return null;
       }),
       revalidateActiveListings(),

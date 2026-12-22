@@ -1,42 +1,51 @@
-import { desc, eq, sql } from 'drizzle-orm';
+import { sql } from 'drizzle-orm';
 import { getDb } from '@/db';
-import { executions, properties } from '@/db/schema';
-import baseline from './security-baseline.json';
-import { lookup, profiles, type Snapshot } from './security';
-import { downloadSnapshot } from './security-sources';
+import { properties } from '@/db/schema';
+import { MODEL_META, assessSecurity, securityColumns } from './security-model';
 
-const source = 'security:districts:v1';
-
-export async function latestSnapshot(): Promise<Snapshot> {
-  const [last] = await getDb().select({ detail: executions.detail }).from(executions)
-    .where(eq(executions.source, source)).orderBy(desc(executions.id)).limit(1);
-  return last ? JSON.parse(last.detail) : baseline;
-}
-
-export async function publishSnapshot(snapshot: Snapshot, apply = false) {
+/**
+ * Brings the three stored security columns of every property in line with the
+ * audited model (C2) deployed with the app. Only rows whose text differs are
+ * written, and only those three columns. Reads already recompute the verdict,
+ * so this keeps the database itself (and anything reading it directly) honest.
+ *
+ * The former 0-10 district index (security.ts, v1) is no longer written.
+ */
+export async function syncSecurityColumns(apply = false, now = new Date()) {
   const db = getDb();
-  const index = profiles(snapshot);
-  const rows = await db.select({
-    id: properties.idHash, zone: properties.zonaExacta, canton: properties.canton,
-  }).from(properties);
-  const changes = rows.map(row => ({
-    ...row, ...lookup(index, row.zone, row.canton),
-  }));
-  const covered = changes.filter(c => c.indice_seguridad !== index.missing.indice_seguridad).length;
-  if (rows.length && !covered) throw new Error('Sin coincidencias distritales. Revisar geografía.');
+  const rows = await db
+    .select({
+      id: properties.idHash,
+      zone: properties.zonaExacta,
+      canton: properties.canton,
+      indice: properties.indiceSeguridad,
+      detalle: properties.detalleCriminalidad,
+      fuente: properties.fuenteSeguridad,
+    })
+    .from(properties);
+
+  const changes = rows
+    .map((row) => {
+      const a = assessSecurity(row.zone, row.canton, now);
+      return { row, a, cols: securityColumns(a) };
+    })
+    .filter(
+      ({ row, cols }) =>
+        row.indice !== cols.indice_seguridad ||
+        row.detalle !== cols.detalle_criminalidad ||
+        row.fuente !== cols.fuente_seguridad
+    )
+    .map(({ row, cols }) => ({ id: row.id, zone: row.zone, canton: row.canton, ...cols }));
+
   let updated = 0;
-  if (apply) {
-    // One atomic statement. Match the original geography too, in case a sync ran meanwhile.
+  if (apply && changes.length) {
+    // One statement. Match the original geography too, in case a sync ran meanwhile.
     const result = await db.execute(sql`
-      WITH saved AS (
-        INSERT INTO executions (source, detail) VALUES (${source}, ${JSON.stringify(snapshot)})
-        RETURNING id
-      )
       UPDATE properties AS p SET
         indice_seguridad = d.indice_seguridad,
         detalle_criminalidad = d.detalle_criminalidad,
         fuente_seguridad = d.fuente_seguridad
-      FROM saved, jsonb_to_recordset(${JSON.stringify(changes)}::jsonb) AS d(
+      FROM jsonb_to_recordset(${JSON.stringify(changes)}::jsonb) AS d(
         id text, zone text, canton text, indice_seguridad text, detalle_criminalidad text, fuente_seguridad text
       )
       WHERE p.id_hash = d.id AND p.zona_exacta = d.zone AND p.canton = d.canton
@@ -46,19 +55,5 @@ export async function publishSnapshot(snapshot: Snapshot, apply = false) {
     `);
     updated = result.rows.length;
   }
-  return { year: snapshot.year, checked: snapshot.checked, total: rows.length, covered, updated };
-}
-
-export async function refreshSecurity(apply = false) {
-  const previous = await latestSnapshot();
-  const year = new Date().getUTCFullYear() - 1;
-  let next: Snapshot;
-  try {
-    next = await downloadSnapshot(Math.max(previous.year, year));
-  } catch (error) {
-    if (year <= previous.year) throw error;
-    console.warn('Año nuevo sin validar, revisando el último año disponible', year);
-    next = await downloadSnapshot(previous.year);
-  }
-  return publishSnapshot(next, apply);
+  return { model: MODEL_META.version, total: rows.length, pending: changes.length, updated };
 }

@@ -300,3 +300,60 @@ export function dimText(d: DistrictModel, k: DimKey): string {
   const s = d.dims[k];
   return `${s.nivel} · ${s.n} ${s.n === 1 ? 'caso' : 'casos'} · ${formatRR(s.rr)}`;
 }
+
+export interface SecurityColumns {
+  indice_seguridad: string;
+  detalle_criminalidad: string;
+  fuente_seguridad: string;
+}
+
+/**
+ * The three legacy columns (CSV, Sheets, orchestrators, `?format=json`) filled
+ * with the audited verdict. Same column names, so nothing downstream breaks;
+ * the 0-10 index is gone and no value can be read as a score.
+ */
+export function securityColumns(a: SecurityAssessment): SecurityColumns {
+  const lines = [
+    `${a.verdict}: ${a.reason}.`,
+    `Ubicación: ${a.precisionLabel}. Confianza: ${a.confidence}.`,
+  ];
+  if (a.excluded) {
+    lines.push('Alerta fuerte de homicidios: la app oculta esta propiedad por defecto.');
+  }
+  for (const d of a.candidates) {
+    lines.push(
+      `${d.distrito} (${d.canton}), ${d.veredicto}: ` +
+        DIM_ORDER.map((k) => `${DIM_LABELS[k]} ${dimText(d, k)}`).join('; ')
+    );
+  }
+  for (const alert of a.alerts) lines.push(`Aviso: ${alert}`);
+  if (a.expired) lines.push(`Datos vencidos desde el ${formatShortDate(MODEL_META.expires)}.`);
+  lines.push('«Favorable relativo» compara con el país y no significa que la zona sea segura.');
+  return {
+    indice_seguridad: securityText(a),
+    detalle_criminalidad: lines.join('\n'),
+    fuente_seguridad:
+      `Modelo auditado C2 ${MODEL_META.version} · OIJ ${MODEL_META.window.texto} · ` +
+      `vence ${formatShortDate(MODEL_META.expires)} · ${MODEL_META.sources.join(' · ')}`,
+  };
+}
+
+/** Columns for a listing, resolved from its zone and canton. */
+export function securityColumnsFor(zone: string, canton: string, now = new Date()): SecurityColumns {
+  return securityColumns(assessSecurity(zone, canton, now));
+}
+
+/** Payload of /api/security for one location (also used by the offline CLI). */
+export function securityPayload(zone: string, canton: string, now = new Date()) {
+  const a = assessSecurity(zone, canton, now);
+  return {
+    ...securityColumns(a),
+    veredicto: a.verdict,
+    razon: a.reason,
+    excluida: a.excluded,
+    precision: a.precision,
+    confianza: a.confidence,
+    distritos: a.candidates.map((d) => d.key),
+    vencido: a.expired,
+  };
+}
