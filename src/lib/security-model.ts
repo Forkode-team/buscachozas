@@ -156,27 +156,27 @@ export function resolveLocation(
     }
   }
   const district = norm(String(zone ?? '').split('(')[0]);
-  if (!district || district === c) {
-    return {
-      candidates: [],
-      precision: 'sin_distrito',
-      evidence: 'La zona solo nombra el cantón: no identifica un distrito.',
-    };
-  }
   let key = `${c}|${district}`;
   key = ALIASES[key] || key;
   if (key.endsWith('|desamparados centro')) key = 'desamparados|desamparados';
-  if (!DISTRICTS[key]) {
+  if (district && district !== c && DISTRICTS[key]) {
     return {
-      candidates: [],
-      precision: 'sin_distrito',
-      evidence: `«${String(zone).split('(')[0].trim()}» no coincide con ningún distrito con datos en ${canton || 'ese cantón'}.`,
+      candidates: [key],
+      precision: 'distrito_declarado',
+      evidence: 'Distrito tomado del texto del anuncio, sin barrio verificable.',
     };
   }
+  // No identifiable district: every district of the canton is a candidate (same rule as «Tres Ríos»),
+  // so the worst one decides and a lethal alert anywhere in the canton still excludes the property.
+  const candidates = Object.keys(DISTRICTS).filter((k) => c && k.startsWith(`${c}|`));
+  const why =
+    !district || district === c
+      ? 'La zona solo nombra el cantón'
+      : `«${String(zone).split('(')[0].trim()}» no es un distrito del estudio`;
   return {
-    candidates: [key],
-    precision: 'distrito_declarado',
-    evidence: 'Distrito tomado del texto del anuncio, sin barrio verificable.',
+    candidates,
+    precision: 'sin_distrito',
+    evidence: candidates.length ? `${why}: se consideran los ${candidates.length} distritos del cantón.` : `${why}.`,
   };
 }
 

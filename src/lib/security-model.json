@@ -4499,10 +4499,11 @@
    "canton": "la union",
    "fragmento": "concepcion (frente a terminal cenbus",
    "candidatos": [
-    "la union|concepcion"
+    "la union|concepcion",
+    "la union|dulce nombre"
    ],
-   "precision": "distrito_declarado",
-   "evidencia": "Terminal no verificada en las capas oficiales."
+   "precision": "cerca_limite",
+   "evidencia": "OSM + polígono INEC: el plantel de Cenbus está en Concepción, a 47 m del límite con Dulce Nombre. [P4]"
   },
   {
    "canton": "montes de oca",
@@ -4693,6 +4694,142 @@
    ],
    "precision": "barrio_verificado",
    "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Quesada Durán está en Zapote."
+  },
+  {
+   "canton": "goicoechea",
+   "fragmento": "guadalupe (por walmart guadalupe)",
+   "candidatos": [
+    "goicoechea|guadalupe",
+    "goicoechea|calle blancos"
+   ],
+   "precision": "ambigua",
+   "evidencia": "OSM + polígono INEC: el Walmart de Guadalupe cae en Calle Blancos, a 42 m del límite con Guadalupe. [P4]"
+  },
+  {
+   "canton": "goicoechea",
+   "fragmento": "guadalupe (automercado)",
+   "candidatos": [
+    "goicoechea|guadalupe",
+    "montes de oca|mercedes"
+   ],
+   "precision": "cerca_limite",
+   "evidencia": "OSM + polígono INEC: el Automercado de Guadalupe está en Guadalupe, a 41 m del límite con Mercedes (Montes de Oca). [P4]"
+  },
+  {
+   "canton": "goicoechea",
+   "fragmento": "guadalupe (cerca antiguo mercado del mueble)",
+   "candidatos": [
+    "goicoechea|guadalupe",
+    "moravia|san vicente"
+   ],
+   "precision": "cerca_limite",
+   "evidencia": "OSM + polígono INEC: el Mercado del Mueble de Guadalupe está a 189 m del límite con San Vicente (Moravia); «cerca» y «antiguo» no permiten fijar el punto. [P4]"
+  },
+  {
+   "canton": "montes de oca",
+   "fragmento": "san rafael (condominio nuevo milenio",
+   "candidatos": [
+    "montes de oca|san rafael",
+    "curridabat|granadilla"
+   ],
+   "precision": "cerca_limite",
+   "evidencia": "OSM + polígono INEC: el Condominio Nuevo Milenio está en San Rafael, a 27 m del límite con Granadilla (Curridabat). [P4]"
+  },
+  {
+   "canton": "montes de oca",
+   "fragmento": "san rafael (parque del este)",
+   "candidatos": [
+    "montes de oca|san rafael",
+    "la union|san ramon",
+    "goicoechea|mata de platano"
+   ],
+   "precision": "cerca_limite",
+   "evidencia": "OSM + polígono INEC: el Parque del Este está en San Rafael, pero su borde queda a 55 m de San Ramón (La Unión) y a 138 m de Mata de Plátano. [P4]"
+  },
+  {
+   "canton": "montes de oca",
+   "fragmento": "san rafael (contiguo al parque del este)",
+   "candidatos": [
+    "montes de oca|san rafael",
+    "la union|san ramon",
+    "goicoechea|mata de platano"
+   ],
+   "precision": "cerca_limite",
+   "evidencia": "OSM + polígono INEC: el Parque del Este está en San Rafael, pero su borde queda a 55 m de San Ramón (La Unión) y a 138 m de Mata de Plátano. [P4]"
+  },
+  {
+   "canton": "montes de oca",
+   "fragmento": "san pedro (u fidelitas)",
+   "candidatos": [
+    "montes de oca|san pedro",
+    "curridabat|granadilla"
+   ],
+   "precision": "cerca_limite",
+   "evidencia": "OSM + polígono INEC: la Universidad Fidélitas está en San Pedro, a 267 m del límite con Granadilla (Curridabat). [P4]"
+  },
+  {
+   "canton": "montes de oca",
+   "fragmento": "san pedro (junto a universidad fidelitas)",
+   "candidatos": [
+    "montes de oca|san pedro",
+    "curridabat|granadilla"
+   ],
+   "precision": "cerca_limite",
+   "evidencia": "OSM + polígono INEC: la Universidad Fidélitas está en San Pedro, a 267 m del límite con Granadilla (Curridabat). [P4]"
+  },
+  {
+   "canton": "moravia",
+   "fragmento": "san vicente (cerca mega super)",
+   "candidatos": [
+    "moravia|san vicente"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "OSM + polígono INEC: el Mega Súper de Moravia está en San Vicente, a 305 m del borde. [P4]"
+  },
+  {
+   "canton": "san jose",
+   "fragmento": "san sebastian (walmart)",
+   "candidatos": [
+    "san jose|san sebastian"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "OSM + polígono INEC: el Walmart de San Sebastián está a 512 m del borde del distrito. [P4]"
+  },
+  {
+   "canton": "san jose",
+   "fragmento": "san sebastian (cerca walmart)",
+   "candidatos": [
+    "san jose|san sebastian"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "OSM + polígono INEC: el Walmart de San Sebastián está a 512 m del borde del distrito. [P4]"
+  },
+  {
+   "canton": "san jose",
+   "fragmento": "uruca (hospital mexico)",
+   "candidatos": [
+    "san jose|uruca"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "OSM + polígono INEC: el Hospital México está en Uruca, a 610 m del borde. [P4]"
+  },
+  {
+   "canton": "san jose",
+   "fragmento": "la uruca (cerca hospital del trauma)",
+   "candidatos": [
+    "san jose|uruca"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "OSM + polígono INEC: el Hospital del Trauma está en Uruca, a 407 m del borde. [P4]"
+  },
+  {
+   "canton": "san jose",
+   "fragmento": "mata redonda (sabana sur)",
+   "candidatos": [
+    "san jose|mata redonda"
+   ],
+   "precision": "barrio_verificado",
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): Sabana Sur está en Mata Redonda (2). [P4]"
   },
   {
    "canton": "tibas",

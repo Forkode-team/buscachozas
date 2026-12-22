@@ -32,6 +32,7 @@ PROD_ALIASES = {
 # (cantón, fragmento normalizado de zona_exacta) -> (candidatos, precisión, evidencia)
 # precisión: barrio_verificado | distrito_declarado | cerca_limite | ambigua | sin_distrito
 L = "Localidades INEC MGN (inec_mgn_localidades_8cantones)"
+O = "OSM + polígono INEC"
 OVERRIDES = [
     ("curridabat", "tirrases (lomas de ayarco)", ["curridabat|curridabat", "curridabat|sanchez", "curridabat|tirrases"], "ambigua",
      f"{L}: «Lomas de Ayarco» tiene 8 puntos en Curridabat y 32 en Sánchez, y ninguno en Tirrases."),
@@ -79,7 +80,8 @@ OVERRIDES = [
     ("la union", "tres rios (montufar", ["la union|san diego", "la union|san juan"], "ambigua", f"{L}: Montufar tiene 18 puntos en San Diego y 2 en San Juan; ninguno en el distrito Tres Ríos."),
     ("la union", "tres rios", ["la union|tres rios", "la union|san diego", "la union|san juan", "la union|san rafael", "la union|concepcion", "la union|dulce nombre", "la union|san ramon", "la union|rio azul"], "sin_distrito", "«Tres Ríos» se usa también como nombre del cantón La Unión. Sin un barrio no se confirma el distrito; se consideran los 8 distritos del cantón. [Corregido tras el red team]"),
     ("la union", "concepcion (tres rios)", ["la union|concepcion"], "distrito_declarado", "Se declara Concepción; «Tres Ríos» describe el cantón."),
-    ("la union", "concepcion (frente a terminal cenbus", ["la union|concepcion"], "distrito_declarado", "Terminal no verificada en las capas oficiales."),
+    ("la union", "concepcion (frente a terminal cenbus", ["la union|concepcion", "la union|dulce nombre"], "cerca_limite",
+     f"{O}: el plantel de Cenbus está en Concepción, a 47 m del límite con Dulce Nombre. [P4]"),
     ("montes de oca", "san pedro (cedros)", ["montes de oca|sabanilla", "montes de oca|san pedro"], "ambigua", f"{L}: «Cedros» está en Sabanilla (10 puntos), no en San Pedro."),
     ("montes de oca", "san pedro (monterrey)", ["montes de oca|san pedro"], "barrio_verificado", f"{L}: Monterrey está en San Pedro (15)."),
     ("montes de oca", "san pedro (barrio pinto)", ["montes de oca|san pedro"], "barrio_verificado", f"{L}: Barrio Pinto está en San Pedro."),
@@ -100,6 +102,35 @@ OVERRIDES = [
     ("san jose", "san sebastian (paso ancho", ["san jose|san sebastian"], "barrio_verificado", f"{L}: Paso Ancho y San Gerardo están en San Sebastián."),
     ("san jose", "san sebastian (lopez mateos)", ["san jose|san sebastian"], "barrio_verificado", f"{L}: López Mateos está en San Sebastián."),
     ("san jose", "zapote (quesada duran)", ["san jose|zapote"], "barrio_verificado", f"{L}: Quesada Durán está en Zapote."),
+    # P4 (22-12-2026): zonas nuevas del catálogo, ubicadas con puntos de referencia públicos de OSM
+    # (crosscheck/p4_pois.py, data/raw/osm_p4) dentro de los polígonos distritales del INEC.
+    ("goicoechea", "guadalupe (por walmart guadalupe)", ["goicoechea|guadalupe", "goicoechea|calle blancos"], "ambigua",
+     f"{O}: el Walmart de Guadalupe cae en Calle Blancos, a 42 m del límite con Guadalupe. [P4]"),
+    ("goicoechea", "guadalupe (automercado)", ["goicoechea|guadalupe", "montes de oca|mercedes"], "cerca_limite",
+     f"{O}: el Automercado de Guadalupe está en Guadalupe, a 41 m del límite con Mercedes (Montes de Oca). [P4]"),
+    ("goicoechea", "guadalupe (cerca antiguo mercado del mueble)", ["goicoechea|guadalupe", "moravia|san vicente"], "cerca_limite",
+     f"{O}: el Mercado del Mueble de Guadalupe está a 189 m del límite con San Vicente (Moravia); «cerca» y «antiguo» no permiten fijar el punto. [P4]"),
+    ("montes de oca", "san rafael (condominio nuevo milenio", ["montes de oca|san rafael", "curridabat|granadilla"], "cerca_limite",
+     f"{O}: el Condominio Nuevo Milenio está en San Rafael, a 27 m del límite con Granadilla (Curridabat). [P4]"),
+    ("montes de oca", "san rafael (parque del este)", ["montes de oca|san rafael", "la union|san ramon", "goicoechea|mata de platano"], "cerca_limite",
+     f"{O}: el Parque del Este está en San Rafael, pero su borde queda a 55 m de San Ramón (La Unión) y a 138 m de Mata de Plátano. [P4]"),
+    ("montes de oca", "san rafael (contiguo al parque del este)", ["montes de oca|san rafael", "la union|san ramon", "goicoechea|mata de platano"], "cerca_limite",
+     f"{O}: el Parque del Este está en San Rafael, pero su borde queda a 55 m de San Ramón (La Unión) y a 138 m de Mata de Plátano. [P4]"),
+    ("montes de oca", "san pedro (u fidelitas)", ["montes de oca|san pedro", "curridabat|granadilla"], "cerca_limite",
+     f"{O}: la Universidad Fidélitas está en San Pedro, a 267 m del límite con Granadilla (Curridabat). [P4]"),
+    ("montes de oca", "san pedro (junto a universidad fidelitas)", ["montes de oca|san pedro", "curridabat|granadilla"], "cerca_limite",
+     f"{O}: la Universidad Fidélitas está en San Pedro, a 267 m del límite con Granadilla (Curridabat). [P4]"),
+    ("moravia", "san vicente (cerca mega super)", ["moravia|san vicente"], "barrio_verificado",
+     f"{O}: el Mega Súper de Moravia está en San Vicente, a 305 m del borde. [P4]"),
+    ("san jose", "san sebastian (walmart)", ["san jose|san sebastian"], "barrio_verificado",
+     f"{O}: el Walmart de San Sebastián está a 512 m del borde del distrito. [P4]"),
+    ("san jose", "san sebastian (cerca walmart)", ["san jose|san sebastian"], "barrio_verificado",
+     f"{O}: el Walmart de San Sebastián está a 512 m del borde del distrito. [P4]"),
+    ("san jose", "uruca (hospital mexico)", ["san jose|uruca"], "barrio_verificado",
+     f"{O}: el Hospital México está en Uruca, a 610 m del borde. [P4]"),
+    ("san jose", "la uruca (cerca hospital del trauma)", ["san jose|uruca"], "barrio_verificado",
+     f"{O}: el Hospital del Trauma está en Uruca, a 407 m del borde. [P4]"),
+    ("san jose", "mata redonda (sabana sur)", ["san jose|mata redonda"], "barrio_verificado", f"{L}: Sabana Sur está en Mata Redonda (2). [P4]"),
     ("tibas", "cuatro reinas", ["tibas|colima"], "barrio_verificado", f"{L}: Cuatro Reinas tiene 51 puntos en Colima. Hoy figura como «Datos insuficientes»."),
     ("tibas", "san juan (urb. las rosas)", ["tibas|san juan", "tibas|colima"], "ambigua", f"{L}: «Barrio las Rosas» tiene 26 puntos en San Juan, pero «Urbanización las Rosas» está en Colima. [Corregido tras el red team]"),
 ]
@@ -111,13 +142,17 @@ def resolve(zone, canton):
         if oc == c and z.startswith(frag):
             return cands, prec, ev
     district = load.norm(zone.split("(")[0])
-    if not district or district == c:
-        return [], "sin_distrito", "La zona solo nombra el cantón: no identifica un distrito."
     key = f"{c}|{district}"
     key = PROD_ALIASES.get(key, key)
     if key.endswith("|desamparados centro"):
         key = "desamparados|desamparados"
-    return [key], "distrito_declarado", "Distrito tomado del texto del anuncio, sin barrio verificable."
+    keys = list(load.study_districts().ckey)
+    if district and district != c and key in keys:
+        return [key], "distrito_declarado", "Distrito tomado del texto del anuncio, sin barrio verificable."
+    # Sin distrito identificable: se consideran todos los distritos del cantón (como «Tres Ríos»).
+    cands = [k for k in keys if k.startswith(c + "|")]
+    why = "La zona solo nombra el cantón" if not district or district == c else f"«{zone.split('(')[0].strip()}» no es un distrito del estudio"
+    return cands, "sin_distrito", f"{why}: se consideran los {len(cands)} distritos del cantón." if cands else f"{why}."
 
 
 def district_tables():

@@ -77,10 +77,36 @@ describe('Modelo de seguridad auditado (C2)', () => {
   it('distingue homónimos y no inventa distritos', () => {
     expect(resolveLocation('San Rafael', 'La Unión').candidates).toEqual(['la union|san rafael']);
     expect(resolveLocation('San Rafael', 'Montes de Oca').candidates).toEqual(['montes de oca|san rafael']);
-    expect(assess('Curridabat', 'Curridabat').verdict).toBe('Sin evidencia suficiente');
     const unknown = assess('Barrio Inventado', 'Moravia');
-    expect(unknown.verdict).toBe('Sin evidencia suficiente');
-    expect(unknown.candidates).toHaveLength(0);
+    expect(unknown.precision).toBe('sin_distrito');
+    expect(unknown.candidates.map((d) => d.distrito).sort()).toEqual(['La Trinidad', 'San Jerónimo', 'San Vicente']);
+    expect(unknown.verdict).not.toBe('Favorable relativo');
+    const nowhere = assess('Barrio Inventado', 'Cantón Inventado');
+    expect(nowhere.verdict).toBe('Sin evidencia suficiente');
+    expect(nowhere.candidates).toHaveLength(0);
+  });
+
+  it('con solo el cantón considera todos sus distritos y nunca da «Favorable»', () => {
+    for (const [z, c, n] of [['Curridabat', 'Curridabat', 4], ['Desamparados', 'Desamparados', 13]] as const) {
+      const a = assess(z, c);
+      expect(a.precision).toBe('sin_distrito');
+      expect(a.candidates).toHaveLength(n);
+      expect(a.verdict).not.toBe('Favorable relativo');
+      expect(a.confidence).toBe('Baja');
+      expect(a.excluded).toBe(a.candidates.some((d) => d.alerta_letal));
+    }
+  });
+
+  it('una zona junto a un límite distrital no puede quedar «Favorable»', () => {
+    for (const z of [
+      'San Rafael (Contiguo al Parque del Este), San Pedro / Montes de Oca',
+      'San Rafael (Condominio Nuevo Milenio, cerca Parque del Este), San Pedro / Montes de Oca',
+    ]) {
+      const a = assess(z, 'Montes de Oca');
+      expect(a.precision).toBe('cerca_limite');
+      expect(a.candidates.length).toBeGreaterThan(1);
+      expect(a.verdict).not.toBe('Favorable relativo');
+    }
   });
 
   it('muestra la evidencia con intervalo y marca el vencimiento sin ocultar el dato', () => {
