@@ -23,6 +23,18 @@ byte por byte `src/lib/security-model.json` y `security-model-huella.json`.
 A las 7:00 la verificación diaria de la app (`/api/cron/security-check`) confirma el resultado; si
 la actualización no se publicó, avisa en la app y por correo.
 
+## Población
+
+El denominador es la serie oficial **INEC 2000-2050** (Estimaciones y proyecciones subnacionales,
+30-06-2025): para cada distrito, el promedio de la población anual de los meses de la ventana.
+`data/inec_proy_distritos.json` se genera con `python -I model/population_series.py` (exporta la
+base de consulta del CCP-UCR y comprueba que 2025 coincida con la capa WFS del INEC). Basta con
+correrlo una vez al año o cuando el INEC publique una revisión.
+
+Sensibilidad: el modelo se recalcula con la estimación INEC 2022. «Favorable» tiene que sostenerse
+con ambas poblaciones, y la alerta fuerte de homicidios (que excluye por defecto) se mantiene si se
+dispara con cualquiera de las dos.
+
 ## A mano (desde `web/`)
 
 ```bash

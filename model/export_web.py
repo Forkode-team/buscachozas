@@ -73,6 +73,9 @@ def fingerprint(keys, sd, start_ym, end_ym, files):
     }
 
 
+POP_SERIES = json.loads((load.DATA / "inec_proy_distritos.json").read_text("utf8"))
+
+
 def main(files, today=None, write=True):
     """files: {año: {url, sha256, bytes, last_modified}} de los CSV del OIJ usados."""
     END_YEAR, END_MONTH = catalog.END_YEAR, catalog.END_MONTH
@@ -101,7 +104,7 @@ def main(files, today=None, write=True):
             "distrito": sd.loc[k, "district"],
             "canton": sd.loc[k, "canton"],
             "provincia": sd.loc[k, "province"],
-            "poblacion": int(sd.loc[k, "population"]),
+            "poblacion": int(round(float(c.population))),
             "veredicto": str(r.C2_verdict),
             "alerta_letal": bool(r.alert_letal),
             "dims": dims,
@@ -125,10 +128,10 @@ def main(files, today=None, write=True):
             "meses": MONTHS,
             "texto": f"{month_label(sy, sm + 1)} a {month_label(END_YEAR, END_MONTH)}",
         },
-        "poblacion": "Estimación INEC 2022 por distrito (la misma base que el índice anterior)",
+        "poblacion": "Serie oficial INEC 2000-2050 por distrito (30-06-2025): promedio de la población de los meses de la ventana",
         "fuentes": [
             "https://datosabiertospj.poder-judicial.go.cr/dataset/estadisticas-policiales",
-            load.population()["url"],
+            POP_SERIES["metodologia"],
         ],
         "metodo": (
             "Bayes empírico Gamma-Poisson por dimensión con todos los distritos del país como referencia. "

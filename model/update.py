@@ -111,6 +111,8 @@ def label(t):
 
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # el resumen lleva «→» (consola de Windows en cp1252)
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="no escribe nada")
     ap.add_argument("--force", action="store_true", help="regenera aunque no haya cambios")

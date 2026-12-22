@@ -1,6 +1,6 @@
 """Modelos B y C según PREREGISTRATION.md, más utilidades de ventana. Modelo A en model_a.py.
 
-Unidades: exposición en persona-años (población 2022 × años de la ventana).
+Unidades: exposición en persona-años (población media de la ventana, serie INEC 2000-2050, × años).
 """
 import json
 import sys
@@ -26,17 +26,69 @@ W_HOM3 = {**W_EQUAL, "hom": 3.0}
 RNG = np.random.default_rng(20261221)
 
 
-def pop_table():
+def pop_table(end_year=None, end_month=12, months=36):
+    """Población por distrito. Con POP_SOURCE="serie" es el promedio de la población anual de la serie
+    INEC 2000-2050 sobre los meses de la ventana que termina en end_year/end_month (persona-años / años)."""
     pop = pn.population_index()[["key", "province", "canton", "district", "population"]].set_index("key")
     pop["population"] = pop["population"].astype(float)
     if POP_SOURCE == "2025":
         p25 = pop_2025()
         ratio = sum(p25.values()) / pop.population.sum()
         pop["population"] = [p25.get(k, v * ratio) for k, v in zip(pop.index, pop.population)]
+    elif POP_SOURCE == "serie":
+        if end_year is None:
+            raise ValueError("La serie INEC necesita la ventana (end_year, end_month, months)")
+        ps = pop_series(end_year, end_month, months)
+        missing = sorted(set(pop.index) - set(ps))
+        if missing:
+            raise ValueError(f"Distritos sin población en la serie INEC: {missing[:5]}")
+        pop["population"] = [ps[k] for k in pop.index]
     return pop
 
 
-POP_SOURCE = "2022"  # "2022" = estimación INEC 2022 (producción y preregistro); "2025" = serie oficial INEC 2025
+# "serie" = serie oficial INEC 2000-2050 (promedio de la ventana; producción desde el 22-12-2026);
+# "2022" = estimación INEC 2022 (preregistro y modelos anteriores); "2025" = solo el año 2025 de la serie.
+POP_SOURCE = "serie"
+_SERIES = None
+# Nombres de la serie 2025 (DTA 2024) -> clave de la estimación 2022 que usa el OIJ. Los distritos creados
+# después (Birrisito, La Victoria, Puente Salas, Gutiérrez Braun, Lagunillas) no tienen equivalente y quedan
+# fuera, igual que sus registros del OIJ; ninguno está en los 8 cantones del estudio.
+SERIES_RENAMES = {
+    **{f"san jose|vazquez de coronado|{d}": f"san jose|vasquez de coronado|{d}"
+       for d in ("san isidro", "san rafael", "dulce nombre de jesus", "patalillo", "cascajal")},
+    **{f"san jose|leon cortes castro|{d}": f"san jose|leon cortes|{d}"
+       for d in ("san pablo", "san andres", "llano bonito", "san isidro", "santa cruz", "san antonio")},
+    "alajuela|zarcero|tapesco": "alajuela|zarcero|tapezco",
+    "cartago|jimenez|pejivalle": "cartago|jimenez|pejibaye",
+    "puntarenas|monteverde|monteverde": "puntarenas|puntarenas|monteverde",
+    "puntarenas|puerto jimenez|puerto jimenez": "puntarenas|golfito|puerto jimenez",
+}
+
+
+def _series():
+    global _SERIES
+    if _SERIES is None:
+        data = json.loads((load.DATA / "inec_proy_distritos.json").read_text("utf8"))
+        base = pn.population_index()
+        by_lc = dict(zip(base.loose_c, base.key))
+        keys = set(base.key)
+        out = {}
+        for d in data["distritos"].values():
+            k = load.official_key(d["provincia"], d["canton"], d["distrito"])
+            k = SERIES_RENAMES.get(k, k)
+            if k not in keys:
+                k = by_lc.get(f"{load.norm(d['provincia'])}|{load.norm(d['canton'])}|{pn.loose(d['distrito'])}")
+            if k:
+                out[k] = {int(y): float(v) for y, v in d["pob"].items()}
+        _SERIES = out
+    return _SERIES
+
+
+def pop_series(end_year, end_month=12, months=36):
+    """Promedio, mes a mes, de la población anual (30 de junio) de cada distrito en la ventana."""
+    end = end_year * 12 + end_month - 1
+    years = [divmod(ym, 12)[0] for ym in range(end - months + 1, end + 1)]
+    return {k: sum(s[y] for y in years) / len(years) for k, s in _series().items()}
 
 
 def pop_2025():
@@ -83,7 +135,7 @@ def fit(panel, end_year, end_month=12, months=36, min_pop=1000, thin=None, pop_s
     """Posteriores EB por distrito y dimensión. Devuelve dict con alpha/beta posteriores y tasas nacionales.
     thin: fracción de registros conservados (simula registros faltantes al azar).
     pop_scale: dict key -> factor multiplicativo de la población (sensibilidad del denominador)."""
-    pop = pop_table().copy()
+    pop = pop_table(end_year, end_month, months).copy()
     pop["population"] = pop["population"].astype(float)
     if pop_scale:
         for k, s in pop_scale.items():
@@ -124,7 +176,7 @@ def level(q05, q50, q95, expected=None, min_expected=5.0):
 def recent_hom_12m(panel, end_year, end_month=12, factor=2.0, min_n=3):
     """C2: homicidios de los últimos 12 meses >= factor × tasa nacional de esos meses y >= min_n.
     Mismo umbral que P1, aplicado al último año conocido (no al año evaluado)."""
-    pop = pop_table()
+    pop = pop_table(end_year, end_month, 12)
     c = window_counts(panel, end_year, end_month, 12).reindex(pop.index).fillna(0)
     nat = c.hom.sum() / pop.population.sum()
     return ((c.hom / pop.population) >= factor * nat) & (c.hom >= min_n)
@@ -148,11 +200,13 @@ def trend(panel, end_year, end_month=12):
 def recent_spike(panel, end_year, end_month=12, factor=3.0, min_n=5):
     """EXPLORATORIO (no preregistrado): algún año de 12 meses en la ventana de 36 con homicidios
     >= factor × tasa nacional de ese mismo período y al menos min_n hechos."""
-    pop = pop_table()
-    flags = pd.Series(False, index=pop.index)
+    flags = None
     for back in (0, 12, 24):
         ym = end_year * 12 + end_month - 1 - back
         y, m = divmod(ym, 12)
+        pop = pop_table(y, m + 1, 12)
+        if flags is None:
+            flags = pd.Series(False, index=pop.index)
         c = window_counts(panel, y, m + 1, 12).reindex(pop.index).fillna(0)
         nat = c.hom.sum() / pop.population.sum()
         rate = c.hom / pop.population

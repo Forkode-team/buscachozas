@@ -132,7 +132,7 @@ describe('Correo semanal', () => {
       {
         nuevas_estrictas: [
           { zona_exacta: 'Hatillo', canton: 'San José', telefono_contacto: 'Sin teléfono', url: 'https://example.com/a' },
-          { zona_exacta: 'San Rafael (Calle Mansiones)', canton: 'Montes de Oca', url: 'https://example.com/b' },
+          { zona_exacta: 'Granadilla (Granadilla Norte)', canton: 'Curridabat', url: 'https://example.com/b' },
         ],
         nuevas_flexibles: [
           { zona_exacta: 'Sabanilla', canton: 'Montes de Oca', porcentaje_ajuste: '80%', url: 'https://example.com/c' },

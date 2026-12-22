@@ -1,17 +1,17 @@
 {
- "version": "2026-12-21",
- "generado": "2026-12-21",
- "vence": "2027-03-21",
+ "version": "2026-12-22",
+ "generado": "2026-12-22",
+ "vence": "2027-03-22",
  "ventana": {
   "desde": "2023-10",
   "hasta": "2026-09",
   "meses": 36,
   "texto": "oct-2023 a set-2026"
  },
- "poblacion": "Estimación INEC 2022 por distrito (la misma base que el índice anterior)",
+ "poblacion": "Serie oficial INEC 2000-2050 por distrito (30-06-2025): promedio de la población de los meses de la ventana",
  "fuentes": [
   "https://datosabiertospj.poder-judicial.go.cr/dataset/estadisticas-policiales",
-  "https://admin.inec.cr/sites/default/files/2023-11/reResultadosEstimacionPoblacionVivienda2022_3.xlsx"
+  "https://admin.inec.cr/sites/default/files/2025-06/mepoblaceppsubnac2000-2050_0.pdf"
  ],
  "metodo": "Bayes empírico Gamma-Poisson por dimensión con todos los distritos del país como referencia. Cada dimensión se compara con la tasa nacional mediante un intervalo del 90 %. El veredicto lo fija la peor dimensión (no se compensan delitos entre sí).",
  "criterios": {
@@ -29,19 +29,19 @@
   "moto": "Robo y tacha de motos"
  },
  "tasas_nacionales_100k": {
-  "hom": 18.89,
-  "asalto_p": 146.15,
-  "peaton": 207.66,
-  "vivienda": 143.19,
-  "vehiculo": 178.41,
-  "moto": 49.57
+  "hom": 18.42,
+  "asalto_p": 142.5,
+  "peaton": 202.48,
+  "vivienda": 139.62,
+  "vehiculo": 173.96,
+  "moto": 48.33
  },
  "distritos": {
   "san jose|carmen": {
    "distrito": "Carmen",
    "canton": "San José",
    "provincia": "San José",
-   "poblacion": 2759,
+   "poblacion": 2765,
    "veredicto": "Precaución alta",
    "alerta_letal": true,
    "dims": {
@@ -49,54 +49,54 @@
      "nivel": "Alta",
      "n": 12,
      "rr": [
-      3.24,
-      5.36,
-      8.26
+      3.38,
+      5.61,
+      8.66
      ]
     },
     "asalto_p": {
      "nivel": "Alta",
      "n": 1038,
      "rr": [
-      80.7,
-      84.97,
-      89.38
+      82.59,
+      86.95,
+      91.47
      ]
     },
     "peaton": {
      "nivel": "Alta",
      "n": 1519,
      "rr": [
-      84.23,
-      87.89,
-      91.65
+      86.2,
+      89.94,
+      93.79
      ]
     },
     "vivienda": {
      "nivel": "Alta",
      "n": 69,
      "rr": [
-      4.13,
-      5.06,
-      6.11
+      4.24,
+      5.19,
+      6.27
      ]
     },
     "vehiculo": {
      "nivel": "Alta",
      "n": 516,
      "rr": [
-      31.29,
-      33.66,
-      36.16
+      31.98,
+      34.41,
+      36.97
      ]
     },
     "moto": {
      "nivel": "Alta",
      "n": 49,
      "rr": [
-      7.24,
-      9.23,
-      11.54
+      7.42,
+      9.46,
+      11.83
      ]
     }
    },
@@ -119,7 +119,7 @@
    "distrito": "Merced",
    "canton": "San José",
    "provincia": "San José",
-   "poblacion": 15804,
+   "poblacion": 15546,
    "veredicto": "Precaución alta",
    "alerta_letal": true,
    "dims": {
@@ -127,54 +127,54 @@
      "nivel": "Alta",
      "n": 44,
      "rr": [
-      3.54,
-      4.58,
-      5.8
+      3.7,
+      4.79,
+      6.07
      ]
     },
     "asalto_p": {
      "nivel": "Alta",
      "n": 1594,
      "rr": [
-      22.03,
-      22.96,
-      23.92
+      22.97,
+      23.94,
+      24.94
      ]
     },
     "peaton": {
      "nivel": "Alta",
      "n": 2900,
      "rr": [
-      28.54,
-      29.43,
-      30.33
+      29.75,
+      30.68,
+      31.63
      ]
     },
     "vivienda": {
      "nivel": "Alta",
      "n": 107,
      "rr": [
-      1.32,
-      1.55,
-      1.81
+      1.38,
+      1.62,
+      1.89
      ]
     },
     "vehiculo": {
      "nivel": "Alta",
      "n": 298,
      "rr": [
-      3.18,
-      3.5,
-      3.85
+      3.31,
+      3.65,
+      4.01
      ]
     },
     "moto": {
      "nivel": "Alta",
      "n": 51,
      "rr": [
-      1.65,
-      2.09,
-      2.61
+      1.72,
+      2.18,
+      2.72
      ]
     }
    },
@@ -196,7 +196,7 @@
    "distrito": "Hospital",
    "canton": "San José",
    "provincia": "San José",
-   "poblacion": 25619,
+   "poblacion": 24295,
    "veredicto": "Precaución alta",
    "alerta_letal": true,
    "dims": {
@@ -204,54 +204,54 @@
      "nivel": "Alta",
      "n": 40,
      "rr": [
-      2.02,
-      2.65,
-      3.39
+      2.18,
+      2.86,
+      3.67
      ]
     },
     "asalto_p": {
      "nivel": "Alta",
      "n": 1702,
      "rr": [
-      14.54,
-      15.13,
-      15.75
+      15.72,
+      16.37,
+      17.03
      ]
     },
     "peaton": {
      "nivel": "Alta",
      "n": 2860,
      "rr": [
-      17.36,
-      17.91,
-      18.46
+      18.78,
+      19.37,
+      19.97
      ]
     },
     "vivienda": {
-     "nivel": "Media",
+     "nivel": "Alta",
      "n": 158,
      "rr": [
-      1.25,
-      1.42,
-      1.62
+      1.35,
+      1.54,
+      1.75
      ]
     },
     "vehiculo": {
      "nivel": "Alta",
      "n": 327,
      "rr": [
-      2.17,
-      2.38,
-      2.6
+      2.34,
+      2.57,
+      2.81
      ]
     },
     "moto": {
      "nivel": "Alta",
      "n": 73,
      "rr": [
-      1.54,
-      1.88,
-      2.26
+      1.66,
+      2.03,
+      2.44
      ]
     }
    },
@@ -265,6 +265,7 @@
     "ALERTA FUERTE: el límite inferior del intervalo del 90 % de la tasa de homicidios (36 m) es ≥1,5× la nacional",
     "Asaltos a personas altos",
     "Delitos contra peatones/pasajeros altos",
+    "Delitos contra viviendas altos",
     "Robo/tacha de motos alto"
    ]
   },
@@ -272,7 +273,7 @@
    "distrito": "Catedral",
    "canton": "San José",
    "provincia": "San José",
-   "poblacion": 14355,
+   "poblacion": 15840,
    "veredicto": "Precaución alta",
    "alerta_letal": true,
    "dims": {
@@ -280,54 +281,54 @@
      "nivel": "Alta",
      "n": 20,
      "rr": [
-      1.56,
-      2.3,
-      3.24
+      1.46,
+      2.16,
+      3.04
      ]
     },
     "asalto_p": {
      "nivel": "Alta",
      "n": 1437,
      "rr": [
-      21.81,
-      22.79,
-      23.79
+      20.27,
+      21.18,
+      22.11
      ]
     },
     "peaton": {
      "nivel": "Alta",
      "n": 2284,
      "rr": [
-      24.64,
-      25.51,
-      26.4
+      22.91,
+      23.71,
+      24.54
      ]
     },
     "vivienda": {
      "nivel": "Alta",
      "n": 184,
      "rr": [
-      2.57,
-      2.91,
-      3.28
+      2.4,
+      2.72,
+      3.06
      ]
     },
     "vehiculo": {
      "nivel": "Alta",
      "n": 480,
      "rr": [
-      5.75,
-      6.2,
-      6.68
+      5.35,
+      5.77,
+      6.21
      ]
     },
     "moto": {
      "nivel": "Alta",
      "n": 88,
      "rr": [
-      3.28,
-      3.93,
-      4.65
+      3.07,
+      3.67,
+      4.35
      ]
     }
    },
@@ -338,7 +339,7 @@
    "sensible": false,
    "comercial": 0.258,
    "alertas": [
-    "ALERTA FUERTE: el límite inferior del intervalo del 90 % de la tasa de homicidios (36 m) es ≥1,5× la nacional",
+    "ALERTA FUERTE por precaución: con la estimación INEC 2022 de población el límite inferior del intervalo del 90 % de homicidios es 1,56× la nacional (≥1,5×); con la serie INEC 2000-2050 es 1,46×",
     "Asaltos a personas altos",
     "Delitos contra peatones/pasajeros altos",
     "Delitos contra viviendas altos",
@@ -350,7 +351,7 @@
    "distrito": "Zapote",
    "canton": "San José",
    "provincia": "San José",
-   "poblacion": 19684,
+   "poblacion": 21846,
    "veredicto": "Precaución alta",
    "alerta_letal": false,
    "dims": {
@@ -358,54 +359,54 @@
      "nivel": "Baja",
      "n": 2,
      "rr": [
-      0.06,
-      0.2,
-      0.5
+      0.05,
+      0.18,
+      0.46
      ]
     },
     "asalto_p": {
      "nivel": "Alta",
      "n": 177,
      "rr": [
-      1.8,
-      2.05,
-      2.31
+      1.67,
+      1.89,
+      2.13
      ]
     },
     "peaton": {
      "nivel": "Alta",
      "n": 260,
      "rr": [
-      1.91,
-      2.12,
-      2.34
+      1.76,
+      1.96,
+      2.16
      ]
     },
     "vivienda": {
      "nivel": "Media",
      "n": 112,
      "rr": [
-      1.12,
-      1.31,
-      1.53
+      1.04,
+      1.22,
+      1.41
      ]
     },
     "vehiculo": {
      "nivel": "Alta",
      "n": 220,
      "rr": [
-      1.86,
-      2.08,
-      2.32
+      1.72,
+      1.92,
+      2.14
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 32,
      "rr": [
-      0.8,
-      1.08,
-      1.42
+      0.74,
+      1.0,
+      1.31
      ]
     }
    },
@@ -425,7 +426,7 @@
    "distrito": "San Francisco de Dos Ríos",
    "canton": "San José",
    "provincia": "San José",
-   "poblacion": 21682,
+   "poblacion": 23518,
    "veredicto": "Precaución alta",
    "alerta_letal": false,
    "dims": {
@@ -433,54 +434,54 @@
      "nivel": "Baja",
      "n": 4,
      "rr": [
-      0.14,
-      0.34,
-      0.68
+      0.13,
+      0.32,
+      0.64
      ]
     },
     "asalto_p": {
      "nivel": "Alta",
      "n": 162,
      "rr": [
-      1.49,
-      1.7,
-      1.93
+      1.41,
+      1.61,
+      1.82
      ]
     },
     "peaton": {
      "nivel": "Media",
      "n": 155,
      "rr": [
-      1.0,
-      1.14,
-      1.3
+      0.95,
+      1.08,
+      1.23
      ]
     },
     "vivienda": {
-     "nivel": "Media",
+     "nivel": "Baja",
      "n": 80,
      "rr": [
-      0.71,
-      0.86,
-      1.02
+      0.67,
+      0.81,
+      0.97
      ]
     },
     "vehiculo": {
      "nivel": "Alta",
      "n": 229,
      "rr": [
-      1.76,
-      1.97,
-      2.19
+      1.66,
+      1.86,
+      2.07
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 30,
      "rr": [
-      0.68,
-      0.92,
-      1.22
+      0.64,
+      0.87,
+      1.16
      ]
     }
    },
@@ -488,17 +489,18 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
-   "sensible": false,
+   "sensible": true,
    "comercial": 0.171,
    "alertas": [
-    "Asaltos a personas altos"
+    "Asaltos a personas altos",
+    "La clasificación cambia con otro denominador o ventana"
    ]
   },
   "san jose|uruca": {
    "distrito": "Uruca",
    "canton": "San José",
    "provincia": "San José",
-   "poblacion": 46829,
+   "poblacion": 44349,
    "veredicto": "Precaución alta",
    "alerta_letal": false,
    "dims": {
@@ -506,54 +508,54 @@
      "nivel": "Media",
      "n": 36,
      "rr": [
-      1.0,
-      1.33,
-      1.73
+      1.08,
+      1.44,
+      1.87
      ]
     },
     "asalto_p": {
      "nivel": "Alta",
      "n": 384,
      "rr": [
-      1.72,
-      1.87,
-      2.03
+      1.86,
+      2.02,
+      2.2
      ]
     },
     "peaton": {
      "nivel": "Alta",
      "n": 489,
      "rr": [
-      1.55,
-      1.67,
-      1.8
+      1.68,
+      1.81,
+      1.95
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 146,
      "rr": [
-      0.63,
-      0.73,
-      0.83
+      0.68,
+      0.79,
+      0.9
      ]
     },
     "vehiculo": {
      "nivel": "Media",
      "n": 277,
      "rr": [
-      1.0,
-      1.1,
-      1.22
+      1.08,
+      1.19,
+      1.32
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 60,
      "rr": [
-      0.69,
-      0.86,
-      1.05
+      0.75,
+      0.93,
+      1.14
      ]
     }
    },
@@ -573,7 +575,7 @@
    "distrito": "Mata Redonda",
    "canton": "San José",
    "provincia": "San José",
-   "poblacion": 11491,
+   "poblacion": 10206,
    "veredicto": "Precaución alta",
    "alerta_letal": false,
    "dims": {
@@ -582,53 +584,53 @@
      "n": 1,
      "rr": [
       0.04,
-      0.2,
-      0.6
+      0.21,
+      0.67
      ]
     },
     "asalto_p": {
      "nivel": "Alta",
      "n": 293,
      "rr": [
-      5.26,
-      5.8,
-      6.37
+      6.07,
+      6.69,
+      7.36
      ]
     },
     "peaton": {
      "nivel": "Alta",
      "n": 530,
      "rr": [
-      6.88,
-      7.39,
-      7.93
+      7.94,
+      8.53,
+      9.16
      ]
     },
     "vivienda": {
-     "nivel": "Media",
+     "nivel": "Alta",
      "n": 70,
      "rr": [
-      1.14,
-      1.39,
-      1.68
+      1.31,
+      1.6,
+      1.93
      ]
     },
     "vehiculo": {
      "nivel": "Alta",
      "n": 376,
      "rr": [
-      5.56,
-      6.06,
-      6.59
+      6.41,
+      6.99,
+      7.6
      ]
     },
     "moto": {
      "nivel": "Alta",
      "n": 37,
      "rr": [
-      1.56,
-      2.06,
-      2.66
+      1.79,
+      2.36,
+      3.05
      ]
     }
    },
@@ -641,6 +643,7 @@
    "alertas": [
     "Asaltos a personas altos",
     "Delitos contra peatones/pasajeros altos",
+    "Delitos contra viviendas altos",
     "Robo/tacha de motos alto"
    ]
   },
@@ -648,62 +651,62 @@
    "distrito": "Pavas",
    "canton": "San José",
    "provincia": "San José",
-   "poblacion": 83573,
-   "veredicto": "Precaución alta",
+   "poblacion": 91050,
+   "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
     "hom": {
-     "nivel": "Alta",
+     "nivel": "Media",
      "n": 76,
      "rr": [
-      1.31,
-      1.59,
-      1.91
+      1.23,
+      1.5,
+      1.8
      ]
     },
     "asalto_p": {
-     "nivel": "Alta",
+     "nivel": "Media",
      "n": 558,
      "rr": [
-      1.42,
-      1.52,
-      1.63
+      1.34,
+      1.43,
+      1.53
      ]
     },
     "peaton": {
      "nivel": "Media",
      "n": 594,
      "rr": [
+      1.0,
       1.07,
-      1.14,
-      1.22
+      1.15
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 287,
      "rr": [
-      0.72,
-      0.8,
-      0.88
+      0.68,
+      0.75,
+      0.83
      ]
     },
     "vehiculo": {
      "nivel": "Alta",
      "n": 717,
      "rr": [
+      1.42,
       1.51,
-      1.6,
-      1.7
+      1.6
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 127,
      "rr": [
-      0.88,
-      1.02,
-      1.17
+      0.83,
+      0.96,
+      1.11
      ]
     }
    },
@@ -714,8 +717,6 @@
    "sensible": true,
    "comercial": 0.108,
    "alertas": [
-    "Homicidios altos frente a la tasa nacional",
-    "Asaltos a personas altos",
     "Distrito grande (≥40.000 hab.): probable heterogeneidad interna",
     "La clasificación cambia con otro denominador o ventana"
    ]
@@ -724,7 +725,7 @@
    "distrito": "Hatillo",
    "canton": "San José",
    "provincia": "San José",
-   "poblacion": 60363,
+   "poblacion": 60830,
    "veredicto": "Precaución alta",
    "alerta_letal": true,
    "dims": {
@@ -732,54 +733,54 @@
      "nivel": "Alta",
      "n": 89,
      "rr": [
-      2.14,
-      2.56,
-      3.03
+      2.18,
+      2.61,
+      3.09
      ]
     },
     "asalto_p": {
      "nivel": "Alta",
      "n": 409,
      "rr": [
-      1.42,
-      1.54,
-      1.67
+      1.45,
+      1.57,
+      1.7
      ]
     },
     "peaton": {
      "nivel": "Media",
      "n": 392,
      "rr": [
-      0.96,
-      1.04,
-      1.13
+      0.97,
+      1.06,
+      1.15
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 149,
      "rr": [
-      0.5,
-      0.58,
-      0.66
+      0.51,
+      0.59,
+      0.67
      ]
     },
     "vehiculo": {
      "nivel": "Media",
      "n": 408,
      "rr": [
-      1.16,
-      1.26,
-      1.37
+      1.18,
+      1.28,
+      1.39
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 127,
      "rr": [
-      1.21,
-      1.41,
-      1.62
+      1.23,
+      1.43,
+      1.65
      ]
     }
    },
@@ -799,7 +800,7 @@
    "distrito": "San Sebastián",
    "canton": "San José",
    "provincia": "San José",
-   "poblacion": 50222,
+   "poblacion": 42707,
    "veredicto": "Precaución alta",
    "alerta_letal": false,
    "dims": {
@@ -807,54 +808,54 @@
      "nivel": "Alta",
      "n": 46,
      "rr": [
-      1.24,
-      1.59,
-      2.0
+      1.48,
+      1.91,
+      2.41
      ]
     },
     "asalto_p": {
      "nivel": "Alta",
      "n": 571,
      "rr": [
-      2.42,
-      2.59,
-      2.77
+      2.91,
+      3.12,
+      3.34
      ]
     },
     "peaton": {
      "nivel": "Alta",
      "n": 560,
      "rr": [
-      1.67,
-      1.79,
-      1.92
+      2.01,
+      2.16,
+      2.31
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 135,
      "rr": [
-      0.54,
-      0.63,
-      0.72
+      0.65,
+      0.76,
+      0.87
      ]
     },
     "vehiculo": {
-     "nivel": "Media",
+     "nivel": "Alta",
      "n": 379,
      "rr": [
-      1.29,
-      1.41,
-      1.53
+      1.56,
+      1.7,
+      1.84
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 86,
      "rr": [
-      0.95,
-      1.14,
-      1.36
+      1.15,
+      1.38,
+      1.63
      ]
     }
    },
@@ -877,7 +878,7 @@
    "distrito": "Desamparados",
    "canton": "Desamparados",
    "provincia": "San José",
-   "poblacion": 31783,
+   "poblacion": 35395,
    "veredicto": "Precaución alta",
    "alerta_letal": false,
    "dims": {
@@ -885,54 +886,54 @@
      "nivel": "Media",
      "n": 18,
      "rr": [
-      0.65,
-      0.98,
-      1.41
+      0.6,
+      0.91,
+      1.3
      ]
     },
     "asalto_p": {
      "nivel": "Alta",
      "n": 230,
      "rr": [
-      1.48,
-      1.65,
-      1.83
+      1.36,
+      1.52,
+      1.69
      ]
     },
     "peaton": {
      "nivel": "Media",
      "n": 218,
      "rr": [
-      0.98,
-      1.1,
-      1.23
+      0.9,
+      1.01,
+      1.13
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 109,
      "rr": [
-      0.68,
-      0.8,
-      0.93
+      0.63,
+      0.74,
+      0.86
      ]
     },
     "vehiculo": {
      "nivel": "Alta",
      "n": 305,
      "rr": [
-      1.63,
-      1.79,
-      1.96
+      1.5,
+      1.65,
+      1.81
      ]
     },
     "moto": {
      "nivel": "Alta",
      "n": 93,
      "rr": [
-      1.62,
-      1.93,
-      2.28
+      1.5,
+      1.79,
+      2.11
      ]
     }
    },
@@ -940,18 +941,19 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
-   "sensible": false,
+   "sensible": true,
    "comercial": 0.146,
    "alertas": [
     "Asaltos a personas altos",
-    "Robo/tacha de motos alto"
+    "Robo/tacha de motos alto",
+    "La clasificación cambia con otro denominador o ventana"
    ]
   },
   "desamparados|san miguel": {
    "distrito": "San Miguel",
    "canton": "Desamparados",
    "provincia": "San José",
-   "poblacion": 38194,
+   "poblacion": 38584,
    "veredicto": "Favorable relativo",
    "alerta_letal": false,
    "dims": {
@@ -961,25 +963,25 @@
      "rr": [
       0.17,
       0.33,
-      0.57
+      0.58
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 100,
      "rr": [
-      0.5,
+      0.51,
       0.6,
-      0.7
+      0.71
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 95,
      "rr": [
-      0.33,
+      0.34,
       0.4,
-      0.47
+      0.48
      ]
     },
     "vivienda": {
@@ -987,7 +989,7 @@
      "n": 47,
      "rr": [
       0.23,
-      0.29,
+      0.3,
       0.37
      ]
     },
@@ -995,18 +997,18 @@
      "nivel": "Baja",
      "n": 119,
      "rr": [
-      0.5,
-      0.58,
-      0.67
+      0.51,
+      0.59,
+      0.68
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 67,
      "rr": [
-      0.95,
-      1.17,
-      1.42
+      0.97,
+      1.19,
+      1.44
      ]
     }
    },
@@ -1022,7 +1024,7 @@
    "distrito": "San Juan de Dios",
    "canton": "Desamparados",
    "provincia": "San José",
-   "poblacion": 19583,
+   "poblacion": 24470,
    "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
@@ -1030,54 +1032,128 @@
      "nivel": "Media",
      "n": 16,
      "rr": [
-      0.9,
-      1.39,
-      2.03
+      0.74,
+      1.15,
+      1.68
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 48,
      "rr": [
-      0.43,
-      0.56,
-      0.7
+      0.36,
+      0.46,
+      0.57
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 36,
      "rr": [
-      0.22,
-      0.29,
-      0.38
+      0.18,
+      0.24,
+      0.31
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 32,
      "rr": [
-      0.29,
-      0.39,
-      0.51
+      0.24,
+      0.32,
+      0.42
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 64,
      "rr": [
-      0.49,
-      0.61,
-      0.74
+      0.4,
+      0.5,
+      0.61
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 29,
      "rr": [
-      0.72,
+      0.59,
+      0.81,
+      1.08
+     ]
+    }
+   },
+   "tendencia": "Estable",
+   "pico12": true,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.135,
+   "alertas": [
+    "Homicidios de los últimos 12 meses ≥2× la tasa nacional",
+    "Población incierta: la proyección INEC 2025 difiere +25 % de la estimación 2022"
+   ]
+  },
+  "desamparados|san rafael arriba": {
+   "distrito": "San Rafael Arriba",
+   "canton": "Desamparados",
+   "provincia": "San José",
+   "poblacion": 18150,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Alta",
+     "n": 18,
+     "rr": [
+      1.14,
+      1.71,
+      2.46
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Media",
+     "n": 64,
+     "rr": [
+      0.66,
+      0.82,
+      1.0
+     ]
+    },
+    "peaton": {
+     "nivel": "Baja",
+     "n": 57,
+     "rr": [
+      0.41,
+      0.51,
+      0.63
+     ]
+    },
+    "vivienda": {
+     "nivel": "Baja",
+     "n": 28,
+     "rr": [
+      0.28,
+      0.38,
+      0.51
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Media",
+     "n": 94,
+     "rr": [
+      0.83,
       0.99,
-      1.31
+      1.17
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 23,
+     "rr": [
+      0.61,
+      0.87,
+      1.19
      ]
     }
    },
@@ -1086,83 +1162,10 @@
    "pico_anual": false,
    "favorable_fragil": false,
    "sensible": true,
-   "comercial": 0.135,
-   "alertas": [
-    "Homicidios de los últimos 12 meses ≥2× la tasa nacional",
-    "Población incierta: la proyección INEC 2025 difiere +25 % de la estimación 2022",
-    "La clasificación cambia con otro denominador o ventana"
-   ]
-  },
-  "desamparados|san rafael arriba": {
-   "distrito": "San Rafael Arriba",
-   "canton": "Desamparados",
-   "provincia": "San José",
-   "poblacion": 24008,
-   "veredicto": "Intermedia",
-   "alerta_letal": false,
-   "dims": {
-    "hom": {
-     "nivel": "Media",
-     "n": 18,
-     "rr": [
-      0.85,
-      1.28,
-      1.84
-     ]
-    },
-    "asalto_p": {
-     "nivel": "Baja",
-     "n": 64,
-     "rr": [
-      0.49,
-      0.61,
-      0.74
-     ]
-    },
-    "peaton": {
-     "nivel": "Baja",
-     "n": 57,
-     "rr": [
-      0.3,
-      0.38,
-      0.47
-     ]
-    },
-    "vivienda": {
-     "nivel": "Baja",
-     "n": 28,
-     "rr": [
-      0.21,
-      0.28,
-      0.38
-     ]
-    },
-    "vehiculo": {
-     "nivel": "Baja",
-     "n": 94,
-     "rr": [
-      0.61,
-      0.73,
-      0.86
-     ]
-    },
-    "moto": {
-     "nivel": "Baja",
-     "n": 23,
-     "rr": [
-      0.45,
-      0.65,
-      0.89
-     ]
-    }
-   },
-   "tendencia": "Estable",
-   "pico12": false,
-   "pico_anual": false,
-   "favorable_fragil": false,
-   "sensible": true,
    "comercial": 0.116,
    "alertas": [
+    "Homicidios altos frente a la tasa nacional",
+    "Homicidios de los últimos 12 meses ≥2× la tasa nacional",
     "Población incierta: la proyección INEC 2025 difiere -24 % de la estimación 2022",
     "La clasificación cambia con otro denominador o ventana"
    ]
@@ -1171,8 +1174,8 @@
    "distrito": "San Antonio",
    "canton": "Desamparados",
    "provincia": "San José",
-   "poblacion": 9360,
-   "veredicto": "Precaución alta",
+   "poblacion": 11283,
+   "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
     "hom": {
@@ -1180,53 +1183,53 @@
      "n": 0,
      "rr": [
       0.0,
-      0.08,
-      0.41
+      0.06,
+      0.34
      ]
     },
     "asalto_p": {
-     "nivel": "Alta",
+     "nivel": "Media",
      "n": 62,
      "rr": [
-      1.21,
-      1.5,
-      1.84
+      1.03,
+      1.28,
+      1.56
      ]
     },
     "peaton": {
      "nivel": "Media",
      "n": 62,
      "rr": [
-      0.85,
-      1.06,
-      1.29
+      0.72,
+      0.9,
+      1.1
      ]
     },
     "vivienda": {
-     "nivel": "Media",
+     "nivel": "Baja",
      "n": 32,
      "rr": [
-      0.59,
-      0.8,
-      1.05
+      0.51,
+      0.68,
+      0.9
      ]
     },
     "vehiculo": {
-     "nivel": "Alta",
+     "nivel": "Media",
      "n": 88,
      "rr": [
-      1.45,
-      1.74,
-      2.06
+      1.24,
+      1.48,
+      1.76
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 18,
      "rr": [
-      0.83,
-      1.25,
-      1.78
+      0.72,
+      1.07,
+      1.53
      ]
     }
    },
@@ -1237,7 +1240,6 @@
    "sensible": true,
    "comercial": 0.169,
    "alertas": [
-    "Asaltos a personas altos",
     "Población incierta: la proyección INEC 2025 difiere +21 % de la estimación 2022",
     "La clasificación cambia con otro denominador o ventana"
    ]
@@ -1246,7 +1248,7 @@
    "distrito": "Frailes",
    "canton": "Desamparados",
    "provincia": "San José",
-   "poblacion": 4111,
+   "poblacion": 4448,
    "veredicto": "Sin evidencia suficiente",
    "alerta_letal": false,
    "dims": {
@@ -1254,18 +1256,18 @@
      "nivel": "Incierta",
      "n": 0,
      "rr": [
-      0.01,
-      0.15,
-      0.81
+      0.0,
+      0.12,
+      0.74
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 4,
      "rr": [
-      0.08,
-      0.21,
-      0.44
+      0.07,
+      0.2,
+      0.41
      ]
     },
     "peaton": {
@@ -1281,27 +1283,27 @@
      "nivel": "Baja",
      "n": 6,
      "rr": [
-      0.21,
-      0.4,
-      0.67
+      0.19,
+      0.37,
+      0.64
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 9,
      "rr": [
-      0.23,
-      0.41,
-      0.67
+      0.21,
+      0.39,
+      0.64
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 6,
      "rr": [
-      0.47,
-      0.94,
-      1.65
+      0.45,
+      0.9,
+      1.58
      ]
     }
    },
@@ -1319,8 +1321,8 @@
    "distrito": "Patarrá",
    "canton": "Desamparados",
    "provincia": "San José",
-   "poblacion": 12756,
-   "veredicto": "Intermedia",
+   "poblacion": 14840,
+   "veredicto": "Favorable relativo",
    "alerta_letal": false,
    "dims": {
     "hom": {
@@ -1328,72 +1330,69 @@
      "n": 1,
      "rr": [
       0.03,
-      0.18,
-      0.54
+      0.15,
+      0.47
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 30,
      "rr": [
-      0.39,
-      0.53,
-      0.71
+      0.34,
+      0.47,
+      0.62
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 26,
      "rr": [
-      0.23,
-      0.32,
-      0.44
+      0.2,
+      0.29,
+      0.39
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 26,
      "rr": [
-      0.35,
-      0.49,
-      0.66
+      0.31,
+      0.43,
+      0.58
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 34,
      "rr": [
-      0.37,
-      0.5,
-      0.65
+      0.33,
+      0.44,
+      0.57
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 8,
      "rr": [
-      0.24,
-      0.44,
-      0.73
+      0.21,
+      0.39,
+      0.65
      ]
     }
    },
    "tendencia": "Estable",
    "pico12": false,
    "pico_anual": false,
-   "favorable_fragil": true,
-   "sensible": true,
+   "favorable_fragil": false,
+   "sensible": false,
    "comercial": 0.102,
-   "alertas": [
-    "Sería «Favorable relativo», pero no se sostiene con otra ventana o denominador: se muestra como Intermedia",
-    "La clasificación cambia con otro denominador o ventana"
-   ]
+   "alertas": []
   },
   "desamparados|san cristobal": {
    "distrito": "San Cristóbal",
    "canton": "Desamparados",
    "provincia": "San José",
-   "poblacion": 4755,
+   "poblacion": 4615,
    "veredicto": "Sin evidencia suficiente",
    "alerta_letal": false,
    "dims": {
@@ -1402,8 +1401,8 @@
      "n": 0,
      "rr": [
       0.0,
-      0.13,
-      0.73
+      0.12,
+      0.72
      ]
     },
     "asalto_p": {
@@ -1412,7 +1411,7 @@
      "rr": [
       0.0,
       0.04,
-      0.15
+      0.16
      ]
     },
     "peaton": {
@@ -1420,35 +1419,35 @@
      "n": 3,
      "rr": [
       0.03,
-      0.09,
-      0.22
+      0.1,
+      0.23
      ]
     },
     "vivienda": {
      "nivel": "Media",
      "n": 19,
      "rr": [
-      0.63,
-      0.92,
-      1.3
+      0.66,
+      0.97,
+      1.36
      ]
     },
     "vehiculo": {
-     "nivel": "Baja",
+     "nivel": "Media",
      "n": 17,
      "rr": [
-      0.43,
-      0.66,
-      0.96
+      0.46,
+      0.7,
+      1.01
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 6,
      "rr": [
-      0.42,
-      0.83,
-      1.46
+      0.44,
+      0.87,
+      1.53
      ]
     }
    },
@@ -1466,7 +1465,7 @@
    "distrito": "Rosario",
    "canton": "Desamparados",
    "provincia": "San José",
-   "poblacion": 3465,
+   "poblacion": 3718,
    "veredicto": "Sin evidencia suficiente",
    "alerta_letal": false,
    "dims": {
@@ -1474,18 +1473,18 @@
      "nivel": "Incierta",
      "n": 0,
      "rr": [
-      0.01,
-      0.17,
-      0.92
+      0.0,
+      0.14,
+      0.85
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 6,
      "rr": [
-      0.18,
-      0.38,
-      0.7
+      0.17,
+      0.36,
+      0.67
      ]
     },
     "peaton": {
@@ -1494,34 +1493,34 @@
      "rr": [
       0.02,
       0.08,
-      0.23
+      0.22
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 7,
      "rr": [
-      0.28,
-      0.52,
-      0.86
+      0.27,
+      0.49,
+      0.82
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 10,
      "rr": [
-      0.31,
-      0.54,
-      0.86
+      0.29,
+      0.51,
+      0.82
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 6,
      "rr": [
-      0.54,
-      1.08,
-      1.9
+      0.52,
+      1.04,
+      1.83
      ]
     }
    },
@@ -1540,7 +1539,7 @@
    "distrito": "Damas",
    "canton": "Desamparados",
    "provincia": "San José",
-   "poblacion": 13475,
+   "poblacion": 15614,
    "veredicto": "Sin evidencia suficiente",
    "alerta_letal": false,
    "dims": {
@@ -1548,54 +1547,54 @@
      "nivel": "Incierta",
      "n": 5,
      "rr": [
-      0.29,
-      0.65,
-      1.21
+      0.26,
+      0.57,
+      1.08
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 19,
      "rr": [
-      0.21,
-      0.32,
-      0.45
+      0.19,
+      0.28,
+      0.4
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 20,
      "rr": [
-      0.16,
-      0.24,
-      0.33
+      0.14,
+      0.21,
+      0.29
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 26,
      "rr": [
-      0.33,
-      0.46,
-      0.62
+      0.3,
+      0.41,
+      0.55
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 34,
      "rr": [
-      0.35,
-      0.47,
-      0.62
+      0.31,
+      0.42,
+      0.55
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 11,
      "rr": [
-      0.34,
-      0.56,
-      0.87
+      0.3,
+      0.5,
+      0.78
      ]
     }
    },
@@ -1603,72 +1602,73 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
-   "sensible": false,
+   "sensible": true,
    "comercial": 0.036,
    "alertas": [
-    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)"
+    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
+    "La clasificación cambia con otro denominador o ventana"
    ]
   },
   "desamparados|san rafael abajo": {
    "distrito": "San Rafael Abajo",
    "canton": "Desamparados",
    "provincia": "San José",
-   "poblacion": 21408,
-   "veredicto": "Precaución alta",
+   "poblacion": 25513,
+   "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
     "hom": {
-     "nivel": "Alta",
+     "nivel": "Media",
      "n": 20,
      "rr": [
-      1.08,
-      1.59,
-      2.23
+      0.93,
+      1.38,
+      1.94
      ]
     },
     "asalto_p": {
      "nivel": "Media",
      "n": 97,
      "rr": [
-      0.87,
-      1.03,
-      1.21
+      0.75,
+      0.89,
+      1.04
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 90,
      "rr": [
-      0.56,
-      0.67,
-      0.8
+      0.48,
+      0.58,
+      0.69
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 58,
      "rr": [
-      0.51,
-      0.64,
-      0.78
+      0.44,
+      0.55,
+      0.67
      ]
     },
     "vehiculo": {
      "nivel": "Media",
      "n": 117,
      "rr": [
-      0.87,
-      1.02,
-      1.18
+      0.75,
+      0.88,
+      1.02
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 32,
      "rr": [
-      0.74,
-      0.99,
-      1.31
+      0.64,
+      0.86,
+      1.13
      ]
     }
    },
@@ -1679,7 +1679,6 @@
    "sensible": true,
    "comercial": 0.147,
    "alertas": [
-    "Homicidios altos frente a la tasa nacional",
     "La clasificación cambia con otro denominador o ventana"
    ]
   },
@@ -1687,7 +1686,7 @@
    "distrito": "Gravilias",
    "canton": "Desamparados",
    "provincia": "San José",
-   "poblacion": 15666,
+   "poblacion": 17102,
    "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
@@ -1695,54 +1694,54 @@
      "nivel": "Media",
      "n": 10,
      "rr": [
-      0.62,
-      1.08,
-      1.73
+      0.59,
+      1.02,
+      1.64
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 43,
      "rr": [
-      0.48,
-      0.62,
-      0.79
+      0.45,
+      0.58,
+      0.74
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 33,
      "rr": [
-      0.25,
-      0.34,
-      0.44
+      0.23,
+      0.32,
+      0.41
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 35,
      "rr": [
-      0.4,
-      0.53,
-      0.69
+      0.38,
+      0.5,
+      0.65
      ]
     },
     "vehiculo": {
      "nivel": "Media",
      "n": 81,
      "rr": [
-      0.8,
-      0.96,
-      1.15
+      0.75,
+      0.9,
+      1.08
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 6,
      "rr": [
-      0.14,
-      0.28,
-      0.5
+      0.13,
+      0.27,
+      0.47
      ]
     }
    },
@@ -1758,7 +1757,7 @@
    "distrito": "Los Guido",
    "canton": "Desamparados",
    "provincia": "San José",
-   "poblacion": 24662,
+   "poblacion": 31125,
    "veredicto": "Favorable relativo",
    "alerta_letal": false,
    "dims": {
@@ -1766,54 +1765,54 @@
      "nivel": "Baja",
      "n": 3,
      "rr": [
-      0.08,
-      0.23,
-      0.5
+      0.07,
+      0.19,
+      0.41
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 30,
      "rr": [
-      0.2,
-      0.28,
-      0.37
+      0.16,
+      0.22,
+      0.3
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 43,
      "rr": [
-      0.21,
-      0.28,
-      0.35
+      0.17,
+      0.23,
+      0.29
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 38,
      "rr": [
-      0.28,
-      0.37,
-      0.47
+      0.23,
+      0.3,
+      0.39
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 44,
      "rr": [
-      0.26,
-      0.33,
-      0.42
+      0.21,
+      0.27,
+      0.34
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 27,
      "rr": [
-      0.53,
-      0.74,
-      0.99
+      0.43,
+      0.6,
+      0.81
      ]
     }
    },
@@ -1831,7 +1830,7 @@
    "distrito": "Guadalupe",
    "canton": "Goicoechea",
    "provincia": "San José",
-   "poblacion": 20913,
+   "poblacion": 21025,
    "veredicto": "Precaución alta",
    "alerta_letal": false,
    "dims": {
@@ -1840,53 +1839,53 @@
      "n": 6,
      "rr": [
       0.25,
-      0.51,
-      0.91
+      0.52,
+      0.93
      ]
     },
     "asalto_p": {
      "nivel": "Alta",
      "n": 152,
      "rr": [
-      1.44,
-      1.65,
-      1.88
+      1.47,
+      1.69,
+      1.92
      ]
     },
     "peaton": {
      "nivel": "Media",
      "n": 176,
      "rr": [
-      1.19,
-      1.35,
-      1.52
+      1.21,
+      1.38,
+      1.55
      ]
     },
     "vivienda": {
      "nivel": "Media",
      "n": 88,
      "rr": [
-      0.82,
-      0.98,
-      1.16
+      0.83,
+      1.0,
+      1.18
      ]
     },
     "vehiculo": {
      "nivel": "Alta",
      "n": 288,
      "rr": [
-      2.32,
-      2.56,
-      2.82
+      2.37,
+      2.61,
+      2.87
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 44,
      "rr": [
-      1.07,
-      1.39,
-      1.76
+      1.1,
+      1.42,
+      1.79
      ]
     }
    },
@@ -1904,7 +1903,7 @@
    "distrito": "San Francisco",
    "canton": "Goicoechea",
    "provincia": "San José",
-   "poblacion": 2379,
+   "poblacion": 2450,
    "veredicto": "Precaución alta",
    "alerta_letal": false,
    "dims": {
@@ -1912,9 +1911,9 @@
      "nivel": "Incierta",
      "n": 0,
      "rr": [
-      0.01,
-      0.22,
-      1.19
+      0.0,
+      0.19,
+      1.15
      ]
     },
     "asalto_p": {
@@ -1922,8 +1921,8 @@
      "n": 21,
      "rr": [
       1.34,
-      1.97,
-      2.77
+      1.96,
+      2.76
      ]
     },
     "peaton": {
@@ -1932,16 +1931,16 @@
      "rr": [
       1.11,
       1.59,
-      2.19
+      2.18
      ]
     },
     "vivienda": {
      "nivel": "Media",
      "n": 9,
      "rr": [
-      0.51,
+      0.5,
       0.87,
-      1.39
+      1.38
      ]
     },
     "vehiculo": {
@@ -1950,7 +1949,7 @@
      "rr": [
       0.91,
       1.37,
-      1.97
+      1.96
      ]
     },
     "moto": {
@@ -1959,7 +1958,7 @@
      "rr": [
       0.58,
       1.23,
-      2.25
+      2.26
      ]
     }
    },
@@ -1980,72 +1979,73 @@
    "distrito": "Calle Blancos",
    "canton": "Goicoechea",
    "provincia": "San José",
-   "poblacion": 16894,
+   "poblacion": 23506,
    "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
     "hom": {
-     "nivel": "Media",
+     "nivel": "Baja",
      "n": 7,
      "rr": [
-      0.37,
-      0.72,
-      1.24
+      0.27,
+      0.54,
+      0.93
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 56,
      "rr": [
-      0.6,
-      0.75,
-      0.93
+      0.44,
+      0.55,
+      0.69
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 74,
      "rr": [
-      0.57,
-      0.7,
-      0.84
+      0.42,
+      0.52,
+      0.62
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 47,
      "rr": [
-      0.51,
-      0.65,
-      0.82
+      0.38,
+      0.48,
+      0.61
      ]
     },
     "vehiculo": {
      "nivel": "Media",
      "n": 110,
      "rr": [
-      1.03,
-      1.21,
-      1.41
+      0.76,
+      0.89,
+      1.04
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 10,
      "rr": [
-      0.24,
-      0.42,
-      0.66
+      0.18,
+      0.31,
+      0.49
      ]
     }
    },
    "tendencia": "Estable",
    "pico12": false,
    "pico_anual": false,
-   "favorable_fragil": false,
+   "favorable_fragil": true,
    "sensible": true,
    "comercial": 0.212,
    "alertas": [
+    "Sería «Favorable relativo», pero no se sostiene con otra ventana o denominador: se muestra como Intermedia",
     "Población incierta: la proyección INEC 2025 difiere +39 % de la estimación 2022",
     "La clasificación cambia con otro denominador o ventana"
    ]
@@ -2054,7 +2054,7 @@
    "distrito": "Mata de Plátano",
    "canton": "Goicoechea",
    "provincia": "San José",
-   "poblacion": 22461,
+   "poblacion": 21299,
    "veredicto": "Favorable relativo",
    "alerta_letal": false,
    "dims": {
@@ -2071,45 +2071,45 @@
      "nivel": "Baja",
      "n": 49,
      "rr": [
-      0.39,
-      0.49,
-      0.62
+      0.42,
+      0.54,
+      0.67
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 50,
      "rr": [
-      0.28,
-      0.36,
-      0.44
+      0.3,
+      0.38,
+      0.48
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 39,
      "rr": [
-      0.32,
-      0.41,
-      0.53
+      0.34,
+      0.45,
+      0.57
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 56,
      "rr": [
-      0.37,
-      0.47,
-      0.58
+      0.4,
+      0.5,
+      0.62
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 12,
      "rr": [
-      0.23,
-      0.37,
-      0.57
+      0.25,
+      0.4,
+      0.62
      ]
     }
    },
@@ -2125,7 +2125,7 @@
    "distrito": "Ipís",
    "canton": "Goicoechea",
    "provincia": "San José",
-   "poblacion": 31762,
+   "poblacion": 32119,
    "veredicto": "Favorable relativo",
    "alerta_letal": false,
    "dims": {
@@ -2135,16 +2135,16 @@
      "rr": [
       0.24,
       0.45,
-      0.75
+      0.76
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 72,
      "rr": [
-      0.42,
+      0.43,
       0.52,
-      0.62
+      0.63
      ]
     },
     "peaton": {
@@ -2169,7 +2169,7 @@
      "nivel": "Baja",
      "n": 93,
      "rr": [
-      0.46,
+      0.47,
       0.55,
       0.65
      ]
@@ -2178,9 +2178,9 @@
      "nivel": "Baja",
      "n": 29,
      "rr": [
-      0.45,
-      0.62,
-      0.82
+      0.46,
+      0.63,
+      0.83
      ]
     }
    },
@@ -2196,7 +2196,7 @@
    "distrito": "Rancho Redondo",
    "canton": "Goicoechea",
    "provincia": "San José",
-   "poblacion": 3325,
+   "poblacion": 3231,
    "veredicto": "Sin evidencia suficiente",
    "alerta_letal": false,
    "dims": {
@@ -2204,54 +2204,54 @@
      "nivel": "Incierta",
      "n": 2,
      "rr": [
-      0.26,
-      0.92,
-      2.25
+      0.27,
+      0.96,
+      2.36
      ]
     },
     "asalto_p": {
-     "nivel": "Baja",
+     "nivel": "Media",
      "n": 9,
      "rr": [
-      0.33,
-      0.6,
-      0.99
+      0.34,
+      0.63,
+      1.05
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 10,
      "rr": [
-      0.26,
-      0.47,
-      0.76
+      0.28,
+      0.49,
+      0.8
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 7,
      "rr": [
-      0.29,
-      0.54,
-      0.89
+      0.3,
+      0.56,
+      0.93
      ]
     },
     "vehiculo": {
      "nivel": "Media",
      "n": 14,
      "rr": [
-      0.49,
-      0.78,
-      1.16
+      0.51,
+      0.82,
+      1.23
      ]
     },
     "moto": {
      "nivel": "Incierta",
      "n": 4,
      "rr": [
-      0.35,
-      0.8,
-      1.53
+      0.36,
+      0.83,
+      1.6
      ]
     }
    },
@@ -2269,7 +2269,7 @@
    "distrito": "Purral",
    "canton": "Goicoechea",
    "provincia": "San José",
-   "poblacion": 34370,
+   "poblacion": 36409,
    "veredicto": "Precaución alta",
    "alerta_letal": false,
    "dims": {
@@ -2277,54 +2277,54 @@
      "nivel": "Alta",
      "n": 32,
      "rr": [
-      1.18,
-      1.6,
-      2.11
+      1.15,
+      1.56,
+      2.05
      ]
     },
     "asalto_p": {
-     "nivel": "Media",
+     "nivel": "Baja",
      "n": 134,
      "rr": [
-      0.77,
-      0.89,
-      1.02
+      0.74,
+      0.86,
+      0.99
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 137,
      "rr": [
-      0.55,
-      0.64,
-      0.73
+      0.54,
+      0.62,
+      0.71
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 74,
      "rr": [
-      0.42,
-      0.51,
-      0.61
+      0.4,
+      0.49,
+      0.59
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 117,
      "rr": [
-      0.54,
-      0.64,
-      0.74
+      0.53,
+      0.62,
+      0.71
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 35,
      "rr": [
-      0.52,
-      0.69,
-      0.89
+      0.5,
+      0.66,
+      0.86
      ]
     }
    },
@@ -2343,7 +2343,7 @@
    "distrito": "San Juan",
    "canton": "Tibás",
    "provincia": "San José",
-   "poblacion": 25978,
+   "poblacion": 24521,
    "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
@@ -2351,54 +2351,54 @@
      "nivel": "Media",
      "n": 10,
      "rr": [
-      0.39,
-      0.67,
-      1.08
+      0.42,
+      0.73,
+      1.16
      ]
     },
     "asalto_p": {
      "nivel": "Media",
      "n": 120,
      "rr": [
-      0.9,
-      1.05,
-      1.22
+      0.98,
+      1.14,
+      1.32
      ]
     },
     "peaton": {
      "nivel": "Media",
      "n": 146,
      "rr": [
-      0.78,
-      0.9,
-      1.03
+      0.85,
+      0.98,
+      1.12
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 60,
      "rr": [
-      0.44,
-      0.54,
-      0.67
+      0.47,
+      0.59,
+      0.72
      ]
     },
     "vehiculo": {
      "nivel": "Alta",
      "n": 326,
      "rr": [
-      2.13,
-      2.34,
-      2.56
+      2.31,
+      2.54,
+      2.78
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 24,
      "rr": [
-      0.44,
-      0.63,
-      0.85
+      0.48,
+      0.68,
+      0.93
      ]
     }
    },
@@ -2414,62 +2414,62 @@
    "distrito": "Cinco Esquinas",
    "canton": "Tibás",
    "provincia": "San José",
-   "poblacion": 5527,
-   "veredicto": "Precaución alta",
+   "poblacion": 8684,
+   "veredicto": "Sin evidencia suficiente",
    "alerta_letal": false,
    "dims": {
     "hom": {
      "nivel": "Incierta",
      "n": 4,
      "rr": [
-      0.47,
-      1.14,
-      2.27
+      0.32,
+      0.79,
+      1.59
      ]
     },
     "asalto_p": {
-     "nivel": "Alta",
+     "nivel": "Media",
      "n": 46,
      "rr": [
-      1.46,
-      1.88,
-      2.37
+      0.95,
+      1.23,
+      1.55
      ]
     },
     "peaton": {
      "nivel": "Media",
      "n": 52,
      "rr": [
-      1.18,
-      1.5,
-      1.87
+      0.77,
+      0.98,
+      1.22
      ]
     },
     "vivienda": {
-     "nivel": "Media",
+     "nivel": "Baja",
      "n": 26,
      "rr": [
-      0.77,
-      1.07,
-      1.44
+      0.52,
+      0.72,
+      0.97
      ]
     },
     "vehiculo": {
-     "nivel": "Alta",
+     "nivel": "Media",
      "n": 55,
      "rr": [
-      1.46,
-      1.83,
-      2.27
+      0.96,
+      1.2,
+      1.49
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 13,
      "rr": [
-      0.91,
-      1.47,
-      2.21
+      0.63,
+      1.01,
+      1.51
      ]
     }
    },
@@ -2480,7 +2480,6 @@
    "sensible": true,
    "comercial": 0.145,
    "alertas": [
-    "Asaltos a personas altos",
     "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
     "Población incierta: la proyección INEC 2025 difiere +57 % de la estimación 2022",
     "La clasificación cambia con otro denominador o ventana"
@@ -2490,7 +2489,7 @@
    "distrito": "Anselmo Llorente",
    "canton": "Tibás",
    "provincia": "San José",
-   "poblacion": 10521,
+   "poblacion": 12937,
    "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
@@ -2498,54 +2497,54 @@
      "nivel": "Baja",
      "n": 2,
      "rr": [
-      0.1,
-      0.36,
-      0.88
+      0.08,
+      0.3,
+      0.74
      ]
     },
     "asalto_p": {
      "nivel": "Media",
      "n": 44,
      "rr": [
-      0.73,
-      0.95,
-      1.2
+      0.61,
+      0.79,
+      1.0
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 48,
      "rr": [
-      0.57,
-      0.73,
-      0.91
+      0.47,
+      0.61,
+      0.76
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 33,
      "rr": [
-      0.55,
-      0.74,
-      0.96
+      0.46,
+      0.62,
+      0.81
      ]
     },
     "vehiculo": {
-     "nivel": "Alta",
+     "nivel": "Media",
      "n": 87,
      "rr": [
+      1.07,
       1.28,
-      1.53,
-      1.82
+      1.52
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 4,
      "rr": [
-      0.13,
-      0.29,
-      0.57
+      0.11,
+      0.25,
+      0.48
      ]
     }
    },
@@ -2564,7 +2563,7 @@
    "distrito": "León XIII",
    "canton": "Tibás",
    "provincia": "San José",
-   "poblacion": 17219,
+   "poblacion": 20892,
    "veredicto": "Favorable relativo",
    "alerta_letal": false,
    "dims": {
@@ -2572,54 +2571,54 @@
      "nivel": "Baja",
      "n": 3,
      "rr": [
-      0.12,
-      0.33,
-      0.7
+      0.1,
+      0.27,
+      0.6
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 26,
      "rr": [
-      0.24,
-      0.34,
-      0.46
+      0.2,
+      0.29,
+      0.39
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 34,
      "rr": [
-      0.23,
-      0.31,
-      0.41
+      0.2,
+      0.27,
+      0.35
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 16,
      "rr": [
-      0.15,
-      0.23,
-      0.34
+      0.13,
+      0.2,
+      0.29
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 46,
      "rr": [
-      0.39,
-      0.5,
-      0.63
+      0.33,
+      0.42,
+      0.53
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 15,
      "rr": [
-      0.38,
-      0.59,
-      0.87
+      0.32,
+      0.51,
+      0.74
      ]
     }
    },
@@ -2637,7 +2636,7 @@
    "distrito": "Colima",
    "canton": "Tibás",
    "provincia": "San José",
-   "poblacion": 15347,
+   "poblacion": 18274,
    "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
@@ -2645,54 +2644,54 @@
      "nivel": "Baja",
      "n": 3,
      "rr": [
-      0.13,
-      0.36,
-      0.78
+      0.11,
+      0.31,
+      0.68
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 37,
      "rr": [
-      0.41,
-      0.55,
-      0.71
+      0.35,
+      0.47,
+      0.61
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 44,
      "rr": [
-      0.35,
-      0.46,
-      0.58
+      0.3,
+      0.39,
+      0.5
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 29,
      "rr": [
-      0.33,
-      0.45,
-      0.6
+      0.29,
+      0.39,
+      0.52
      ]
     },
     "vehiculo": {
      "nivel": "Media",
      "n": 110,
      "rr": [
-      1.13,
-      1.33,
-      1.55
+      0.98,
+      1.15,
+      1.34
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 13,
      "rr": [
-      0.36,
-      0.58,
-      0.87
+      0.31,
+      0.5,
+      0.76
      ]
     }
    },
@@ -2711,7 +2710,7 @@
    "distrito": "San Vicente",
    "canton": "Moravia",
    "provincia": "San José",
-   "poblacion": 29397,
+   "poblacion": 30180,
    "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
@@ -2720,8 +2719,8 @@
      "n": 3,
      "rr": [
       0.07,
-      0.2,
-      0.43
+      0.19,
+      0.42
      ]
     },
     "asalto_p": {
@@ -2782,7 +2781,7 @@
    "distrito": "San Jerónimo",
    "canton": "Moravia",
    "provincia": "San José",
-   "poblacion": 8002,
+   "poblacion": 7577,
    "veredicto": "Sin evidencia suficiente",
    "alerta_letal": false,
    "dims": {
@@ -2790,54 +2789,54 @@
      "nivel": "Incierta",
      "n": 3,
      "rr": [
-      0.23,
-      0.65,
-      1.4
+      0.24,
+      0.69,
+      1.5
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 16,
      "rr": [
-      0.29,
-      0.45,
-      0.66
+      0.31,
+      0.49,
+      0.71
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 17,
      "rr": [
-      0.22,
-      0.34,
-      0.49
+      0.24,
+      0.36,
+      0.53
      ]
     },
     "vivienda": {
      "nivel": "Media",
      "n": 26,
      "rr": [
-      0.55,
-      0.76,
-      1.02
+      0.59,
+      0.82,
+      1.1
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 22,
      "rr": [
-      0.35,
-      0.51,
-      0.71
+      0.38,
+      0.55,
+      0.77
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 6,
      "rr": [
-      0.27,
-      0.53,
-      0.93
+      0.28,
+      0.57,
+      1.0
      ]
     }
    },
@@ -2855,7 +2854,7 @@
    "distrito": "La Trinidad",
    "canton": "Moravia",
    "provincia": "San José",
-   "poblacion": 22147,
+   "poblacion": 23863,
    "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
@@ -2863,54 +2862,54 @@
      "nivel": "Baja",
      "n": 6,
      "rr": [
-      0.23,
-      0.48,
-      0.87
+      0.22,
+      0.46,
+      0.82
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 35,
      "rr": [
-      0.27,
-      0.36,
-      0.47
+      0.25,
+      0.34,
+      0.44
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 38,
      "rr": [
-      0.21,
-      0.27,
-      0.35
+      0.2,
+      0.26,
+      0.34
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 48,
      "rr": [
-      0.4,
-      0.51,
-      0.64
+      0.38,
+      0.49,
+      0.61
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 77,
      "rr": [
-      0.53,
-      0.65,
-      0.78
+      0.51,
+      0.62,
+      0.74
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 18,
      "rr": [
-      0.37,
-      0.55,
-      0.79
+      0.35,
+      0.53,
+      0.75
      ]
     }
    },
@@ -2929,7 +2928,7 @@
    "distrito": "San Pedro",
    "canton": "Montes de Oca",
    "provincia": "San José",
-   "poblacion": 23774,
+   "poblacion": 27092,
    "veredicto": "Precaución alta",
    "alerta_letal": false,
    "dims": {
@@ -2937,54 +2936,54 @@
      "nivel": "Baja",
      "n": 6,
      "rr": [
-      0.22,
-      0.45,
-      0.81
+      0.2,
+      0.41,
+      0.73
      ]
     },
     "asalto_p": {
      "nivel": "Alta",
      "n": 446,
      "rr": [
-      3.95,
-      4.27,
-      4.61
+      3.55,
+      3.85,
+      4.15
      ]
     },
     "peaton": {
      "nivel": "Alta",
      "n": 567,
      "rr": [
-      3.57,
-      3.82,
-      4.09
+      3.21,
+      3.44,
+      3.69
      ]
     },
     "vivienda": {
      "nivel": "Alta",
      "n": 189,
      "rr": [
-      1.62,
-      1.83,
-      2.06
+      1.46,
+      1.65,
+      1.86
      ]
     },
     "vehiculo": {
      "nivel": "Alta",
      "n": 520,
      "rr": [
-      3.78,
-      4.07,
-      4.37
+      3.41,
+      3.66,
+      3.94
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 49,
      "rr": [
-      1.07,
-      1.36,
-      1.71
+      0.97,
+      1.23,
+      1.54
      ]
     }
    },
@@ -3004,7 +3003,7 @@
    "distrito": "Sabanilla",
    "canton": "Montes de Oca",
    "provincia": "San José",
-   "poblacion": 11712,
+   "poblacion": 14060,
    "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
@@ -3012,54 +3011,127 @@
      "nivel": "Baja",
      "n": 1,
      "rr": [
-      0.04,
-      0.19,
-      0.59
+      0.03,
+      0.16,
+      0.5
      ]
     },
     "asalto_p": {
      "nivel": "Media",
      "n": 49,
      "rr": [
-      0.74,
-      0.95,
-      1.19
+      0.63,
+      0.81,
+      1.02
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 50,
      "rr": [
-      0.53,
-      0.68,
-      0.85
+      0.46,
+      0.58,
+      0.73
      ]
     },
     "vivienda": {
      "nivel": "Media",
      "n": 63,
      "rr": [
-      1.0,
-      1.24,
-      1.51
+      0.86,
+      1.06,
+      1.29
      ]
     },
     "vehiculo": {
-     "nivel": "Alta",
+     "nivel": "Media",
      "n": 107,
      "rr": [
-      1.44,
-      1.7,
-      1.98
+      1.23,
+      1.45,
+      1.69
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 4,
      "rr": [
-      0.12,
-      0.27,
-      0.51
+      0.1,
+      0.23,
+      0.44
+     ]
+    }
+   },
+   "tendencia": "Mejorando",
+   "pico12": false,
+   "pico_anual": false,
+   "favorable_fragil": false,
+   "sensible": false,
+   "comercial": 0.096,
+   "alertas": [
+    "Población incierta: la proyección INEC 2025 difiere +20 % de la estimación 2022"
+   ]
+  },
+  "montes de oca|mercedes": {
+   "distrito": "Mercedes",
+   "canton": "Montes de Oca",
+   "provincia": "San José",
+   "poblacion": 6024,
+   "veredicto": "Precaución alta",
+   "alerta_letal": false,
+   "dims": {
+    "hom": {
+     "nivel": "Incierta",
+     "n": 0,
+     "rr": [
+      0.0,
+      0.1,
+      0.58
+     ]
+    },
+    "asalto_p": {
+     "nivel": "Alta",
+     "n": 57,
+     "rr": [
+      1.75,
+      2.19,
+      2.71
+     ]
+    },
+    "peaton": {
+     "nivel": "Alta",
+     "n": 61,
+     "rr": [
+      1.33,
+      1.66,
+      2.03
+     ]
+    },
+    "vivienda": {
+     "nivel": "Media",
+     "n": 25,
+     "rr": [
+      0.7,
+      0.98,
+      1.32
+     ]
+    },
+    "vehiculo": {
+     "nivel": "Alta",
+     "n": 56,
+     "rr": [
+      1.4,
+      1.76,
+      2.17
+     ]
+    },
+    "moto": {
+     "nivel": "Media",
+     "n": 9,
+     "rr": [
+      0.56,
+      0.99,
+      1.6
      ]
     }
    },
@@ -3068,94 +3140,21 @@
    "pico_anual": false,
    "favorable_fragil": false,
    "sensible": true,
-   "comercial": 0.096,
-   "alertas": [
-    "Población incierta: la proyección INEC 2025 difiere +20 % de la estimación 2022",
-    "La clasificación cambia con otro denominador o ventana"
-   ]
-  },
-  "montes de oca|mercedes": {
-   "distrito": "Mercedes",
-   "canton": "Montes de Oca",
-   "provincia": "San José",
-   "poblacion": 4189,
-   "veredicto": "Precaución alta",
-   "alerta_letal": false,
-   "dims": {
-    "hom": {
-     "nivel": "Incierta",
-     "n": 0,
-     "rr": [
-      0.01,
-      0.15,
-      0.8
-     ]
-    },
-    "asalto_p": {
-     "nivel": "Alta",
-     "n": 57,
-     "rr": [
-      2.45,
-      3.07,
-      3.79
-     ]
-    },
-    "peaton": {
-     "nivel": "Alta",
-     "n": 61,
-     "rr": [
-      1.86,
-      2.32,
-      2.84
-     ]
-    },
-    "vivienda": {
-     "nivel": "Media",
-     "n": 25,
-     "rr": [
-      0.95,
-      1.33,
-      1.8
-     ]
-    },
-    "vehiculo": {
-     "nivel": "Alta",
-     "n": 56,
-     "rr": [
-      1.95,
-      2.45,
-      3.02
-     ]
-    },
-    "moto": {
-     "nivel": "Media",
-     "n": 9,
-     "rr": [
-      0.75,
-      1.32,
-      2.13
-     ]
-    }
-   },
-   "tendencia": "Mejorando",
-   "pico12": false,
-   "pico_anual": false,
-   "favorable_fragil": false,
-   "sensible": false,
    "comercial": 0.176,
    "alertas": [
     "Asaltos a personas altos",
     "Delitos contra peatones/pasajeros altos",
     "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
-    "Población incierta: la proyección INEC 2025 difiere +44 % de la estimación 2022"
+    "Población incierta: la proyección INEC 2025 difiere +44 % de la estimación 2022",
+    "La clasificación cambia con otro denominador o ventana"
    ]
   },
   "montes de oca|san rafael": {
    "distrito": "San Rafael",
    "canton": "Montes de Oca",
    "provincia": "San José",
-   "poblacion": 14187,
-   "veredicto": "Favorable relativo",
+   "poblacion": 13975,
+   "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
     "hom": {
@@ -3163,44 +3162,44 @@
      "n": 3,
      "rr": [
       0.14,
-      0.39,
-      0.84
+      0.4,
+      0.87
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 21,
      "rr": [
-      0.23,
-      0.33,
-      0.47
+      0.24,
+      0.35,
+      0.49
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 23,
      "rr": [
-      0.18,
-      0.26,
-      0.36
+      0.19,
+      0.27,
+      0.37
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 21,
      "rr": [
-      0.25,
-      0.36,
-      0.5
+      0.26,
+      0.38,
+      0.52
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 36,
      "rr": [
-      0.36,
-      0.47,
-      0.62
+      0.37,
+      0.49,
+      0.64
      ]
     },
     "moto": {
@@ -3208,24 +3207,27 @@
      "n": 2,
      "rr": [
       0.04,
-      0.13,
-      0.3
+      0.14,
+      0.31
      ]
     }
    },
    "tendencia": "Estable",
    "pico12": false,
    "pico_anual": false,
-   "favorable_fragil": false,
-   "sensible": false,
+   "favorable_fragil": true,
+   "sensible": true,
    "comercial": 0.058,
-   "alertas": []
+   "alertas": [
+    "Sería «Favorable relativo», pero no se sostiene con otra ventana o denominador: se muestra como Intermedia",
+    "La clasificación cambia con otro denominador o ventana"
+   ]
   },
   "curridabat|curridabat": {
    "distrito": "Curridabat",
    "canton": "Curridabat",
    "provincia": "San José",
-   "poblacion": 30574,
+   "poblacion": 30781,
    "veredicto": "Precaución alta",
    "alerta_letal": false,
    "dims": {
@@ -3234,53 +3236,53 @@
      "n": 7,
      "rr": [
       0.21,
-      0.41,
-      0.71
+      0.42,
+      0.72
      ]
     },
     "asalto_p": {
      "nivel": "Alta",
      "n": 219,
      "rr": [
-      1.46,
-      1.63,
-      1.82
+      1.48,
+      1.66,
+      1.85
      ]
     },
     "peaton": {
      "nivel": "Media",
      "n": 212,
      "rr": [
-      0.99,
-      1.11,
-      1.24
+      1.01,
+      1.13,
+      1.26
      ]
     },
     "vivienda": {
      "nivel": "Media",
      "n": 156,
      "rr": [
-      1.03,
-      1.18,
-      1.34
+      1.05,
+      1.2,
+      1.37
      ]
     },
     "vehiculo": {
      "nivel": "Alta",
      "n": 435,
      "rr": [
-      2.45,
-      2.65,
-      2.86
+      2.49,
+      2.7,
+      2.92
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 34,
      "rr": [
-      0.56,
-      0.75,
-      0.98
+      0.57,
+      0.76,
+      0.99
      ]
     }
    },
@@ -3298,7 +3300,7 @@
    "distrito": "Granadilla",
    "canton": "Curridabat",
    "provincia": "San José",
-   "poblacion": 17359,
+   "poblacion": 19250,
    "veredicto": "Favorable relativo",
    "alerta_letal": false,
    "dims": {
@@ -3306,54 +3308,54 @@
      "nivel": "Baja",
      "n": 3,
      "rr": [
-      0.12,
-      0.32,
-      0.7
+      0.1,
+      0.3,
+      0.64
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 22,
      "rr": [
-      0.2,
-      0.29,
-      0.4
+      0.18,
+      0.26,
+      0.37
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 24,
      "rr": [
-      0.15,
-      0.22,
-      0.3
+      0.14,
+      0.2,
+      0.28
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 49,
      "rr": [
-      0.52,
-      0.66,
-      0.83
+      0.48,
+      0.61,
+      0.77
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 47,
      "rr": [
-      0.39,
-      0.51,
-      0.64
+      0.36,
+      0.47,
+      0.59
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 10,
      "rr": [
-      0.24,
-      0.4,
-      0.64
+      0.22,
+      0.37,
+      0.59
      ]
     }
    },
@@ -3369,7 +3371,7 @@
    "distrito": "Sánchez",
    "canton": "Curridabat",
    "provincia": "San José",
-   "poblacion": 6942,
+   "poblacion": 6920,
    "veredicto": "Sin evidencia suficiente",
    "alerta_letal": false,
    "dims": {
@@ -3379,52 +3381,52 @@
      "rr": [
       0.15,
       0.52,
-      1.26
+      1.29
      ]
     },
     "asalto_p": {
      "nivel": "Media",
      "n": 38,
      "rr": [
-      0.93,
-      1.24,
-      1.6
+      0.96,
+      1.27,
+      1.64
      ]
     },
     "peaton": {
      "nivel": "Media",
      "n": 37,
      "rr": [
-      0.64,
-      0.85,
-      1.1
+      0.66,
+      0.87,
+      1.13
      ]
     },
     "vivienda": {
      "nivel": "Alta",
      "n": 47,
      "rr": [
-      1.2,
-      1.53,
-      1.91
+      1.23,
+      1.57,
+      1.97
      ]
     },
     "vehiculo": {
      "nivel": "Alta",
      "n": 104,
      "rr": [
-      2.34,
-      2.76,
-      3.23
+      2.41,
+      2.84,
+      3.32
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 8,
      "rr": [
-      0.42,
-      0.77,
-      1.27
+      0.43,
+      0.79,
+      1.31
      ]
     }
    },
@@ -3444,7 +3446,7 @@
    "distrito": "Tirrases",
    "canton": "Curridabat",
    "provincia": "San José",
-   "poblacion": 16151,
+   "poblacion": 22444,
    "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
@@ -3452,54 +3454,54 @@
      "nivel": "Media",
      "n": 12,
      "rr": [
-      0.76,
-      1.25,
-      1.93
+      0.57,
+      0.94,
+      1.46
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 22,
      "rr": [
-      0.21,
-      0.31,
-      0.43
+      0.16,
+      0.23,
+      0.32
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 23,
      "rr": [
-      0.16,
-      0.23,
-      0.31
+      0.12,
+      0.17,
+      0.23
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 26,
      "rr": [
-      0.28,
-      0.39,
-      0.52
+      0.21,
+      0.29,
+      0.39
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 37,
      "rr": [
+      0.24,
       0.32,
-      0.43,
-      0.55
+      0.41
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 15,
      "rr": [
-      0.41,
-      0.63,
-      0.93
+      0.3,
+      0.47,
+      0.69
      ]
     }
    },
@@ -3507,18 +3509,17 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
-   "sensible": true,
+   "sensible": false,
    "comercial": 0.15,
    "alertas": [
-    "Población incierta: la proyección INEC 2025 difiere +39 % de la estimación 2022",
-    "La clasificación cambia con otro denominador o ventana"
+    "Población incierta: la proyección INEC 2025 difiere +39 % de la estimación 2022"
    ]
   },
   "la union|tres rios": {
    "distrito": "Tres Ríos",
    "canton": "La Unión",
    "provincia": "Cartago",
-   "poblacion": 7480,
+   "poblacion": 8811,
    "veredicto": "Precaución alta",
    "alerta_letal": false,
    "dims": {
@@ -3526,54 +3527,54 @@
      "nivel": "Incierta",
      "n": 1,
      "rr": [
-      0.05,
-      0.29,
-      0.87
+      0.04,
+      0.24,
+      0.76
      ]
     },
     "asalto_p": {
      "nivel": "Alta",
      "n": 57,
      "rr": [
-      1.38,
-      1.73,
-      2.13
+      1.2,
+      1.5,
+      1.85
      ]
     },
     "peaton": {
      "nivel": "Alta",
      "n": 82,
      "rr": [
-      1.45,
-      1.75,
-      2.09
+      1.26,
+      1.52,
+      1.82
      ]
     },
     "vivienda": {
      "nivel": "Media",
      "n": 42,
      "rr": [
-      0.99,
-      1.28,
-      1.62
+      0.87,
+      1.12,
+      1.42
      ]
     },
     "vehiculo": {
      "nivel": "Alta",
      "n": 77,
      "rr": [
-      1.57,
-      1.9,
-      2.28
+      1.37,
+      1.66,
+      1.99
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 12,
      "rr": [
-      0.64,
-      1.04,
-      1.59
+      0.56,
+      0.92,
+      1.41
      ]
     }
    },
@@ -3594,7 +3595,7 @@
    "distrito": "San Diego",
    "canton": "La Unión",
    "provincia": "Cartago",
-   "poblacion": 22714,
+   "poblacion": 25317,
    "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
@@ -3602,54 +3603,54 @@
      "nivel": "Baja",
      "n": 7,
      "rr": [
-      0.28,
-      0.54,
-      0.94
+      0.26,
+      0.5,
+      0.87
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 77,
      "rr": [
-      0.63,
-      0.77,
-      0.92
+      0.58,
+      0.71,
+      0.85
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 94,
      "rr": [
-      0.56,
-      0.66,
-      0.78
+      0.51,
+      0.61,
+      0.72
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 76,
      "rr": [
-      0.64,
-      0.78,
-      0.94
+      0.59,
+      0.72,
+      0.86
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 92,
      "rr": [
-      0.63,
-      0.76,
-      0.89
+      0.58,
+      0.7,
+      0.82
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 30,
      "rr": [
-      0.65,
-      0.88,
-      1.17
+      0.6,
+      0.81,
+      1.08
      ]
     }
    },
@@ -3668,7 +3669,7 @@
    "distrito": "San Juan",
    "canton": "La Unión",
    "provincia": "Cartago",
-   "poblacion": 13956,
+   "poblacion": 15701,
    "veredicto": "Favorable relativo",
    "alerta_letal": false,
    "dims": {
@@ -3677,53 +3678,53 @@
      "n": 0,
      "rr": [
       0.0,
-      0.05,
-      0.29
+      0.04,
+      0.25
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 21,
      "rr": [
-      0.23,
-      0.34,
-      0.48
+      0.21,
+      0.31,
+      0.43
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 28,
      "rr": [
-      0.23,
-      0.32,
-      0.43
+      0.21,
+      0.29,
+      0.39
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 36,
      "rr": [
-      0.46,
-      0.61,
-      0.79
+      0.42,
+      0.56,
+      0.72
      ]
     },
     "vehiculo": {
      "nivel": "Media",
      "n": 83,
      "rr": [
-      0.92,
-      1.11,
-      1.32
+      0.84,
+      1.01,
+      1.2
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 5,
      "rr": [
-      0.13,
-      0.27,
-      0.5
+      0.12,
+      0.25,
+      0.45
      ]
     }
    },
@@ -3739,7 +3740,7 @@
    "distrito": "San Rafael",
    "canton": "La Unión",
    "provincia": "Cartago",
-   "poblacion": 14201,
+   "poblacion": 16103,
    "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
@@ -3747,54 +3748,54 @@
      "nivel": "Media",
      "n": 12,
      "rr": [
-      0.85,
-      1.41,
-      2.18
+      0.78,
+      1.29,
+      1.99
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 19,
      "rr": [
-      0.2,
-      0.3,
-      0.43
+      0.18,
+      0.27,
+      0.39
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 21,
      "rr": [
-      0.16,
-      0.23,
-      0.33
+      0.14,
+      0.21,
+      0.3
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 37,
      "rr": [
-      0.47,
-      0.61,
-      0.79
+      0.42,
+      0.56,
+      0.72
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 56,
      "rr": [
-      0.58,
-      0.73,
-      0.91
+      0.53,
+      0.66,
+      0.82
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 6,
      "rr": [
-      0.16,
-      0.31,
-      0.55
+      0.14,
+      0.28,
+      0.5
      ]
     }
    },
@@ -3810,7 +3811,7 @@
    "distrito": "Concepción",
    "canton": "La Unión",
    "provincia": "Cartago",
-   "poblacion": 17755,
+   "poblacion": 19348,
    "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
@@ -3818,54 +3819,54 @@
      "nivel": "Baja",
      "n": 5,
      "rr": [
-      0.23,
-      0.5,
-      0.94
+      0.21,
+      0.47,
+      0.89
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 27,
      "rr": [
-      0.25,
-      0.34,
-      0.46
+      0.23,
+      0.32,
+      0.44
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 38,
      "rr": [
-      0.26,
-      0.34,
-      0.44
+      0.24,
+      0.32,
+      0.41
      ]
     },
     "vivienda": {
-     "nivel": "Media",
+     "nivel": "Baja",
      "n": 65,
      "rr": [
-      0.69,
-      0.85,
-      1.04
+      0.65,
+      0.8,
+      0.98
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 64,
      "rr": [
-      0.54,
-      0.67,
-      0.82
+      0.51,
+      0.63,
+      0.77
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 11,
      "rr": [
-      0.26,
-      0.43,
-      0.67
+      0.24,
+      0.41,
+      0.63
      ]
     }
    },
@@ -3883,7 +3884,7 @@
    "distrito": "Dulce Nombre",
    "canton": "La Unión",
    "provincia": "Cartago",
-   "poblacion": 7177,
+   "poblacion": 9279,
    "veredicto": "Sin evidencia suficiente",
    "alerta_letal": false,
    "dims": {
@@ -3891,54 +3892,54 @@
      "nivel": "Incierta",
      "n": 4,
      "rr": [
-      0.38,
-      0.92,
-      1.83
+      0.3,
+      0.75,
+      1.5
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 11,
      "rr": [
-      0.2,
-      0.34,
-      0.54
+      0.16,
+      0.27,
+      0.43
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 16,
      "rr": [
-      0.23,
-      0.35,
-      0.52
+      0.18,
+      0.28,
+      0.41
      ]
     },
     "vivienda": {
-     "nivel": "Media",
+     "nivel": "Baja",
      "n": 23,
      "rr": [
-      0.53,
-      0.75,
-      1.03
+      0.43,
+      0.6,
+      0.83
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 25,
      "rr": [
-      0.46,
-      0.65,
-      0.88
+      0.36,
+      0.52,
+      0.7
      ]
     },
     "moto": {
      "nivel": "Media",
      "n": 8,
      "rr": [
-      0.41,
-      0.75,
-      1.24
+      0.33,
+      0.61,
+      1.0
      ]
     }
    },
@@ -3957,7 +3958,7 @@
    "distrito": "San Ramón",
    "canton": "La Unión",
    "provincia": "Cartago",
-   "poblacion": 4639,
+   "poblacion": 4590,
    "veredicto": "Sin evidencia suficiente",
    "alerta_letal": false,
    "dims": {
@@ -3965,18 +3966,18 @@
      "nivel": "Incierta",
      "n": 2,
      "rr": [
-      0.21,
-      0.72,
-      1.75
+      0.2,
+      0.73,
+      1.81
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 8,
      "rr": [
-      0.2,
-      0.38,
-      0.65
+      0.21,
+      0.39,
+      0.67
      ]
     },
     "peaton": {
@@ -3984,35 +3985,35 @@
      "n": 8,
      "rr": [
       0.14,
-      0.27,
-      0.46
+      0.28,
+      0.47
      ]
     },
     "vivienda": {
      "nivel": "Media",
      "n": 16,
      "rr": [
-      0.53,
-      0.81,
-      1.16
+      0.55,
+      0.83,
+      1.2
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 14,
      "rr": [
-      0.35,
-      0.56,
-      0.84
+      0.36,
+      0.58,
+      0.87
      ]
     },
     "moto": {
      "nivel": "Incierta",
      "n": 4,
      "rr": [
-      0.26,
-      0.61,
-      1.17
+      0.27,
+      0.62,
+      1.2
      ]
     }
    },
@@ -4030,7 +4031,7 @@
    "distrito": "Río Azul",
    "canton": "La Unión",
    "provincia": "Cartago",
-   "poblacion": 11617,
+   "poblacion": 15032,
    "veredicto": "Precaución alta",
    "alerta_letal": true,
    "dims": {
@@ -4038,65 +4039,65 @@
      "nivel": "Alta",
      "n": 17,
      "rr": [
-      1.56,
-      2.38,
-      3.44
+      1.27,
+      1.93,
+      2.8
      ]
     },
     "asalto_p": {
      "nivel": "Baja",
      "n": 20,
      "rr": [
-      0.26,
-      0.39,
-      0.55
+      0.21,
+      0.31,
+      0.44
      ]
     },
     "peaton": {
      "nivel": "Baja",
      "n": 23,
      "rr": [
-      0.22,
-      0.31,
-      0.44
+      0.17,
+      0.25,
+      0.34
      ]
     },
     "vivienda": {
      "nivel": "Baja",
      "n": 24,
      "rr": [
-      0.35,
-      0.5,
-      0.67
+      0.28,
+      0.4,
+      0.54
      ]
     },
     "vehiculo": {
      "nivel": "Baja",
      "n": 33,
      "rr": [
-      0.39,
-      0.53,
-      0.7
+      0.31,
+      0.42,
+      0.55
      ]
     },
     "moto": {
      "nivel": "Baja",
      "n": 9,
      "rr": [
-      0.3,
-      0.54,
-      0.87
+      0.24,
+      0.43,
+      0.7
      ]
     }
    },
    "tendencia": "Estable",
    "pico12": true,
-   "pico_anual": true,
+   "pico_anual": false,
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.009,
    "alertas": [
-    "ALERTA FUERTE: el límite inferior del intervalo del 90 % de la tasa de homicidios (36 m) es ≥1,5× la nacional",
+    "ALERTA FUERTE por precaución: con la estimación INEC 2022 de población el límite inferior del intervalo del 90 % de homicidios es 1,56× la nacional (≥1,5×); con la serie INEC 2000-2050 es 1,27×",
     "Población incierta: la proyección INEC 2025 difiere +30 % de la estimación 2022"
    ]
   }

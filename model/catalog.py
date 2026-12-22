@@ -168,12 +168,15 @@ def district_tables():
     geo25 = json.loads((load.DATA / "inec_pob2025_8cantones.json").read_text("utf8"))
     pm = {f"{load.norm(g['nomb_ugec'])}|{load.norm(g['nomb_uged'])}": g["pob_est_t"] for g in geo25}
     scale = {k: pm[ck[k]] / sd.loc[k, "population"] for k in keys}
-    M.POP_SOURCE = "2025"   # serie oficial INEC 2025 para TODOS los distritos (tasas nacionales coherentes)
+    # Sensibilidad del denominador: el modelo usa la serie INEC 2000-2050 (promedio de la ventana);
+    # la variante usa la estimación INEC 2022 para TODOS los distritos (tasas nacionales coherentes).
+    # Las columnas conservan el nombre «2025» de cuando la variante era la proyección 2025.
+    M.POP_SOURCE = "2022"
     f25 = M.fit(p, END_YEAR, END_MONTH)
     c25 = M.model_c(f25, p, END_YEAR, END_MONTH).loc[keys]
     c25s = M.model_c(f25, p, END_YEAR, END_MONTH, spike=True).loc[keys]
     c2_25 = M.model_c(f25, p, END_YEAR, END_MONTH, version=2).loc[keys]
-    M.POP_SOURCE = "2022"
+    M.POP_SOURCE = "serie"
     f24 = M.fit(p, END_YEAR, END_MONTH, months=24)
     c24 = M.model_c(f24, p, END_YEAR, END_MONTH).loc[keys]
     c2_24 = M.model_c(f24, p, END_YEAR, END_MONTH, version=2).loc[keys]
@@ -202,6 +205,12 @@ def district_tables():
                         and keep_m15.get(k, False) for k in keys})
     t["fav_fragil"] = (t.C2_raw == "Favorable relativo") & ~robust
     t["C2_verdict"] = np.where(t.fav_fragil, "Intermedia", t.C2_raw)
+    # Precaución ante la incertidumbre del denominador: la alerta fuerte de homicidios (y con ella la
+    # exclusión por defecto) se mantiene si se dispara con CUALQUIERA de las dos poblaciones oficiales.
+    t["alert_letal_serie"] = t.alert_letal
+    t["hom_q05_2022"] = c2_25.hom_q05
+    t["alert_letal"] = t.alert_letal | t.alert_letal_2025
+    t["C2_verdict"] = np.where(t.alert_letal, "Precaución alta", t.C2_verdict)
     t["sensitive2"] = (t.C2_pop2025 != t.C2_raw) | (t.C2_win24 != t.C2_raw)
     t["district"] = sd.district
     t["ckey"] = [ck[k] for k in t.index]
@@ -214,8 +223,12 @@ SEVERITY = {"Precaución alta": 3, "Sin evidencia suficiente": 2, "Intermedia": 
 
 def alerts_for(r):
     a = []
-    if r.alert_letal:
+    if r.alert_letal and r.alert_letal_serie:
         a.append("ALERTA FUERTE: el límite inferior del intervalo del 90 % de la tasa de homicidios (36 m) es ≥1,5× la nacional")
+    elif r.alert_letal:
+        a.append("ALERTA FUERTE por precaución: con la estimación INEC 2022 de población el límite inferior del intervalo "
+                 f"del 90 % de homicidios es {r.hom_q05_2022:.2f}× la nacional (≥1,5×); con la serie INEC 2000-2050 es "
+                 f"{r.hom_q05:.2f}×".replace(".", ","))
     elif r.hom_lvl == "Alta":
         a.append("Homicidios altos frente a la tasa nacional")
     if r.spike_letal and not r.alert_letal:

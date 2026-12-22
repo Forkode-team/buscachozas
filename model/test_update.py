@@ -80,5 +80,22 @@ class Gates(unittest.TestCase):
             self.run_with(window(2026, 10), dt.date(2026, 11, 2), bad_fields=5000)
 
 
+
+
+class Population(unittest.TestCase):
+    def test_serie_inec_promedia_los_meses_de_la_ventana(self):
+        import models as M
+        s = M._series()
+        k = "san jose|montes de oca|san pedro"
+        want = (3 * s[k][2023] + 12 * s[k][2024] + 12 * s[k][2025] + 9 * s[k][2026]) / 36
+        self.assertAlmostEqual(M.pop_series(2026, 9, 36)[k], want)
+        self.assertAlmostEqual(M.pop_series(2025, 12, 12)[k], s[k][2025])
+
+    def test_serie_cubre_todos_los_distritos_del_oij(self):
+        import models as M
+        import panel as pn
+        self.assertEqual(set(pn.population_index().key) - set(M._series()), set())
+
+
 if __name__ == "__main__":
     unittest.main()
