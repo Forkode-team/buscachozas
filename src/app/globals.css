@@ -642,6 +642,21 @@ input[type='search']::-webkit-search-decoration {
   display: none;
 }
 
+.v-more {
+  margin-top: 10px;
+}
+
+.v-more > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 8px 0;
+  color: var(--blue);
+}
+
+.v-more[open] > summary {
+  margin-bottom: 6px;
+}
+
 .tech-details {
   margin-top: 4px;
   font-size: 0.85rem;
@@ -1584,7 +1599,8 @@ article.card-matched-flash {
 }
 
 [data-theme='dark'] .location,
-[data-theme='dark'] #comparison .plain {
+[data-theme='dark'] #comparison .plain,
+[data-theme='dark'] .v-more > summary {
   color: #60c6f3;
 }
 

@@ -40,7 +40,7 @@ import {
 import { PEOPLE, type ParsedListing, type Person } from '@/lib/types';
 import { NoteEditor } from './NoteEditor';
 import type { FreshnessReport } from '@/lib/security-freshness';
-import { SecurityChip, SecurityDetail } from './SecurityPanel';
+import { SecurityDetail } from './SecurityPanel';
 import { PhotoGallery } from './PhotoGallery';
 
 const STATUS_ICONS = [Clock, Phone, PhoneMissed, CalendarCheck, CircleX];
@@ -345,8 +345,9 @@ export function DetailDrawer({
             )}
             <span>{p.raw.servicios_incluidos || 'Servicios sin confirmar'}</span>
           </div>
-          <SecurityChip a={p.security} />
         </div>
+
+        <SecurityDetail a={p.security} freshness={freshness} />
 
         <div className="row between">
           <strong>Favorita · {votesLabel}</strong>
@@ -396,8 +397,6 @@ export function DetailDrawer({
             onSave={(text, base) => onSaveNote(p, text, base)}
           />
         </section>
-
-        <SecurityDetail a={p.security} freshness={freshness} />
 
         <div>
           <h3>Notas, pros y contras</h3>

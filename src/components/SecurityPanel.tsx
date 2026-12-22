@@ -117,6 +117,8 @@ export function SecurityDetail({
           </ul>
         </div>
       )}
+      <details className="v-more">
+        <summary>Ver datos por tipo de delito y fuentes</summary>
       <dl className="v-meta">
         <dt>Ubicación</dt>
         <dd>
@@ -214,6 +216,7 @@ export function SecurityDetail({
         </p>
       </details>
       <SourceLinks />
+      </details>
     </section>
   );
 }
