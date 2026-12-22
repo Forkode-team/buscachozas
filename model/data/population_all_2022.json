@@ -1,0 +1,3369 @@
+{
+ "country": null,
+ "provinces": [
+  {
+   "province": "San José",
+   "population": 1601167
+  },
+  {
+   "province": "Alajuela",
+   "population": 1035464
+  },
+  {
+   "province": "Cartago",
+   "population": 545092
+  },
+  {
+   "province": "Heredia",
+   "population": 479117
+  },
+  {
+   "province": "Guanacaste",
+   "population": 412808
+  },
+  {
+   "province": "Puntarenas",
+   "population": 500166
+  },
+  {
+   "province": "Limón",
+   "population": 470383
+  }
+ ],
+ "cantons": [
+  {
+   "province": "San José",
+   "canton": "San José",
+   "population": 352381
+  },
+  {
+   "province": "San José",
+   "canton": "Escazú",
+   "population": 71500
+  },
+  {
+   "province": "San José",
+   "canton": "Desamparados",
+   "population": 223226
+  },
+  {
+   "province": "San José",
+   "canton": "Puriscal",
+   "population": 38525
+  },
+  {
+   "province": "San José",
+   "canton": "Tarrazú",
+   "population": 17810
+  },
+  {
+   "province": "San José",
+   "canton": "Aserrí",
+   "population": 59588
+  },
+  {
+   "province": "San José",
+   "canton": "Mora",
+   "population": 32348
+  },
+  {
+   "province": "San José",
+   "canton": "Goicoechea",
+   "population": 132104
+  },
+  {
+   "province": "San José",
+   "canton": "Santa Ana",
+   "population": 58020
+  },
+  {
+   "province": "San José",
+   "canton": "Alajuelita",
+   "population": 81012
+  },
+  {
+   "province": "San José",
+   "canton": "Vásquez de Coronado",
+   "population": 67078
+  },
+  {
+   "province": "San José",
+   "canton": "Acosta",
+   "population": 22542
+  },
+  {
+   "province": "San José",
+   "canton": "Tibás",
+   "population": 74592
+  },
+  {
+   "province": "San José",
+   "canton": "Moravia",
+   "population": 59546
+  },
+  {
+   "province": "San José",
+   "canton": "Montes de Oca",
+   "population": 53862
+  },
+  {
+   "province": "San José",
+   "canton": "Turrubares",
+   "population": 6173
+  },
+  {
+   "province": "San José",
+   "canton": "Dota",
+   "population": 9364
+  },
+  {
+   "province": "San José",
+   "canton": "Curridabat",
+   "population": 71026
+  },
+  {
+   "province": "San José",
+   "canton": "Pérez Zeledón",
+   "population": 156917
+  },
+  {
+   "province": "San José",
+   "canton": "León Cortés",
+   "population": 13553
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Alajuela",
+   "population": 322143
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Ramón",
+   "population": 93264
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Grecia",
+   "population": 76226
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Mateo",
+   "population": 6952
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Atenas",
+   "population": 30407
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Naranjo",
+   "population": 46647
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Palmares",
+   "population": 39148
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Poás",
+   "population": 36207
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Orotina",
+   "population": 24217
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Carlos",
+   "population": 198742
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Zarcero",
+   "population": 15153
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Sarchí",
+   "population": 21562
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Upala",
+   "population": 57361
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Los Chiles",
+   "population": 34701
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Guatuso",
+   "population": 18316
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Río Cuarto",
+   "population": 14418
+  },
+  {
+   "province": "Cartago",
+   "canton": "Cartago",
+   "population": 165417
+  },
+  {
+   "province": "Cartago",
+   "canton": "Paraíso",
+   "population": 65941
+  },
+  {
+   "province": "Cartago",
+   "canton": "La Unión",
+   "population": 99539
+  },
+  {
+   "province": "Cartago",
+   "canton": "Jiménez",
+   "population": 18710
+  },
+  {
+   "province": "Cartago",
+   "canton": "Turrialba",
+   "population": 82065
+  },
+  {
+   "province": "Cartago",
+   "canton": "Alvarado",
+   "population": 17134
+  },
+  {
+   "province": "Cartago",
+   "canton": "Oreamuno",
+   "population": 48911
+  },
+  {
+   "province": "Cartago",
+   "canton": "El Guarco",
+   "population": 47375
+  },
+  {
+   "province": "Heredia",
+   "canton": "Heredia",
+   "population": 131901
+  },
+  {
+   "province": "Heredia",
+   "canton": "Barva",
+   "population": 47699
+  },
+  {
+   "province": "Heredia",
+   "canton": "Santo Domingo",
+   "population": 45932
+  },
+  {
+   "province": "Heredia",
+   "canton": "Santa Bárbara",
+   "population": 39133
+  },
+  {
+   "province": "Heredia",
+   "canton": "San Rafael",
+   "population": 48848
+  },
+  {
+   "province": "Heredia",
+   "canton": "San Isidro",
+   "population": 22806
+  },
+  {
+   "province": "Heredia",
+   "canton": "Belén",
+   "population": 23759
+  },
+  {
+   "province": "Heredia",
+   "canton": "Flores",
+   "population": 22026
+  },
+  {
+   "province": "Heredia",
+   "canton": "San Pablo",
+   "population": 29860
+  },
+  {
+   "province": "Heredia",
+   "canton": "Sarapiquí",
+   "population": 67153
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Liberia",
+   "population": 80130
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Nicoya",
+   "population": 66268
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Santa Cruz",
+   "population": 72366
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Bagaces",
+   "population": 23709
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Carrillo",
+   "population": 48227
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Cañas",
+   "population": 31738
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Abangares",
+   "population": 22211
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Tilarán",
+   "population": 21232
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Nandayure",
+   "population": 11874
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "La Cruz",
+   "population": 26829
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Hojancha",
+   "population": 8224
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Puntarenas",
+   "population": 141697
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Esparza",
+   "population": 34808
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Buenos Aires",
+   "population": 50562
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Montes de Oro",
+   "population": 16395
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Osa",
+   "population": 36088
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Quepos",
+   "population": 32416
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Golfito",
+   "population": 44086
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Coto Brus",
+   "population": 46351
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Parrita",
+   "population": 20068
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Corredores",
+   "population": 51023
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Garabito",
+   "population": 26672
+  },
+  {
+   "province": "Limón",
+   "canton": "Limón",
+   "population": 116457
+  },
+  {
+   "province": "Limón",
+   "canton": "Pococí",
+   "population": 146320
+  },
+  {
+   "province": "Limón",
+   "canton": "Siquirres",
+   "population": 63765
+  },
+  {
+   "province": "Limón",
+   "canton": "Talamanca",
+   "population": 48906
+  },
+  {
+   "province": "Limón",
+   "canton": "Matina",
+   "population": 45329
+  },
+  {
+   "province": "Limón",
+   "canton": "Guácimo",
+   "population": 49606
+  }
+ ],
+ "districts": [
+  {
+   "province": "San José",
+   "canton": "San José",
+   "district": "Carmen",
+   "population": 2759
+  },
+  {
+   "province": "San José",
+   "canton": "San José",
+   "district": "Merced",
+   "population": 15804
+  },
+  {
+   "province": "San José",
+   "canton": "San José",
+   "district": "Hospital",
+   "population": 25619
+  },
+  {
+   "province": "San José",
+   "canton": "San José",
+   "district": "Catedral",
+   "population": 14355
+  },
+  {
+   "province": "San José",
+   "canton": "San José",
+   "district": "Zapote",
+   "population": 19684
+  },
+  {
+   "province": "San José",
+   "canton": "San José",
+   "district": "San Francisco de Dos Ríos",
+   "population": 21682
+  },
+  {
+   "province": "San José",
+   "canton": "San José",
+   "district": "Uruca",
+   "population": 46829
+  },
+  {
+   "province": "San José",
+   "canton": "San José",
+   "district": "Mata Redonda",
+   "population": 11491
+  },
+  {
+   "province": "San José",
+   "canton": "San José",
+   "district": "Pavas",
+   "population": 83573
+  },
+  {
+   "province": "San José",
+   "canton": "San José",
+   "district": "Hatillo",
+   "population": 60363
+  },
+  {
+   "province": "San José",
+   "canton": "San José",
+   "district": "San Sebastián",
+   "population": 50222
+  },
+  {
+   "province": "San José",
+   "canton": "Escazú",
+   "district": "Escazú",
+   "population": 12590
+  },
+  {
+   "province": "San José",
+   "canton": "Escazú",
+   "district": "San Antonio",
+   "population": 26549
+  },
+  {
+   "province": "San José",
+   "canton": "Escazú",
+   "district": "San Rafael",
+   "population": 32361
+  },
+  {
+   "province": "San José",
+   "canton": "Desamparados",
+   "district": "Desamparados",
+   "population": 31783
+  },
+  {
+   "province": "San José",
+   "canton": "Desamparados",
+   "district": "San Miguel",
+   "population": 38194
+  },
+  {
+   "province": "San José",
+   "canton": "Desamparados",
+   "district": "San Juan de Dios",
+   "population": 19583
+  },
+  {
+   "province": "San José",
+   "canton": "Desamparados",
+   "district": "San Rafael Arriba",
+   "population": 24008
+  },
+  {
+   "province": "San José",
+   "canton": "Desamparados",
+   "district": "San Antonio",
+   "population": 9360
+  },
+  {
+   "province": "San José",
+   "canton": "Desamparados",
+   "district": "Frailes",
+   "population": 4111
+  },
+  {
+   "province": "San José",
+   "canton": "Desamparados",
+   "district": "Patarrá",
+   "population": 12756
+  },
+  {
+   "province": "San José",
+   "canton": "Desamparados",
+   "district": "San Cristóbal",
+   "population": 4755
+  },
+  {
+   "province": "San José",
+   "canton": "Desamparados",
+   "district": "Rosario",
+   "population": 3465
+  },
+  {
+   "province": "San José",
+   "canton": "Desamparados",
+   "district": "Damas",
+   "population": 13475
+  },
+  {
+   "province": "San José",
+   "canton": "Desamparados",
+   "district": "San Rafael Abajo",
+   "population": 21408
+  },
+  {
+   "province": "San José",
+   "canton": "Desamparados",
+   "district": "Gravilias",
+   "population": 15666
+  },
+  {
+   "province": "San José",
+   "canton": "Desamparados",
+   "district": "Los Guido",
+   "population": 24662
+  },
+  {
+   "province": "San José",
+   "canton": "Puriscal",
+   "district": "Santiago",
+   "population": 12189
+  },
+  {
+   "province": "San José",
+   "canton": "Puriscal",
+   "district": "Mercedes Sur",
+   "population": 7056
+  },
+  {
+   "province": "San José",
+   "canton": "Puriscal",
+   "district": "Barbacoas",
+   "population": 5104
+  },
+  {
+   "province": "San José",
+   "canton": "Puriscal",
+   "district": "Grifo Alto",
+   "population": 1570
+  },
+  {
+   "province": "San José",
+   "canton": "Puriscal",
+   "district": "San Rafael",
+   "population": 2156
+  },
+  {
+   "province": "San José",
+   "canton": "Puriscal",
+   "district": "Candelarita",
+   "population": 1613
+  },
+  {
+   "province": "San José",
+   "canton": "Puriscal",
+   "district": "Desamparaditos",
+   "population": 907
+  },
+  {
+   "province": "San José",
+   "canton": "Puriscal",
+   "district": "San Antonio",
+   "population": 4908
+  },
+  {
+   "province": "San José",
+   "canton": "Puriscal",
+   "district": "Chires",
+   "population": 3022
+  },
+  {
+   "province": "San José",
+   "canton": "Tarrazú",
+   "district": "San Marcos",
+   "population": 10674
+  },
+  {
+   "province": "San José",
+   "canton": "Tarrazú",
+   "district": "San Lorenzo",
+   "population": 4796
+  },
+  {
+   "province": "San José",
+   "canton": "Tarrazú",
+   "district": "San Carlos",
+   "population": 2340
+  },
+  {
+   "province": "San José",
+   "canton": "Aserrí",
+   "district": "Aserrí",
+   "population": 29112
+  },
+  {
+   "province": "San José",
+   "canton": "Aserrí",
+   "district": "Tarbaca",
+   "population": 1848
+  },
+  {
+   "province": "San José",
+   "canton": "Aserrí",
+   "district": "Vuelta de Jorco",
+   "population": 7348
+  },
+  {
+   "province": "San José",
+   "canton": "Aserrí",
+   "district": "San Gabriel",
+   "population": 6302
+  },
+  {
+   "province": "San José",
+   "canton": "Aserrí",
+   "district": "Legua",
+   "population": 1549
+  },
+  {
+   "province": "San José",
+   "canton": "Aserrí",
+   "district": "Monterrey",
+   "population": 508
+  },
+  {
+   "province": "San José",
+   "canton": "Aserrí",
+   "district": "Salitrillos",
+   "population": 12921
+  },
+  {
+   "province": "San José",
+   "canton": "Mora",
+   "district": "Colón",
+   "population": 17274
+  },
+  {
+   "province": "San José",
+   "canton": "Mora",
+   "district": "Guayabo",
+   "population": 5292
+  },
+  {
+   "province": "San José",
+   "canton": "Mora",
+   "district": "Tabarcia",
+   "population": 4793
+  },
+  {
+   "province": "San José",
+   "canton": "Mora",
+   "district": "Piedras Negras",
+   "population": 656
+  },
+  {
+   "province": "San José",
+   "canton": "Mora",
+   "district": "Picagres",
+   "population": 1111
+  },
+  {
+   "province": "San José",
+   "canton": "Mora",
+   "district": "Jaris",
+   "population": 1456
+  },
+  {
+   "province": "San José",
+   "canton": "Mora",
+   "district": "Quitirrisí",
+   "population": 1766
+  },
+  {
+   "province": "San José",
+   "canton": "Goicoechea",
+   "district": "Guadalupe",
+   "population": 20913
+  },
+  {
+   "province": "San José",
+   "canton": "Goicoechea",
+   "district": "San Francisco",
+   "population": 2379
+  },
+  {
+   "province": "San José",
+   "canton": "Goicoechea",
+   "district": "Calle Blancos",
+   "population": 16894
+  },
+  {
+   "province": "San José",
+   "canton": "Goicoechea",
+   "district": "Mata de Plátano",
+   "population": 22461
+  },
+  {
+   "province": "San José",
+   "canton": "Goicoechea",
+   "district": "Ipís",
+   "population": 31762
+  },
+  {
+   "province": "San José",
+   "canton": "Goicoechea",
+   "district": "Rancho Redondo",
+   "population": 3325
+  },
+  {
+   "province": "San José",
+   "canton": "Goicoechea",
+   "district": "Purral",
+   "population": 34370
+  },
+  {
+   "province": "San José",
+   "canton": "Santa Ana",
+   "district": "Santa Ana",
+   "population": 13186
+  },
+  {
+   "province": "San José",
+   "canton": "Santa Ana",
+   "district": "Salitral",
+   "population": 4626
+  },
+  {
+   "province": "San José",
+   "canton": "Santa Ana",
+   "district": "Pozos",
+   "population": 17516
+  },
+  {
+   "province": "San José",
+   "canton": "Santa Ana",
+   "district": "Uruca",
+   "population": 9423
+  },
+  {
+   "province": "San José",
+   "canton": "Santa Ana",
+   "district": "Piedades",
+   "population": 9393
+  },
+  {
+   "province": "San José",
+   "canton": "Santa Ana",
+   "district": "Brasil",
+   "population": 3876
+  },
+  {
+   "province": "San José",
+   "canton": "Alajuelita",
+   "district": "Alajuelita",
+   "population": 12611
+  },
+  {
+   "province": "San José",
+   "canton": "Alajuelita",
+   "district": "San Josecito",
+   "population": 9925
+  },
+  {
+   "province": "San José",
+   "canton": "Alajuelita",
+   "district": "San Antonio",
+   "population": 5164
+  },
+  {
+   "province": "San José",
+   "canton": "Alajuelita",
+   "district": "Concepción",
+   "population": 17269
+  },
+  {
+   "province": "San José",
+   "canton": "Alajuelita",
+   "district": "San Felipe",
+   "population": 36043
+  },
+  {
+   "province": "San José",
+   "canton": "Vásquez de Coronado",
+   "district": "San Isidro",
+   "population": 18377
+  },
+  {
+   "province": "San José",
+   "canton": "Vásquez de Coronado",
+   "district": "San Rafael",
+   "population": 8005
+  },
+  {
+   "province": "San José",
+   "canton": "Vásquez de Coronado",
+   "district": "Dulce Nombre de Jesús",
+   "population": 11193
+  },
+  {
+   "province": "San José",
+   "canton": "Vásquez de Coronado",
+   "district": "Patalillo",
+   "population": 21161
+  },
+  {
+   "province": "San José",
+   "canton": "Vásquez de Coronado",
+   "district": "Cascajal",
+   "population": 8342
+  },
+  {
+   "province": "San José",
+   "canton": "Acosta",
+   "district": "San Ignacio",
+   "population": 10318
+  },
+  {
+   "province": "San José",
+   "canton": "Acosta",
+   "district": "Guaitil",
+   "population": 2769
+  },
+  {
+   "province": "San José",
+   "canton": "Acosta",
+   "district": "Palmichal",
+   "population": 5878
+  },
+  {
+   "province": "San José",
+   "canton": "Acosta",
+   "district": "Cangrejal",
+   "population": 1875
+  },
+  {
+   "province": "San José",
+   "canton": "Acosta",
+   "district": "Sabanillas",
+   "population": 1702
+  },
+  {
+   "province": "San José",
+   "canton": "Tibás",
+   "district": "San Juan",
+   "population": 25978
+  },
+  {
+   "province": "San José",
+   "canton": "Tibás",
+   "district": "Cinco Esquinas",
+   "population": 5527
+  },
+  {
+   "province": "San José",
+   "canton": "Tibás",
+   "district": "Anselmo Llorente",
+   "population": 10521
+  },
+  {
+   "province": "San José",
+   "canton": "Tibás",
+   "district": "León XIII",
+   "population": 17219
+  },
+  {
+   "province": "San José",
+   "canton": "Tibás",
+   "district": "Colima",
+   "population": 15347
+  },
+  {
+   "province": "San José",
+   "canton": "Moravia",
+   "district": "San Vicente",
+   "population": 29397
+  },
+  {
+   "province": "San José",
+   "canton": "Moravia",
+   "district": "San Jerónimo",
+   "population": 8002
+  },
+  {
+   "province": "San José",
+   "canton": "Moravia",
+   "district": "La Trinidad",
+   "population": 22147
+  },
+  {
+   "province": "San José",
+   "canton": "Montes de Oca",
+   "district": "San Pedro",
+   "population": 23774
+  },
+  {
+   "province": "San José",
+   "canton": "Montes de Oca",
+   "district": "Sabanilla",
+   "population": 11712
+  },
+  {
+   "province": "San José",
+   "canton": "Montes de Oca",
+   "district": "Mercedes",
+   "population": 4189
+  },
+  {
+   "province": "San José",
+   "canton": "Montes de Oca",
+   "district": "San Rafael",
+   "population": 14187
+  },
+  {
+   "province": "San José",
+   "canton": "Turrubares",
+   "district": "San Pablo",
+   "population": 1587
+  },
+  {
+   "province": "San José",
+   "canton": "Turrubares",
+   "district": "San Pedro",
+   "population": 806
+  },
+  {
+   "province": "San José",
+   "canton": "Turrubares",
+   "district": "San Juan de Mata",
+   "population": 1236
+  },
+  {
+   "province": "San José",
+   "canton": "Turrubares",
+   "district": "San Luis",
+   "population": 397
+  },
+  {
+   "province": "San José",
+   "canton": "Turrubares",
+   "district": "Carara",
+   "population": 2147
+  },
+  {
+   "province": "San José",
+   "canton": "Dota",
+   "district": "Santa María",
+   "population": 6030
+  },
+  {
+   "province": "San José",
+   "canton": "Dota",
+   "district": "Jardín",
+   "population": 843
+  },
+  {
+   "province": "San José",
+   "canton": "Dota",
+   "district": "Copey",
+   "population": 2491
+  },
+  {
+   "province": "San José",
+   "canton": "Curridabat",
+   "district": "Curridabat",
+   "population": 30574
+  },
+  {
+   "province": "San José",
+   "canton": "Curridabat",
+   "district": "Granadilla",
+   "population": 17359
+  },
+  {
+   "province": "San José",
+   "canton": "Curridabat",
+   "district": "Sánchez",
+   "population": 6942
+  },
+  {
+   "province": "San José",
+   "canton": "Curridabat",
+   "district": "Tirrases",
+   "population": 16151
+  },
+  {
+   "province": "San José",
+   "canton": "Pérez Zeledón",
+   "district": "San Isidro de El General",
+   "population": 45324
+  },
+  {
+   "province": "San José",
+   "canton": "Pérez Zeledón",
+   "district": "El General",
+   "population": 7282
+  },
+  {
+   "province": "San José",
+   "canton": "Pérez Zeledón",
+   "district": "Daniel Flores",
+   "population": 46344
+  },
+  {
+   "province": "San José",
+   "canton": "Pérez Zeledón",
+   "district": "Rivas",
+   "population": 8032
+  },
+  {
+   "province": "San José",
+   "canton": "Pérez Zeledón",
+   "district": "San Pedro",
+   "population": 10844
+  },
+  {
+   "province": "San José",
+   "canton": "Pérez Zeledón",
+   "district": "Platanares",
+   "population": 6876
+  },
+  {
+   "province": "San José",
+   "canton": "Pérez Zeledón",
+   "district": "Pejibaye",
+   "population": 6079
+  },
+  {
+   "province": "San José",
+   "canton": "Pérez Zeledón",
+   "district": "Cajón",
+   "population": 11026
+  },
+  {
+   "province": "San José",
+   "canton": "Pérez Zeledón",
+   "district": "Barú",
+   "population": 2897
+  },
+  {
+   "province": "San José",
+   "canton": "Pérez Zeledón",
+   "district": "Río Nuevo",
+   "population": 3941
+  },
+  {
+   "province": "San José",
+   "canton": "Pérez Zeledón",
+   "district": "Páramo",
+   "population": 5288
+  },
+  {
+   "province": "San José",
+   "canton": "Pérez Zeledón",
+   "district": "La Amistad",
+   "population": 2984
+  },
+  {
+   "province": "San José",
+   "canton": "León Cortés",
+   "district": "San Pablo",
+   "population": 4886
+  },
+  {
+   "province": "San José",
+   "canton": "León Cortés",
+   "district": "San Andrés",
+   "population": 1798
+  },
+  {
+   "province": "San José",
+   "canton": "León Cortés",
+   "district": "Llano Bonito",
+   "population": 1931
+  },
+  {
+   "province": "San José",
+   "canton": "León Cortés",
+   "district": "San Isidro",
+   "population": 1515
+  },
+  {
+   "province": "San José",
+   "canton": "León Cortés",
+   "district": "Santa Cruz",
+   "population": 2246
+  },
+  {
+   "province": "San José",
+   "canton": "León Cortés",
+   "district": "San Antonio",
+   "population": 1177
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Alajuela",
+   "district": "Alajuela",
+   "population": 44374
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Alajuela",
+   "district": "San José",
+   "population": 48510
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Alajuela",
+   "district": "Carrizal",
+   "population": 8288
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Alajuela",
+   "district": "San Antonio",
+   "population": 24764
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Alajuela",
+   "district": "Guácima",
+   "population": 30361
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Alajuela",
+   "district": "San Isidro",
+   "population": 19160
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Alajuela",
+   "district": "Sabanilla",
+   "population": 11333
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Alajuela",
+   "district": "San Rafael",
+   "population": 54730
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Alajuela",
+   "district": "Río Segundo",
+   "population": 12812
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Alajuela",
+   "district": "Desamparados",
+   "population": 29782
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Alajuela",
+   "district": "Turrúcares",
+   "population": 9576
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Alajuela",
+   "district": "Tambor",
+   "population": 15847
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Alajuela",
+   "district": "Garita",
+   "population": 9296
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Alajuela",
+   "district": "Sarapiquí",
+   "population": 3310
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Ramón",
+   "district": "San Ramón",
+   "population": 7725
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Ramón",
+   "district": "Santiago",
+   "population": 6544
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Ramón",
+   "district": "San Juan",
+   "population": 14956
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Ramón",
+   "district": "Piedades Norte",
+   "population": 6491
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Ramón",
+   "district": "Piedades Sur",
+   "population": 4187
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Ramón",
+   "district": "San Rafael",
+   "population": 10328
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Ramón",
+   "district": "San Isidro",
+   "population": 5621
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Ramón",
+   "district": "Ángeles",
+   "population": 5350
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Ramón",
+   "district": "Alfaro",
+   "population": 8512
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Ramón",
+   "district": "Volio",
+   "population": 3739
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Ramón",
+   "district": "Concepción",
+   "population": 3067
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Ramón",
+   "district": "Zapotal",
+   "population": 641
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Ramón",
+   "district": "Peñas Blancas",
+   "population": 11460
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Ramón",
+   "district": "San Lorenzo",
+   "population": 4643
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Grecia",
+   "district": "Grecia",
+   "population": 14244
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Grecia",
+   "district": "San Isidro",
+   "population": 6844
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Grecia",
+   "district": "San José",
+   "population": 8333
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Grecia",
+   "district": "San Roque",
+   "population": 13154
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Grecia",
+   "district": "Tacares",
+   "population": 10125
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Grecia",
+   "district": "Puente de Piedra",
+   "population": 13810
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Grecia",
+   "district": "Bolívar",
+   "population": 9716
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Mateo",
+   "district": "San Mateo",
+   "population": 2679
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Mateo",
+   "district": "Desmonte",
+   "population": 1003
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Mateo",
+   "district": "Jesús María",
+   "population": 1487
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Mateo",
+   "district": "Labrador",
+   "population": 1783
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Atenas",
+   "district": "Atenas",
+   "population": 7818
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Atenas",
+   "district": "Jesús",
+   "population": 4371
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Atenas",
+   "district": "Mercedes",
+   "population": 3890
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Atenas",
+   "district": "San Isidro",
+   "population": 3342
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Atenas",
+   "district": "Concepción",
+   "population": 5031
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Atenas",
+   "district": "San José",
+   "population": 2485
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Atenas",
+   "district": "Santa Eulalia",
+   "population": 2626
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Atenas",
+   "district": "Escobal",
+   "population": 844
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Naranjo",
+   "district": "Naranjo",
+   "population": 16433
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Naranjo",
+   "district": "San Miguel",
+   "population": 5444
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Naranjo",
+   "district": "San José",
+   "population": 3206
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Naranjo",
+   "district": "Cirrí Sur",
+   "population": 5125
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Naranjo",
+   "district": "San Jerónimo",
+   "population": 3983
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Naranjo",
+   "district": "San Juan",
+   "population": 3448
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Naranjo",
+   "district": "El Rosario",
+   "population": 4125
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Naranjo",
+   "district": "Palmitos",
+   "population": 4883
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Palmares",
+   "district": "Palmares",
+   "population": 2940
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Palmares",
+   "district": "Zaragoza",
+   "population": 10453
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Palmares",
+   "district": "Buenos Aires",
+   "population": 8034
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Palmares",
+   "district": "Santiago",
+   "population": 3104
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Palmares",
+   "district": "Candelaria",
+   "population": 2217
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Palmares",
+   "district": "Esquipulas",
+   "population": 7813
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Palmares",
+   "district": "La Granja",
+   "population": 4587
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Poás",
+   "district": "San Pedro",
+   "population": 9322
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Poás",
+   "district": "San Juan",
+   "population": 5113
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Poás",
+   "district": "San Rafael",
+   "population": 7421
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Poás",
+   "district": "Carrillos",
+   "population": 10399
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Poás",
+   "district": "Sabana Redonda",
+   "population": 3952
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Orotina",
+   "district": "Orotina",
+   "population": 10880
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Orotina",
+   "district": "El Mastate",
+   "population": 2180
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Orotina",
+   "district": "Hacienda Vieja",
+   "population": 1169
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Orotina",
+   "district": "Coyolar",
+   "population": 7581
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Orotina",
+   "district": "La Ceiba",
+   "population": 2407
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Carlos",
+   "district": "Quesada",
+   "population": 46975
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Carlos",
+   "district": "Florencia",
+   "population": 19587
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Carlos",
+   "district": "Buenavista",
+   "population": 517
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Carlos",
+   "district": "Aguas Zarcas",
+   "population": 26564
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Carlos",
+   "district": "Venecia",
+   "population": 11695
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Carlos",
+   "district": "Pital",
+   "population": 20259
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Carlos",
+   "district": "La Fortuna",
+   "population": 16150
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Carlos",
+   "district": "La Tigra",
+   "population": 8984
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Carlos",
+   "district": "La Palmera",
+   "population": 11929
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Carlos",
+   "district": "Venado",
+   "population": 1986
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Carlos",
+   "district": "Cutris",
+   "population": 11323
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Carlos",
+   "district": "Monterrey",
+   "population": 3860
+  },
+  {
+   "province": "Alajuela",
+   "canton": "San Carlos",
+   "district": "Pocosol",
+   "population": 18913
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Zarcero",
+   "district": "Zarcero",
+   "population": 4755
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Zarcero",
+   "district": "Laguna",
+   "population": 2044
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Zarcero",
+   "district": "Tapezco",
+   "population": 1674
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Zarcero",
+   "district": "Guadalupe",
+   "population": 1472
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Zarcero",
+   "district": "Palmira",
+   "population": 1584
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Zarcero",
+   "district": "Zapote",
+   "population": 1022
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Zarcero",
+   "district": "Brisas",
+   "population": 2602
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Sarchí",
+   "district": "Sarchí Norte",
+   "population": 8306
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Sarchí",
+   "district": "Sarchí Sur",
+   "population": 5761
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Sarchí",
+   "district": "Toro Amarillo",
+   "population": 348
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Sarchí",
+   "district": "San Pedro",
+   "population": 4136
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Sarchí",
+   "district": "Rodríguez",
+   "population": 3011
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Upala",
+   "district": "Upala",
+   "population": 14154
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Upala",
+   "district": "Aguas Claras",
+   "population": 5648
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Upala",
+   "district": "San José o Pizote",
+   "population": 11094
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Upala",
+   "district": "Bijagua",
+   "population": 5476
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Upala",
+   "district": "Delicias",
+   "population": 7071
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Upala",
+   "district": "Dos Ríos",
+   "population": 4697
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Upala",
+   "district": "Yolillal",
+   "population": 4145
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Upala",
+   "district": "Canalete",
+   "population": 5076
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Los Chiles",
+   "district": "Los Chiles",
+   "population": 20546
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Los Chiles",
+   "district": "Caño Negro",
+   "population": 2341
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Los Chiles",
+   "district": "El Amparo",
+   "population": 7841
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Los Chiles",
+   "district": "San Jorge",
+   "population": 3973
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Guatuso",
+   "district": "San Rafael",
+   "population": 8728
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Guatuso",
+   "district": "Buenavista",
+   "population": 1998
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Guatuso",
+   "district": "Cote",
+   "population": 1083
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Guatuso",
+   "district": "Katira",
+   "population": 6507
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Río Cuarto",
+   "district": "Río Cuarto",
+   "population": 4562
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Río Cuarto",
+   "district": "Santa Rita",
+   "population": 5790
+  },
+  {
+   "province": "Alajuela",
+   "canton": "Río Cuarto",
+   "district": "Santa Isabel",
+   "population": 4066
+  },
+  {
+   "province": "Cartago",
+   "canton": "Cartago",
+   "district": "Oriental",
+   "population": 11079
+  },
+  {
+   "province": "Cartago",
+   "canton": "Cartago",
+   "district": "Occidental",
+   "population": 10674
+  },
+  {
+   "province": "Cartago",
+   "canton": "Cartago",
+   "district": "Carmen",
+   "population": 19265
+  },
+  {
+   "province": "Cartago",
+   "canton": "Cartago",
+   "district": "San Nicolás",
+   "population": 28544
+  },
+  {
+   "province": "Cartago",
+   "canton": "Cartago",
+   "district": "Aguacaliente o San Francisco",
+   "population": 32351
+  },
+  {
+   "province": "Cartago",
+   "canton": "Cartago",
+   "district": "Guadalupe o Arenilla",
+   "population": 14182
+  },
+  {
+   "province": "Cartago",
+   "canton": "Cartago",
+   "district": "Corralillo",
+   "population": 13153
+  },
+  {
+   "province": "Cartago",
+   "canton": "Cartago",
+   "district": "Tierra Blanca",
+   "population": 4635
+  },
+  {
+   "province": "Cartago",
+   "canton": "Cartago",
+   "district": "Dulce Nombre",
+   "population": 16559
+  },
+  {
+   "province": "Cartago",
+   "canton": "Cartago",
+   "district": "Llano Grande",
+   "population": 4859
+  },
+  {
+   "province": "Cartago",
+   "canton": "Cartago",
+   "district": "Quebradilla",
+   "population": 10116
+  },
+  {
+   "province": "Cartago",
+   "canton": "Paraíso",
+   "district": "Paraíso",
+   "population": 25295
+  },
+  {
+   "province": "Cartago",
+   "canton": "Paraíso",
+   "district": "Santiago",
+   "population": 6682
+  },
+  {
+   "province": "Cartago",
+   "canton": "Paraíso",
+   "district": "Orosi",
+   "population": 9340
+  },
+  {
+   "province": "Cartago",
+   "canton": "Paraíso",
+   "district": "Cachí",
+   "population": 6906
+  },
+  {
+   "province": "Cartago",
+   "canton": "Paraíso",
+   "district": "Llanos de Santa Lucía",
+   "population": 17718
+  },
+  {
+   "province": "Cartago",
+   "canton": "La Unión",
+   "district": "Tres Ríos",
+   "population": 7480
+  },
+  {
+   "province": "Cartago",
+   "canton": "La Unión",
+   "district": "San Diego",
+   "population": 22714
+  },
+  {
+   "province": "Cartago",
+   "canton": "La Unión",
+   "district": "San Juan",
+   "population": 13956
+  },
+  {
+   "province": "Cartago",
+   "canton": "La Unión",
+   "district": "San Rafael",
+   "population": 14201
+  },
+  {
+   "province": "Cartago",
+   "canton": "La Unión",
+   "district": "Concepción",
+   "population": 17755
+  },
+  {
+   "province": "Cartago",
+   "canton": "La Unión",
+   "district": "Dulce Nombre",
+   "population": 7177
+  },
+  {
+   "province": "Cartago",
+   "canton": "La Unión",
+   "district": "San Ramón",
+   "population": 4639
+  },
+  {
+   "province": "Cartago",
+   "canton": "La Unión",
+   "district": "Río Azul",
+   "population": 11617
+  },
+  {
+   "province": "Cartago",
+   "canton": "Jiménez",
+   "district": "Juan Viñas",
+   "population": 8433
+  },
+  {
+   "province": "Cartago",
+   "canton": "Jiménez",
+   "district": "Tucurrique",
+   "population": 5595
+  },
+  {
+   "province": "Cartago",
+   "canton": "Jiménez",
+   "district": "Pejibaye",
+   "population": 4682
+  },
+  {
+   "province": "Cartago",
+   "canton": "Turrialba",
+   "district": "Turrialba",
+   "population": 29620
+  },
+  {
+   "province": "Cartago",
+   "canton": "Turrialba",
+   "district": "La Suiza",
+   "population": 8821
+  },
+  {
+   "province": "Cartago",
+   "canton": "Turrialba",
+   "district": "Peralta",
+   "population": 751
+  },
+  {
+   "province": "Cartago",
+   "canton": "Turrialba",
+   "district": "Santa Cruz",
+   "population": 4813
+  },
+  {
+   "province": "Cartago",
+   "canton": "Turrialba",
+   "district": "Santa Teresita",
+   "population": 6121
+  },
+  {
+   "province": "Cartago",
+   "canton": "Turrialba",
+   "district": "Pavones",
+   "population": 5453
+  },
+  {
+   "province": "Cartago",
+   "canton": "Turrialba",
+   "district": "Tuis",
+   "population": 3248
+  },
+  {
+   "province": "Cartago",
+   "canton": "Turrialba",
+   "district": "Tayutic",
+   "population": 3152
+  },
+  {
+   "province": "Cartago",
+   "canton": "Turrialba",
+   "district": "Santa Rosa",
+   "population": 5953
+  },
+  {
+   "province": "Cartago",
+   "canton": "Turrialba",
+   "district": "Tres Equis",
+   "population": 2386
+  },
+  {
+   "province": "Cartago",
+   "canton": "Turrialba",
+   "district": "La Isabel",
+   "population": 6649
+  },
+  {
+   "province": "Cartago",
+   "canton": "Turrialba",
+   "district": "Chirripó",
+   "population": 5098
+  },
+  {
+   "province": "Cartago",
+   "canton": "Alvarado",
+   "district": "Pacayas",
+   "population": 6257
+  },
+  {
+   "province": "Cartago",
+   "canton": "Alvarado",
+   "district": "Cervantes",
+   "population": 8273
+  },
+  {
+   "province": "Cartago",
+   "canton": "Alvarado",
+   "district": "Capellades",
+   "population": 2604
+  },
+  {
+   "province": "Cartago",
+   "canton": "Oreamuno",
+   "district": "San Rafael",
+   "population": 28424
+  },
+  {
+   "province": "Cartago",
+   "canton": "Oreamuno",
+   "district": "Cot",
+   "population": 10739
+  },
+  {
+   "province": "Cartago",
+   "canton": "Oreamuno",
+   "district": "Potrero Cerrado",
+   "population": 2402
+  },
+  {
+   "province": "Cartago",
+   "canton": "Oreamuno",
+   "district": "Cipreses",
+   "population": 4287
+  },
+  {
+   "province": "Cartago",
+   "canton": "Oreamuno",
+   "district": "Santa Rosa",
+   "population": 3059
+  },
+  {
+   "province": "Cartago",
+   "canton": "El Guarco",
+   "district": "El Tejar",
+   "population": 27582
+  },
+  {
+   "province": "Cartago",
+   "canton": "El Guarco",
+   "district": "San Isidro",
+   "population": 11660
+  },
+  {
+   "province": "Cartago",
+   "canton": "El Guarco",
+   "district": "Tobosi",
+   "population": 7645
+  },
+  {
+   "province": "Cartago",
+   "canton": "El Guarco",
+   "district": "Patio de Agua",
+   "population": 488
+  },
+  {
+   "province": "Heredia",
+   "canton": "Heredia",
+   "district": "Heredia",
+   "population": 16686
+  },
+  {
+   "province": "Heredia",
+   "canton": "Heredia",
+   "district": "Mercedes",
+   "population": 29612
+  },
+  {
+   "province": "Heredia",
+   "canton": "Heredia",
+   "district": "San Francisco",
+   "population": 48804
+  },
+  {
+   "province": "Heredia",
+   "canton": "Heredia",
+   "district": "Ulloa",
+   "population": 36027
+  },
+  {
+   "province": "Heredia",
+   "canton": "Heredia",
+   "district": "Varablanca",
+   "population": 772
+  },
+  {
+   "province": "Heredia",
+   "canton": "Barva",
+   "district": "Barva",
+   "population": 4419
+  },
+  {
+   "province": "Heredia",
+   "canton": "Barva",
+   "district": "San Pedro",
+   "population": 12603
+  },
+  {
+   "province": "Heredia",
+   "canton": "Barva",
+   "district": "San Pablo",
+   "population": 9537
+  },
+  {
+   "province": "Heredia",
+   "canton": "Barva",
+   "district": "San Roque",
+   "population": 6012
+  },
+  {
+   "province": "Heredia",
+   "canton": "Barva",
+   "district": "Santa Lucía",
+   "population": 9035
+  },
+  {
+   "province": "Heredia",
+   "canton": "Barva",
+   "district": "San José de la Montaña",
+   "population": 6093
+  },
+  {
+   "province": "Heredia",
+   "canton": "Santo Domingo",
+   "district": "Santo Domingo",
+   "population": 4052
+  },
+  {
+   "province": "Heredia",
+   "canton": "Santo Domingo",
+   "district": "San Vicente",
+   "population": 7073
+  },
+  {
+   "province": "Heredia",
+   "canton": "Santo Domingo",
+   "district": "San Miguel",
+   "population": 8038
+  },
+  {
+   "province": "Heredia",
+   "canton": "Santo Domingo",
+   "district": "Paracito",
+   "population": 2567
+  },
+  {
+   "province": "Heredia",
+   "canton": "Santo Domingo",
+   "district": "Santo Tomás",
+   "population": 7440
+  },
+  {
+   "province": "Heredia",
+   "canton": "Santo Domingo",
+   "district": "Santa Rosa",
+   "population": 7819
+  },
+  {
+   "province": "Heredia",
+   "canton": "Santo Domingo",
+   "district": "Tures",
+   "population": 4895
+  },
+  {
+   "province": "Heredia",
+   "canton": "Santo Domingo",
+   "district": "Pará",
+   "population": 4048
+  },
+  {
+   "province": "Heredia",
+   "canton": "Santa Bárbara",
+   "district": "Santa Bárbara",
+   "population": 5130
+  },
+  {
+   "province": "Heredia",
+   "canton": "Santa Bárbara",
+   "district": "San Pedro",
+   "population": 5158
+  },
+  {
+   "province": "Heredia",
+   "canton": "Santa Bárbara",
+   "district": "San Juan",
+   "population": 8707
+  },
+  {
+   "province": "Heredia",
+   "canton": "Santa Bárbara",
+   "district": "Jesús",
+   "population": 10729
+  },
+  {
+   "province": "Heredia",
+   "canton": "Santa Bárbara",
+   "district": "Santo Domingo",
+   "population": 3308
+  },
+  {
+   "province": "Heredia",
+   "canton": "Santa Bárbara",
+   "district": "Purabá",
+   "population": 6101
+  },
+  {
+   "province": "Heredia",
+   "canton": "San Rafael",
+   "district": "San Rafael",
+   "population": 8981
+  },
+  {
+   "province": "Heredia",
+   "canton": "San Rafael",
+   "district": "San Josecito",
+   "population": 10607
+  },
+  {
+   "province": "Heredia",
+   "canton": "San Rafael",
+   "district": "Santiago",
+   "population": 8048
+  },
+  {
+   "province": "Heredia",
+   "canton": "San Rafael",
+   "district": "Ángeles",
+   "population": 12556
+  },
+  {
+   "province": "Heredia",
+   "canton": "San Rafael",
+   "district": "Concepción",
+   "population": 8656
+  },
+  {
+   "province": "Heredia",
+   "canton": "San Isidro",
+   "district": "San Isidro",
+   "population": 6965
+  },
+  {
+   "province": "Heredia",
+   "canton": "San Isidro",
+   "district": "San José",
+   "population": 7922
+  },
+  {
+   "province": "Heredia",
+   "canton": "San Isidro",
+   "district": "Concepción",
+   "population": 3147
+  },
+  {
+   "province": "Heredia",
+   "canton": "San Isidro",
+   "district": "San Francisco",
+   "population": 4772
+  },
+  {
+   "province": "Heredia",
+   "canton": "Belén",
+   "district": "San Antonio",
+   "population": 11784
+  },
+  {
+   "province": "Heredia",
+   "canton": "Belén",
+   "district": "La Ribera",
+   "population": 7694
+  },
+  {
+   "province": "Heredia",
+   "canton": "Belén",
+   "district": "La Asunción",
+   "population": 4281
+  },
+  {
+   "province": "Heredia",
+   "canton": "Flores",
+   "district": "San Joaquín",
+   "population": 7805
+  },
+  {
+   "province": "Heredia",
+   "canton": "Flores",
+   "district": "Barrantes",
+   "population": 5382
+  },
+  {
+   "province": "Heredia",
+   "canton": "Flores",
+   "district": "Llorente",
+   "population": 8839
+  },
+  {
+   "province": "Heredia",
+   "canton": "San Pablo",
+   "district": "San Pablo",
+   "population": 19581
+  },
+  {
+   "province": "Heredia",
+   "canton": "San Pablo",
+   "district": "Rincón de Sabanilla",
+   "population": 10279
+  },
+  {
+   "province": "Heredia",
+   "canton": "Sarapiquí",
+   "district": "Puerto Viejo",
+   "population": 23246
+  },
+  {
+   "province": "Heredia",
+   "canton": "Sarapiquí",
+   "district": "La Virgen",
+   "population": 13071
+  },
+  {
+   "province": "Heredia",
+   "canton": "Sarapiquí",
+   "district": "Las Horquetas",
+   "population": 27950
+  },
+  {
+   "province": "Heredia",
+   "canton": "Sarapiquí",
+   "district": "Llanuras del Gaspar",
+   "population": 1355
+  },
+  {
+   "province": "Heredia",
+   "canton": "Sarapiquí",
+   "district": "Cureña",
+   "population": 1531
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Liberia",
+   "district": "Liberia",
+   "population": 65922
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Liberia",
+   "district": "Cañas Dulces",
+   "population": 4487
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Liberia",
+   "district": "Mayorga",
+   "population": 2360
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Liberia",
+   "district": "Nacascolo",
+   "population": 3902
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Liberia",
+   "district": "Curubandé",
+   "population": 3459
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Nicoya",
+   "district": "Nicoya",
+   "population": 33316
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Nicoya",
+   "district": "Mansión",
+   "population": 6398
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Nicoya",
+   "district": "San Antonio",
+   "population": 8031
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Nicoya",
+   "district": "Quebrada Honda",
+   "population": 3264
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Nicoya",
+   "district": "Sámara",
+   "population": 3536
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Nicoya",
+   "district": "Nosara",
+   "population": 9412
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Nicoya",
+   "district": "Belén de Nosarita",
+   "population": 2311
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Santa Cruz",
+   "district": "Santa Cruz",
+   "population": 29634
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Santa Cruz",
+   "district": "Bolsón",
+   "population": 2378
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Santa Cruz",
+   "district": "Veintisiete de Abril",
+   "population": 9308
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Santa Cruz",
+   "district": "Tempate",
+   "population": 8136
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Santa Cruz",
+   "district": "Cartagena",
+   "population": 5683
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Santa Cruz",
+   "district": "Cuajiniquil",
+   "population": 1171
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Santa Cruz",
+   "district": "Diriá",
+   "population": 5148
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Santa Cruz",
+   "district": "Cabo Velas",
+   "population": 3776
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Santa Cruz",
+   "district": "Tamarindo",
+   "population": 7132
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Bagaces",
+   "district": "Bagaces",
+   "population": 15858
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Bagaces",
+   "district": "La Fortuna",
+   "population": 2310
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Bagaces",
+   "district": "Mogote",
+   "population": 4337
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Bagaces",
+   "district": "Río Naranjo",
+   "population": 1204
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Carrillo",
+   "district": "Filadelfia",
+   "population": 8677
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Carrillo",
+   "district": "Palmira",
+   "population": 6791
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Carrillo",
+   "district": "Sardinal",
+   "population": 21099
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Carrillo",
+   "district": "Belén",
+   "population": 11660
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Cañas",
+   "district": "Cañas",
+   "population": 23624
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Cañas",
+   "district": "Palmira",
+   "population": 1802
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Cañas",
+   "district": "San Miguel",
+   "population": 2690
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Cañas",
+   "district": "Bebedero",
+   "population": 2760
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Cañas",
+   "district": "Porozal",
+   "population": 862
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Abangares",
+   "district": "Las Juntas",
+   "population": 11335
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Abangares",
+   "district": "Sierra",
+   "population": 2687
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Abangares",
+   "district": "San Juan",
+   "population": 1637
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Abangares",
+   "district": "Colorado",
+   "population": 6552
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Tilarán",
+   "district": "Tilarán",
+   "population": 9419
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Tilarán",
+   "district": "Quebrada Grande",
+   "population": 1143
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Tilarán",
+   "district": "Tronadora",
+   "population": 2079
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Tilarán",
+   "district": "Santa Rosa",
+   "population": 2369
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Tilarán",
+   "district": "Líbano",
+   "population": 940
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Tilarán",
+   "district": "Tierras Morenas",
+   "population": 1295
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Tilarán",
+   "district": "Arenal",
+   "population": 2346
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Tilarán",
+   "district": "Cabeceras",
+   "population": 1641
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Nandayure",
+   "district": "Carmona",
+   "population": 2638
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Nandayure",
+   "district": "Santa Rita",
+   "population": 1787
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Nandayure",
+   "district": "Zapotal",
+   "population": 1332
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Nandayure",
+   "district": "San Pablo",
+   "population": 2355
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Nandayure",
+   "district": "Porvenir",
+   "population": 769
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Nandayure",
+   "district": "Bejuco",
+   "population": 2993
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "La Cruz",
+   "district": "La Cruz",
+   "population": 12439
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "La Cruz",
+   "district": "Santa Cecilia",
+   "population": 9269
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "La Cruz",
+   "district": "La Garita",
+   "population": 2824
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "La Cruz",
+   "district": "Santa Elena",
+   "population": 2297
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Hojancha",
+   "district": "Hojancha",
+   "population": 3900
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Hojancha",
+   "district": "Monte Romo",
+   "population": 764
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Hojancha",
+   "district": "Puerto Carrillo",
+   "population": 1764
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Hojancha",
+   "district": "Huacas",
+   "population": 726
+  },
+  {
+   "province": "Guanacaste",
+   "canton": "Hojancha",
+   "district": "Matambú",
+   "population": 1070
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Puntarenas",
+   "district": "Puntarenas",
+   "population": 6653
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Puntarenas",
+   "district": "Pitahaya",
+   "population": 2916
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Puntarenas",
+   "district": "Chomes",
+   "population": 7604
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Puntarenas",
+   "district": "Lepanto",
+   "population": 12163
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Puntarenas",
+   "district": "Paquera",
+   "population": 10317
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Puntarenas",
+   "district": "Manzanillo",
+   "population": 3700
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Puntarenas",
+   "district": "Guacimal",
+   "population": 1339
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Puntarenas",
+   "district": "Barranca",
+   "population": 34827
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Puntarenas",
+   "district": "Monteverde",
+   "population": 5386
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Puntarenas",
+   "district": "Cóbano",
+   "population": 10490
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Puntarenas",
+   "district": "Chacarita",
+   "population": 17661
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Puntarenas",
+   "district": "Chira",
+   "population": 1819
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Puntarenas",
+   "district": "Acapulco",
+   "population": 2015
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Puntarenas",
+   "district": "El Roble",
+   "population": 23953
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Puntarenas",
+   "district": "Arancibia",
+   "population": 854
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Esparza",
+   "district": "Espíritu Santo",
+   "population": 15028
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Esparza",
+   "district": "San Juan Grande",
+   "population": 5544
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Esparza",
+   "district": "Macacona",
+   "population": 8149
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Esparza",
+   "district": "San Rafael",
+   "population": 1264
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Esparza",
+   "district": "San Jerónimo",
+   "population": 938
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Esparza",
+   "district": "Caldera",
+   "population": 3885
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Buenos Aires",
+   "district": "Buenos Aires",
+   "population": 22619
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Buenos Aires",
+   "district": "Volcán",
+   "population": 4224
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Buenos Aires",
+   "district": "Potrero Grande",
+   "population": 7450
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Buenos Aires",
+   "district": "Boruca",
+   "population": 3351
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Buenos Aires",
+   "district": "Pilas",
+   "population": 1522
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Buenos Aires",
+   "district": "Colinas",
+   "population": 1323
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Buenos Aires",
+   "district": "Chánguena",
+   "population": 2856
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Buenos Aires",
+   "district": "Biolley",
+   "population": 2890
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Buenos Aires",
+   "district": "Brunka",
+   "population": 4327
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Montes de Oro",
+   "district": "Miramar",
+   "population": 10172
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Montes de Oro",
+   "district": "La Unión",
+   "population": 1491
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Montes de Oro",
+   "district": "San Isidro",
+   "population": 4732
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Osa",
+   "district": "Puerto Cortés",
+   "population": 9496
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Osa",
+   "district": "Palmar",
+   "population": 11219
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Osa",
+   "district": "Sierpe",
+   "population": 3075
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Osa",
+   "district": "Bahía Ballena",
+   "population": 4384
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Osa",
+   "district": "Piedras Blancas",
+   "population": 5724
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Osa",
+   "district": "Bahía Drake",
+   "population": 2190
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Quepos",
+   "district": "Quepos",
+   "population": 21531
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Quepos",
+   "district": "Savegre",
+   "population": 5381
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Quepos",
+   "district": "Naranjito",
+   "population": 5504
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Golfito",
+   "district": "Golfito",
+   "population": 11060
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Golfito",
+   "district": "Puerto Jiménez",
+   "population": 10644
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Golfito",
+   "district": "Guaycará",
+   "population": 15176
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Golfito",
+   "district": "Pavón",
+   "population": 7206
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Coto Brus",
+   "district": "San Vito",
+   "population": 12734
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Coto Brus",
+   "district": "Sabalito",
+   "population": 13218
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Coto Brus",
+   "district": "Aguabuena",
+   "population": 7996
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Coto Brus",
+   "district": "Limoncito",
+   "population": 4416
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Coto Brus",
+   "district": "Pittier",
+   "population": 3013
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Coto Brus",
+   "district": "Gutiérrez Brown",
+   "population": 4974
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Parrita",
+   "district": "Parrita",
+   "population": 20068
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Corredores",
+   "district": "Corredor",
+   "population": 18997
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Corredores",
+   "district": "La Cuesta",
+   "population": 5122
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Corredores",
+   "district": "Canoas",
+   "population": 14432
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Corredores",
+   "district": "Laurel",
+   "population": 12472
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Garabito",
+   "district": "Jacó",
+   "population": 16830
+  },
+  {
+   "province": "Puntarenas",
+   "canton": "Garabito",
+   "district": "Tárcoles",
+   "population": 9842
+  },
+  {
+   "province": "Limón",
+   "canton": "Limón",
+   "district": "Limón",
+   "population": 71514
+  },
+  {
+   "province": "Limón",
+   "canton": "Limón",
+   "district": "Valle La Estrella",
+   "population": 19119
+  },
+  {
+   "province": "Limón",
+   "canton": "Limón",
+   "district": "Río Blanco",
+   "population": 13351
+  },
+  {
+   "province": "Limón",
+   "canton": "Limón",
+   "district": "Matama",
+   "population": 12473
+  },
+  {
+   "province": "Limón",
+   "canton": "Pococí",
+   "district": "Guápiles",
+   "population": 31998
+  },
+  {
+   "province": "Limón",
+   "canton": "Pococí",
+   "district": "Jiménez",
+   "population": 12733
+  },
+  {
+   "province": "Limón",
+   "canton": "Pococí",
+   "district": "Rita",
+   "population": 27315
+  },
+  {
+   "province": "Limón",
+   "canton": "Pococí",
+   "district": "Roxana",
+   "population": 20449
+  },
+  {
+   "province": "Limón",
+   "canton": "Pococí",
+   "district": "Cariari",
+   "population": 37832
+  },
+  {
+   "province": "Limón",
+   "canton": "Pococí",
+   "district": "Colorado",
+   "population": 5141
+  },
+  {
+   "province": "Limón",
+   "canton": "Pococí",
+   "district": "La Colonia",
+   "population": 10852
+  },
+  {
+   "province": "Limón",
+   "canton": "Siquirres",
+   "district": "Siquirres",
+   "population": 29644
+  },
+  {
+   "province": "Limón",
+   "canton": "Siquirres",
+   "district": "Pacuarito",
+   "population": 10061
+  },
+  {
+   "province": "Limón",
+   "canton": "Siquirres",
+   "district": "Florida",
+   "population": 2382
+  },
+  {
+   "province": "Limón",
+   "canton": "Siquirres",
+   "district": "Germania",
+   "population": 3400
+  },
+  {
+   "province": "Limón",
+   "canton": "Siquirres",
+   "district": "El Cairo",
+   "population": 6926
+  },
+  {
+   "province": "Limón",
+   "canton": "Siquirres",
+   "district": "Alegría",
+   "population": 7102
+  },
+  {
+   "province": "Limón",
+   "canton": "Siquirres",
+   "district": "Reventazón",
+   "population": 4250
+  },
+  {
+   "province": "Limón",
+   "canton": "Talamanca",
+   "district": "Bratsi",
+   "population": 11476
+  },
+  {
+   "province": "Limón",
+   "canton": "Talamanca",
+   "district": "Sixaola",
+   "population": 13961
+  },
+  {
+   "province": "Limón",
+   "canton": "Talamanca",
+   "district": "Cahuita",
+   "population": 13463
+  },
+  {
+   "province": "Limón",
+   "canton": "Talamanca",
+   "district": "Telire",
+   "population": 10006
+  },
+  {
+   "province": "Limón",
+   "canton": "Matina",
+   "district": "Matina",
+   "population": 11117
+  },
+  {
+   "province": "Limón",
+   "canton": "Matina",
+   "district": "Batán",
+   "population": 21220
+  },
+  {
+   "province": "Limón",
+   "canton": "Matina",
+   "district": "Carrandi",
+   "population": 12992
+  },
+  {
+   "province": "Limón",
+   "canton": "Guácimo",
+   "district": "Guácimo",
+   "population": 21885
+  },
+  {
+   "province": "Limón",
+   "canton": "Guácimo",
+   "district": "Mercedes",
+   "population": 1826
+  },
+  {
+   "province": "Limón",
+   "canton": "Guácimo",
+   "district": "Pocora",
+   "population": 7785
+  },
+  {
+   "province": "Limón",
+   "canton": "Guácimo",
+   "district": "Río Jiménez",
+   "population": 10382
+  },
+  {
+   "province": "Limón",
+   "canton": "Guácimo",
+   "district": "Duacarí",
+   "population": 7728
+  }
+ ]
+}

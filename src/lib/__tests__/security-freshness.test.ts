@@ -151,7 +151,7 @@ describe('Aviso por correo', () => {
     expect(subject).toContain('revisó');
     expect(html).toContain('Hatillo');
     expect(html).toContain('Homicidios');
-    expect(html).toContain('run_all.py');
+    expect(html).toContain('model/update.py');
     expect(html).toContain('nov-2026');
   });
 });

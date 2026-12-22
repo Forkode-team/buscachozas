@@ -243,10 +243,11 @@ export function buildSecurityFreshnessHtml(r: FreshnessReport, appUrl: string): 
         : ''
     }
     <p style="margin:0 0 14px">
-      <strong>Cómo actualizar:</strong> en <code>research/security-audit</code>, poner el último mes completo en
-      <code>END_YEAR</code>/<code>END_MONTH</code> de <code>src/catalog.py</code>, correr <code>python -I run_all.py</code>,
-      hacer commit de <code>security-model.json</code> y <code>security-model-huella.json</code> y desplegar con
-      <code>vercel deploy --prod</code>.
+      La actualización automática corre todos los días a las 5:00 a. m. Si este aviso llegó, todavía no
+      pudo publicar el modelo nuevo: revisá en GitHub Actions «Actualizar modelo de seguridad» (si un control
+      lo bloqueó, ahí está el motivo y hay un issue abierto). A mano, desde <code>web/</code>:
+      <code>python -I model/update.py</code>, <code>npx tsx model/verify.ts</code>, <code>npm test</code>,
+      commit de <code>src/lib/security-model*.json</code> y <code>vercel deploy --prod</code>.
     </p>
     <p style="margin:0 0 20px">
       <a href="${safeHref(appUrl)}" style="background:#1172a1;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block">Abrir BuscaChozas</a>

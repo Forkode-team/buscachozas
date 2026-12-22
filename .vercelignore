@@ -4,3 +4,5 @@
 .next
 node_modules
 *.tsbuildinfo
+model/.cache
+__pycache__

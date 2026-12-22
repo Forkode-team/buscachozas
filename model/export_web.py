@@ -1,0 +1,167 @@
+"""Exporta el modelo C2 auditado a web/src/lib/security-model.json.
+
+La web no recalcula la estadística: lee este archivo versionado. Así producción muestra
+exactamente lo que se validó en el backtest y en el red team. Lo llama update.py, que descarga
+los CSV del OIJ, fija la ventana al último mes completo y aplica los controles antes de publicar.
+
+También escribe security-model-huella.json: la huella de los datos del OIJ que usó el modelo
+(conteos por distrito y dimensión, hashes de los CSV). El cron diario de la web la compara con
+los CSV vigentes para avisar si el OIJ publicó meses nuevos o revisó datos ya usados.
+
+El archivo no contiene datos del catálogo: solo distritos, reglas de ubicación y metadatos.
+"""
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalog  # noqa: E402
+import load  # noqa: E402
+import models as M  # noqa: E402
+import panel as pn  # noqa: E402
+
+MONTHS = 36
+VALID_DAYS = 90
+WEB = load.WEB / "src" / "lib" / "security-model.json"
+HUELLA = WEB.with_name("security-model-huella.json")
+MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "set", "oct", "nov", "dic"]
+DIM_LABELS = {
+    "hom": "Homicidios",
+    "asalto_p": "Asaltos a personas",
+    "peaton": "Asaltos y hurtos a peatones y pasajeros",
+    "vivienda": "Delitos contra viviendas",
+    "vehiculo": "Robo y tacha de vehículos",
+    "moto": "Robo y tacha de motos",
+}
+
+
+def month_label(year, month):
+    return f"{MESES[month - 1]}-{year}"
+
+
+def fingerprint(keys, sd, start_ym, end_ym, files):
+    """Huella de los datos del OIJ que usó el modelo, para que la web detecte revisiones.
+
+    nombres_oij: combinaciones provincia|cantón|distrito (normalizadas como load.norm) que el panel
+    asignó a cada distrito del estudio. nacional: filas de la ventana por dimensión, sin emparejar
+    distritos (cualquier revisión en el país cambia este número)."""
+    df = load.load_all()
+    mapping = pn.match_keys(df, pn.population_index())
+    ck = dict(zip(sd.index, sd.ckey))
+    names = {ck[k]: [] for k in keys}
+    for (p, c, d), k in sorted(mapping.items()):
+        if k in ck:
+            names[ck[k]].append(f"{p}|{c}|{d}")
+    ym = df.year * 12 + df.month - 1
+    w = df[(ym >= start_ym) & (ym <= end_ym)]
+    flags = {
+        "hom": w.delito == "HOMICIDIO",
+        "asalto_p": (w.delito == "ASALTO") & (w.victima == "PERSONA"),
+        "peaton": w.delito.isin(["ASALTO", "HURTO"]) & w.subvictima.isin(pn.STREET),
+        "vivienda": w.victima == "VIVIENDA",
+        "vehiculo": w.delito.isin(["ROBO DE VEHICULO", "TACHA DE VEHICULO"]),
+        "moto": w.delito.isin(["ROBO DE VEHICULO", "TACHA DE VEHICULO"]) & (w.subvictima == "MOTOCICLETA [VEHICULO]"),
+    }
+    return {
+        "archivos": files,
+        "fecha_max": df.fecha.max().date().isoformat(),
+        "filas_ventana": int(len(w)),
+        "nacional": {d: int(v.sum()) for d, v in flags.items()},
+        "nombres_oij": names,
+        "subvictimas": {"peaton": sorted(pn.STREET), "moto": "MOTOCICLETA [VEHICULO]"},
+    }
+
+
+def main(files, today=None, write=True):
+    """files: {año: {url, sha256, bytes, last_modified}} de los CSV del OIJ usados."""
+    END_YEAR, END_MONTH = catalog.END_YEAR, catalog.END_MONTH
+    today = today or dt.date.today()
+    p = pn.build()
+    keys = M.study_keys()
+    sd = load.study_districts().set_index("key")
+    f = M.fit(p, END_YEAR, END_MONTH, MONTHS)
+    c2 = M.model_c(f, p, END_YEAR, END_MONTH, version=2).loc[keys]
+    t = catalog.district_tables()  # indexada por clave de producción (cantón|distrito)
+
+    start_ym = END_YEAR * 12 + END_MONTH - 1 - (MONTHS - 1)
+    sy, sm = divmod(start_ym, 12)
+    districts = {}
+    for k in keys:
+        ck = sd.loc[k, "ckey"]
+        r, c = t.loc[ck], c2.loc[k]
+        dims = {}
+        for d in DIM_LABELS:
+            dims[d] = {
+                "nivel": str(c[f"{d}_lvl"]),
+                "n": int(c[f"{d}_n"]),
+                "rr": [round(float(c[f"{d}_q05"]), 2), round(float(c[f"{d}_q50"]), 2), round(float(c[f"{d}_q95"]), 2)],
+            }
+        districts[ck] = {
+            "distrito": sd.loc[k, "district"],
+            "canton": sd.loc[k, "canton"],
+            "provincia": sd.loc[k, "province"],
+            "poblacion": int(sd.loc[k, "population"]),
+            "veredicto": str(r.C2_verdict),
+            "alerta_letal": bool(r.alert_letal),
+            "dims": dims,
+            "tendencia": str(r.trend),
+            "pico12": bool(r.pico12),
+            "pico_anual": bool(r.spike_letal),
+            "favorable_fragil": bool(r.fav_fragil),
+            "sensible": bool(r.sensitive2),
+            "comercial": round(float(r.share_comercial), 3),
+            "alertas": catalog.alerts_for(r),
+        }
+
+    nat = {d: round(float(f["nat"][d]) * 100000, 2) for d in DIM_LABELS}  # por 100.000 hab. por año
+    out = {
+        "version": today.strftime("%Y-%m-%d"),
+        "generado": today.isoformat(),
+        "vence": (today + dt.timedelta(days=VALID_DAYS)).isoformat(),
+        "ventana": {
+            "desde": f"{sy}-{sm + 1:02d}",
+            "hasta": f"{END_YEAR}-{END_MONTH:02d}",
+            "meses": MONTHS,
+            "texto": f"{month_label(sy, sm + 1)} a {month_label(END_YEAR, END_MONTH)}",
+        },
+        "poblacion": "Estimación INEC 2022 por distrito (la misma base que el índice anterior)",
+        "fuentes": [
+            "https://datosabiertospj.poder-judicial.go.cr/dataset/estadisticas-policiales",
+            load.population()["url"],
+        ],
+        "metodo": (
+            "Bayes empírico Gamma-Poisson por dimensión con todos los distritos del país como referencia. "
+            "Cada dimensión se compara con la tasa nacional mediante un intervalo del 90 %. "
+            "El veredicto lo fija la peor dimensión (no se compensan delitos entre sí)."
+        ),
+        "criterios": {
+            "alerta_letal": "El límite inferior del intervalo del 90 % de la tasa de homicidios es al menos 1,5 veces la nacional.",
+            "alta": "Mediana al menos 1,5 veces la nacional y límite inferior por encima de la nacional.",
+            "baja": "Límite superior por debajo de la nacional y al menos 5 casos esperados.",
+            "incierta": "El intervalo es demasiado amplio (pocos casos) para concluir.",
+        },
+        "dimensiones": DIM_LABELS,
+        "tasas_nacionales_100k": nat,
+        "distritos": districts,
+        "alias": catalog.PROD_ALIASES,
+        "ubicaciones": [
+            {"canton": oc, "fragmento": frag, "candidatos": cands, "precision": prec, "evidencia": ev}
+            for oc, frag, cands, prec, ev in catalog.OVERRIDES
+        ],
+    }
+    huella = {
+        "version": out["version"],
+        "ventana": out["ventana"],
+        "n": {k: {d: v["n"] for d, v in districts[k]["dims"].items()} for k in districts},
+        **fingerprint(keys, sd, start_ym, END_YEAR * 12 + END_MONTH - 1, files),
+    }
+    assert all(huella["nombres_oij"].values()), "Distrito del estudio sin nombre en el OIJ"
+    for loc in out["ubicaciones"]:
+        unknown = [x for x in loc["candidatos"] if x not in districts]
+        assert not unknown, f"Candidatos fuera del estudio: {unknown}"
+    if write:
+        WEB.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+        # Solo para el servidor (cron de verificación): no entra al paquete del navegador.
+        HUELLA.write_text(json.dumps(huella, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return out, huella
