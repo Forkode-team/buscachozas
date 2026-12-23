@@ -66,6 +66,10 @@ cuatro variantes, en al menos el 80 % de las réplicas y con −15 % de poblaci�
 publica «Intermedia». Las pruebas nunca quitan una «Precaución alta» ni una alerta de homicidios.
 Cada distrito exporta `robustez` (pruebas superadas, estabilidad y veredicto de cada variante).
 
+**Regla estricta** (precaución ante la incertidumbre): se publica «Precaución alta» si la da la población
+INEC 2022 o la mayoría (≥3 de 4) de las variantes, aunque el resultado base sea otro. Esos distritos
+llevan `estricta: true` y un aviso que lo explica. No activa la alerta de homicidios ni la exclusión.
+
 ## Historial
 
 `history.py` recalcula el veredicto con la ventana de 36 meses que termina en cada trimestre desde

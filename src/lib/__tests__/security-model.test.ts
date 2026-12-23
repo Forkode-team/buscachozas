@@ -146,6 +146,22 @@ describe('Robustez e historial', () => {
     }
   });
 
+  it('regla estricta: Precaución alta si la da la población 2022 o la mayoría de los supuestos', () => {
+    for (const d of districts) {
+      const vs = Object.values(d.robustez.variantes);
+      const alta = vs.filter((v) => v === 'Precaución alta').length;
+      const pop2022 = vs[0];
+      if (pop2022 === 'Precaución alta' || alta * 2 > vs.length) {
+        expect(d.veredicto, d.distrito).toBe('Precaución alta');
+      }
+      if (d.estricta) {
+        expect(d.robustez.base, d.distrito).not.toBe('Precaución alta');
+        expect(assess(d.distrito, d.canton).reason, d.distrito).toMatch(/otros supuestos/);
+      }
+    }
+    expect(getDistrict('san jose|pavas')!.veredicto).toBe('Precaución alta');
+  });
+
   it('historial trimestral completo y su último punto coincide con lo publicado', () => {
     const [y0, m0] = MODEL_META.history.desde.split('-').map(Number);
     const [y1, m1] = MODEL_META.history.hasta.split('-').map(Number);
@@ -169,11 +185,10 @@ describe('Robustez e historial', () => {
     const d = getDistrict('san jose|carmen')!;
     expect(historyText(d)).toMatch(/^En los últimos \d+ años estuvo en Precaución alta \d+ de \d+ trimestres/);
     expect(robustnessText(d)).toMatch(/^Resultado (firme|bastante firme|poco firme): se repite en \d de \d pruebas/);
-    // Pavas: publicado Intermedia, pero varias variantes dan Precaución alta: se dice.
-    const pavas = getDistrict('san jose|pavas')!;
-    if (Object.values(pavas.robustez.variantes).includes('Precaución alta')) {
-      expect(robustnessText(pavas)).toMatch(/sale «Precaución alta»/);
-    }
+    // Pavas: Precaución alta por la regla estricta: se explica.
+    expect(robustnessText(getDistrict('san jose|pavas')!)).toMatch(
+      /^El modelo daría «Intermedia», pero con 3 de 4 supuestos distintos sale «Precaución alta»/
+    );
     // Rebajado por precaución: no se llama «firme».
     for (const x of districts.filter((y) => y.robustez.base !== y.veredicto)) {
       expect(robustnessText(x), x.distrito).toMatch(/por precaución se muestra/);

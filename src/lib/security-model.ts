@@ -57,6 +57,8 @@ export interface DistrictModel {
   pico12: boolean;
   pico_anual: boolean;
   favorable_fragil: boolean;
+  /** Precaución alta by the strict rule (other population or most variants), not by the base model. */
+  estricta: boolean;
   sensible: boolean;
   comercial: number;
   robustez: Robustness;
@@ -218,6 +220,14 @@ export function historyText(d: DistrictModel): string {
 export function robustnessText(d: DistrictModel): string {
   const r = d.robustez;
   const failed = r.total - r.ok;
+  if (d.estricta) {
+    const vs = Object.values(r.variantes);
+    const n = vs.filter((v) => v === 'Precaución alta').length;
+    return (
+      `El modelo daría «${verdictLabel(r.base)}», pero con ${n} de ${vs.length} supuestos distintos sale ` +
+      '«Precaución alta»; por precaución se muestra «Precaución alta».'
+    );
+  }
   if (r.base !== d.veredicto) {
     return (
       `El modelo daría «${verdictLabel(r.base)}», pero no pasa ${failed} de ${r.total} pruebas con ` +
@@ -287,6 +297,7 @@ function reasonFor(verdict: Verdict, worst: DistrictModel | null, precision: Pre
   const hom = worst.dims.hom;
   if (verdict === 'Precaución alta') {
     if (worst.alerta_letal) return `Homicidios ${formatRatio(hom.rr[1])}× el país${where}`;
+    if (worst.estricta) return `Con otros supuestos razonables sale Precaución alta${where}`;
     const high = highDims(worst);
     if (high.length) {
       const k = high[0];

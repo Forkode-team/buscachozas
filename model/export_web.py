@@ -133,6 +133,7 @@ def main(files, today=None, write=True, hist_files=None):
             "pico12": bool(r.pico12),
             "pico_anual": bool(r.spike_letal),
             "favorable_fragil": bool(r.fav_fragil),
+            "estricta": bool(r.estricta),
             "sensible": bool(r.sensitive2),
             "comercial": round(float(r.share_comercial), 3),
             "robustez": robustez(r),
@@ -173,7 +174,9 @@ def main(files, today=None, write=True, hist_files=None):
                 f"Bootstrap: {catalog.BOOT_REPS} réplicas sorteando los meses; el veredicto se repite en al menos "
                 f"el {round(catalog.BOOT_MIN * 100)} % de ellas"],
             "regla": ("«Pocos casos registrados» exige pasar todas las pruebas; si falla alguna se muestra «Intermedia». "
-                      "Las pruebas nunca quitan una «Precaución alta» ni una alerta de homicidios."),
+                      "Las pruebas nunca quitan una «Precaución alta» ni una alerta de homicidios. "
+                      "Regla estricta: si la población INEC 2022 o la mayoría de los supuestos distintos dan "
+                      "«Precaución alta», se publica «Precaución alta»."),
         },
         "distritos": districts,
         "alias": catalog.PROD_ALIASES,

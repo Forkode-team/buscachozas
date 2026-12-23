@@ -235,6 +235,13 @@ def district_tables(end_year=None, end_month=None, boot=BOOT_REPS):
     t["hom_q05_2022"] = c2_25.hom_q05
     t["alert_letal"] = t.alert_letal | t.alert_letal_2025
     t["C2_verdict"] = np.where(t.alert_letal, "Precaución alta", t.C2_verdict)
+    # Regla estricta (precaución ante la incertidumbre): «Precaución alta» se mantiene si la da la otra
+    # población oficial (INEC 2022) o la mayoría de las variantes de robustez.
+    var_cols = ["C2_pop2025", "C2_win24"] + [f"C2_{v}" for v in VARIANTS]
+    n_alta = sum((t[c] == "Precaución alta").astype(int) for c in var_cols)
+    t["n_variantes_alta"] = n_alta
+    t["estricta"] = (t.C2_verdict != "Precaución alta") & ((t.C2_pop2025 == "Precaución alta") | (n_alta * 2 > len(var_cols)))
+    t["C2_verdict"] = np.where(t.estricta, "Precaución alta", t.C2_verdict)
     t["sensitive2"] = (t.C2_pop2025 != t.C2_raw) | (t.C2_win24 != t.C2_raw)
     t["district"] = sd.district
     t["ckey"] = [ck[k] for k in t.index]
@@ -271,6 +278,12 @@ def alerts_for(r):
         a.append("Violencia contra personas en aumento (12 m vs 24 m previos)")
     if r.hom_lvl2 == "Incierta" or r.asalto_p_lvl2 == "Incierta":
         a.append("Muy pocos datos: la tasa es incierta (distrito pequeño o pocos hechos esperados)")
+    if r.estricta:
+        a.append(f"Precaución alta por precaución: el resultado base sería «{r.C2_raw}», pero con "
+                 f"{r.n_variantes_alta} de 4 supuestos distintos (incluida la población INEC 2022) sale «Precaución alta»"
+                 if r.C2_pop2025 == "Precaución alta" else
+                 f"Precaución alta por precaución: el resultado base sería «{r.C2_raw}», pero con "
+                 f"{r.n_variantes_alta} de 4 supuestos distintos sale «Precaución alta»")
     if r.fav_fragil:
         a.append("Tendría «Pocos casos registrados», pero el resultado no se sostiene en todas las pruebas de robustez: se muestra como Intermedia")
     if r.share_comercial >= 0.25:

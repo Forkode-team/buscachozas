@@ -44,7 +44,7 @@
    "Sin filas repetidas en el registro del OIJ",
    "Bootstrap: 200 réplicas sorteando los meses; el veredicto se repite en al menos el 80 % de ellas"
   ],
-  "regla": "«Pocos casos registrados» exige pasar todas las pruebas; si falla alguna se muestra «Intermedia». Las pruebas nunca quitan una «Precaución alta» ni una alerta de homicidios."
+  "regla": "«Pocos casos registrados» exige pasar todas las pruebas; si falla alguna se muestra «Intermedia». Las pruebas nunca quitan una «Precaución alta» ni una alerta de homicidios. Regla estricta: si la población INEC 2022 o la mayoría de los supuestos distintos dan «Precaución alta», se publica «Precaución alta»."
  },
  "distritos": {
   "san jose|carmen": {
@@ -114,6 +114,7 @@
    "pico12": true,
    "pico_anual": true,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.316,
    "robustez": {
@@ -245,6 +246,7 @@
    "pico12": true,
    "pico_anual": true,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.122,
    "robustez": {
@@ -375,6 +377,7 @@
    "pico12": true,
    "pico_anual": true,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.159,
    "robustez": {
@@ -505,6 +508,7 @@
    "pico12": false,
    "pico_anual": true,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.258,
    "robustez": {
@@ -636,6 +640,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.151,
    "robustez": {
@@ -764,6 +769,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": true,
    "comercial": 0.171,
    "robustez": {
@@ -783,7 +789,7 @@
     "La clasificación cambia con otro denominador o ventana"
    ],
    "historial": {
-    "v": "AAAAAAAAAAAAAAAAAISSIIIIIIIIIIAAAAAA",
+    "v": "AAAAAAAAAAAAAAAAAISSIIIIIIAIAAAAAAAA",
     "hom": [
      0.98,
      0.97,
@@ -891,6 +897,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.121,
    "robustez": {
@@ -1019,6 +1026,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.17,
    "robustez": {
@@ -1086,7 +1094,7 @@
    "canton": "San José",
    "provincia": "San José",
    "poblacion": 91050,
-   "veredicto": "Intermedia",
+   "veredicto": "Precaución alta",
    "alerta_letal": false,
    "dims": {
     "hom": {
@@ -1148,6 +1156,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": true,
    "sensible": true,
    "comercial": 0.108,
    "robustez": {
@@ -1163,11 +1172,12 @@
     }
    },
    "alertas": [
+    "Precaución alta por precaución: el resultado base sería «Intermedia», pero con 3 de 4 supuestos distintos (incluida la población INEC 2022) sale «Precaución alta»",
     "Distrito grande (≥40.000 hab.): probable heterogeneidad interna",
     "La clasificación cambia con otro denominador o ventana"
    ],
    "historial": {
-    "v": "LLLLLLLLLLLLAAAAAAAAAAAAAAAAAAAAAAAI",
+    "v": "LLLLLLLLLLLLAAAAAAAAAAAAAAAAAAAAAAAA",
     "hom": [
      2.29,
      2.17,
@@ -1275,6 +1285,7 @@
    "pico12": true,
    "pico_anual": true,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.078,
    "robustez": {
@@ -1403,6 +1414,7 @@
    "pico12": true,
    "pico_anual": true,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.11,
    "robustez": {
@@ -1534,6 +1546,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": true,
    "comercial": 0.146,
    "robustez": {
@@ -1554,7 +1567,7 @@
     "La clasificación cambia con otro denominador o ventana"
    ],
    "historial": {
-    "v": "ALLAAAAAAAAAAAAAAAAIIIIIIIIIIIIIIIAA",
+    "v": "ALLAAAAAAAAAAAAAAAAAAIIIAAAAIAAAAAAA",
     "hom": [
      1.76,
      2.08,
@@ -1662,6 +1675,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": true,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.099,
    "robustez": {
@@ -1788,6 +1802,7 @@
    "pico12": true,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.135,
    "robustez": {
@@ -1915,6 +1930,7 @@
    "pico12": true,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": true,
    "comercial": 0.116,
    "robustez": {
@@ -1982,7 +1998,7 @@
    "canton": "Desamparados",
    "provincia": "San José",
    "poblacion": 11283,
-   "veredicto": "Intermedia",
+   "veredicto": "Precaución alta",
    "alerta_letal": false,
    "dims": {
     "hom": {
@@ -2044,6 +2060,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": true,
    "sensible": true,
    "comercial": 0.169,
    "robustez": {
@@ -2059,11 +2076,12 @@
     }
    },
    "alertas": [
+    "Precaución alta por precaución: el resultado base sería «Intermedia», pero con 1 de 4 supuestos distintos (incluida la población INEC 2022) sale «Precaución alta»",
     "Población incierta: la proyección INEC 2025 difiere +21 % de la estimación 2022",
     "La clasificación cambia con otro denominador o ventana"
    ],
    "historial": {
-    "v": "SSSSSSSSASASSSSSSSSSSSSIIIIIIIIIIIII",
+    "v": "AAAAAAAAAAAAASSSSSSSSSSIIIIIIIAAAAAA",
     "hom": [
      0.91,
      0.71,
@@ -2171,6 +2189,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.222,
    "robustez": {
@@ -2297,6 +2316,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.102,
    "robustez": {
@@ -2421,6 +2441,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.16,
    "robustez": {
@@ -2547,6 +2568,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.303,
    "robustez": {
@@ -2674,6 +2696,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": true,
    "comercial": 0.036,
    "robustez": {
@@ -2739,7 +2762,7 @@
    "canton": "Desamparados",
    "provincia": "San José",
    "poblacion": 25513,
-   "veredicto": "Intermedia",
+   "veredicto": "Precaución alta",
    "alerta_letal": false,
    "dims": {
     "hom": {
@@ -2801,6 +2824,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": true,
    "sensible": true,
    "comercial": 0.147,
    "robustez": {
@@ -2816,10 +2840,11 @@
     }
    },
    "alertas": [
+    "Precaución alta por precaución: el resultado base sería «Intermedia», pero con 1 de 4 supuestos distintos (incluida la población INEC 2022) sale «Precaución alta»",
     "La clasificación cambia con otro denominador o ventana"
    ],
    "historial": {
-    "v": "IIIIAAAAAIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "v": "AAAAAAAAAAAAAAAAIIIIIIIIIIIIIIIIIAIA",
     "hom": [
      1.2,
      1.09,
@@ -2927,6 +2952,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.115,
    "robustez": {
@@ -3051,6 +3077,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.032,
    "robustez": {
@@ -3177,6 +3204,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.237,
    "robustez": {
@@ -3303,6 +3331,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.3,
    "robustez": {
@@ -3432,6 +3461,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": true,
+   "estricta": false,
    "sensible": true,
    "comercial": 0.212,
    "robustez": {
@@ -3452,7 +3482,7 @@
     "La clasificación cambia con otro denominador o ventana"
    ],
    "historial": {
-    "v": "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "v": "AAAAAAIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
     "hom": [
      0.81,
      0.9,
@@ -3560,6 +3590,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": true,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.095,
    "robustez": {
@@ -3686,6 +3717,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": true,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.141,
    "robustez": {
@@ -3812,6 +3844,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.087,
    "robustez": {
@@ -3938,6 +3971,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": true,
    "comercial": 0.053,
    "robustez": {
@@ -3957,7 +3991,7 @@
     "La clasificación cambia con otro denominador o ventana"
    ],
    "historial": {
-    "v": "IIIIIAAAAAAAAAAAAAIIAIIAAALLLLLLLLLA",
+    "v": "IIIIIAAAAAAAAAAAAAIIAAIAAALLLLLLLLLA",
     "hom": [
      1.06,
      1.26,
@@ -4065,6 +4099,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.168,
    "robustez": {
@@ -4127,7 +4162,7 @@
    "canton": "Tibás",
    "provincia": "San José",
    "poblacion": 8684,
-   "veredicto": "Sin evidencia suficiente",
+   "veredicto": "Precaución alta",
    "alerta_letal": false,
    "dims": {
     "hom": {
@@ -4189,6 +4224,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": true,
    "sensible": true,
    "comercial": 0.145,
    "robustez": {
@@ -4205,11 +4241,12 @@
    },
    "alertas": [
     "Muy pocos datos: la tasa es incierta (distrito pequeño o pocos hechos esperados)",
+    "Precaución alta por precaución: el resultado base sería «Sin evidencia suficiente», pero con 1 de 4 supuestos distintos (incluida la población INEC 2022) sale «Precaución alta»",
     "Población incierta: la proyección INEC 2025 difiere +57 % de la estimación 2022",
     "La clasificación cambia con otro denominador o ventana"
    ],
    "historial": {
-    "v": "LLLLLAAAAAAAAAAIIAAAAAAAAAAAAASSSSIS",
+    "v": "LLLLLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
     "hom": [
      2.78,
      2.55,
@@ -4317,6 +4354,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": true,
    "comercial": 0.147,
    "robustez": {
@@ -4336,7 +4374,7 @@
     "La clasificación cambia con otro denominador o ventana"
    ],
    "historial": {
-    "v": "SSSIIISSSSSSSSSSSSSSIIIIIIIIIIIIIIII",
+    "v": "ASSIIISSSSSSSSSSSSSSIIIIIIIIIIIIIIII",
     "hom": [
      0.65,
      0.64,
@@ -4444,6 +4482,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.046,
    "robustez": {
@@ -4462,7 +4501,7 @@
     "Población incierta: la proyección INEC 2025 difiere +22 % de la estimación 2022"
    ],
    "historial": {
-    "v": "LLLLLLLLLLLLLLLLLLLLLLLLLAAAIIIIFFFF",
+    "v": "LLLLLLLLLLLLLLLLLLLLLLLLLAAAAIIIFFFF",
     "hom": [
      4.16,
      4.13,
@@ -4570,6 +4609,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": true,
+   "estricta": false,
    "sensible": true,
    "comercial": 0.215,
    "robustez": {
@@ -4589,7 +4629,7 @@
     "La clasificación cambia con otro denominador o ventana"
    ],
    "historial": {
-    "v": "AIIAAIISSSISSSSSSSIIIIIIFFFFFFFFFIII",
+    "v": "AAAAAAASSSISSSSSSSIIIIIIFFFFFFFFFIII",
     "hom": [
      1.27,
      1.25,
@@ -4697,6 +4737,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.22,
    "robustez": {
@@ -4713,7 +4754,7 @@
    },
    "alertas": [],
    "historial": {
-    "v": "IIIIIAAAIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "v": "IAAAAAAAAAAAIIIIIIIIIIIIIIIIIIIIIIII",
     "hom": [
      0.99,
      0.98,
@@ -4821,6 +4862,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.092,
    "robustez": {
@@ -4947,6 +4989,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": true,
+   "estricta": false,
    "sensible": true,
    "comercial": 0.112,
    "robustez": {
@@ -5074,6 +5117,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.198,
    "robustez": {
@@ -5202,6 +5246,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.096,
    "robustez": {
@@ -5220,7 +5265,7 @@
     "Población incierta: la proyección INEC 2025 difiere +20 % de la estimación 2022"
    ],
    "historial": {
-    "v": "AAAAAAAAAAAAAAAAIIIIIIIIIIIIIIIIIIII",
+    "v": "AAAAAAAAAAAAAAAAAIIIIIIIIIIIIIIIIIII",
     "hom": [
      1.39,
      1.38,
@@ -5328,6 +5373,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": true,
    "comercial": 0.176,
    "robustez": {
@@ -5458,6 +5504,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": true,
+   "estricta": false,
    "sensible": true,
    "comercial": 0.058,
    "robustez": {
@@ -5585,6 +5632,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.152,
    "robustez": {
@@ -5711,6 +5759,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.113,
    "robustez": {
@@ -5835,6 +5884,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": true,
    "comercial": 0.085,
    "robustez": {
@@ -5963,6 +6013,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.15,
    "robustez": {
@@ -5981,7 +6032,7 @@
     "Población incierta: la proyección INEC 2025 difiere +39 % de la estimación 2022"
    ],
    "historial": {
-    "v": "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "v": "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIAAII",
     "hom": [
      0.65,
      0.75,
@@ -6089,6 +6140,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.263,
    "robustez": {
@@ -6110,7 +6162,7 @@
     "Zona con mucha actividad comercial: la tasa por residente es poco representativa"
    ],
    "historial": {
-    "v": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASSA",
+    "v": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
     "hom": [
      0.83,
      1.25,
@@ -6218,6 +6270,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": true,
+   "estricta": false,
    "sensible": true,
    "comercial": 0.178,
    "robustez": {
@@ -6237,7 +6290,7 @@
     "La clasificación cambia con otro denominador o ventana"
    ],
    "historial": {
-    "v": "IIIIIIAALLAALAAIIIIIIIIIIIIIIIIIIIII",
+    "v": "IIIIIAAALLAALAAAAAIIIIIIIIIIIIIIIIII",
     "hom": [
      1.25,
      1.34,
@@ -6345,6 +6398,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.17,
    "robustez": {
@@ -6469,6 +6523,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.119,
    "robustez": {
@@ -6485,7 +6540,7 @@
    },
    "alertas": [],
    "historial": {
-    "v": "IIIIIISIIIIISIAAAAAASSSSISSSSIIIIIII",
+    "v": "IIIIIISIIIIISAAAAAAAASSSISSSSIIIIIII",
     "hom": [
      1.27,
      1.26,
@@ -6593,6 +6648,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": true,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.151,
    "robustez": {
@@ -6611,7 +6667,7 @@
     "Tendría «Pocos casos registrados», pero el resultado no se sostiene en todas las pruebas de robustez: se muestra como Intermedia"
    ],
    "historial": {
-    "v": "IIIIIIIISSIIAAAIAAAIAAAIIIIIIIIIIIII",
+    "v": "IIIIIIIISSIIAAAAAAAIAAAIIIIIIIIIIIII",
     "hom": [
      0.97,
      0.96,
@@ -6719,6 +6775,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.124,
    "robustez": {
@@ -6846,6 +6903,7 @@
    "pico12": false,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.179,
    "robustez": {
@@ -6972,6 +7030,7 @@
    "pico12": true,
    "pico_anual": false,
    "favorable_fragil": false,
+   "estricta": false,
    "sensible": false,
    "comercial": 0.009,
    "robustez": {
@@ -6991,7 +7050,7 @@
     "Población incierta: la proyección INEC 2025 difiere +30 % de la estimación 2022"
    ],
    "historial": {
-    "v": "ALLAALLLLLLIIIIIISIIIIIIIAALLLALLLLL",
+    "v": "ALLAALLLLLLAAAAAASIAIIAAAAALLLALLLLL",
     "hom": [
      1.98,
      2.12,
