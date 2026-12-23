@@ -645,7 +645,7 @@ export function DetailDrawer({
               rel="noopener noreferrer"
             >
               <ExternalLink size={15} aria-hidden="true" />
-              Contactar en portal
+              {p.raw.portal_origen ? `Escribir en ${p.raw.portal_origen}` : 'Abrir el anuncio'}
             </a>
           </div>
         )}
