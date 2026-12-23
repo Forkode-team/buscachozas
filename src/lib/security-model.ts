@@ -1,3 +1,6 @@
+import { defaults, hiddenBy } from './precaution';
+import { inCoverage } from './coverage';
+import { reviews, pendingNotices, portalConflicts } from './location-review';
 import model from './security-model.json';
 
 // Local copies avoid a circular import with parser.ts, which calls this module.
@@ -60,6 +63,7 @@ export interface DistrictModel {
   /** Precaución alta by the strict rule (other population or most variants), not by the base model. */
   estricta: boolean;
   sensible: boolean;
+  poblacion_incierta: boolean;
   comercial: number;
   robustez: Robustness;
   historial: { v: string; hom: number[] };
@@ -93,6 +97,8 @@ export interface SecurityAssessment {
   confidence: 'Media' | 'Baja';
   alerts: string[];
   expired: boolean;
+  notices: ReturnType<typeof pendingNotices>;
+  locationWarning?: string;
 }
 
 type Location = { canton: string; fragmento: string; candidatos: string[]; precision: string; evidencia: string };
@@ -262,7 +268,11 @@ export function resolveLocation(
       return { candidates: loc.candidatos, precision: loc.precision as Precision, evidence: loc.evidencia };
     }
   }
-  const district = norm(String(zone ?? '').split('(')[0]);
+  let district = norm(String(zone ?? '').split('(')[0]);
+  if (c === 'desamparados') {
+    if (/^(las )?gravilias( de desamparados|, desamparados)?$/.test(district)) district = 'gravilias';
+    if (district === 'los guidos') district = 'los guido';
+  }
   let key = `${c}|${district}`;
   key = ALIASES[key] || key;
   if (key.endsWith('|desamparados centro')) key = 'desamparados|desamparados';
@@ -323,8 +333,13 @@ function reasonFor(verdict: Verdict, worst: DistrictModel | null, precision: Pre
 }
 
 /** Port of catalog.property_verdict() plus confidence, alerts and exclusion. */
-export function assessSecurity(zone: string, canton: string, now = new Date()): SecurityAssessment {
-  const { candidates: keys, precision, evidence } = resolveLocation(zone, canton);
+export function assessSecurity(zone: string, canton: string, now = new Date(), id = ''): SecurityAssessment {
+  const conflict = Object.hasOwn(portalConflicts, id) ? portalConflicts[id] : undefined;
+  const review = Object.hasOwn(reviews, id) ? reviews[id] : undefined;
+  const { candidates: keys, precision, evidence } = review
+    ? { candidates: review.keys, precision: 'ambigua' as const, evidence: review.evidence }
+    : resolveLocation(zone, canton);
+  const notices = pendingNotices(keys, MODEL_META.window.hasta, costaRicaDateIso(now));
   const candidates = keys.map((k) => DISTRICTS[k]).filter((d): d is DistrictModel => Boolean(d));
   const expired = costaRicaDateIso(now) > MODEL_META.expires;
 
@@ -336,6 +351,7 @@ export function assessSecurity(zone: string, canton: string, now = new Date()): 
       precision,
       precisionLabel: PRECISION_LABELS[precision],
       evidence,
+      notices,
       candidates: [],
       worst: null,
       excluded: false,
@@ -367,6 +383,9 @@ export function assessSecurity(zone: string, canton: string, now = new Date()): 
   }
 
   const weak =
+    expired ||
+    !!conflict ||
+    notices.length > 0 ||
     precision === 'ambigua' ||
     precision === 'sin_distrito' ||
     precision === 'cerca_limite' ||
@@ -374,19 +393,26 @@ export function assessSecurity(zone: string, canton: string, now = new Date()): 
       (d) =>
         d.dims.hom.nivel === 'Incierta' ||
         d.dims.asalto_p.nivel === 'Incierta' ||
+        d.poblacion_incierta ||
         d.comercial >= 0.25 ||
         d.sensible ||
         d.favorable_fragil ||
         d.robustez.ok < d.robustez.total - 1
     );
 
+  const withheld = weak && verdict === 'Favorable relativo';
+  if (withheld) verdict = 'Sin evidencia suficiente';
+  if (review) alerts.push(review.evidence);
+  if (conflict) alerts.push(conflict);
   return {
+    notices,
+    locationWarning: conflict ?? review?.evidence,
     verdict,
     slug: SLUGS[verdict],
-    reason: reasonFor(verdict, worst, precision, multi),
+    reason: withheld ? 'Falta evidencia para evaluar el riesgo actual' : reasonFor(verdict, worst, precision, multi),
     precision,
-    precisionLabel: PRECISION_LABELS[precision],
-    evidence,
+    precisionLabel: conflict ? 'Ubicación pendiente de confirmar' : PRECISION_LABELS[precision],
+    evidence: conflict ? conflict + ' ' + evidence : evidence,
     candidates,
     worst,
     excluded: candidates.some((d) => d.alerta_letal),
@@ -411,8 +437,11 @@ export function districtReasons(a: SecurityAssessment) {
 export function securityContext(a: SecurityAssessment) {
   const lethal = districtReasons(a).filter(d => d.alerta_letal);
   const lines: string[] = [];
+  if (a.locationWarning) lines.push(a.locationWarning);
   if (a.candidates.length > 1) {
     lines.push(`Distrito sin confirmar. Se consideraron ${a.candidates.length} distritos. Confirmá la ubicación.`);
+  } else if (a.locationWarning) {
+    lines.push('Confirmá la ubicación antes de decidir');
   } else if (a.precision === 'barrio_verificado' && a.worst) {
     lines.push('Distrito de referencia · ' + a.worst.distrito);
   } else {
@@ -421,10 +450,11 @@ export function securityContext(a: SecurityAssessment) {
   lines.push(a.reason);
   if (a.candidates.length === 1) {
     const district = a.candidates[0];
-    if (district.alertas.some(t => t.startsWith('Población incierta'))) lines.push('Estimación de población incierta');
+    if (district.poblacion_incierta) lines.push('Estimación de población incierta');
     if (district.alertas.some(t => t.startsWith('Distrito grande'))) lines.push('Puede haber diferencias importantes entre barrios');
   }
   if (lethal.length) lines.push('Alerta fuerte de homicidios en ' + lethal.map(d => d.distrito).join(', '));
+  for (const n of a.notices) lines.push(`${n.subject} el ${formatShortDate(n.date)}, después del corte del OIJ. No se conoce la distancia a la vivienda`);
   if (a.expired) lines.push('Datos vencidos. Veredicto pendiente de actualizar');
   return lines.join(' · ');
 }
@@ -465,6 +495,7 @@ export function securityColumns(a: SecurityAssessment): SecurityColumns {
         DIM_ORDER.map((k) => `${DIM_LABELS[k]} ${dimText(d, k)}`).join('; ')
     );
   }
+  for (const n of a.notices) lines.push(n.sources.map(s => s.url).join(' · '));
   for (const alert of a.alerts) lines.push(`Aviso: ${alert}`);
   if (a.expired) lines.push(`Datos vencidos desde el ${formatShortDate(MODEL_META.expires)}.`);
   if (a.worst) {
@@ -485,13 +516,13 @@ export function securityColumns(a: SecurityAssessment): SecurityColumns {
 }
 
 /** Columns for a listing, resolved from its zone and canton. */
-export function securityColumnsFor(zone: string, canton: string, now = new Date()): SecurityColumns {
-  return securityColumns(assessSecurity(zone, canton, now));
+export function securityColumnsFor(zone: string, canton: string, now = new Date(), id = ''): SecurityColumns {
+  return securityColumns(assessSecurity(zone, canton, now, id));
 }
 
 /** Payload of /api/security for one location (also used by the offline CLI). */
-export function securityPayload(zone: string, canton: string, now = new Date()) {
-  const a = assessSecurity(zone, canton, now);
+export function securityPayload(zone: string, canton: string, now = new Date(), id = '') {
+  const a = assessSecurity(zone, canton, now, id);
   return {
     ...securityColumns(a),
     veredicto: a.verdict,
@@ -500,6 +531,9 @@ export function securityPayload(zone: string, canton: string, now = new Date()) 
     motivos_por_distrito: districtReasons(a),
     razon: a.reason,
     excluida: a.excluded,
+    en_cobertura: inCoverage(zone, canton),
+    oculta_por_defecto: !inCoverage(zone, canton) || !!hiddenBy(a, false, defaults),
+    avisos_posteriores: a.notices,
     precision: a.precision,
     confianza: a.confidence,
     distritos: a.candidates.map((d) => d.key),

@@ -1,0 +1,7 @@
+{
+  "cantones": ["curridabat", "montes de oca", "san jose", "la union", "goicoechea", "moravia", "tibas", "desamparados"],
+  "restringidos": {
+    "desamparados": ["gravilias", "las gravilias", "gravilias de desamparados", "las gravilias de desamparados"]
+  },
+  "excluir": ["los guido", "los guidos"]
+}

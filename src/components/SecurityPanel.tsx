@@ -151,6 +151,12 @@ export function SecurityDetail({
     <section className={`sec-box v-box v-box-${a.slug}`} aria-label="Seguridad de la zona">
       <h3>Seguridad de la zona</h3>
       <SecurityChip a={a} />
+      {a.notices.map(n => (
+        <p className="v-note" key={n.key + n.date}>
+          Reporte distrital posterior al corte estadístico. No se suma a las cifras del OIJ.{' '}
+          {n.sources.map(s => <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">{s.name} ↗{' '}</a>)}
+        </p>
+      ))}
       {a.worst && (
         <p className="v-history-line">
           {a.candidates.length > 1 ? <b>{a.worst.distrito}: </b> : null}

@@ -1,3 +1,4 @@
+import { inCoverage } from './coverage';
 import { sql } from 'drizzle-orm';
 import { getDb } from '@/db';
 import { executions, properties, tracking } from '@/db/schema';
@@ -92,7 +93,7 @@ export async function revalidateActiveListings(fetchFn: typeof fetch = fetch, bu
       .where(sql`${tracking.favoritoLuis} OR ${tracking.favoritoBrenda}`),
   ]);
   const today = getCostaRicaDateIso();
-  const active = rows.filter(p => !/^INACTIVO/i.test(p.estadoAnuncio)
+  const active = rows.filter(p => inCoverage(p.zonaExacta, p.canton) && !/^INACTIVO/i.test(p.estadoAnuncio)
     && (!p.revisionFecha || getCostaRicaDateIso(new Date(p.revisionFecha)) !== today));
   const bajas: WeeklyReportItem[] = [];
   let checked = 0, pendingCount = 0;

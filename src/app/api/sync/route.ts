@@ -16,7 +16,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { updated, photosUpdated } = await syncCatalog(body);
+    const { updated, photosUpdated, outsideCoverage } = await syncCatalog(body);
     let notified = false;
     let emailInfo: { accepted: string[]; messageId: string } | undefined;
 
@@ -27,13 +27,14 @@ export async function POST(request: Request) {
         (origin.startsWith('http://localhost') ? origin : origin);
       const rows = await getListingsWithTracking();
       const summary = body.summary || {};
-      for (const list of [summary.nuevas_estrictas, summary.nuevas_flexibles]) {
-        for (const item of list || []) {
+      // Never reintroduce an ignored or inactive row through an incoming email summary.
+      for (const key of ['nuevas_estrictas', 'nuevas_flexibles'] as const) {
+        summary[key] = (summary[key] || []).flatMap(item => {
           const row = rows.find(r => item.id_hash ? r.id_hash === item.id_hash : item.url && r.url === item.url);
-          item.indice_seguridad = row?.indice_seguridad || 'Datos insuficientes';
-          // The email resolves the audited security verdict from zone and canton.
-          item.canton = row?.canton || item.canton || '';
-        }
+          if (!row || /^INACTIVO/i.test(row.estado_anuncio)) return [];
+          return [{ ...item, id_hash: row.id_hash, zona_exacta: row.zona_exacta, canton: row.canton,
+            url: row.url, indice_seguridad: row.indice_seguridad }];
+        });
       }
       emailInfo = await sendWeeklyReportEmail(summary, appUrl);
       notified = true;
@@ -43,6 +44,7 @@ export async function POST(request: Request) {
       ok: true,
       updated,
       photosUpdated,
+      outsideCoverage,
       notified,
       accepted: emailInfo?.accepted,
       messageId: emailInfo?.messageId,

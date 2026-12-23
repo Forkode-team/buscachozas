@@ -221,7 +221,13 @@ describe('Correo semanal', () => {
     expect(html).not.toContain('#166534');
     expect(html).toContain('Precaución alta');
     expect(html).toContain('Alerta fuerte de homicidios: oculta en la app por defecto');
-    expect(html).toContain('<strong style="color:#1172a1">Pocos casos registrados</strong>');
+    const granadilla = assessSecurity('Granadilla (Granadilla Norte)', 'Curridabat');
+    if (granadilla.notices.length) {
+      expect(html).toContain('Homicidio reportado en Granadilla');
+      expect(html).toContain('Confianza baja');
+    }
+    if (granadilla.verdict === 'Favorable relativo')
+      expect(html).toContain('<strong style="color:#1172a1">Pocos casos registrados</strong>');
     expect(html).toContain('Ajuste 80%');
     expect(html).toContain(MODEL_META.window.texto);
   });

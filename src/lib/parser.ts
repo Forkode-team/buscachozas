@@ -139,7 +139,7 @@ export function parseListing(raw: RawListing, index: number): ParsedListing {
   const secScore = parseSecurityScore(secStr);
   const secDetail = (raw.detalle_criminalidad || '').trim();
   const secSource = (raw.fuente_seguridad || '').trim();
-  const security = assessSecurity(zonaExacta, canton);
+  const security = assessSecurity(zonaExacta, canton, new Date(), raw.id_hash);
 
   let url = '';
   try {

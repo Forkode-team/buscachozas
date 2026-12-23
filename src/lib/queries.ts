@@ -1,3 +1,5 @@
+import { reviews } from './location-review';
+import { inCoverage } from './coverage';
 import { evidenceSchema, occupation, supportedDeposit } from './listing-facts';
 import { eq, inArray, sql } from 'drizzle-orm';
 import { securityColumnsFor } from './security-model';
@@ -52,17 +54,17 @@ export async function getListingsWithTracking(): Promise<RawListing[]> {
 
   const trackById = new Map(trackRows.map((t) => [t.idHash, t]));
 
-  return propRows.map((p) => {
+  return propRows.filter(p => inCoverage(p.zonaExacta, p.canton)).map((p) => {
     const t = trackById.get(p.idHash);
     const favLuis = t ? t.favoritoLuis : false;
     const favBrenda = t ? t.favoritoBrenda : false;
     // Always the audited verdict of the deployed model, whatever the row stored.
-    const sec = securityColumnsFor(p.zonaExacta, p.canton);
+    const sec = securityColumnsFor(p.zonaExacta, p.canton, new Date(), p.idHash);
     return {
       id_hash: p.idHash,
       fecha_hallazgo: p.fechaHallazgo,
       orquestador: p.orquestador,
-      zona_exacta: p.zonaExacta,
+      zona_exacta: reviews[p.idHash]?.label ?? p.zonaExacta,
       canton: p.canton,
       precio_crc: p.precioCrc,
       precio_original: p.precioOriginal,
@@ -111,10 +113,15 @@ export function listingsToMatrix(listings: RawListing[]): string[][] {
 
 export async function getPhotosMap(): Promise<Record<string, string[]>> {
   const db = getDb();
-  const rows = await db.select().from(photos);
+  const [rows, catalog] = await Promise.all([
+    db.select().from(photos),
+    db.select({ id: properties.idHash, zone: properties.zonaExacta, canton: properties.canton }).from(properties),
+  ]);
+  const allowed = new Set(catalog.filter(p => inCoverage(p.zone, p.canton)).map(p => p.id));
   const grouped = new Map<string, Array<{ url: string; orden: number; manual: boolean }>>();
 
   for (const r of rows) {
+    if (!allowed.has(r.idHash)) continue;
     let validUrl = '';
     try {
       const parsed = new URL(r.urlFoto);
@@ -145,6 +152,7 @@ export async function getPhotosMap(): Promise<Record<string, string[]>> {
 export async function syncCatalog(payload: SyncPayload): Promise<{
   updated: number;
   photosUpdated: number;
+  outsideCoverage: number;
 }> {
   const db = getDb();
   const table = payload.rows;
@@ -159,8 +167,9 @@ export async function syncCatalog(payload: SyncPayload): Promise<{
     throw new Error('Las columnas no coinciden con las 20 o 26 columnas oficiales.');
   }
 
+  const ignored = new Set<string>();
   const seenIds = new Set<string>();
-  const propValues = table.slice(1).map((rawArr) => {
+  const propValues = table.slice(1).flatMap((rawArr) => {
     const arr = rawArr.map((v) => String(v ?? ''));
     const padded = isLegacy && arr.length === 20
       ? [...arr, 'ESTRICTA', '100%', 'ACTIVO', '', '', '']
@@ -179,8 +188,12 @@ export async function syncCatalog(payload: SyncPayload): Promise<{
     CSV_COLUMNS.forEach((col, i) => {
       record[col] = i === 0 ? idHash : padded[i];
     });
+    if (!inCoverage(record.zona_exacta, record.canton)) {
+      ignored.add(idHash);
+      return [];
+    }
     // Recompute even for legacy uploads, so stale CSV values cannot restore old scores.
-    Object.assign(record, securityColumnsFor(record.zona_exacta, record.canton));
+    Object.assign(record, securityColumnsFor(record.zona_exacta, record.canton, new Date(), idHash));
     const facts = evidenceSchema.parse(payload.evidencia?.[idHash] ?? {});
     return {
       ...propertyRowToValues(record),
@@ -264,7 +277,7 @@ export async function syncCatalog(payload: SyncPayload): Promise<{
         }))
         .filter(
           (p) =>
-            p.idHash &&
+            p.idHash && seenIds.has(p.idHash) && !ignored.has(p.idHash) &&
             Number.isInteger(p.orden) &&
             p.orden >= 0 &&
             /^https:\/\/[^\s@/]+\//i.test(p.urlFoto)
@@ -304,15 +317,15 @@ export async function syncCatalog(payload: SyncPayload): Promise<{
     detail: `${propValues.length} propiedades, ${photosUpdated} fotos`,
   });
 
-  return { updated: propValues.length, photosUpdated };
+  return { updated: propValues.length, photosUpdated, outsideCoverage: ignored.size };
 }
 
 export async function propertyExists(idHash: string): Promise<boolean> {
   const db = getDb();
   const rows = await db
-    .select({ idHash: properties.idHash })
+    .select({ zone: properties.zonaExacta, canton: properties.canton })
     .from(properties)
     .where(eq(properties.idHash, idHash))
     .limit(1);
-  return rows.length > 0;
+  return rows.length > 0 && inCoverage(rows[0].zone, rows[0].canton);
 }

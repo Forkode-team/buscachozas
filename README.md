@@ -108,3 +108,11 @@ Aplicar la migración aditiva de `scripts/vigencia.sql` antes de actualizar una 
 `POST /api/sync` sigue aceptando matrices de 20 y 26 columnas. Admite además `evidencia`, un objeto por id_hash con los campos opcionales `fecha_publicacion` (AAAA-MM-DD en Costa Rica), `evidencia_deposito` (cita con monto o equivalencia inequívoca) y `condiciones_ocupacion`. El CSV descargable añade estos campos y el estado de revisión al final. La matriz de compatibilidad de `/api/listings?format=json` conserva su estructura.
 
 El indicador de motos incluye las modalidades de reparto, mensajería y cobro. Los resultados de `/api/security` incluyen etiqueta_veredicto, distritos_alerta_letal y motivos_por_distrito. Para publicar, probar una rama con una base de vista previa separada y luego integrar en main mediante Git. No usar el cron de producción para pruebas.
+
+## Cobertura y revisión de distritos · 23 de diciembre de 2026
+
+La regla de cobertura está en `src/lib/coverage.json`. Desamparados solo admite Gravilias identificado. Las fichas fuera de cobertura se conservan en la base con su seguimiento, se omiten del catálogo, del CSV y de las nuevas opciones por correo, y se ignoran en futuras importaciones. El campo `outsideCoverage` devuelve la cantidad omitida. No se cuenta una exclusión geográfica como una baja del portal.
+
+La confianza baja incluye la discrepancia poblacional del 20 % o más que ya evalúa C2 y los datos vencidos. El veredicto estadístico por distrito se conserva en el modelo. Una ficha de confianza baja no recibe la etiqueta de pocos casos registrados. La consulta por ubicación en `/api/security` devuelve `en_cobertura`, `oculta_por_defecto` y `avisos_posteriores`. El indicador histórico `excluida` mantiene su significado de alerta fuerte de homicidios. Enviar `id_hash` para considerar la revisión individual del anuncio.
+
+En `src/lib/location-review.ts` se registran las contradicciones por anuncio y los reportes distritales posteriores al corte, con fecha del hecho y enlaces. Es una revisión manual, sin cobertura exhaustiva de prensa. Los avisos reducen la confianza sin sumar casos al OIJ ni atribuir hechos a una dirección. Dejan de aplicarse cuando el corte alcanza el mes del suceso. Retirar la revisión de una ubicación al comprobar el distrito en origen.

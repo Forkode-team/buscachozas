@@ -135,6 +135,7 @@ def main(files, today=None, write=True, hist_files=None):
             "favorable_fragil": bool(r.fav_fragil),
             "estricta": bool(r.estricta),
             "sensible": bool(r.sensitive2),
+            "poblacion_incierta": bool(abs(r.pop2025_ratio - 1) >= 0.2),
             "comercial": round(float(r.share_comercial), 3),
             "robustez": robustez(r),
             "alertas": catalog.alerts_for(r),

@@ -6,8 +6,8 @@ export const dynamic = 'force-dynamic';
 const API_VERSION = 'c2';
 const MAX_BATCH = 2000;
 
-const assess = (zona: unknown, canton: unknown) =>
-  securityPayload(String(zona ?? ''), String(canton ?? ''));
+const assess = (zona: unknown, canton: unknown, id?: unknown) =>
+  securityPayload(String(zona ?? ''), String(canton ?? ''), new Date(), String(id ?? ''));
 
 const meta = () => ({
   version: API_VERSION,
@@ -28,7 +28,7 @@ export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const headers = { 'Cache-Control': 'no-store' };
   if (params.has('zona') || params.has('canton')) {
-    return Response.json({ ...meta(), resultado: assess(params.get('zona'), params.get('canton')) }, { headers });
+    return Response.json({ ...meta(), resultado: assess(params.get('zona'), params.get('canton'), params.get('id_hash')) }, { headers });
   }
   return Response.json(
     {
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
   }
   const resultados = rows.map((r) => {
     const row = (r ?? {}) as Record<string, unknown>;
-    return assess(row.zona_exacta, row.canton);
+    return assess(row.zona_exacta, row.canton, row.id_hash);
   });
   return Response.json({ ...meta(), resultados }, { headers: { 'Cache-Control': 'no-store' } });
 }

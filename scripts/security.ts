@@ -18,8 +18,8 @@ async function readStdin(): Promise<string> {
 
 if (process.argv.includes('--assess')) {
   readStdin().then((text) => {
-    const rows = JSON.parse(text || '[]') as { zona_exacta?: string; canton?: string }[];
-    const resultados = rows.map((r) => securityPayload(r.zona_exacta || '', r.canton || ''));
+    const rows = JSON.parse(text || '[]') as { zona_exacta?: string; canton?: string; id_hash?: string }[];
+    const resultados = rows.map((r) => securityPayload(r.zona_exacta || '', r.canton || '', new Date(), r.id_hash));
     console.log(JSON.stringify({
       version: 'c2', modelo: MODEL_META.version, ventana: MODEL_META.window,
       vence: MODEL_META.expires, fuentes: MODEL_META.sources, local: true, resultados,

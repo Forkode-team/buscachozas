@@ -26,7 +26,7 @@ export async function syncSecurityColumns(apply = false, now = new Date()) {
 
   const changes = rows
     .map((row) => {
-      const a = assessSecurity(row.zone, row.canton, now);
+      const a = assessSecurity(row.zone, row.canton, now, row.id);
       return { row, a, cols: securityColumns(a) };
     })
     .filter(

@@ -49,7 +49,7 @@ const VERDICT_COLORS: Record<SecurityAssessment['slug'], string> = {
 };
 
 function securityHtml(x: WeeklyReportItem): string {
-  const a = assessSecurity(x.zona_exacta || '', x.canton || '');
+  const a = assessSecurity(x.zona_exacta || '', x.canton || '', new Date(), x.id_hash);
   return (
     `<strong style="color:${VERDICT_COLORS[a.slug]}">${escapeHtml(verdictLabel(a.verdict))}</strong>` +
     ` · ${escapeHtml("Confianza " + a.confidence.toLowerCase() + " · " + securityContext(a))}` +
