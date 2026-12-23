@@ -2756,9 +2756,6 @@ dd {
   .grid .cover {
     aspect-ratio: 2.3;
   }
-  .grid .cover.cover-empty {
-    aspect-ratio: 4.5;
-  }
   .grid article .bottom .row.contact,
   .grid article .bottom .status-row {
     display: none;
