@@ -1,5 +1,7 @@
 'use client';
 
+import { MapLinks } from './MapLinks';
+
 import { revisionText } from '@/lib/listing-facts';
 
 import { CONTACT_LABELS, formatScore, sentenceCase, splitProsCons } from '@/lib/presentation';
@@ -318,6 +320,7 @@ export function DetailDrawer({
             <span>{p.raw.zona_exacta || p.zone}</span>
           </h2>
           <div className="meta">{p.raw.canton}</div>
+          <MapLinks listing={p} />
         </div>
 
         <PhotoGallery
@@ -431,6 +434,7 @@ export function DetailDrawer({
             </span>
             <span>Nota de {person} · Visible para cualquiera con el enlace</span>
           </label>
+          <small>Podés pegar un enlace de Google Maps para verlo en la ficha.</small>
           <NoteEditor
             key={`${person}:${p.id}`}
             storageKey={`buscachozas.draft:${person}:${p.id}`}

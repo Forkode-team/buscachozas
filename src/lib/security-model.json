@@ -7490,11 +7490,10 @@
     "la union|san rafael",
     "la union|concepcion",
     "la union|dulce nombre",
-    "la union|san ramon",
-    "la union|rio azul"
+    "la union|san ramon"
    ],
    "precision": "sin_distrito",
-   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): no hay ninguna «Pitahaya» en La Unión. «Tres Ríos» puede referirse a todo el cantón."
+   "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): no hay ninguna «Pitahaya» en La Unión. Se aplica el criterio de siete distritos de Tres Ríos."
   },
   {
    "canton": "la union",
@@ -7526,11 +7525,10 @@
     "la union|san rafael",
     "la union|concepcion",
     "la union|dulce nombre",
-    "la union|san ramon",
-    "la union|rio azul"
+    "la union|san ramon"
    ],
    "precision": "sin_distrito",
-   "evidencia": "«Tres Ríos» se usa también como nombre del cantón La Unión. Sin un barrio no se confirma el distrito; se consideran los 8 distritos del cantón. [Corregido tras el red team]"
+   "evidencia": "«Tres Ríos» también se usa para referirse a La Unión. Sin barrio confirmado se evalúan siete distritos por preferencia del catálogo."
   },
   {
    "canton": "la union",

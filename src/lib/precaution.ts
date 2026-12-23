@@ -13,14 +13,18 @@ export const reasons = {
 };
 export type Precautions = Record<keyof typeof reasons, boolean>;
 export const defaults: Precautions = {
-  showExcluded: false, showAvoided: false, showHigh: false, showUnknown: false, showWeak: false,
+  showExcluded: false, showAvoided: false, showHigh: true, showUnknown: false, showWeak: false,
 };
 
 export function readPreferences(value: string | null) {
   const prefs = { ...defaults };
   try {
     const saved = JSON.parse(value || '{}');
-    for (const key of controls) prefs[key] = saved?.[key] === true;
+    for (const key of controls) {
+      // Old clients persisted false even when the user never touched the high-risk filter.
+      if (key === 'showHigh' && saved?.version !== 2) continue;
+      if (typeof saved?.[key] === 'boolean') prefs[key] = saved[key];
+    }
   } catch { /* Keep protective defaults. */ }
   return prefs;
 }

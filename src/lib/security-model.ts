@@ -263,6 +263,10 @@ export function resolveLocation(
 ): { candidates: string[]; precision: Precision; evidence: string } {
   const z = norm(zone);
   const c = norm(canton);
+  if (c === 'la union' && /\btres rios\b/.test(z) && /\brio azul\b/.test(z)) {
+    return { candidates: ['la union|tres rios', 'la union|rio azul'], precision: 'ambigua',
+      evidence: 'El anuncio menciona ambos distritos. Confirmá la ubicación.' };
+  }
   for (const loc of LOCATIONS) {
     if (loc.canton === c && z.startsWith(loc.fragmento)) {
       return { candidates: loc.candidatos, precision: loc.precision as Precision, evidence: loc.evidencia };
@@ -283,7 +287,7 @@ export function resolveLocation(
       evidence: 'Distrito tomado del texto del anuncio, sin barrio verificable.',
     };
   }
-  // No identifiable district: every district of the canton is a candidate (same rule as «Tres Ríos»),
+  // No identifiable district: every district of the canton is a candidate,
   // so the worst one decides and a lethal alert anywhere in the canton still excludes the property.
   const candidates = Object.keys(DISTRICTS).filter((k) => c && k.startsWith(`${c}|`));
   const why =

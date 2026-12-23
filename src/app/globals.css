@@ -3147,3 +3147,17 @@ dd {
 .fit-score { font-variant-numeric: tabular-nums; white-space: normal; }
 .v-chip { overflow-wrap: anywhere; }
 .v-chip span { min-width: 0; }
+
+.map-links { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 4px; }
+.map-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: 600 13px/1.4 var(--font-ui);
+}
+.map-links svg { flex-shrink: 0; }
+[data-theme='dark'] .map-links a { color: var(--cyan); }

@@ -54,7 +54,7 @@ describe('/api/security (modelo C2)', () => {
     const post = (b: unknown) => POST(new Request('https://x.org/api/security', { method: 'POST', body: JSON.stringify(b) }));
     const ok = await (await post([{ zona_exacta: 'Hatillo', canton: 'San José' }, { zona_exacta: 'Tres Ríos', canton: 'La Unión' }])).json();
     expect(ok.resultados).toHaveLength(2);
-    expect(ok.resultados.every((r: { excluida: boolean }) => r.excluida)).toBe(true);
+    expect(ok.resultados.map((r: { excluida: boolean }) => r.excluida)).toEqual([true, false]);
     expect((await post({ nada: 1 })).status).toBe(400);
     expect((await post(Array.from({ length: 2001 }, () => ({})))).status).toBe(400);
     const bad = await POST(new Request('https://x.org/api/security', { method: 'POST', body: '{' }));

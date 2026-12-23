@@ -72,7 +72,7 @@ function countActiveFilters(f: FilterState): number {
   if (!f.unlimited) n++;
   if (f.services) n++;
   if (f.hideDiscard) n++;
-  n += controls.filter(key => f[key]).length;
+  n += controls.filter(key => f[key] !== defaults[key]).length;
   if (f.showExcluded) n++;
   if (f.showAvoided) n++;
   if (f.rooms) n++;
@@ -579,7 +579,7 @@ export function AlquileresApp({
     if (controls.some(k => patch[k] !== undefined)) {
       try {
         const next = { ...filters, ...patch };
-        localStorage.setItem('alquileres.c2.precaution', JSON.stringify(Object.fromEntries(controls.map(k => [k, next[k]]))));
+        localStorage.setItem('alquileres.c2.precaution', JSON.stringify({ version: 2, ...Object.fromEntries(controls.map(k => [k, next[k]])) }));
       } catch { /* Session-only when storage is unavailable. */ }
     }
     if (patch.sortIndex !== undefined) {

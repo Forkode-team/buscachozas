@@ -6,7 +6,7 @@ import { parseListing } from '../parser';
 import { recount } from '../security-freshness-check';
 
 describe('Precauciones y atribución', () => {
-  const a = assessSecurity('Tres Ríos', 'La Unión');
+  const a = assessSecurity('La Unión', 'La Unión');
   it('mantiene ocultas las alertas incluso con preferencias amplias', () => {
     const prefs = readPreferences(JSON.stringify({showHigh:true,showWeak:true,showExcluded:true,showAvoided:true}));
     expect(hiddenBy(a,false,prefs)).toBe('showExcluded');
@@ -19,13 +19,17 @@ describe('Precauciones y atribución', () => {
     expect(hiddenBy(inter,false,defaults)).toBe('showWeak');
     expect(hiddenBy({...inter,confidence:'Media'},false,defaults)).toBeNull();
     expect(hiddenBy({...inter,slug:'sin'},false,defaults)).toBe('showUnknown');
-    expect(hiddenBy({...inter,slug:'alta'},false,defaults)).toBe('showHigh');
+    expect(hiddenBy({...inter,slug:'alta'},false,{...defaults,showHigh:false})).toBe('showHigh');
+    expect(hiddenBy({...inter,slug:'alta',confidence:'Media'},false,defaults)).toBeNull();
+    expect(readPreferences('{"showHigh":false,"showWeak":true}')).toMatchObject({showHigh:true,showWeak:true});
+    expect(readPreferences('{"version":2,"showHigh":false}').showHigh).toBe(false);
     expect(hiddenBy({...inter,slug:'alta'},false,{...defaults,showHigh:true})).toBe('showWeak');
   });
   it('separa asaltos en Tres Ríos y alerta letal de Río Azul, sin depender del orden', () => {
     const p = securityPayload('Tres Ríos (La Pitahaya)', 'La Unión');
-    expect(p.distritos_alerta_letal).toEqual(['Río Azul']);
-    expect(p.indice_seguridad).toMatch(/8 distritos.*Asaltos a personas.*Tres Ríos.*homicidios en Río Azul/);
+    expect(p.distritos_alerta_letal).toEqual([]);
+    expect(p.detalle_criminalidad).not.toContain('Río Azul');
+    expect(p.indice_seguridad).toMatch(/7 distritos.*Asaltos a personas.*Tres Ríos/);
     const reversed = {...a, candidates:[...a.candidates].reverse()};
     expect(districtReasons(reversed)).toEqual(districtReasons(a));
     expect(securityText(reversed)).toBe(securityText(a));

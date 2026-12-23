@@ -15,6 +15,7 @@ export const properties = pgTable('properties', {
   fechaPublicacion: text('fecha_publicacion').notNull().default(''),
   evidenciaDeposito: text('evidencia_deposito').notNull().default(''),
   condicionesOcupacion: text('condiciones_ocupacion').notNull().default(''),
+  mapsUrl: text('maps_url').notNull().default(''),
   revisionEstado: text('revision_estado').notNull().default(''),
   revisionMotivo: text('revision_motivo').notNull().default(''),
   revisionFecha: text('revision_fecha').notNull().default(''),

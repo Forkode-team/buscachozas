@@ -1,5 +1,7 @@
 'use client';
 
+import { MapLinks } from './MapLinks';
+
 import { revisionText } from '@/lib/listing-facts';
 
 import { CONTACT_LABELS, formatScore, fitReason } from '@/lib/presentation';
@@ -399,6 +401,7 @@ export function PropertyCard({
                 : `Flexible ${(p.pctFit || '').split(' ')[0]}`}
           </span>
         </div>
+        <MapLinks listing={p} />
         {reason && <span className="clamp fit-reason">{reason}</span>}
       </div>
 

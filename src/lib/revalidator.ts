@@ -1,3 +1,4 @@
+import { portalMap } from './maps';
 import { inCoverage } from './coverage';
 import { sql } from 'drizzle-orm';
 import { getDb } from '@/db';
@@ -32,7 +33,7 @@ export function stripHtmlToText(html: string): { title: string; text: string } {
   return { title, text };
 }
 
-export type Review = { status: 'BAJA' | 'REVISAR' | 'FICHA'; reason: string };
+export type Review = { status: 'BAJA' | 'REVISAR' | 'FICHA'; reason: string; map?: string };
 const pending = (reason: string): Review => ({ status: 'REVISAR', reason });
 const dead = (reason: string): Review => ({ status: 'BAJA', reason });
 
@@ -76,7 +77,10 @@ export async function checkListing(url: string, fetchFn: typeof fetch = fetch): 
         await resp.body?.cancel();
         return classifyListing(url, resp.status, '', target.href);
       }
-      return classifyListing(url, resp.status, (await resp.text()).slice(0, 1500000), target.href);
+      const html = (await resp.text()).slice(0, 1500000);
+      const review = classifyListing(url, resp.status, html, target.href);
+      if (review.status === 'FICHA') review.map = portalMap(html);
+      return review;
     }
     return pending('Demasiadas redirecciones');
   } catch {
@@ -107,11 +111,12 @@ export async function revalidateActiveListings(fetchFn: typeof fetch = fetch, bu
     const at = new Date().toISOString();
     const result = await db.execute(sql`
       UPDATE properties AS p SET revision_estado = d.status, revision_fecha = ${at}, revision_motivo = d.reason,
+        maps_url = CASE WHEN d.status = 'FICHA' THEN COALESCE(d.map, '') ELSE p.maps_url END,
         revision_fallos = CASE WHEN d.status = 'REVISAR' THEN p.revision_fallos + 1 ELSE 0 END,
         estado_anuncio = CASE WHEN d.status = 'BAJA' THEN 'INACTIVO (' || ${today} || ': ' || d.reason || ')' ELSE p.estado_anuncio END,
         updated_at = now()
       FROM jsonb_to_recordset(${JSON.stringify(checks)}::jsonb)
-        AS d(id text, url text, previous text, prior text, status text, reason text)
+        AS d(id text, url text, previous text, prior text, status text, reason text, map text)
       WHERE p.id_hash = d.id AND p.url = d.url AND p.revision_fecha = d.previous AND p.estado_anuncio = d.prior
       RETURNING p.id_hash
     `);

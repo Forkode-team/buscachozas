@@ -68,11 +68,16 @@ describe('Modelo de seguridad auditado (C2)', () => {
     }
   });
 
-  it('excluye «Tres Ríos» sin barrio porque uno de sus distritos posibles tiene alerta letal', () => {
+  it('mantiene la incertidumbre en Tres Ríos sin trasladar alertas de Río Azul', () => {
     const a = assess('Tres Ríos', 'La Unión');
     expect(a.precision).toBe('sin_distrito');
-    expect(a.candidates.map((d) => d.distrito)).toContain('Río Azul');
-    expect(a.excluded).toBe(true);
+    expect(a.candidates).toHaveLength(7);
+    expect(a.candidates.map((d) => d.distrito)).not.toContain('Río Azul');
+    expect(a.excluded).toBe(false);
+    expect(a.confidence).toBe('Baja');
+    for (const z of ['Río Azul', 'Tres Ríos (Río Azul)', 'Río Azul de Tres Ríos', 'La Unión']) {
+      expect(assess(z, 'La Unión').excluded).toBe(true);
+    }
     expect(a.verdict).toBe('Precaución alta');
   });
 

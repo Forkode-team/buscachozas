@@ -40,7 +40,7 @@ export const PAIR_COLUMNS = [
 ] as const;
 
 export const REVIEW_COLUMNS = ['fecha_publicacion', 'evidencia_deposito', 'condiciones_ocupacion',
-  'revision_estado', 'revision_motivo', 'revision_fecha', 'revision_fallos'] as const;
+  'revision_estado', 'revision_motivo', 'revision_fecha', 'revision_fallos', 'maps_url'] as const;
 
 export const FULL_EXPORT_COLUMNS = [...CSV_COLUMNS, ...PAIR_COLUMNS] as const;
 

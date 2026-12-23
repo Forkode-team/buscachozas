@@ -101,7 +101,7 @@ El proyecto está configurado para producción en **[https://buscachozas-one.ver
 
 ## Seguridad y vigencia · C2 m2
 
-La vista inicial oculta alertas de homicidios, zonas evitadas, precaución alta, evidencia insuficiente y confianza baja. Los tres últimos controles persisten por navegador. Las alertas de homicidios requieren una acción explícita al abrir la aplicación. El acceso por enlace sigue incluyendo el seguimiento compartido.
+La vista inicial incluye precaución alta y oculta alertas fuertes de homicidios, zonas evitadas, evidencia insuficiente y confianza baja. Los controles de precaución alta, evidencia y confianza persisten por navegador. Las alertas de homicidios requieren una acción explícita al abrir la aplicación. El acceso por enlace sigue incluyendo el seguimiento compartido.
 
 Aplicar la migración aditiva de `scripts/vigencia.sql` antes de actualizar una base existente. La revisión diaria distingue FICHA, REVISAR y BAJA. Un enlace reconocido no garantiza disponibilidad. El cron empieza por los anuncios con la revisión más antigua y guarda cada lote. Solo una baja explícita o HTTP 404/410 inactiva la propiedad. Una nueva importación con la misma URL conserva la baja.
 
@@ -116,3 +116,9 @@ La regla de cobertura está en `src/lib/coverage.json`. Desamparados solo admite
 La confianza baja incluye la discrepancia poblacional del 20 % o más que ya evalúa C2 y los datos vencidos. El veredicto estadístico por distrito se conserva en el modelo. Una ficha de confianza baja no recibe la etiqueta de pocos casos registrados. La consulta por ubicación en `/api/security` devuelve `en_cobertura`, `oculta_por_defecto` y `avisos_posteriores`. El indicador histórico `excluida` mantiene su significado de alerta fuerte de homicidios. Enviar `id_hash` para considerar la revisión individual del anuncio.
 
 En `src/lib/location-review.ts` se registran las contradicciones por anuncio y los reportes distritales posteriores al corte, con fecha del hecho y enlaces. Es una revisión manual, sin cobertura exhaustiva de prensa. Los avisos reducen la confianza sin sumar casos al OIJ ni atribuir hechos a una dirección. Dejan de aplicarse cuando el corte alcanza el mes del suceso. Retirar la revisión de una ubicación al comprobar el distrito en origen.
+
+## Distritos y mapas · 23 de diciembre de 2026
+
+Las fichas rotuladas Tres Ríos sin barrio confirmado se contrastan con siete distritos por preferencia de búsqueda. Río Azul conserva su evaluación propia y se incluye si se nombra explícitamente o si solo se conoce el cantón La Unión. El cambio no modifica los conteos de delitos ni confirma la dirección.
+
+Aplicá `scripts/vigencia.sql` antes del despliegue. La revisión periódica de fichas guarda en `maps_url` un enlace de Google Maps de la descripción o un punto aproximado publicado en el mapa o en los datos estructurados de la vivienda. Se descartan puntos inválidos o contradictorios. El mapa es opcional y no influye en la evaluación distrital. También se puede pegar un enlace de Google Maps en las notas compartidas. Los enlaces se abren en otra pestaña al hacer clic.

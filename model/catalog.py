@@ -9,6 +9,7 @@ Resolución geográfica:
      todos los candidatos: el veredicto es el PEOR de ellos y nunca puede ser «favorable».
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -75,10 +76,10 @@ OVERRIDES = [
     ("la union", "san rafael (el fierro", ["la union|san rafael"], "barrio_verificado", f"{L}: El Fierro está en San Rafael (12)."),
     ("la union", "tres rios (carpintera)", ["la union|tres rios", "la union|san rafael"], "ambigua", f"{L}: «Carpintera» tiene 14 puntos en Tres Ríos y 19 en San Rafael."),
     ("la union", "tres rios (invu tres rios)", ["la union|tres rios"], "barrio_verificado", f"{L}: El INVU está en Tres Ríos (7)."),
-    ("la union", "tres rios (la pitahaya)", ["la union|tres rios", "la union|san diego", "la union|san juan", "la union|san rafael", "la union|concepcion", "la union|dulce nombre", "la union|san ramon", "la union|rio azul"], "sin_distrito", f"{L}: no hay ninguna «Pitahaya» en La Unión. «Tres Ríos» puede referirse a todo el cantón."),
+    ("la union", "tres rios (la pitahaya)", ["la union|tres rios", "la union|san diego", "la union|san juan", "la union|san rafael", "la union|concepcion", "la union|dulce nombre", "la union|san ramon"], "sin_distrito", f"{L}: no hay ninguna «Pitahaya» en La Unión. Se aplica el criterio de siete distritos de Tres Ríos."),
     ("la union", "tres rios (montfar", ["la union|san diego", "la union|san juan"], "ambigua", f"{L}: Montufar tiene 18 puntos en San Diego y 2 en San Juan; ninguno en el distrito Tres Ríos."),
     ("la union", "tres rios (montufar", ["la union|san diego", "la union|san juan"], "ambigua", f"{L}: Montufar tiene 18 puntos en San Diego y 2 en San Juan; ninguno en el distrito Tres Ríos."),
-    ("la union", "tres rios", ["la union|tres rios", "la union|san diego", "la union|san juan", "la union|san rafael", "la union|concepcion", "la union|dulce nombre", "la union|san ramon", "la union|rio azul"], "sin_distrito", "«Tres Ríos» se usa también como nombre del cantón La Unión. Sin un barrio no se confirma el distrito; se consideran los 8 distritos del cantón. [Corregido tras el red team]"),
+    ("la union", "tres rios", ["la union|tres rios", "la union|san diego", "la union|san juan", "la union|san rafael", "la union|concepcion", "la union|dulce nombre", "la union|san ramon"], "sin_distrito", "«Tres Ríos» también se usa para referirse a La Unión. Sin barrio confirmado se evalúan siete distritos por preferencia del catálogo."),
     ("la union", "concepcion (tres rios)", ["la union|concepcion"], "distrito_declarado", "Se declara Concepción; «Tres Ríos» describe el cantón."),
     ("la union", "concepcion (frente a terminal cenbus", ["la union|concepcion", "la union|dulce nombre"], "cerca_limite",
      f"{O}: el plantel de Cenbus está en Concepción, a 47 m del límite con Dulce Nombre. [P4]"),
@@ -138,6 +139,8 @@ OVERRIDES = [
 
 def resolve(zone, canton):
     z, c = load.norm(zone), load.norm(canton)
+    if c == "la union" and re.search(r"\btres rios\b", z) and re.search(r"\brio azul\b", z):
+        return ["la union|tres rios", "la union|rio azul"], "ambigua", "El anuncio menciona ambos distritos. Confirmá la ubicación."
     for oc, frag, cands, prec, ev in OVERRIDES:
         if oc == c and z.startswith(frag):
             return cands, prec, ev
@@ -149,7 +152,7 @@ def resolve(zone, canton):
     keys = list(load.study_districts().ckey)
     if district and district != c and key in keys:
         return [key], "distrito_declarado", "Distrito tomado del texto del anuncio, sin barrio verificable."
-    # Sin distrito identificable: se consideran todos los distritos del cantón (como «Tres Ríos»).
+    # Sin distrito identificable: se consideran todos los distritos del cantón.
     cands = [k for k in keys if k.startswith(c + "|")]
     why = "La zona solo nombra el cantón" if not district or district == c else f"«{zone.split('(')[0].strip()}» no es un distrito del estudio"
     return cands, "sin_distrito", f"{why}: se consideran los {len(cands)} distritos del cantón." if cands else f"{why}."
