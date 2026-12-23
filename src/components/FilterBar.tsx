@@ -11,13 +11,14 @@ import {
   attachScrollProgress,
   attachSheetDragToDismiss,
 } from '@/lib/animations';
+import { controls, preferences, type Precautions } from '@/lib/precaution';
 import { formatMoney } from '@/lib/parser';
 import { CONTACT_LABELS } from '@/lib/presentation';
 
 export type QuickMode = 'all' | 'only' | 'other' | 'both' | 'fresh';
 export type TierFilter = 'activas' | 'estrictas' | 'flexibles' | 'inactivas';
 
-export interface FilterState {
+export interface FilterState extends Precautions {
   query: string;
   mode: QuickMode;
   tier: TierFilter;
@@ -243,6 +244,9 @@ export function FilterBar({
       remove: () => onChange({ hideDiscard: false }),
     });
   }
+  for (const key of controls) {
+    if (filters[key]) chips.push({ key, label: preferences[key], remove: () => onChange({ [key]: false }) });
+  }
   if (filters.showExcluded && counts.excludedCount > 0) {
     chips.push({
       key: 'showExcluded',
@@ -394,6 +398,12 @@ export function FilterBar({
         Ocultar descartadas
       </label>
 
+      {controls.map(key => (
+        <label className="toggle-chip" data-checked={filters[key]} key={key}>
+          <input type="checkbox" checked={filters[key]} onChange={e => onChange({ [key]: e.target.checked })} />
+          Incluir {preferences[key].toLowerCase()}
+        </label>
+      ))}
       {counts.excludedCount > 0 && (
         <label
           className="toggle-chip"
@@ -458,8 +468,8 @@ export function FilterBar({
         value={String(filters.sortIndex)}
         onChange={(e) => onChange({ sortIndex: Number(e.target.value) })}
       >
-        <option value="0">Orden: mejor puntaje</option>
-        <option value="1">Orden: seguridad (precaución al final)</option>
+        <option value="0">Orden: ajuste del alquiler</option>
+        <option value="1">Orden: nivel de precaución</option>
         <option value="2">Orden: menor precio</option>
         <option value="3">Orden: más recientes</option>
         <option value="4">Orden: favoritas primero</option>
@@ -565,7 +575,7 @@ export function FilterBar({
                 title="Hoy y los dos días anteriores · Costa Rica"
                 onClick={() => onChange({ mode: 'fresh' })}
               >
-                Nuevas <span>{counts.freshCount}</span>
+                Agregadas <span>{counts.freshCount}</span>
               </button>
             </div>
             <button

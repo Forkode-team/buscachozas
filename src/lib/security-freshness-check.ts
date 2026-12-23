@@ -18,11 +18,12 @@ type Fingerprint = {
   archivos: Record<string, { url: string; sha256: string; bytes: number; last_modified: string }>;
   nacional: Record<DimKey, number>;
   nombres_oij: Record<string, string[]>;
-  subvictimas: { peaton: string[]; moto: string };
+  subvictimas: { peaton: string[]; moto: string[] };
 };
 
 const H = huella as unknown as Fingerprint;
 const DIMS: DimKey[] = ['hom', 'asalto_p', 'peaton', 'vivienda', 'vehiculo', 'moto'];
+const MOTOS = new Set(H.subvictimas.moto);
 const STREET = new Set(H.subvictimas.peaton);
 const VEHICLE = new Set(['ROBO DE VEHICULO', 'TACHA DE VEHICULO']);
 
@@ -76,7 +77,7 @@ export function recount(texts: string[], from = H.ventana.desde, to = H.ventana.
         peaton: (delito === 'ASALTO' || delito === 'HURTO') && STREET.has(sub),
         vivienda: victima === 'VIVIENDA',
         vehiculo: vehicle,
-        moto: vehicle && sub === H.subvictimas.moto,
+        moto: vehicle && MOTOS.has(sub),
       };
       const [p, c, d] = f.slice(-3).map((x) => norm(x.trim()));
       const key = byName.get(`${p}|${c}|${d}`);

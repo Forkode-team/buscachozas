@@ -39,6 +39,9 @@ export const PAIR_COLUMNS = [
   'nota_brenda',
 ] as const;
 
+export const REVIEW_COLUMNS = ['fecha_publicacion', 'evidencia_deposito', 'condiciones_ocupacion',
+  'revision_estado', 'revision_motivo', 'revision_fecha', 'revision_fallos'] as const;
+
 export const FULL_EXPORT_COLUMNS = [...CSV_COLUMNS, ...PAIR_COLUMNS] as const;
 
 export const CALL_STATES = [
@@ -135,6 +138,8 @@ export interface SyncPayload {
   agente?: string;
   notify?: boolean;
   rows?: string[][];
+  // Optional metadata keyed by id_hash. Omitted values preserve verified facts for the same URL.
+  evidencia?: Record<string, { fecha_publicacion?: string; evidencia_deposito?: string; condiciones_ocupacion?: string }>;
   fotos?: string[][] | null;
   summary?: WeeklySummary;
 }

@@ -33,7 +33,7 @@ DIM_LABELS = {
     "peaton": "Asaltos y hurtos a peatones y pasajeros",
     "vivienda": "Delitos contra viviendas",
     "vehiculo": "Robo y tacha de vehículos",
-    "moto": "Robo y tacha de motos",
+    "moto": "Robo y tacha de motos (incluye reparto, mensajería y cobro)",
 }
 
 
@@ -63,7 +63,7 @@ def fingerprint(keys, sd, start_ym, end_ym, files):
         "peaton": w.delito.isin(["ASALTO", "HURTO"]) & w.subvictima.isin(pn.STREET),
         "vivienda": w.victima == "VIVIENDA",
         "vehiculo": w.delito.isin(["ROBO DE VEHICULO", "TACHA DE VEHICULO"]),
-        "moto": w.delito.isin(["ROBO DE VEHICULO", "TACHA DE VEHICULO"]) & (w.subvictima == "MOTOCICLETA [VEHICULO]"),
+        "moto": pn.motorcycle_cases(w),
     }
     return {
         "archivos": files,
@@ -71,7 +71,7 @@ def fingerprint(keys, sd, start_ym, end_ym, files):
         "filas_ventana": int(len(w)),
         "nacional": {d: int(v.sum()) for d, v in flags.items()},
         "nombres_oij": names,
-        "subvictimas": {"peaton": sorted(pn.STREET), "moto": "MOTOCICLETA [VEHICULO]"},
+        "subvictimas": {"peaton": sorted(pn.STREET), "moto": sorted(pn.MOTOS)},
     }
 
 
@@ -142,7 +142,7 @@ def main(files, today=None, write=True, hist_files=None):
 
     nat = {d: round(float(f["nat"][d]) * 100000, 2) for d in DIM_LABELS}  # por 100.000 hab. por año
     out = {
-        "version": today.strftime("%Y-%m-%d"),
+        "version": today.strftime("%Y-%m-%d") + "-m2",
         "generado": today.isoformat(),
         "vence": (today + dt.timedelta(days=VALID_DAYS)).isoformat(),
         "ventana": {
@@ -159,7 +159,7 @@ def main(files, today=None, write=True, hist_files=None):
         "metodo": (
             "Bayes empírico Gamma-Poisson por dimensión con todos los distritos del país como referencia. "
             "Cada dimensión se compara con la tasa nacional mediante un intervalo del 90 %. "
-            "El veredicto lo fija la peor dimensión (no se compensan delitos entre sí)."
+            "Los homicidios y asaltos determinan la precaución alta. Cualquier dimensión alta impide la clasificación de pocos casos registrados."
         ),
         "criterios": {
             "alerta_letal": "El límite inferior del intervalo del 90 % de la tasa de homicidios es al menos 1,5 veces la nacional.",

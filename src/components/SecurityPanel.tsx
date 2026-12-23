@@ -1,4 +1,4 @@
-import { CircleAlert, CircleHelp, Shield, TriangleAlert } from 'lucide-react';
+import { CircleAlert, CircleHelp, Info, TriangleAlert } from 'lucide-react';
 import {
   DIM_LABELS,
   DIM_ORDER,
@@ -10,7 +10,7 @@ import {
   historyPointLabel,
   historyText,
   robustnessText,
-  verdictLabel,
+  verdictLabel, securityContext,
   type DimLevel,
   type DistrictModel,
   type HistoryCode,
@@ -18,7 +18,7 @@ import {
 } from '@/lib/security-model';
 import { changesFor, formatYearMonth, type FreshnessReport } from '@/lib/security-freshness';
 
-const ICONS = { alta: TriangleAlert, inter: CircleAlert, sin: CircleHelp, fav: Shield };
+const ICONS = { alta: TriangleAlert, inter: CircleAlert, sin: CircleHelp, fav: Info };
 const LEVEL_CLASS: Record<DimLevel, string> = {
   Alta: 'lvl-alta',
   Media: 'lvl-media',
@@ -32,8 +32,8 @@ export function SecurityChip({ a }: { a: SecurityAssessment }) {
     <div className={`row v-chip v-${a.slug}`}>
       <Icon size={16} aria-hidden="true" />
       <span>
-        <strong>{verdictLabel(a.verdict)}</strong> · {a.reason}
-        {a.excluded && <> · <b>Alerta fuerte de homicidios</b></>}
+        <strong>{verdictLabel(a.verdict)}</strong> · Confianza {a.confidence.toLowerCase()}
+        <br />{securityContext(a)}
       </span>
     </div>
   );
@@ -160,7 +160,7 @@ export function SecurityDetail({
       {a.excluded && (
         <p className="v-note">
           Hay alerta fuerte de homicidios en {lethal.join(' y ')}: el límite inferior del intervalo
-          supera 1,5 veces la tasa nacional. Por eso esta propiedad se oculta del listado por defecto.
+          alcanza al menos 1,5 veces la tasa nacional. Por eso esta propiedad se oculta del listado por defecto.
         </p>
       )}
       {a.expired && (

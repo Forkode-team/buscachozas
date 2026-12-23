@@ -123,7 +123,7 @@ describe('Comparación con el modelo publicado', () => {
     rc.districts[HATILLO].hom += 1;
     const r = { ...compare(rc, [], NOW), modelVersion: '2020-01-01' };
     expect(changesFor(r, [HATILLO], MODEL_META.version)).toHaveLength(0);
-    expect(freshnessNotice(r, MODEL_META.version, NOW)).toBeNull();
+    expect(freshnessNotice(r, MODEL_META.version, NOW)).toContain('pendiente de verificación');
   });
 });
 

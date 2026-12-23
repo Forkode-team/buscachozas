@@ -71,6 +71,7 @@ export function freshnessNotice(r: FreshnessReport | null, modelVersion: string,
   const current = r.modelVersion === modelVersion;
   const stale = daysSinceOk(r, now);
   const parts: string[] = [];
+  if (!current) parts.push('La nueva versión está pendiente de verificación contra el OIJ.');
   if (current && (r.cambios.length || r.nacional.length)) {
     const districts = new Set(r.cambios.map((c) => c.distrito)).size;
     parts.push(

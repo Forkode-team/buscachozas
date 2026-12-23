@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { sql } from 'drizzle-orm';
 import { getDb } from '@/db';
 import { executions, properties, tracking } from '@/db/schema';
 import { getCostaRicaDateIso } from './parser';
@@ -31,141 +31,106 @@ export function stripHtmlToText(html: string): { title: string; text: string } {
   return { title, text };
 }
 
-export function classifyDeadListing(
-  url: string,
-  status: number,
-  html: string,
-  finalUrl = url
-): string {
-  if (status === 404 || status === 410 || status >= 500) {
-    return `HTTP ${status}`;
-  }
-  if (status === 401 || status === 403 || status === 429) {
-    return '';
-  }
+export type Review = { status: 'BAJA' | 'REVISAR' | 'FICHA'; reason: string };
+const pending = (reason: string): Review => ({ status: 'REVISAR', reason });
+const dead = (reason: string): Review => ({ status: 'BAJA', reason });
 
-  try {
-    const origParsed = new URL(url);
-    const finalParsed = new URL(finalUrl);
-    if (
-      origParsed.hostname.includes('encuentra24.com') &&
-      /\/bienes-raices-alquiler-(?:apartamentos|casas)\/?$/i.test(finalParsed.pathname)
-    ) {
-      return `Redirección genérica (${finalParsed.pathname})`;
-    }
-  } catch {
-    // ignore URL parse error
+export function classifyListing(url: string, status: number, html: string, finalUrl = url): Review {
+  if (status === 404 || status === 410) return dead(`HTTP ${status}`);
+  if (status !== 200) return pending(`HTTP ${status}`);
+  const { text, title } = stripHtmlToText(html);
+  const path = new URL(finalUrl).pathname;
+  if (/^\/$|\/bienes-raices-alquiler-(apartamentos|casas)\/?$|^\/alquileres(\/|$)/i.test(path)
+      || /^(apartamentos|casas) costa rica \| alquiler de/i.test(title)) {
+    return pending('Redirección o página de categoría');
   }
-
-  const parsed = stripHtmlToText(html);
-  const normTitle = parsed.title
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-
-  if (
-    url.includes('encuentra24.com') &&
-    (normTitle.startsWith('apartamentos costa rica | alquiler de apartamentos en costa rica') ||
-      normTitle.startsWith('casas costa rica | alquiler de casas en costa rica'))
-  ) {
-    return 'Título genérico Encuentra24';
+  if (/captcha|just a moment|access denied|verifica que eres humano/i.test(title)) return pending('Acceso bloqueado');
+  if (DEAD_PATTERNS.some(rx => rx.test(text))) return dead('Anuncio desactivado/no disponible');
+  if (!/apartamento|casa|alquiler|habitaciones|dormitorios/.test(text)
+      || !/(?:[₡¢$]|crc|usd)\s*\d|\d[., ]?\d{3}\b|\d+\s*(?:mil|colones)/.test(text)) {
+    return pending('No se pudo reconocer la ficha');
   }
-
-  for (const rx of DEAD_PATTERNS) {
-    if (rx.test(parsed.text)) {
-      return 'Anuncio desactivado/no disponible';
-    }
-  }
-
-  return '';
+  return { status: 'FICHA', reason: '' };
 }
 
-export async function checkUrlDead(
-  url: string,
-  fetchFn: typeof fetch = fetch
-): Promise<string> {
+const portals = new Set(['anuntico.com','mercadotop.cr','encuentra24.com','alquilacr.com','chozi.com','casa506.com','terranovacr.com']);
+export async function checkListing(url: string, fetchFn: typeof fetch = fetch): Promise<Review> {
   try {
-    const resp = await fetchFn(url, {
-      redirect: 'follow',
-      signal: AbortSignal.timeout(8000),
-      headers: {
-        'User-Agent': USER_AGENT,
-        Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8',
-      },
-    });
-    if (resp.status === 404 || resp.status === 410 || resp.status >= 500) {
-      return `HTTP ${resp.status}`;
-    }
-    if (resp.status === 401 || resp.status === 403 || resp.status === 429) {
-      return '';
-    }
-    const html = (await resp.text()).slice(0, 200000);
-    return classifyDeadListing(url, resp.status, html, resp.url || url);
-  } catch {
-    return '';
-  }
-}
-
-export async function revalidateActiveListings(): Promise<{
-  checked: number;
-  bajas: WeeklyReportItem[];
-}> {
-  const db = getDb();
-  const [allProps, allTracking] = await Promise.all([
-    db.select().from(properties),
-    db.select().from(tracking),
-  ]);
-
-  const favSet = new Set(
-    allTracking
-      .filter((t) => t.favoritoLuis || t.favoritoBrenda)
-      .map((t) => t.idHash)
-  );
-
-  const active = allProps.filter((p) => {
-    const status = (p.estadoAnuncio || 'ACTIVO').toUpperCase();
-    return !status.startsWith('INACTIVO') && p.url.startsWith('http');
-  });
-
-  const today = getCostaRicaDateIso();
-  const bajas: WeeklyReportItem[] = [];
-  const batchSize = 12;
-
-  for (let i = 0; i < active.length; i += batchSize) {
-    const batch = active.slice(i, i + batchSize);
-    const results = await Promise.all(
-      batch.map(async (row) => ({
-        row,
-        motivo: await checkUrlDead(row.url),
-      }))
-    );
-
-    for (const { row, motivo } of results) {
-      if (motivo) {
-        const nuevoEstado = `INACTIVO (${today}: ${motivo})`;
-        await db
-          .update(properties)
-          .set({ estadoAnuncio: nuevoEstado, updatedAt: new Date() })
-          .where(eq(properties.idHash, row.idHash));
-        bajas.push({
-          id_hash: row.idHash,
-          zona_exacta: row.zonaExacta,
-          precio_crc: row.precioCrc,
-          portal_origen: row.portalOrigen,
-          favorita: favSet.has(row.idHash),
-          motivo,
-          url: row.url,
-        });
+    const signal = AbortSignal.timeout(8000);
+    let target = new URL(url);
+    for (let step = 0; step < 5; step++) {
+      if (target.protocol !== 'https:' || target.port || target.username || target.password ||
+          !portals.has(target.hostname.replace(/^www\./, ''))) return pending('Portal pendiente de comprobación');
+      const resp = await fetchFn(target.href, {
+        redirect: 'manual', signal, cache: 'no-store',
+        headers: { 'User-Agent': USER_AGENT, Accept: 'text/html,application/xhtml+xml' },
+      });
+      const location = resp.headers.get('location');
+      if (resp.status >= 300 && resp.status < 400 && location) {
+        await resp.body?.cancel();
+        target = new URL(location, target);
+        continue;
       }
+      if (resp.status !== 200) {
+        await resp.body?.cancel();
+        return classifyListing(url, resp.status, '', target.href);
+      }
+      return classifyListing(url, resp.status, (await resp.text()).slice(0, 1500000), target.href);
+    }
+    return pending('Demasiadas redirecciones');
+  } catch {
+    return pending('Error de red o tiempo agotado');
+  }
+}
+
+export async function revalidateActiveListings(fetchFn: typeof fetch = fetch, budget = 41000) {
+  const deadline = Date.now() + budget;
+  const db = getDb();
+  const [rows, favorites] = await Promise.all([
+    db.select().from(properties).orderBy(properties.revisionFecha, properties.idHash),
+    db.select({ id: tracking.idHash }).from(tracking)
+      .where(sql`${tracking.favoritoLuis} OR ${tracking.favoritoBrenda}`),
+  ]);
+  const today = getCostaRicaDateIso();
+  const active = rows.filter(p => !/^INACTIVO/i.test(p.estadoAnuncio)
+    && (!p.revisionFecha || getCostaRicaDateIso(new Date(p.revisionFecha)) !== today));
+  const bajas: WeeklyReportItem[] = [];
+  let checked = 0, pendingCount = 0;
+  // Oldest first. Each batch commits atomically. A duplicate run cannot repeat a transition.
+  for (let i = 0; i < active.length && Date.now() < deadline; i += 12) {
+    const batch = active.slice(i, i + 12);
+    const checks = await Promise.all(batch.map(async p => ({
+      id: p.idHash, url: p.url, previous: p.revisionFecha, prior: p.estadoAnuncio,
+      ...await checkListing(p.url, fetchFn),
+    })));
+    const at = new Date().toISOString();
+    const result = await db.execute(sql`
+      UPDATE properties AS p SET revision_estado = d.status, revision_fecha = ${at}, revision_motivo = d.reason,
+        revision_fallos = CASE WHEN d.status = 'REVISAR' THEN p.revision_fallos + 1 ELSE 0 END,
+        estado_anuncio = CASE WHEN d.status = 'BAJA' THEN 'INACTIVO (' || ${today} || ': ' || d.reason || ')' ELSE p.estado_anuncio END,
+        updated_at = now()
+      FROM jsonb_to_recordset(${JSON.stringify(checks)}::jsonb)
+        AS d(id text, url text, previous text, prior text, status text, reason text)
+      WHERE p.id_hash = d.id AND p.url = d.url AND p.revision_fecha = d.previous AND p.estado_anuncio = d.prior
+      RETURNING p.id_hash
+    `);
+    const saved = new Set(result.rows.map(x => x.id_hash));
+    for (const [idx, check] of checks.entries()) {
+      if (!saved.has(check.id)) continue;
+      checked++;
+      if (check.status === 'REVISAR') pendingCount++;
+      const p = batch[idx];
+      if (check.status === 'BAJA') bajas.push({
+        id_hash: p.idHash, zona_exacta: p.zonaExacta, precio_crc: p.precioCrc,
+        portal_origen: p.portalOrigen, favorita: favorites.some(f => f.id === check.id),
+        motivo: check.reason, url: p.url,
+      });
     }
   }
-
-  if (bajas.length > 0) {
-    await db.insert(executions).values({
-      source: 'Vigencia-Vercel-Cron',
-      detail: `${bajas.length} bajas de ${active.length} activas`,
-    });
-  }
-
-  return { checked: active.length, bajas };
+  const remaining = active.length - checked;
+  if (checked) await db.insert(executions).values({
+    source: 'Vigencia-Vercel-Cron',
+    detail: JSON.stringify({ checked, bajas: bajas.length, pendingCount, remaining }),
+  });
+  return { checked, bajas, pendingCount, remaining };
 }

@@ -116,7 +116,7 @@ export function parseListing(raw: RawListing, index: number): ParsedListing {
           )
       );
 
-  const privacy =
+  const privacy = /cocina por confirmar/i.test(raw.porcentaje_ajuste || '') ? 'Cocina privada por confirmar' :
     /^(si|true|1|confirmada|apartamento_independiente|casa_independiente)\b/.test(priv)
       ? 'Privacidad confirmada'
       : /^(no|false|0)\b/.test(priv)

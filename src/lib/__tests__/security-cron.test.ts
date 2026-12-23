@@ -21,7 +21,7 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-describe('Revisión semanal de fuentes y anuncios', () => {
+describe('Revisión diaria de fuentes y anuncios', () => {
   it('protege las dos operaciones mediante el secreto del cron', async () => {
     expect((await GET(request(false))).status).toBe(401);
     expect(syncSecurityColumns).not.toHaveBeenCalled();
@@ -32,7 +32,7 @@ describe('Revisión semanal de fuentes y anuncios', () => {
     vi.mocked(syncSecurityColumns).mockResolvedValueOnce({
       model: '2026-12-21', total: 5, pending: 4, updated: 4,
     });
-    vi.mocked(revalidateActiveListings).mockResolvedValueOnce({ checked: 4, bajas: [] });
+    vi.mocked(revalidateActiveListings).mockResolvedValueOnce({ checked: 4, pendingCount: 0, remaining: 0, bajas: [] });
     const result = await GET(request());
     expect(result.status).toBe(200);
     expect((await result.json()).security.updated).toBe(4);
@@ -44,7 +44,7 @@ describe('Revisión semanal de fuentes y anuncios', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     vi.mocked(syncSecurityColumns).mockRejectedValueOnce(new Error('CSV incompleto'));
     vi.mocked(revalidateActiveListings).mockResolvedValueOnce({
-      checked: 4, bajas: [{ id_hash: 'test', motivo: 'HTTP 410' }],
+      checked: 4, pendingCount: 0, remaining: 0, bajas: [{ id_hash: 'test', motivo: 'HTTP 410' }],
     });
     const result = await GET(request());
     expect(result.status).toBe(503);

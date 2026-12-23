@@ -1,5 +1,7 @@
 'use client';
 
+import { revisionText } from '@/lib/listing-facts';
+
 import { CONTACT_LABELS, formatScore, fitReason } from '@/lib/presentation';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -22,7 +24,6 @@ import {
   Phone,
   PhoneMissed,
   Plug,
-  Star,
   Ban,
 } from 'lucide-react';
 import {
@@ -131,7 +132,7 @@ export function PropertyCard({
   const reason = p.tier === 'FLEXIBLE' ? fitReason(p.pctFit) : '';
   const isFresh = isNewListing(p, todayUtc);
   const freshLabel = isFresh
-    ? `Nueva · ${['hoy', 'ayer', 'hace 2 días'][Math.max(0, Math.min(2, Math.floor(ageDays(p.time, todayUtc))))]}`
+    ? `Agregada · ${['hoy', 'ayer', 'hace 2 días'][Math.max(0, Math.min(2, Math.floor(ageDays(p.time, todayUtc))))]}`
     : '';
 
   const waMsg = `¡Hola! Buen día. Vi su anuncio de alquiler${p.raw.zona_exacta ? ` en ${p.raw.zona_exacta}` : ''}${Number.isFinite(p.price) ? ` por ${formatMoney(p.price)}` : ''}. Quisiera saber si todavía está disponible y si sería posible coordinar una visita. ¡Muchas gracias!`;
@@ -366,11 +367,7 @@ export function PropertyCard({
         <div className="price">
           {formatMoney(p.price)}{Number.isFinite(p.price) && <small> / mes</small>}
         </div>
-        <span
-          className={`badge ${p.score >= 9 ? 'high' : p.score >= 8 ? 'mid' : ''}`}
-          title="Puntaje general del anuncio, de 0 a 10"
-        >
-          <Star size={14} aria-hidden="true" />
+        <span className="badge fit-score">Ajuste del alquiler ·
           {formatScore(p.score)}
         </span>
       </div>
@@ -432,6 +429,10 @@ export function PropertyCard({
           </div>
         )}
         <SecurityChip a={p.security} />
+        {p.raw.condiciones_ocupacion && <strong>{p.raw.condiciones_ocupacion}</strong>}
+        <small className={p.raw.revision_estado === 'REVISAR' ? 'v-inter' : ''}>
+          {p.raw.fecha_publicacion && <>Publicada el {p.raw.fecha_publicacion} · </>}{revisionText(p.raw)}
+        </small>
       </div>
 
       <div className="bottom">
@@ -527,7 +528,7 @@ export function PropertyCard({
               <Phone size={15} aria-hidden="true" />
               Llamar
             </a>
-            <a
+            {!/solo por llamada/i.test(p.raw.condiciones_ocupacion || '') && <a
               className="btn"
               href={`https://wa.me/${activePhone}?text=${encodeURIComponent(waMsg)}`}
               target="_blank"
@@ -535,7 +536,7 @@ export function PropertyCard({
             >
               <MessageCircle size={15} aria-hidden="true" />
               WhatsApp
-            </a>
+            </a>}
             <a
               className="btn square"
               href={p.url || undefined}

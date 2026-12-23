@@ -319,7 +319,7 @@ function reasonFor(verdict: Verdict, worst: DistrictModel | null, precision: Pre
     if (worst.tendencia === 'Empeorando') return `Violencia contra personas en aumento${where}`;
     return `Homicidios ${formatRatio(hom.rr[1])}× el país; no hay evidencia de que sean bajos${where}`;
   }
-  return 'El OIJ registra pocos homicidios y asaltos aquí; puede haber delitos sin denunciar';
+  return 'Pocas denuncias de homicidios y asaltos en el distrito. Puede haber delitos sin denunciar';
 }
 
 /** Port of catalog.property_verdict() plus confidence, alerts and exclusion. */
@@ -345,7 +345,8 @@ export function assessSecurity(zone: string, canton: string, now = new Date()): 
     };
   }
 
-  // Worst candidate. On ties keep the first one, like numpy.argmax.
+  // Preserve C2 severity. Resolve tied reasons independently of input order.
+  candidates.sort((a, b) => Number(a.alerta_letal) - Number(b.alerta_letal) || a.key.localeCompare(b.key));
   let worst = candidates[0];
   for (const d of candidates) {
     if (SEVERITY[d.veredicto] > SEVERITY[worst.veredicto]) worst = d;
@@ -399,9 +400,31 @@ export function securitySeverity(a: Pick<SecurityAssessment, 'verdict'>): number
   return SEVERITY[a.verdict];
 }
 
-/** One-line text for the email and plain-text contexts. */
+export function districtReasons(a: SecurityAssessment) {
+  return a.candidates.map(d => ({
+    key: d.key, distrito: d.distrito, alerta_letal: d.alerta_letal,
+    etiqueta: verdictLabel(d.veredicto),
+    motivo: reasonFor(d.veredicto, d, 'distrito_declarado', false),
+  })).sort((a, b) => a.key.localeCompare(b.key));
+}
+
+export function securityContext(a: SecurityAssessment) {
+  const lethal = districtReasons(a).filter(d => d.alerta_letal);
+  const lines: string[] = [];
+  if (a.candidates.length > 1) {
+    lines.push(`Distrito sin confirmar. Se consideraron ${a.candidates.length} distritos. Confirmá la ubicación.`);
+  } else if (a.precision !== 'barrio_verificado') {
+    lines.push(a.precisionLabel);
+  }
+  lines.push(a.reason);
+  if (lethal.length) lines.push('Alerta fuerte de homicidios en ' + lethal.map(d => d.distrito).join(', '));
+  if (a.expired) lines.push('Datos vencidos. Veredicto pendiente de actualizar');
+  return lines.join(' · ');
+}
+
+/** Text for export and comparison. */
 export function securityText(a: SecurityAssessment): string {
-  return `${a.verdict} · ${a.reason}${a.excluded ? ' · Alerta fuerte de homicidios' : ''}`;
+  return `${verdictLabel(a.verdict)} · Confianza ${a.confidence.toLowerCase()} · ${securityContext(a)}`;
 }
 
 /** "Homicidios: Alta · 89 casos · 2,56× [2,14–3,03] el país". */
@@ -423,7 +446,7 @@ export interface SecurityColumns {
  */
 export function securityColumns(a: SecurityAssessment): SecurityColumns {
   const lines = [
-    `${a.verdict}: ${a.reason}.`,
+    securityText(a),
     `Ubicación: ${a.precisionLabel}. Confianza: ${a.confidence}.`,
   ];
   if (a.excluded) {
@@ -431,7 +454,7 @@ export function securityColumns(a: SecurityAssessment): SecurityColumns {
   }
   for (const d of a.candidates) {
     lines.push(
-      `${d.distrito} (${d.canton}), ${d.veredicto}: ` +
+      `${d.distrito} (${d.canton}), ${verdictLabel(d.veredicto)}: ` +
         DIM_ORDER.map((k) => `${DIM_LABELS[k]} ${dimText(d, k)}`).join('; ')
     );
   }
@@ -465,6 +488,9 @@ export function securityPayload(zone: string, canton: string, now = new Date()) 
   return {
     ...securityColumns(a),
     veredicto: a.verdict,
+    etiqueta_veredicto: verdictLabel(a.verdict),
+    distritos_alerta_letal: districtReasons(a).filter(d => d.alerta_letal).map(d => d.distrito),
+    motivos_por_distrito: districtReasons(a),
     razon: a.reason,
     excluida: a.excluded,
     precision: a.precision,

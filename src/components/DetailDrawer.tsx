@@ -1,5 +1,7 @@
 'use client';
 
+import { revisionText } from '@/lib/listing-facts';
+
 import { CONTACT_LABELS, formatScore, sentenceCase, splitProsCons } from '@/lib/presentation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -20,7 +22,6 @@ import {
   Phone,
   PhoneMissed,
   Plug,
-  Star,
   Wallet,
   X,
   Ban,
@@ -197,7 +198,7 @@ export function DetailDrawer({
 
   const waMsg = `¡Hola! Buen día. Vi su anuncio de alquiler${p.raw.zona_exacta ? ` en ${p.raw.zona_exacta}` : ''}${Number.isFinite(p.price) ? ` por ${formatMoney(p.price)}` : ''}. Quisiera saber si todavía está disponible y si sería posible coordinar una visita. ¡Muchas gracias!`;
 
-  const privacyLabel =
+  const privacyLabel = p.privacy.includes("Cocina") ? p.privacy :
     p.raw.privacidad_confirmada === 'casa_independiente'
       ? 'Casa independiente'
       : p.raw.privacidad_confirmada === 'apartamento_independiente'
@@ -277,18 +278,7 @@ export function DetailDrawer({
       <div id="detail" ref={detailRef} tabIndex={-1} aria-label="Contenido del anuncio">
         <div className="row between">
           <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
-            <span
-              className={`badge ${
-                p.score >= 9
-                  ? 'high'
-                  : p.score >= 8
-                    ? 'mid'
-                    : p.score >= 7
-                      ? ''
-                      : 'low'
-              }`}
-            >
-              <Star size={14} aria-hidden="true" />
+            <span className="badge fit-score">Ajuste del alquiler ·
               {formatScore(p.score)}
             </span>
             {p.inactive ? (
@@ -397,6 +387,9 @@ export function DetailDrawer({
           )}
         </div>
 
+        <p>Agregada el {p.raw.fecha_hallazgo} · Publicación original {p.raw.fecha_publicacion || 'sin confirmar'}</p>
+        <p>{revisionText(p.raw)}</p>
+        {p.raw.condiciones_ocupacion && <p><strong>{p.raw.condiciones_ocupacion}</strong></p>}
         <SecurityDetail a={p.security} freshness={freshness} />
 
         <div className="row between">
@@ -581,7 +574,7 @@ export function DetailDrawer({
                 <dt>Verificación</dt>
                 <dd>
                   {p.raw.nivel_verificacion === 'VERIFICADO_HTTP'
-                    ? 'Verificado por HTTP'
+                    ? 'Verificación HTTP al incorporarse'
                     : p.raw.nivel_verificacion}
                 </dd>
               </>
@@ -604,7 +597,7 @@ export function DetailDrawer({
               <Phone size={15} aria-hidden="true" />
               Llamar
             </a>
-            <a
+            {!/solo por llamada/i.test(p.raw.condiciones_ocupacion || '') && <a
               className="btn"
               href={`https://wa.me/${activePhone}?text=${encodeURIComponent(waMsg)}`}
               target="_blank"
@@ -612,7 +605,7 @@ export function DetailDrawer({
             >
               <MessageCircle size={15} aria-hidden="true" />
               WhatsApp
-            </a>
+            </a>}
             <a
               className="btn square"
               href={p.url || undefined}

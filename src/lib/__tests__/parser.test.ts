@@ -48,7 +48,8 @@ describe('parser', () => {
     };
     const parsed = parseListing(raw, 0);
     expect(parsed.included).toBe(true);
-    expect(parsed.privacy).toBe('Privacidad confirmada');
+    expect(parsed.privacy).toBe('Cocina privada por confirmar');
+    expect(parseListing({ ...raw, porcentaje_ajuste: '100%' }, 0).privacy).toBe('Privacidad confirmada');
     expect(parsed.tier).toBe('FLEXIBLE');
     expect(parsed.secScore).toBe(8.2);
     expect(parsed.zones).toContain('San Pedro');

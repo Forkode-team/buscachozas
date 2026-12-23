@@ -1,59 +1,29 @@
 import { describe, expect, it } from 'vitest';
-import { classifyDeadListing } from '../revalidator';
+import { checkListing, classifyListing } from '../revalidator';
 
-describe('revalidator', () => {
-  it('flags HTTP 404/410/5xx as dead and ignores 401/403/429', () => {
-    expect(classifyDeadListing('https://casa506.com/casa/1', 410, '')).toBe('HTTP 410');
-    expect(classifyDeadListing('https://casa506.com/casa/1', 404, '')).toBe('HTTP 404');
-    expect(classifyDeadListing('https://casa506.com/casa/1', 503, '')).toBe('HTTP 503');
-    expect(classifyDeadListing('https://mercadotop.cr/listings/x', 403, '')).toBe('');
-    expect(classifyDeadListing('https://mercadotop.cr/listings/x', 429, '')).toBe('');
+const url = 'https://casa506.com/casa/5340';
+const ad = '<title>Apartamento</title><p>Alquiler ₡300.000</p>';
+describe('Vigencia de enlaces', () => {
+  it.each([404, 410])('da de baja HTTP %i', code => {
+    expect(classifyListing(url, code, '').status).toBe('BAJA');
   });
-
-  it('detects Encuentra24 generic category redirect and title', () => {
-    const url =
-      'https://www.encuentra24.com/costa-rica-es/bienes-raices-alquiler-apartamentos/mi-apto/12345';
-    expect(
-      classifyDeadListing(
-        url,
-        200,
-        '<html><title>Detalle</title><body></body></html>',
-        'https://www.encuentra24.com/costa-rica-es/bienes-raices-alquiler-apartamentos'
-      )
-    ).toContain('Redirección genérica');
-
-    expect(
-      classifyDeadListing(
-        url,
-        200,
-        '<html><title>Apartamentos Costa Rica | Alquiler de apartamentos en Costa Rica</title></html>'
-      )
-    ).toBe('Título genérico Encuentra24');
+  it.each([401, 403, 429, 500, 503])('conserva HTTP %i pendiente', code => {
+    expect(classifyListing(url, code, ad).status).toBe('REVISAR');
   });
-
-  it('detects Spanish deactivated/unavailable banners', () => {
-    expect(
-      classifyDeadListing(
-        'https://www.alquilacr.com/listings/abc',
-        200,
-        '<html><body><div>Este anuncio está desactivado</div></body></html>'
-      )
-    ).toBe('Anuncio desactivado/no disponible');
-
-    expect(
-      classifyDeadListing(
-        'https://www.alquilacr.com/listings/abc',
-        200,
-        '<html><body><div>Anuncio no disponible</div></body></html>'
-      )
-    ).toBe('Anuncio desactivado/no disponible');
-
-    expect(
-      classifyDeadListing(
-        'https://www.alquilacr.com/listings/abc',
-        200,
-        '<html><title>Apartamento 2 hab</title><body><div>Disponible inmediatamente</div></body></html>'
-      )
-    ).toBe('');
+  it('reconoce la baja explícita, incluso cuando la página contiene sugerencias', () => {
+    expect(classifyListing(url, 200, 'Este anuncio está desactivado ' + ad).status).toBe('BAJA');
+    expect(classifyListing(url, 200, '<script>Anuncio no disponible</script>' + ad).status).toBe('FICHA');
+  });
+  it('separa páginas genéricas, vacías y bloqueadas', () => {
+    for (const path of ['alquileres/san-pedro/2-habitaciones', 'bienes-raices-alquiler-casas/', '']) {
+      expect(classifyListing(url, 200, ad, 'https://casa506.com/' + path).status).toBe('REVISAR');
+    }
+    expect(classifyListing(url, 200, '').status).toBe('REVISAR');
+    expect(classifyListing(url, 200, '<title>Access denied</title>' + ad).status).toBe('REVISAR');
+  });
+  it('recupera una ficha después de un 503 o timeout', async () => {
+    expect((await checkListing(url, async () => new Response('', {status:503}))).status).toBe('REVISAR');
+    expect((await checkListing(url, async () => { throw Error('timeout'); })).status).toBe('REVISAR');
+    expect((await checkListing(url, async () => new Response(ad))).status).toBe('FICHA');
   });
 });

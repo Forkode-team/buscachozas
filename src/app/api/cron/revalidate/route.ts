@@ -18,7 +18,7 @@ export async function GET(request: Request) {
 
     const url = new URL(request.url);
     const force = url.searchParams.get('force') === '1';
-    const [security, { checked, bajas }] = await Promise.all([
+    const [security, { checked, bajas, pendingCount, remaining }] = await Promise.all([
       syncSecurityColumns(true).catch((err) => {
         console.error('Error al actualizar las columnas de seguridad', err);
         return null;
@@ -33,7 +33,7 @@ export async function GET(request: Request) {
         {
           bajas_detectadas: bajas,
           checked_count: checked,
-          origen: 'Revisión Semanal Vercel Cron',
+          origen: 'Revisión diaria Vercel Cron',
         },
         appUrl
       );
@@ -44,6 +44,7 @@ export async function GET(request: Request) {
       ok: Boolean(security),
       security,
       checked,
+      pendingCount, remaining,
       bajasCount: bajas.length,
       notified,
     }, { status: security ? 200 : 503 });

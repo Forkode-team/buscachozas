@@ -2,7 +2,7 @@
   "crons": [
     {
       "path": "/api/cron/revalidate",
-      "schedule": "0 14 * * 1"
+      "schedule": "0 14 * * *"
     },
     {
       "path": "/api/cron/security-check",

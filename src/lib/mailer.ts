@@ -5,7 +5,7 @@ import {
   MODEL_META,
   assessSecurity,
   formatShortDate,
-  verdictLabel,
+  verdictLabel, securityContext,
   type DimKey,
   type SecurityAssessment,
 } from './security-model';
@@ -52,7 +52,7 @@ function securityHtml(x: WeeklyReportItem): string {
   const a = assessSecurity(x.zona_exacta || '', x.canton || '');
   return (
     `<strong style="color:${VERDICT_COLORS[a.slug]}">${escapeHtml(verdictLabel(a.verdict))}</strong>` +
-    ` · ${escapeHtml(a.reason)}` +
+    ` · ${escapeHtml("Confianza " + a.confidence.toLowerCase() + " · " + securityContext(a))}` +
     (a.excluded
       ? `<br><strong style="color:#991b1b">⚠ Alerta fuerte de homicidios: oculta en la app por defecto</strong>`
       : '')
@@ -94,10 +94,10 @@ export function buildWeeklyReportHtml(summary: WeeklySummary, appUrl: string): {
 
   const html = `
   <div style="font-family:Inter,Arial,sans-serif;color:#0e1d29;max-width:760px;line-height:1.45">
-    <h2 style="margin:0 0 8px;color:#0e1d29">Resumen Semanal · Alquileres Costa Rica</h2>
+    <h2 style="margin:0 0 8px;color:#0e1d29">Resumen · Alquileres Costa Rica</h2>
     <p style="margin:0 0 14px;color:#475467">
-      Nuevas estrictas: <strong>${est.length}</strong> ·
-      Nuevas flexibles (≥60%): <strong>${flex.length}</strong> ·
+      Agregadas estrictas: <strong>${est.length}</strong> ·
+      Agregadas flexibles (≥60%): <strong>${flex.length}</strong> ·
       Bajas detectadas: <strong>${bajas.length}</strong>
     </p>
     <p style="margin:0 0 20px">
@@ -105,7 +105,7 @@ export function buildWeeklyReportHtml(summary: WeeklySummary, appUrl: string): {
     </p>
     ${
       est.length
-        ? `<h3 style="margin:18px 0 8px;color:#0e1d29">Nuevas Opciones Estrictas (100%)</h3>
+        ? `<h3 style="margin:18px 0 8px;color:#0e1d29">Opciones agregadas Estrictas (100%)</h3>
            <table style="border-collapse:collapse;width:100%;font-size:14px">
              <thead><tr style="background:#f0f6f9;text-align:left">
                <th style="padding:8px 10px;border:1px solid #d0d7de">Zona</th>
@@ -119,7 +119,7 @@ export function buildWeeklyReportHtml(summary: WeeklySummary, appUrl: string): {
     }
     ${
       flex.length
-        ? `<h3 style="margin:18px 0 8px;color:#0e1d29">Nuevas Opciones Flexibles (≥60%)</h3>
+        ? `<h3 style="margin:18px 0 8px;color:#0e1d29">Opciones agregadas Flexibles (≥60%)</h3>
            <table style="border-collapse:collapse;width:100%;font-size:14px">
              <thead><tr style="background:#f0f6f9;text-align:left">
                <th style="padding:8px 10px;border:1px solid #d0d7de">Zona</th>

@@ -18,7 +18,7 @@ describe('Columnas heredadas con el veredicto auditado', () => {
 
   it('el texto corto lleva veredicto, motivo y la alerta de homicidios', () => {
     const cols = securityColumnsFor('Hatillo', 'San José', NOW);
-    expect(cols.indice_seguridad).toMatch(/^Precaución alta · .+ · Alerta fuerte de homicidios$/);
+    expect(cols.indice_seguridad).toMatch(/^Precaución alta · .+ · Alerta fuerte de homicidios en Hatillo/);
     expect(cols.detalle_criminalidad).toContain('la app oculta esta propiedad por defecto');
     expect(cols.detalle_criminalidad).toContain('Homicidios Alta');
   });

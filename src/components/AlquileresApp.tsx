@@ -25,6 +25,7 @@ import {
   type TrackingData,
 } from '@/lib/types';
 import { CONTACT_LABELS } from '@/lib/presentation';
+import { controls, defaults, hiddenBy, readPreferences, reasons, type Precautions } from '@/lib/precaution';
 import { securitySeverity } from '@/lib/security-model';
 import { avoidKeyFor, type AvoidedZone } from '@/lib/avoid';
 import { ComparisonModal } from './ComparisonModal';
@@ -37,6 +38,7 @@ import { PropertyCard } from './PropertyCard';
 import { StatsBar } from './StatsBar';
 
 interface AlquileresAppProps {
+  initialAvoided: AvoidedZone[];
   initialListings: RawListing[];
   initialPhotos: Record<string, string[]>;
   initialError?: string | null;
@@ -53,11 +55,10 @@ const DEFAULT_FILTERS: FilterState = {
   unlimited: true,
   services: false,
   hideDiscard: false,
-  showExcluded: false,
-  showAvoided: false,
+  ...defaults,
   rooms: '',
   callState: '',
-  sortIndex: 0,
+  sortIndex: 1,
 };
 
 /** Filters that differ from the defaults. The sort order is not a filter. */
@@ -70,6 +71,7 @@ function countActiveFilters(f: FilterState): number {
   if (!f.unlimited) n++;
   if (f.services) n++;
   if (f.hideDiscard) n++;
+  n += controls.filter(key => f[key]).length;
   if (f.showExcluded) n++;
   if (f.showAvoided) n++;
   if (f.rooms) n++;
@@ -79,10 +81,11 @@ function countActiveFilters(f: FilterState): number {
 
 function formatSyncTimestamp(date = new Date()): string {
   const c = getCostaRicaClock(date);
-  return `Actualizado a las ${c.hour}:${c.minute}`;
+  return `Catálogo leído a las ${c.hour}:${c.minute}`;
 }
 
 export function AlquileresApp({
+  initialAvoided,
   initialListings,
   initialPhotos,
   initialError = null,
@@ -92,7 +95,7 @@ export function AlquileresApp({
   const [rawListings, setRawListings] = useState<RawListing[]>(initialListings);
   const [photosMap, setPhotosMap] = useState<Record<string, string[]>>(initialPhotos);
   const [personIndex, setPersonIndex] = useState(0);
-  const [avoidedZones, setAvoidedZones] = useState<AvoidedZone[]>([]);
+  const [avoidedZones, setAvoidedZones] = useState<AvoidedZone[]>(initialAvoided);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
   const [visibleCount, setVisibleCount] = useState(24);
@@ -157,10 +160,12 @@ export function AlquileresApp({
       // ignore storage failure
     }
     try {
-      const savedSort = localStorage.getItem('alquileres.sortIndex');
+      const prefs = readPreferences(localStorage.getItem('alquileres.c2.precaution'));
+      setFilters(prev => ({ ...prev, ...prefs }));
+      const savedSort = localStorage.getItem('alquileres.c2.sortIndex');
       if (savedSort !== null) {
         const parsed = Number(savedSort);
-        if (parsed >= 0 && parsed <= 4) {
+        if (Number.isInteger(parsed) && parsed >= 0 && parsed <= 4) {
           setFilters((prev) => ({ ...prev, sortIndex: parsed }));
         }
       }
@@ -190,16 +195,14 @@ export function AlquileresApp({
     setLoading(true);
     setErrorMsg(null);
     try {
-      const [listingsRes, photosRes] = await Promise.all([
+      const [listingsRes, photosRes, avoidedRes] = await Promise.all([
         fetch('/api/listings', { cache: 'no-store' }),
         fetch('/api/photos', { cache: 'no-store' }),
+        fetch('/api/zonas-evitadas', { cache: 'no-store' }),
       ]);
-      void fetch('/api/zonas-evitadas', { cache: 'no-store' })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((j: { ok?: boolean; zonas?: AvoidedZone[] } | null) => {
-          if (j?.ok && Array.isArray(j.zonas)) setAvoidedZones(j.zonas);
-        })
-        .catch(() => undefined);
+      const avoided = await avoidedRes.json();
+      if (!avoidedRes.ok || !avoided.ok || !Array.isArray(avoided.zonas)) throw new Error('Zonas no disponibles');
+      setAvoidedZones(avoided.zonas);
       if (!listingsRes.ok) throw new Error(`HTTP ${listingsRes.status}`);
       const listingsJson = (await listingsRes.json()) as {
         ok: boolean;
@@ -472,7 +475,8 @@ export function AlquileresApp({
     };
   }, [parsedListings, personIndex, todayUtc, isFavFor, isMatched, getCallState, isAvoided]);
 
-  const filtered = useMemo(() => {
+  const { filtered, hidden } = useMemo(() => {
+    const hidden = new Map<keyof Precautions, number>();
     const q = norm(filters.query);
     const term = /^[+\d -]+$/.test(q) ? q.replace(/\D/g, '') : q;
     const maxPrice = filters.unlimited ? Infinity : filters.limit;
@@ -495,10 +499,6 @@ export function AlquileresApp({
       if (filters.mode === 'fresh' && !isNewListing(p, todayUtc)) return false;
       if (filters.rooms && p.raw.cuartos !== filters.rooms) return false;
       if (filters.hideDiscard && getCallState(p) === 4) return false;
-      // Strong lethal-violence alert: hidden by default, shown only on request.
-      if (p.security.excluded && !filters.showExcluded) return false;
-      // Zones the couple marked to avoid: hidden by default too.
-      if (!filters.showAvoided && isAvoided(p)) return false;
       if (p.price > maxPrice) return false;
       if (
         filters.selectedZones.length > 0 &&
@@ -522,7 +522,9 @@ export function AlquileresApp({
       ) {
         return false;
       }
-      return true;
+      const reason = hiddenBy(p.security, isAvoided(p), filters);
+      if (reason) hidden.set(reason, (hidden.get(reason) ?? 0) + 1);
+      return !reason;
     });
 
     list.sort((a, b) => {
@@ -544,7 +546,7 @@ export function AlquileresApp({
       );
     });
 
-    return list;
+    return { filtered: list, hidden };
   }, [parsedListings, filters, personIndex, todayUtc, isFavFor, isMatched, getCallState, isAvoided]);
 
   const visibleItems = useMemo(
@@ -568,9 +570,15 @@ export function AlquileresApp({
   }, [visibleCount, filtered.length]);
 
   const updateFilters = (patch: Partial<FilterState>) => {
+    if (controls.some(k => patch[k] !== undefined)) {
+      try {
+        const next = { ...filters, ...patch };
+        localStorage.setItem('alquileres.c2.precaution', JSON.stringify(Object.fromEntries(controls.map(k => [k, next[k]]))));
+      } catch { /* Session-only when storage is unavailable. */ }
+    }
     if (patch.sortIndex !== undefined) {
       try {
-        localStorage.setItem('alquileres.sortIndex', String(patch.sortIndex));
+        localStorage.setItem('alquileres.c2.sortIndex', String(patch.sortIndex));
       } catch {
         // ignore
       }
@@ -582,7 +590,7 @@ export function AlquileresApp({
   const activeFilterCount = countActiveFilters(filters);
 
   const resetFilters = () => {
-    setFilters((prev) => ({ ...DEFAULT_FILTERS, sortIndex: prev.sortIndex }));
+    updateFilters({ ...DEFAULT_FILTERS, sortIndex: filters.sortIndex });
     setVisibleCount(24);
   };
 
@@ -725,7 +733,7 @@ export function AlquileresApp({
         filters.hideDiscard,
         filters.rooms,
         filters.callState,
-        filters.sortIndex,
+        filters.sortIndex, filters.showExcluded, filters.showAvoided, ...controls.map(k => filters[k]),
       ]),
     [filters]
   );
@@ -861,26 +869,13 @@ export function AlquileresApp({
               </button>
             )}
           </div>
-          {!filters.showExcluded && counts.excludedCount > 0 && (
-            <p className="hidden-note" role="note">
-              {counts.excludedCount === 1
-                ? '1 anuncio oculto por alerta de homicidios en su zona.'
-                : `${counts.excludedCount} anuncios ocultos por alerta de homicidios en su zona.`}{' '}
-              <button type="button" onClick={() => updateFilters({ showExcluded: true })}>
-                Mostrarlos
-              </button>
-            </p>
-          )}
-          {!filters.showAvoided && counts.avoidedCount > 0 && (
-            <p className="hidden-note" role="note">
-              {counts.avoidedCount === 1
-                ? '1 anuncio oculto en zonas que prefieren evitar.'
-                : `${counts.avoidedCount} anuncios ocultos en zonas que prefieren evitar.`}{' '}
-              <button type="button" onClick={() => updateFilters({ showAvoided: true })}>
-                Mostrarlos
-              </button>
-            </p>
-          )}
+          <div className="precaution-summary">
+            <p>Estricta y flexible indican ajuste al alquiler. Los datos distritales no garantizan la seguridad de una vivienda.</p>
+            {hidden.size > 0 && <div className="precaution-reasons">
+              <strong>{[...hidden.values()].reduce((n, x) => n + x, 0)} ocultas</strong>
+              {Array.from(hidden, ([key, n]) => <span key={key}>{reasons[key]} · {n}</span>)}
+            </div>}
+          </div>
 
           {filtered.length > 0 ? (
             <>

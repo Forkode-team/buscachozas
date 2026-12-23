@@ -1,3 +1,4 @@
+import { evidenceSchema, occupation, supportedDeposit } from './listing-facts';
 import { eq, inArray, sql } from 'drizzle-orm';
 import { securityColumnsFor } from './security-model';
 import { getDb } from '@/db';
@@ -66,7 +67,15 @@ export async function getListingsWithTracking(): Promise<RawListing[]> {
       precio_crc: p.precioCrc,
       precio_original: p.precioOriginal,
       servicios_incluidos: p.serviciosIncluidos,
-      deposito: p.deposito,
+      deposito: supportedDeposit(p.deposito, p.precioCrc, p.evidenciaDeposito),
+      condiciones_ocupacion: p.condicionesOcupacion || occupation(p.notasProsContras || ''),
+      fecha_publicacion: String(p.fechaPublicacion ?? ''),
+      evidencia_deposito: String(p.evidenciaDeposito ?? ''),
+      revision_estado: String(p.revisionEstado ?? ''),
+      revision_motivo: String(p.revisionMotivo ?? ''),
+      revision_fecha: String(p.revisionFecha ?? ''),
+      revision_fallos: String(p.revisionFallos ?? ''),
+
       cuartos: p.cuartos,
       banos: p.banos,
       privacidad_confirmada: p.privacidadConfirmada,
@@ -172,7 +181,13 @@ export async function syncCatalog(payload: SyncPayload): Promise<{
     });
     // Recompute even for legacy uploads, so stale CSV values cannot restore old scores.
     Object.assign(record, securityColumnsFor(record.zona_exacta, record.canton));
-    return propertyRowToValues(record);
+    const facts = evidenceSchema.parse(payload.evidencia?.[idHash] ?? {});
+    return {
+      ...propertyRowToValues(record),
+      fechaPublicacion: facts.fecha_publicacion ?? '',
+      evidenciaDeposito: facts.evidencia_deposito ?? '',
+      condicionesOcupacion: facts.condiciones_ocupacion ?? '',
+    };
   });
 
   const batchSize = 50;
@@ -191,7 +206,9 @@ export async function syncCatalog(payload: SyncPayload): Promise<{
           precioCrc: sql`excluded.precio_crc`,
           precioOriginal: sql`excluded.precio_original`,
           serviciosIncluidos: sql`excluded.servicios_incluidos`,
-          deposito: sql`excluded.deposito`,
+          deposito: sql`CASE WHEN properties.url = excluded.url
+            AND properties.evidencia_deposito <> '' AND excluded.evidencia_deposito = ''
+            AND properties.precio_crc = excluded.precio_crc THEN properties.deposito ELSE excluded.deposito END`,
           cuartos: sql`excluded.cuartos`,
           banos: sql`excluded.banos`,
           privacidadConfirmada: sql`excluded.privacidad_confirmada`,
@@ -205,7 +222,17 @@ export async function syncCatalog(payload: SyncPayload): Promise<{
           estadoLlamada: sql`excluded.estado_llamada`,
           tipoCoincidencia: sql`excluded.tipo_coincidencia`,
           porcentajeAjuste: sql`excluded.porcentaje_ajuste`,
-          estadoAnuncio: sql`excluded.estado_anuncio`,
+          estadoAnuncio: sql`CASE WHEN properties.url = excluded.url
+            AND (properties.revision_estado = 'BAJA' OR properties.estado_anuncio ILIKE 'INACTIVO%')
+            THEN properties.estado_anuncio ELSE excluded.estado_anuncio END`,
+          fechaPublicacion: sql`CASE WHEN properties.url = excluded.url THEN COALESCE(NULLIF(excluded.fecha_publicacion, ''), properties.fecha_publicacion) ELSE excluded.fecha_publicacion END`,
+          evidenciaDeposito: sql`CASE WHEN properties.url = excluded.url THEN COALESCE(NULLIF(excluded.evidencia_deposito, ''), properties.evidencia_deposito) ELSE excluded.evidencia_deposito END`,
+          condicionesOcupacion: sql`CASE WHEN properties.url = excluded.url THEN COALESCE(NULLIF(excluded.condiciones_ocupacion, ''), properties.condiciones_ocupacion) ELSE excluded.condiciones_ocupacion END`,
+          revisionEstado: sql`CASE WHEN properties.url = excluded.url THEN properties.revision_estado ELSE excluded.revision_estado END`,
+          revisionMotivo: sql`CASE WHEN properties.url = excluded.url THEN properties.revision_motivo ELSE excluded.revision_motivo END`,
+          revisionFecha: sql`CASE WHEN properties.url = excluded.url THEN properties.revision_fecha ELSE excluded.revision_fecha END`,
+          revisionFallos: sql`CASE WHEN properties.url = excluded.url THEN properties.revision_fallos ELSE excluded.revision_fallos END`,
+
           indiceSeguridad: sql`excluded.indice_seguridad`,
           detalleCriminalidad: sql`excluded.detalle_criminalidad`,
           fuenteSeguridad: sql`excluded.fuente_seguridad`,

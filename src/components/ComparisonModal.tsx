@@ -1,12 +1,14 @@
 'use client';
 
+import { revisionText } from '@/lib/listing-facts';
+
 import {
   CONTACT_LABELS,
   formatEntryCost,
   formatScore,
   worstSecurityIds,
 } from '@/lib/presentation';
-import { dimText, verdictLabel, type DimKey } from '@/lib/security-model';
+import { dimText, securityText, type DimKey } from '@/lib/security-model';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { House, X } from 'lucide-react';
 import { animateModalExit, animateModalPop } from '@/lib/animations';
@@ -104,21 +106,24 @@ export function ComparisonModal({
       label: 'Costo de entrada',
       get: (p) => formatEntryCost(p.price, p.raw.deposito),
     },
+    { label: 'Ocupación', get: p => p.raw.condiciones_ocupacion || 'Sin confirmar' },
+    { label: 'Publicación', get: p => p.raw.fecha_publicacion || 'Sin confirmar' },
+    { label: 'Enlace', get: p => revisionText(p.raw) },
     { label: 'Privacidad', get: (p) => p.privacy },
     {
-      label: 'Puntaje',
+      label: 'Ajuste del alquiler',
       get: (p) => (formatScore(p.score)),
       highlightMaxScore: true,
     },
     {
       label: 'Seguridad',
-      get: (p) => `${verdictLabel(p.security.verdict)} · ${p.security.reason}`,
+      get: (p) => securityText(p.security),
       security: 'verdict',
     },
     { label: 'Homicidios', get: (p) => dimCell(p, 'hom'), security: 'hom' },
     { label: 'Asaltos a personas', get: (p) => dimCell(p, 'asalto_p'), security: 'asalto_p' },
     { label: 'Ubicación', get: (p) => p.security.precisionLabel },
-    { label: 'Ajuste', get: (p) => p.pctFit },
+    { label: 'Requisitos', get: (p) => p.pctFit },
     { label: 'Favoritas', get: (p) => getVotesLabel(p) },
     { label: 'Contacto', get: (p) => CONTACT_LABELS[getCallState(p)] || 'Pendiente' },
     { label: 'Luis', get: (p) => getNote(p, 0), dashIfEmpty: true },

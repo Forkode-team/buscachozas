@@ -6,7 +6,7 @@ Dimensiones (definidas por delito y tipo de víctima del propio OIJ, sin juicios
   peaton     ASALTO o HURTO cuya subvíctima es peatón, pasajero de transporte público o estudiante
   vivienda   cualquier delito cuya víctima es VIVIENDA (robo con fuerza, hurto, asalto a vivienda)
   vehiculo   ROBO DE VEHICULO + TACHA DE VEHICULO
-  moto       ROBO DE VEHICULO o TACHA cuya subvíctima es MOTOCICLETA
+  moto       ROBO DE VEHICULO o TACHA cuya subvíctima es moto, incluido reparto, mensajería y cobro
   comercial  víctima EDIFICACION, o persona como cliente comercial/hotel/turista (proxy de actividad no residencial)
   total      seis categorías (lo que usa el Modelo A)
 """
@@ -19,6 +19,17 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import load  # noqa: E402
+
+MOTOS = {
+    "MOTOCICLETA [VEHICULO]",
+    "MOTOCICLETA/REPARTIDOR [VEHICULO]",
+    "MOTOCICLETA/MENSAJERO/COBRADOR [VEHICULO]",
+}
+
+
+def motorcycle_cases(frame):
+    return frame.delito.isin(["ROBO DE VEHICULO", "TACHA DE VEHICULO"]) & frame.subvictima.isin(MOTOS)
+
 
 DIMS = ["hom", "asalto_p", "peaton", "vivienda", "vehiculo", "moto", "comercial", "total"]
 
@@ -102,7 +113,7 @@ def build(variant=None):
         "peaton": df.delito.isin(["ASALTO", "HURTO"]) & df.subvictima.isin(STREET),
         "vivienda": df.victima == "VIVIENDA",
         "vehiculo": df.delito.isin(["ROBO DE VEHICULO", "TACHA DE VEHICULO"]),
-        "moto": df.delito.isin(["ROBO DE VEHICULO", "TACHA DE VEHICULO"]) & (df.subvictima == "MOTOCICLETA [VEHICULO]"),
+        "moto": motorcycle_cases(df),
         "comercial": (df.victima == "EDIFICACION") | df.subvictima.isin(COMMERCIAL_P),
         "total": df.cat.notna(),
     }).astype(int)

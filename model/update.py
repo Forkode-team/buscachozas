@@ -192,7 +192,9 @@ def main(argv=None):
         old = current["distritos"].get(k, {})
         if old.get("veredicto") != d["veredicto"] or old.get("alerta_letal") != d["alerta_letal"]:
             changes.append((d["distrito"], old.get("veredicto"), d["veredicto"], old.get("alerta_letal"), d["alerta_letal"]))
-    if len(changes) > MAX_CHANGES and not args.force:
+    if end == cur_end and same_hashes and any(a0 and not a1 for _, _, _, a0, a1 in changes):
+        raise Blocked("Se perdió una alerta de homicidios sin cambios en los datos.")
+    if len(changes) > MAX_CHANGES:
         raise Blocked(f"{len(changes)} distritos cambiarían de veredicto a la vez (máximo {MAX_CHANGES}). Revisar a mano.")
 
     revised = [y for y in years if huella["archivos"].get(str(y), {}).get("sha256") not in (None, files[y]["sha256"])]

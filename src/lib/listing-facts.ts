@@ -1,0 +1,37 @@
+import { z } from 'zod';
+
+export const evidenceSchema = z.object({
+  fecha_publicacion: z.string().date().optional(),
+  evidencia_deposito: z.string().trim().max(300).optional(),
+  condiciones_ocupacion: z.string().trim().max(300).optional(),
+}).strict();
+
+const pending = 'Se exige depósito, monto por confirmar';
+const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+export function supportedDeposit(raw: string, rent: string, evidence: string) {
+  const e = norm(evidence || '');
+  if (!/\d/.test(raw)) return raw || (e.includes('deposito') ? pending : 'Sin confirmar');
+  if (!e.includes('deposito')) return 'Sin confirmar';
+  if (/deposito (?:sin monto|completo)/.test(e)) return pending;
+  const amount = raw.replace(/\D/g, '');
+  const dollars = /usd|\$/i.test(raw);
+  const equal = /deposito (?:de garantia )?(?:igual al (?:monto del? )?alquiler|mismo monto|(?:1|un) mes de alquiler)/.test(e);
+  if (!dollars && equal && amount === rent.replace(/\D/g, '')) return raw;
+  const match = e.match(/deposito\s*(?:de\s*)?[:=]?\s*((?:[₡¢$]|crc|usd)?\s*\d[\d,. ]*(?:usd|mil)?)/)
+    ?? e.match(/((?:[₡¢$]|crc|usd)?\s*\d[\d,. ]*(?:usd|mil)?)\s+de deposito/);
+  if (!match || dollars !== /usd|\$/.test(match[1])) return pending;
+  const observed = match[1].replace(/\D/g, '') + (match[1].includes('mil') ? '000' : '');
+  return observed === amount ? raw : pending;
+}
+
+export function occupation(notes: string) {
+  return notes.match(/(?:m[aá]x(?:imo)?\.?\s*\d(?:-\d)? (?:personas|adultos)(?: y 1 niño)?|para pareja con orden patronal|para 2 adultos sin niños|agua extra si son 3 personas|solo para una mujer)/i)?.[0] || '';
+}
+
+export function revisionText(r: Record<string, string>) {
+  if (!r.revision_fecha) return 'Enlace pendiente de revisión';
+  const date = new Intl.DateTimeFormat('es-CR', { timeZone: 'America/Costa_Rica', dateStyle: 'medium' }).format(new Date(r.revision_fecha));
+  return r.revision_estado === 'FICHA' ? 'Enlace revisado el ' + date :
+    (r.revision_estado === 'BAJA' ? 'Baja' : 'Revisar') + ' · ' + date + ' · ' + r.revision_motivo;
+}

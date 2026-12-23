@@ -1,5 +1,5 @@
 {
- "version": "2026-12-22",
+ "version": "2026-12-22-m2",
  "ventana": {
   "desde": "2023-10",
   "hasta": "2026-09",
@@ -13,7 +13,7 @@
    "peaton": 1519,
    "vivienda": 69,
    "vehiculo": 516,
-   "moto": 49
+   "moto": 50
   },
   "san jose|merced": {
    "hom": 44,
@@ -21,7 +21,7 @@
    "peaton": 2900,
    "vivienda": 107,
    "vehiculo": 298,
-   "moto": 51
+   "moto": 52
   },
   "san jose|hospital": {
    "hom": 40,
@@ -29,7 +29,7 @@
    "peaton": 2860,
    "vivienda": 158,
    "vehiculo": 327,
-   "moto": 73
+   "moto": 77
   },
   "san jose|catedral": {
    "hom": 20,
@@ -37,7 +37,7 @@
    "peaton": 2284,
    "vivienda": 184,
    "vehiculo": 480,
-   "moto": 88
+   "moto": 91
   },
   "san jose|zapote": {
    "hom": 2,
@@ -53,7 +53,7 @@
    "peaton": 155,
    "vivienda": 80,
    "vehiculo": 229,
-   "moto": 30
+   "moto": 32
   },
   "san jose|uruca": {
    "hom": 36,
@@ -61,7 +61,7 @@
    "peaton": 489,
    "vivienda": 146,
    "vehiculo": 277,
-   "moto": 60
+   "moto": 68
   },
   "san jose|mata redonda": {
    "hom": 1,
@@ -69,7 +69,7 @@
    "peaton": 530,
    "vivienda": 70,
    "vehiculo": 376,
-   "moto": 37
+   "moto": 39
   },
   "san jose|pavas": {
    "hom": 76,
@@ -77,7 +77,7 @@
    "peaton": 594,
    "vivienda": 287,
    "vehiculo": 717,
-   "moto": 127
+   "moto": 134
   },
   "san jose|hatillo": {
    "hom": 89,
@@ -85,7 +85,7 @@
    "peaton": 392,
    "vivienda": 149,
    "vehiculo": 408,
-   "moto": 127
+   "moto": 136
   },
   "san jose|san sebastian": {
    "hom": 46,
@@ -93,7 +93,7 @@
    "peaton": 560,
    "vivienda": 135,
    "vehiculo": 379,
-   "moto": 86
+   "moto": 89
   },
   "desamparados|desamparados": {
    "hom": 18,
@@ -101,7 +101,7 @@
    "peaton": 218,
    "vivienda": 109,
    "vehiculo": 305,
-   "moto": 93
+   "moto": 105
   },
   "desamparados|san miguel": {
    "hom": 7,
@@ -125,7 +125,7 @@
    "peaton": 57,
    "vivienda": 28,
    "vehiculo": 94,
-   "moto": 23
+   "moto": 27
   },
   "desamparados|san antonio": {
    "hom": 0,
@@ -133,7 +133,7 @@
    "peaton": 62,
    "vivienda": 32,
    "vehiculo": 88,
-   "moto": 18
+   "moto": 19
   },
   "desamparados|frailes": {
    "hom": 0,
@@ -149,7 +149,7 @@
    "peaton": 26,
    "vivienda": 26,
    "vehiculo": 34,
-   "moto": 8
+   "moto": 10
   },
   "desamparados|san cristobal": {
    "hom": 0,
@@ -165,7 +165,7 @@
    "peaton": 2,
    "vivienda": 7,
    "vehiculo": 10,
-   "moto": 6
+   "moto": 8
   },
   "desamparados|damas": {
    "hom": 5,
@@ -181,7 +181,7 @@
    "peaton": 90,
    "vivienda": 58,
    "vehiculo": 117,
-   "moto": 32
+   "moto": 33
   },
   "desamparados|gravilias": {
    "hom": 10,
@@ -189,7 +189,7 @@
    "peaton": 33,
    "vivienda": 35,
    "vehiculo": 81,
-   "moto": 6
+   "moto": 8
   },
   "desamparados|los guido": {
    "hom": 3,
@@ -197,7 +197,7 @@
    "peaton": 43,
    "vivienda": 38,
    "vehiculo": 44,
-   "moto": 27
+   "moto": 29
   },
   "goicoechea|guadalupe": {
    "hom": 6,
@@ -205,7 +205,7 @@
    "peaton": 176,
    "vivienda": 88,
    "vehiculo": 288,
-   "moto": 44
+   "moto": 46
   },
   "goicoechea|san francisco": {
    "hom": 0,
@@ -221,7 +221,7 @@
    "peaton": 74,
    "vivienda": 47,
    "vehiculo": 110,
-   "moto": 10
+   "moto": 11
   },
   "goicoechea|mata de platano": {
    "hom": 0,
@@ -237,7 +237,7 @@
    "peaton": 79,
    "vivienda": 60,
    "vehiculo": 93,
-   "moto": 29
+   "moto": 30
   },
   "goicoechea|rancho redondo": {
    "hom": 2,
@@ -253,7 +253,7 @@
    "peaton": 137,
    "vivienda": 74,
    "vehiculo": 117,
-   "moto": 35
+   "moto": 43
   },
   "tibas|san juan": {
    "hom": 10,
@@ -261,7 +261,7 @@
    "peaton": 146,
    "vivienda": 60,
    "vehiculo": 326,
-   "moto": 24
+   "moto": 27
   },
   "tibas|cinco esquinas": {
    "hom": 4,
@@ -293,7 +293,7 @@
    "peaton": 44,
    "vivienda": 29,
    "vehiculo": 110,
-   "moto": 13
+   "moto": 14
   },
   "moravia|san vicente": {
    "hom": 3,
@@ -301,7 +301,7 @@
    "peaton": 131,
    "vivienda": 72,
    "vehiculo": 276,
-   "moto": 31
+   "moto": 34
   },
   "moravia|san jeronimo": {
    "hom": 3,
@@ -325,7 +325,7 @@
    "peaton": 567,
    "vivienda": 189,
    "vehiculo": 520,
-   "moto": 49
+   "moto": 54
   },
   "montes de oca|sabanilla": {
    "hom": 1,
@@ -333,7 +333,7 @@
    "peaton": 50,
    "vivienda": 63,
    "vehiculo": 107,
-   "moto": 4
+   "moto": 5
   },
   "montes de oca|mercedes": {
    "hom": 0,
@@ -341,7 +341,7 @@
    "peaton": 61,
    "vivienda": 25,
    "vehiculo": 56,
-   "moto": 9
+   "moto": 10
   },
   "montes de oca|san rafael": {
    "hom": 3,
@@ -349,7 +349,7 @@
    "peaton": 23,
    "vivienda": 21,
    "vehiculo": 36,
-   "moto": 2
+   "moto": 3
   },
   "curridabat|curridabat": {
    "hom": 7,
@@ -357,7 +357,7 @@
    "peaton": 212,
    "vivienda": 156,
    "vehiculo": 435,
-   "moto": 34
+   "moto": 36
   },
   "curridabat|granadilla": {
    "hom": 3,
@@ -373,7 +373,7 @@
    "peaton": 37,
    "vivienda": 47,
    "vehiculo": 104,
-   "moto": 8
+   "moto": 10
   },
   "curridabat|tirrases": {
    "hom": 12,
@@ -381,7 +381,7 @@
    "peaton": 23,
    "vivienda": 26,
    "vehiculo": 37,
-   "moto": 15
+   "moto": 16
   },
   "la union|tres rios": {
    "hom": 1,
@@ -389,7 +389,7 @@
    "peaton": 82,
    "vivienda": 42,
    "vehiculo": 77,
-   "moto": 12
+   "moto": 15
   },
   "la union|san diego": {
    "hom": 7,
@@ -397,7 +397,7 @@
    "peaton": 94,
    "vivienda": 76,
    "vehiculo": 92,
-   "moto": 30
+   "moto": 33
   },
   "la union|san juan": {
    "hom": 0,
@@ -405,7 +405,7 @@
    "peaton": 28,
    "vivienda": 36,
    "vehiculo": 83,
-   "moto": 5
+   "moto": 6
   },
   "la union|san rafael": {
    "hom": 12,
@@ -413,7 +413,7 @@
    "peaton": 21,
    "vivienda": 37,
    "vehiculo": 56,
-   "moto": 6
+   "moto": 7
   },
   "la union|concepcion": {
    "hom": 5,
@@ -421,7 +421,7 @@
    "peaton": 38,
    "vivienda": 65,
    "vehiculo": 64,
-   "moto": 11
+   "moto": 13
   },
   "la union|dulce nombre": {
    "hom": 4,
@@ -445,7 +445,7 @@
    "peaton": 23,
    "vivienda": 24,
    "vehiculo": 33,
-   "moto": 9
+   "moto": 13
   }
  },
  "archivos": {
@@ -482,7 +482,7 @@
   "peaton": 32068,
   "vivienda": 21840,
   "vehiculo": 27334,
-  "moto": 7596
+  "moto": 7854
  },
  "nombres_oij": {
   "san jose|carmen": [
@@ -657,6 +657,10 @@
    "PASAJERO DE TRANSPORTE PUBLICO [PERSONA]",
    "PEATON [PERSONA]"
   ],
-  "moto": "MOTOCICLETA [VEHICULO]"
+  "moto": [
+   "MOTOCICLETA [VEHICULO]",
+   "MOTOCICLETA/MENSAJERO/COBRADOR [VEHICULO]",
+   "MOTOCICLETA/REPARTIDOR [VEHICULO]"
+  ]
  }
 }

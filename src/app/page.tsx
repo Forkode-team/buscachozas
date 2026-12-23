@@ -1,3 +1,4 @@
+import { readAvoidedZones } from '@/lib/avoided-store';
 import { AlquileresApp } from '@/components/AlquileresApp';
 import { getListingsWithTracking, getPhotosMap } from '@/lib/queries';
 import { freshnessNotice, type FreshnessReport } from '@/lib/security-freshness';
@@ -8,6 +9,7 @@ import type { RawListing } from '@/lib/types';
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
+  let initialAvoided: Awaited<ReturnType<typeof readAvoidedZones>> = [];
   let initialListings: RawListing[] = [];
   let initialPhotos: Record<string, string[]> = {};
   let initialError: string | null = null;
@@ -15,9 +17,10 @@ export default async function HomePage() {
   const freshness: FreshnessReport | null = await latestFreshness().catch(() => null);
 
   try {
-    [initialListings, initialPhotos] = await Promise.all([
+    [initialListings, initialPhotos, initialAvoided] = await Promise.all([
       getListingsWithTracking(),
       getPhotosMap(),
+      readAvoidedZones(),
     ]);
   } catch {
     initialError = 'No se pudieron cargar las propiedades. Probá con Actualizar.';
@@ -25,6 +28,7 @@ export default async function HomePage() {
 
   return (
     <AlquileresApp
+      initialAvoided={initialAvoided}
       initialListings={initialListings}
       initialPhotos={initialPhotos}
       initialError={initialError}
