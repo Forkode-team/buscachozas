@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronDown, MapPin, Search, SlidersHorizontal, X } from 'lucide-react';
 import {
   animateModalExit,
@@ -80,6 +80,8 @@ export function FilterBar({
   const closingZonesRef = useRef(false);
   const quickMountedRef = useRef(false);
   const tiersMountedRef = useRef(false);
+  // Desktop: the less used filters live one click away (plan «menos IA», fase 2.1).
+  const [moreOpen, setMoreOpen] = useState(false);
 
   const openZonesModal = () => {
     const dlg = zonesDialogRef.current;
@@ -288,6 +290,125 @@ export function FilterBar({
     });
   };
 
+  const moreCount =
+    Number(filters.services) +
+    Number(filters.hideDiscard) +
+    Number(Boolean(filters.rooms)) +
+    Number(Boolean(filters.callState)) +
+    controls.filter((key) => filters[key] !== defaults[key]).length +
+    Number(filters.showExcluded && counts.excludedCount > 0) +
+    Number(filters.showAvoided && counts.avoidedCount > 0);
+
+  const sortSelect = (
+      <select
+        aria-label="Ordenar por"
+        value={String(filters.sortIndex)}
+        onChange={(e) => onChange({ sortIndex: Number(e.target.value) })}
+      >
+        <option value="0">Orden: ajuste del alquiler</option>
+        <option value="1">Orden: nivel de precaución</option>
+        <option value="2">Orden: menor precio</option>
+        <option value="3">Orden: más recientes</option>
+        <option value="4">Orden: favoritas primero</option>
+      </select>
+  );
+
+  const secondaryControls = () => (
+    <>
+      <label className="toggle-chip" data-checked={filters.services}>
+        <input
+          type="checkbox"
+          checked={filters.services}
+          onChange={(e) => onChange({ services: e.target.checked })}
+        />
+        Incluye servicios
+      </label>
+
+      <label className="toggle-chip" data-checked={filters.hideDiscard}>
+        <input
+          type="checkbox"
+          checked={filters.hideDiscard}
+          onChange={(e) => {
+            const checked = e.target.checked;
+            onChange({
+              hideDiscard: checked,
+              ...(checked && filters.callState === '4' ? { callState: '' } : {}),
+            });
+          }}
+        />
+        Ocultar descartadas
+      </label>
+
+      <fieldset className="zone-safety">
+        <legend>Qué zonas mostrar</legend>
+      {controls.map(key => (
+        <label className="toggle-chip" data-checked={filters[key]} key={key}>
+          <input type="checkbox" checked={filters[key]} onChange={e => onChange({ [key]: e.target.checked })} />
+          {preferences[key]}
+        </label>
+      ))}
+      {counts.excludedCount > 0 && (
+        <label
+          className="toggle-chip"
+          data-checked={filters.showExcluded}
+          title="Incluye las alertas fuertes, incluso si la ubicación es incierta"
+        >
+          <input
+            type="checkbox"
+            checked={filters.showExcluded}
+            onChange={(e) => onChange({ showExcluded: e.target.checked })}
+          />
+          Con alerta de homicidios ({counts.excludedCount})
+        </label>
+      )}
+
+      {counts.avoidedCount > 0 && (
+        <label className="toggle-chip" data-checked={filters.showAvoided}>
+          <input
+            type="checkbox"
+            checked={filters.showAvoided}
+            onChange={(e) => onChange({ showAvoided: e.target.checked })}
+          />
+          Zonas que evitan ({counts.avoidedCount})
+        </label>
+      )}
+      </fieldset>
+
+      <select
+        aria-label="Cuartos"
+        value={filters.rooms}
+        onChange={(e) => onChange({ rooms: e.target.value })}
+      >
+        <option value="">Cuartos: todos</option>
+        {roomOptions.map((n) => (
+          <option key={n} value={n}>
+            Cuartos: {n}
+          </option>
+        ))}
+      </select>
+
+      <select
+        aria-label="Estado de contacto"
+        value={filters.callState}
+        onChange={(e) => {
+          const val = e.target.value;
+          onChange({
+            callState: val,
+            ...(val === '4' ? { hideDiscard: false } : {}),
+          });
+        }}
+      >
+        <option value="">Contacto: todos</option>
+        {CONTACT_LABELS.map((s, i) => (
+          <option key={s} value={String(i)}>
+            Contacto: {s}
+          </option>
+        ))}
+        <option value="contact">Contacto: contactadas</option>
+      </select>
+    </>
+  );
+
   const renderFilterControls = (inSheet = false) => (
     <div className={inSheet ? 'sheet-filters' : 'row filters-row'}>
       <div
@@ -378,106 +499,19 @@ export function FilterBar({
         </label>
       </div>
 
-      <label className="toggle-chip" data-checked={filters.services}>
-        <input
-          type="checkbox"
-          checked={filters.services}
-          onChange={(e) => onChange({ services: e.target.checked })}
-        />
-        Incluye servicios
-      </label>
-
-      <label className="toggle-chip" data-checked={filters.hideDiscard}>
-        <input
-          type="checkbox"
-          checked={filters.hideDiscard}
-          onChange={(e) => {
-            const checked = e.target.checked;
-            onChange({
-              hideDiscard: checked,
-              ...(checked && filters.callState === '4' ? { callState: '' } : {}),
-            });
-          }}
-        />
-        Ocultar descartadas
-      </label>
-
-      {controls.map(key => (
-        <label className="toggle-chip" data-checked={filters[key]} key={key}>
-          <input type="checkbox" checked={filters[key]} onChange={e => onChange({ [key]: e.target.checked })} />
-          Incluir {preferences[key].toLowerCase()}
-        </label>
-      ))}
-      {counts.excludedCount > 0 && (
-        <label
-          className="toggle-chip"
-          data-checked={filters.showExcluded}
-          title="Incluye las alertas fuertes, incluso si la ubicación es incierta"
+      {sortSelect}
+      {inSheet ? secondaryControls() : (
+        <button
+          type="button"
+          className="more-toggle"
+          aria-expanded={moreOpen}
+          aria-controls="more-filters"
+          onClick={() => setMoreOpen((v) => !v)}
         >
-          <input
-            type="checkbox"
-            checked={filters.showExcluded}
-            onChange={(e) => onChange({ showExcluded: e.target.checked })}
-          />
-          Mostrar con alerta de homicidios ({counts.excludedCount})
-        </label>
+          {moreCount ? `Más filtros (${moreCount} ${moreCount === 1 ? 'activo' : 'activos'})` : 'Más filtros'}
+          <ChevronDown size={16} aria-hidden="true" />
+        </button>
       )}
-
-      {counts.avoidedCount > 0 && (
-        <label className="toggle-chip" data-checked={filters.showAvoided}>
-          <input
-            type="checkbox"
-            checked={filters.showAvoided}
-            onChange={(e) => onChange({ showAvoided: e.target.checked })}
-          />
-          Mostrar zonas evitadas ({counts.avoidedCount})
-        </label>
-      )}
-
-      <select
-        aria-label="Cuartos"
-        value={filters.rooms}
-        onChange={(e) => onChange({ rooms: e.target.value })}
-      >
-        <option value="">Cuartos: todos</option>
-        {roomOptions.map((n) => (
-          <option key={n} value={n}>
-            Cuartos: {n}
-          </option>
-        ))}
-      </select>
-
-      <select
-        aria-label="Estado de contacto"
-        value={filters.callState}
-        onChange={(e) => {
-          const val = e.target.value;
-          onChange({
-            callState: val,
-            ...(val === '4' ? { hideDiscard: false } : {}),
-          });
-        }}
-      >
-        <option value="">Contacto: todos</option>
-        {CONTACT_LABELS.map((s, i) => (
-          <option key={s} value={String(i)}>
-            Contacto: {s}
-          </option>
-        ))}
-        <option value="contact">Contacto: contactadas</option>
-      </select>
-
-      <select
-        aria-label="Ordenar por"
-        value={String(filters.sortIndex)}
-        onChange={(e) => onChange({ sortIndex: Number(e.target.value) })}
-      >
-        <option value="0">Orden: ajuste del alquiler</option>
-        <option value="1">Orden: nivel de precaución</option>
-        <option value="2">Orden: menor precio</option>
-        <option value="3">Orden: más recientes</option>
-        <option value="4">Orden: favoritas primero</option>
-      </select>
     </div>
   );
 
@@ -596,7 +630,14 @@ export function FilterBar({
             </button>
           </div>
 
-          <div className="desktop-filters">{renderFilterControls(false)}</div>
+          <div className="desktop-filters">
+            {renderFilterControls(false)}
+            {moreOpen && (
+              <div id="more-filters" className="row filters-row more-filters">
+                {secondaryControls()}
+              </div>
+            )}
+          </div>
 
           {chips.length > 0 && (
             <div id="chips" className="row">

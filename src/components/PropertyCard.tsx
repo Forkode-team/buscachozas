@@ -7,7 +7,6 @@ import { revisionText } from '@/lib/listing-facts';
 import { CONTACT_LABELS, formatDay, formatFit, fitReason } from '@/lib/presentation';
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowRight,
   Bath,
   BedDouble,
   CalendarCheck,
@@ -375,7 +374,16 @@ export function PropertyCard({
       <div>
         <h2 className="row location">
           <MapPin size={17} aria-hidden="true" />
-          <span>{p.raw.zona_exacta || p.zone}</span>
+          {/* El nombre abre el detalle: una sola acción principal por tarjeta (fase 2.3). */}
+          <button
+            type="button"
+            className="open-detail title-link"
+            onMouseDown={preventRapidSelect}
+            onDoubleClick={stopDblClick}
+            onClick={() => onOpenDetail(p)}
+          >
+            {p.raw.zona_exacta || p.zone}
+          </button>
         </h2>
         <div className="origin">
           <span>
@@ -440,16 +448,7 @@ export function PropertyCard({
         <div className="cardTools">
           <button
             type="button"
-            className="plain open-detail"
-            onMouseDown={preventRapidSelect}
-            onDoubleClick={stopDblClick}
-            onClick={() => onOpenDetail(p)}
-          >
-            Ver detalles <ArrowRight size={15} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="comparePick"
+            className="comparePick compact"
             onMouseDown={preventRapidSelect}
             onDoubleClick={stopDblClick}
             aria-pressed={isCompared}

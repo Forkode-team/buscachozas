@@ -1,9 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Download, House, Moon, RefreshCw, Sun } from 'lucide-react';
+import { Download, Moon, RefreshCw, Sun } from 'lucide-react';
 import {
-  animateSkyline,
   animateSlidingIndicator,
   animateThemeIcon,
 } from '@/lib/animations';
@@ -30,15 +29,10 @@ export function HeaderBar({
   onToggleTheme,
   onRefresh,
 }: HeaderBarProps) {
-  const skyRef = useRef<SVGSVGElement | null>(null);
   const switchRef = useRef<HTMLDivElement | null>(null);
   const indicatorRef = useRef<HTMLSpanElement | null>(null);
   const themeBtnRef = useRef<HTMLButtonElement | null>(null);
   const didMeasureRef = useRef(false);
-
-  useEffect(() => {
-    return animateSkyline(skyRef.current);
-  }, []);
 
   useEffect(() => {
     const instant = !didMeasureRef.current;
@@ -63,21 +57,8 @@ export function HeaderBar({
 
   return (
     <header>
-      <svg
-        ref={skyRef}
-        className="sky"
-        viewBox="0 0 400 106"
-        aria-hidden="true"
-        strokeWidth="1"
-      >
-        <path d="M0 96L38 62L74 96M12 86V106M63 106V88L101 55L132 82V106M78 106V81H92V106M119 70V24H175V106M130 24V14H164V24M136 41H158M136 54H158M136 67H158M136 80H158M175 72L214 39L258 76M185 64V106M244 64V106M207 106V77H222V106M261 106V14H306V106M275 30V91M290 30V91M306 74L337 47L397 97M317 66V106M351 106V79H366V106" />
-        <circle cx="210" cy="20" r="13" />
-      </svg>
       <div className="wrap">
         <div className="row">
-          <span className="logo" aria-hidden="true">
-            <House size={24} />
-          </span>
           <div>
             <h1>
               Busca<span className="brand-accent">Chozas</span>
@@ -154,6 +135,8 @@ export function HeaderBar({
           </a>
         </div>
       </div>
+      {/* Línea de circuito de ForKode en lugar de degradados (plan «menos IA», fase 2.5). */}
+      <span className="circuit" aria-hidden="true" />
     </header>
   );
 }

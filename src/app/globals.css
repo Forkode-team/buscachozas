@@ -3161,3 +3161,194 @@ dd {
 }
 .map-links svg { flex-shrink: 0; }
 [data-theme='dark'] .map-links a { color: var(--cyan); }
+
+/* ==================== MENOS IA · FASE 2 ==================== */
+/* 2.5 Encabezado propio: navy plano y la línea de circuito de ForKode. */
+header {
+  background: var(--ink);
+  border-bottom: 0;
+}
+header .circuit {
+  position: absolute;
+  left: 0;
+  right: 12px;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(193, 194, 195, 0.18) 20%, var(--cyan) 100%);
+  pointer-events: none;
+}
+header .circuit::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: -3.5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--cyan);
+}
+
+/* 2.2 Resumen en una línea: pestañas de texto, sin tarjetas ni íconos. */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+  padding: 12px 0 4px;
+}
+.stat {
+  flex: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 4px 0;
+  overflow: visible;
+}
+.stat::before {
+  display: none;
+}
+.stat:hover {
+  background: transparent;
+}
+.stat:hover b {
+  color: var(--blue);
+}
+.stat span:first-child,
+.stat[aria-pressed='true'] span:first-child,
+[data-theme='dark'] .stat[aria-pressed='true'] span:first-child {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+  color: inherit;
+}
+.stat b {
+  font-size: 18px;
+  display: inline;
+}
+.stat small {
+  font-size: 13px;
+}
+.stat[aria-pressed='true'] {
+  background: transparent;
+  border-bottom-color: var(--cyan);
+}
+
+/* 2.1 Filtros por capas. */
+.more-toggle {
+  min-height: 38px;
+  padding: 0 12px;
+  font-size: 13px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+}
+.more-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.more-filters {
+  justify-content: flex-start !important;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.zone-safety {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.zone-safety legend {
+  float: left;
+  padding: 0;
+  margin-right: 2px;
+  font: 600 13px var(--font-ui);
+  color: var(--muted);
+}
+
+/* 2.3 Una acción principal por tarjeta: el nombre abre el detalle y comparar es secundario. */
+.location .title-link {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.location .title-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cardTools {
+  justify-content: flex-end;
+}
+.cardTools .comparePick.compact {
+  flex: none;
+  min-height: 32px;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-weight: 500;
+}
+.cardTools .comparePick.compact[aria-pressed='true'] {
+  background: none;
+  border: 0;
+  color: var(--text);
+}
+
+/* 2.4 La píldora queda para lo que se toca: los datos de la tarjeta van como texto. */
+.cardPrice .badge.fit-score,
+.origin .badge.flex-badge {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .stats {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px 0 2px;
+  }
+  .stat {
+    flex: none;
+    padding: 4px 0;
+    text-align: left;
+  }
+  .stat span:first-child,
+  .stat[aria-pressed='true'] span:first-child {
+    display: flex;
+    gap: 4px;
+  }
+  .stat b {
+    font-size: 16px;
+  }
+  .stat small {
+    font-size: 12px;
+  }
+  .zone-safety {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .zone-safety legend {
+    float: none;
+    margin-bottom: 6px;
+  }
+}
