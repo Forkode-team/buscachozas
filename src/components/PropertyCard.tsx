@@ -4,7 +4,7 @@ import { MapLinks } from './MapLinks';
 
 import { revisionText } from '@/lib/listing-facts';
 
-import { CONTACT_LABELS, formatScore, fitReason } from '@/lib/presentation';
+import { CONTACT_LABELS, formatDay, formatFit, fitReason } from '@/lib/presentation';
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
@@ -306,7 +306,7 @@ export function PropertyCard({
             isMatched
               ? 'Favorita de ambos'
               : isFav
-                ? 'Tu favorita · toca para quitarla'
+                ? 'Tu favorita · tocá para quitarla'
                 : 'Marcar como favorita'
           }
           aria-pressed={isFav}
@@ -369,8 +369,7 @@ export function PropertyCard({
         <div className="price">
           {formatMoney(p.price)}{Number.isFinite(p.price) && <small> / mes</small>}
         </div>
-        <span className="badge fit-score">Ajuste del alquiler · {formatScore(p.score)}
-        </span>
+        <span className="badge fit-score">{formatFit(p.score)}</span>
       </div>
 
       <div>
@@ -432,8 +431,8 @@ export function PropertyCard({
         )}
         <SecurityChip a={p.security} />
         {p.raw.condiciones_ocupacion && <strong>{p.raw.condiciones_ocupacion}</strong>}
-        <small className={p.raw.revision_estado === 'REVISAR' ? 'v-inter' : ''}>
-          {p.raw.fecha_publicacion && <>Publicada el {p.raw.fecha_publicacion} · </>}{revisionText(p.raw)}
+        <small>
+          {p.raw.fecha_publicacion && <>Publicada el {formatDay(p.raw.fecha_publicacion)} · </>}{revisionText(p.raw)}
         </small>
       </div>
 
@@ -507,11 +506,9 @@ export function PropertyCard({
               )}
             </button>
           </div>
-        ) : (
-          <div className="row contact portal-contact">Contacto en el portal</div>
-        )}
+        ) : null}
 
-        <div className="row status-row">
+        {callStateIndex > 0 && <div className="row status-row">
           {/* Solo lectura en la tarjeta: el estado se cambia desde el detalle. */}
           <button
             type="button"
@@ -520,9 +517,9 @@ export function PropertyCard({
             onClick={() => onOpenDetail(p)}
           >
             <StatusIcon size={15} aria-hidden="true" />
-            <span>Contacto: {CONTACT_LABELS[callStateIndex] || CONTACT_LABELS[0]}</span>
+            <span>{CONTACT_LABELS[callStateIndex]}</span>
           </button>
-        </div>
+        </div>}
 
         {activePhone ? (
           <div className="actions">
@@ -559,7 +556,7 @@ export function PropertyCard({
               rel="noopener noreferrer"
             >
               <ExternalLink size={15} aria-hidden="true" />
-              Contactar en portal
+              {p.raw.portal_origen ? `Escribir en ${p.raw.portal_origen}` : 'Abrir el anuncio'}
             </a>
           </div>
         )}

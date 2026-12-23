@@ -2,9 +2,9 @@
 
 import { MapLinks } from './MapLinks';
 
-import { revisionText } from '@/lib/listing-facts';
+import { revisionRaw, revisionText } from '@/lib/listing-facts';
 
-import { CONTACT_LABELS, formatScore, sentenceCase, splitProsCons } from '@/lib/presentation';
+import { CONTACT_LABELS, contactName, formatDay, formatFit, sentenceCase, splitProsCons } from '@/lib/presentation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Bath,
@@ -280,8 +280,7 @@ export function DetailDrawer({
       <div id="detail" ref={detailRef} tabIndex={-1} aria-label="Contenido del anuncio">
         <div className="row between">
           <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
-            <span className="badge fit-score">Ajuste del alquiler · {formatScore(p.score)}
-            </span>
+            <span className="badge fit-score">{formatFit(p.score)}</span>
             {p.inactive ? (
               <span className="badge dead-badge" title={p.adStatus}>
                 Desactivado
@@ -389,13 +388,16 @@ export function DetailDrawer({
           )}
         </div>
 
-        <p>Agregada el {p.raw.fecha_hallazgo} · Publicación original {p.raw.fecha_publicacion || 'sin confirmar'}</p>
+        <p>
+          Agregada el {formatDay(p.raw.fecha_hallazgo) || 'día sin registrar'} ·{' '}
+          {p.raw.fecha_publicacion ? `Publicada el ${formatDay(p.raw.fecha_publicacion)}` : 'Sin fecha de publicación'}
+        </p>
         <p>{revisionText(p.raw)}</p>
         {p.raw.condiciones_ocupacion && <p><strong>{p.raw.condiciones_ocupacion}</strong></p>}
         <SecurityDetail a={p.security} freshness={freshness} />
 
         <div className="row between">
-          <strong>Favorita · {votesLabel}</strong>
+          <strong>{votesLabel}</strong>
           <button
             type="button"
             className="comparePick"
@@ -473,6 +475,14 @@ export function DetailDrawer({
                   </span>
                 </p>
               )}
+              {pc.compensa && (
+                <p className="pc-row pc-pro">
+                  <span aria-hidden="true">+</span>
+                  <span>
+                    <strong>Lo que lo compensa:</strong> {pc.compensa}
+                  </span>
+                </p>
+              )}
               {pc.evidencia && (
                 <details className="pc-evidence">
                   <summary>Texto del anuncio</summary>
@@ -485,7 +495,7 @@ export function DetailDrawer({
 
         <div className="row between contact">
           <div>
-            <strong>{p.raw.nombre_contacto || 'Contacto'}</strong>
+            <strong>{contactName(p.raw.nombre_contacto)}</strong>
             <br />
             {p.tel.length > 1 ? (
               <select
@@ -584,6 +594,12 @@ export function DetailDrawer({
             )}
             <dt>Orquestador</dt>
             <dd>{p.raw.orquestador || 'Sin confirmar'}</dd>
+            {p.raw.revision_estado && (
+              <>
+                <dt>Revisión del enlace</dt>
+                <dd>{revisionRaw(p.raw)}</dd>
+              </>
+            )}
             <dt>Hallazgo</dt>
             <dd>{p.raw.fecha_hallazgo || 'Sin confirmar'}</dd>
             <dt>ID</dt>

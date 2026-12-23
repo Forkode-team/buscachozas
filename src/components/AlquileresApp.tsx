@@ -25,7 +25,7 @@ import {
   type TrackingData,
 } from '@/lib/types';
 import { CONTACT_LABELS } from '@/lib/presentation';
-import { controls, defaults, hiddenBy, readPreferences, reasons, type Precautions } from '@/lib/precaution';
+import { controls, defaults, hiddenBy, hiddenSummary, readPreferences, type Precautions } from '@/lib/precaution';
 import { securitySeverity } from '@/lib/security-model';
 import { avoidKeyFor, type AvoidedZone } from '@/lib/avoid';
 import { ComparisonModal } from './ComparisonModal';
@@ -82,7 +82,7 @@ function countActiveFilters(f: FilterState): number {
 
 function formatSyncTimestamp(date = new Date()): string {
   const c = getCostaRicaClock(date);
-  return `Catálogo leído a las ${c.hour}:${c.minute}`;
+  return `Al día a las ${c.hour}:${c.minute}`;
 }
 
 export function AlquileresApp({
@@ -383,12 +383,12 @@ export function AlquileresApp({
   const getVotesLabel = useCallback(
     (p: ParsedListing) =>
       p.favLuis && p.favBrenda
-        ? 'Ambos'
+        ? 'Favorita de los dos'
         : p.favLuis
-          ? 'Luis'
+          ? 'Favorita de Luis'
           : p.favBrenda
-            ? 'Brenda'
-            : 'Sin votos',
+            ? 'Favorita de Brenda'
+            : 'Nadie la marcó todavía',
     []
   );
   const getCallState = useCallback(
@@ -876,11 +876,8 @@ export function AlquileresApp({
             )}
           </div>
           <div className="precaution-summary">
-            <p>«Estricta» y «Flexible» miden el ajuste al alquiler. Los datos del distrito no garantizan la seguridad de la vivienda.</p>
-            {hidden.size > 0 && <div className="precaution-reasons">
-              <strong>{[...hidden.values()].reduce((n, x) => n + x, 0)} ocultas</strong>
-              {Array.from(hidden, ([key, n]) => <span key={key}>{reasons[key]} · {n}</span>)}
-            </div>}
+            <p>Estricta: cumple todo lo que buscan. Flexible: le falta algo, y la tarjeta dice qué.</p>
+            {hidden.size > 0 && <p className="precaution-reasons">{hiddenSummary(hidden)}</p>}
           </div>
 
           {filtered.length > 0 ? (
@@ -929,7 +926,7 @@ export function AlquileresApp({
                 {!parsedListings.length
                   ? 'Todavía no hay propiedades'
                   : filters.mode === 'only' && counts.favCount === 0
-                    ? 'Marca el corazón para guardar favoritas'
+                    ? 'Marcá el corazón en las que les gusten y aparecen aquí'
                     : 'Sin resultados para estos filtros'}
               </h2>
               {parsedListings.length > 0 && activeFilterCount > 0 && (

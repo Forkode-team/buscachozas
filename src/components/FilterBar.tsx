@@ -408,9 +408,6 @@ export function FilterBar({
           Incluir {preferences[key].toLowerCase()}
         </label>
       ))}
-      {!filters.showWeak && (filters.showHigh || filters.showUnknown) && (
-        <small>Para ver también fichas con confianza baja, activá «Incluir confianza baja».</small>
-      )}
       {counts.excludedCount > 0 && (
         <label
           className="toggle-chip"

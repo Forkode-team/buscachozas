@@ -32,7 +32,9 @@ export function SecurityChip({ a }: { a: SecurityAssessment }) {
     <div className={`row v-chip v-${a.slug}`}>
       <Icon size={16} aria-hidden="true" />
       <span>
-        <strong>{verdictLabel(a.verdict)}</strong> · Confianza {a.confidence.toLowerCase()}
+        <strong>{verdictLabel(a.verdict)}</strong>
+        {/* Only low confidence changes what to do, so only that one is said. */}
+        {a.confidence === 'Baja' && ' · Datos poco seguros'}
         <br />{securityContext(a)}
       </span>
     </div>
@@ -151,6 +153,7 @@ export function SecurityDetail({
     <section className={`sec-box v-box v-box-${a.slug}`} aria-label="Seguridad de la zona">
       <h3>Seguridad de la zona</h3>
       <SecurityChip a={a} />
+      <p className="v-note">Son datos del distrito, no de la casa. Vale la pena ir a ver la zona.</p>
       {a.notices.map(n => (
         <p className="v-note" key={n.key + n.date}>
           Reporte distrital posterior al corte estadístico. No se suma a las cifras del OIJ.{' '}

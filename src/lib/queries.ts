@@ -158,7 +158,7 @@ export async function syncCatalog(payload: SyncPayload): Promise<{
   const db = getDb();
   const table = payload.rows;
   if (!Array.isArray(table) || table.length < 2) {
-    throw new Error('Selecciona el maestro completo con propiedades válidas.');
+    throw new Error('Seleccioná el maestro completo con propiedades válidas.');
   }
 
   const header = table[0].map((h) => String(h ?? '').trim());

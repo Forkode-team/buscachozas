@@ -141,7 +141,7 @@ const SLUGS: Record<Verdict, SecurityAssessment['slug']> = {
 
 export const PRECISION_LABELS: Record<Precision, string> = {
   barrio_verificado: 'Barrio verificado en fuentes oficiales',
-  distrito_declarado: 'Distrito según el anuncio (barrio sin verificar)',
+  distrito_declarado: 'Según el distrito que dice el anuncio',
   cerca_limite: 'Cerca de un límite entre distritos',
   ambigua: 'Ubicación ambigua entre distritos',
   sin_distrito: 'Distrito no identificado',
@@ -195,7 +195,19 @@ export function historyPointLabel(i: number): string {
   return `${MONTHS[t % 12]}-${Math.floor(t / 12)}`;
 }
 
-/** Plain-language summary of a district's quarterly history. */
+const MONTH_NAMES = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+  'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre',
+];
+
+/** «marzo de 2025» for the start of quarter i. */
+export function historyPointLongLabel(i: number): string {
+  const [y, m] = String(MODEL_META.history.desde).split('-').map(Number);
+  const t = y * 12 + (m - 1) + i * MODEL_META.history.paso_meses;
+  return `${MONTH_NAMES[t % 12]} de ${Math.floor(t / 12)}`;
+}
+
+/** Plain-language summary of a district's quarterly history, one idea per sentence. */
 export function historyText(d: DistrictModel): string {
   const v = d.historial.v as string;
   if (!v) return '';
@@ -206,20 +218,21 @@ export function historyText(d: DistrictModel): string {
   let start = n - 1;
   while (start > 0 && v[start - 1] === last) start--;
   const years = Math.round((n * MODEL_META.history.paso_meses) / 12);
-  const parts = [
-    high
-      ? `En los últimos ${years} años estuvo en Precaución alta ${high} de ${n} trimestres` +
-        (lethal ? ` (${lethal} con alerta de homicidios)` : '')
-      : `En los últimos ${years} años nunca estuvo en Precaución alta`,
-  ];
-  if (start === 0) parts.push(`siempre con el mismo resultado: ${HISTORY_LABELS[last]}`);
+  const sentences: string[] = [];
+  if (start === 0) sentences.push(`Siempre dio el mismo resultado: «${HISTORY_LABELS[last]}».`);
   else {
     const prev = v[start - 1] as HistoryCode;
-    parts.push(
-      `desde ${historyPointLabel(start)} está en ${HISTORY_LABELS[last]}; antes, ${HISTORY_LABELS[prev]}`
+    sentences.push(
+      `Desde ${historyPointLongLabel(start)} está en «${HISTORY_LABELS[last]}». Antes estaba en «${HISTORY_LABELS[prev]}».`
     );
   }
-  return parts.join('; ') + '.';
+  sentences.push(
+    high
+      ? `En los últimos ${years} años tuvo ${high} de ${n} trimestres en precaución alta` +
+        (lethal ? ` (${lethal} con alerta de homicidios).` : '.')
+      : `En los últimos ${years} años nunca estuvo en precaución alta.`
+  );
+  return sentences.join(' ');
 }
 
 /** Plain-language summary of how firm the verdict is. */
@@ -231,17 +244,19 @@ export function robustnessText(d: DistrictModel): string {
     const n = vs.filter((v) => v === 'Precaución alta').length;
     return (
       `El modelo daría «${verdictLabel(r.base)}», pero con ${n} de ${vs.length} supuestos distintos sale ` +
-      '«Precaución alta»; por precaución se muestra «Precaución alta».'
+      '«Precaución alta». Por precaución se muestra «Precaución alta».'
     );
   }
   if (r.base !== d.veredicto) {
     return (
       `El modelo daría «${verdictLabel(r.base)}», pero no pasa ${failed} de ${r.total} pruebas con ` +
-      `otros supuestos; por precaución se muestra «${verdictLabel(d.veredicto)}».`
+      `otros supuestos. Por precaución se muestra «${verdictLabel(d.veredicto)}».`
     );
   }
-  const level = failed === 0 ? 'firme' : failed === 1 ? 'bastante firme' : 'poco firme';
-  let text = `Resultado ${level}: se repite en ${r.ok} de ${r.total} pruebas con otros supuestos.`;
+  let text =
+    failed <= 1
+      ? `El resultado se sostiene con otros supuestos en ${r.ok} de ${r.total} pruebas.`
+      : `El resultado es poco firme: con otros supuestos se sostiene en ${r.ok} de ${r.total} pruebas.`;
   const variants = Object.values(r.variantes);
   const worse = variants.filter((v) => SEVERITY[v] > SEVERITY[d.veredicto]);
   if (worse.length) {
@@ -305,6 +320,17 @@ function highDims(d: DistrictModel): DimKey[] {
   return DIM_ORDER.filter((k) => d.dims[k].nivel === 'Alta');
 }
 
+/**
+ * Plain wording for the national comparison when the verdict is «Intermedia»:
+ * the estimate is not high, but the data cannot show that it is low either.
+ */
+export function homicideComparison(ratio: number): string {
+  const r = `${formatRatio(ratio)}×`;
+  if (ratio < 0.9) return `Homicidios bajo el promedio del país (${r}), pero con tan pocos casos no se puede decir que sean bajos`;
+  if (ratio <= 1.1) return `Homicidios casi iguales al promedio del país (${r})`;
+  return `Homicidios algo arriba del promedio del país (${r})`;
+}
+
 function reasonFor(verdict: Verdict, worst: DistrictModel | null, precision: Precision, multi: boolean): string {
   const where = worst && multi ? ` (${worst.distrito})` : '';
   if (!worst) return 'No se pudo identificar el distrito';
@@ -327,11 +353,11 @@ function reasonFor(verdict: Verdict, worst: DistrictModel | null, precision: Pre
   if (verdict === 'Intermedia') {
     if (worst.favorable_fragil) return `Pocos casos registrados, pero el resultado cambia con otros supuestos${where}`;
     if (precision === 'cerca_limite' && worst.veredicto === 'Favorable relativo') return 'Cerca de un límite distrital';
-    if (worst.pico12) return `Homicidios de los últimos 12 meses altos${where}`;
+    if (worst.pico12) return `Muchos homicidios en los últimos 12 meses${where}`;
     const high = highDims(worst);
-    if (high.length) return `${DIM_LABELS[high[0]]} altos${where}`;
+    if (high.length) return `Muchos casos de ${DIM_LABELS[high[0]].toLowerCase()}${where}`;
     if (worst.tendencia === 'Empeorando') return `Violencia contra personas en aumento${where}`;
-    return `Homicidios ${formatRatio(hom.rr[1])}× el país; no hay evidencia de que sean bajos${where}`;
+    return homicideComparison(hom.rr[1]) + where;
   }
   return 'Pocas denuncias de homicidios y asaltos en el distrito. Puede haber delitos sin denunciar';
 }
@@ -447,7 +473,7 @@ export function securityContext(a: SecurityAssessment) {
   } else if (a.locationWarning) {
     lines.push('Confirmá la ubicación antes de decidir');
   } else if (a.precision === 'barrio_verificado' && a.worst) {
-    lines.push('Distrito de referencia · ' + a.worst.distrito);
+    lines.push('Distrito ' + a.worst.distrito);
   } else {
     lines.push(a.precisionLabel);
   }
@@ -455,7 +481,7 @@ export function securityContext(a: SecurityAssessment) {
   if (a.candidates.length === 1) {
     const district = a.candidates[0];
     if (district.poblacion_incierta) lines.push('Estimación de población incierta');
-    if (district.alertas.some(t => t.startsWith('Distrito grande'))) lines.push('Puede haber diferencias importantes entre barrios');
+    if (district.alertas.some(t => t.startsWith('Distrito grande'))) lines.push('Cambia mucho de un barrio a otro');
   }
   if (lethal.length) lines.push('Alerta fuerte de homicidios en ' + lethal.map(d => d.distrito).join(', '));
   for (const n of a.notices) lines.push(`${n.subject} el ${formatShortDate(n.date)}, después del corte del OIJ. No se conoce la distancia a la vivienda`);

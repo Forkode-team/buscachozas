@@ -1,4 +1,4 @@
-import { formatMoney } from './parser';
+import { formatMoney, parsePrice } from './parser';
 import { securitySeverity } from './security-model';
 import { CALL_STATES, type ParsedListing } from './types';
 
@@ -8,6 +8,44 @@ export const CONTACT_LABELS = CALL_STATES.map((state) =>
 
 export function formatScore(score: number) {
   return score ? score.toLocaleString('es-CR', { minimumFractionDigits: 1 }) + '/10' : 'Sin evaluar';
+}
+
+/** «Encaja 7,8 de 10»: the same score, said the way a person would. */
+export function formatFit(score: number) {
+  return score
+    ? `Encaja ${score.toLocaleString('es-CR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} de 10`
+    : 'Sin evaluar';
+}
+
+const dayFmt = (timeZone: string) =>
+  new Intl.DateTimeFormat('es-CR', { timeZone, dateStyle: 'medium' });
+
+/**
+ * «7 dic 2026». Date-only values (2026-12-07) are calendar days, so they are
+ * formatted in UTC to avoid moving them a day back in Costa Rica.
+ */
+export function formatDay(value: string | null | undefined): string {
+  const text = (value || '').trim();
+  if (!text) return '';
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(text);
+  const date = new Date(dateOnly ? `${text}T00:00:00Z` : text);
+  if (Number.isNaN(date.getTime())) return text;
+  return dayFmt(dateOnly ? 'UTC' : 'America/Costa_Rica').format(date);
+}
+
+/** Writes colón amounts inside free text the same way as the rest of the app. */
+export function normalizeMoneyText(text: string): string {
+  return text.replace(/₡\s?(\d{1,3}(?:[,.]\d{3})+)(?![\d,.]\d)/g, (_, n) => formatMoney(parsePrice(n)));
+}
+
+/** Database-style keys such as EXCEPCION_SUPERIOR: are never shown. */
+const RAW_KEY = /\b[A-ZÁÉÍÓÚÑ]{2,}(?:_[A-ZÁÉÍÓÚÑ]+)+:\s*/g;
+
+/** The catalog's generic contact label, in a person's words. */
+export function contactName(name: string | null | undefined) {
+  const text = (name || '').trim();
+  if (!text || /^propietario\s*\/\s*anunciante$/i.test(text)) return 'Quién publica';
+  return text;
 }
 
 /**
@@ -33,6 +71,11 @@ export function sentenceCase(value: string) {
 
 const REASON_LABELS: Array<[RegExp, (m: RegExpMatchArray) => string]> = [
   [/^Fecha\s*>\s*45d o sin fecha visible$/i, () => 'Publicado hace más de 45 días o sin fecha'],
+  [/^Contacto en portal$/i, () => 'Sin teléfono en el anuncio'],
+  [
+    /^Precio\s*\+\s*(\d+)\s*%\s*\((.+)\)$/i,
+    (m) => `${formatMoney(parsePrice(m[2]))}, un ${m[1]} % arriba del tope`,
+  ],
   [/^Zona conexa\s*\((.+)\)$/i, (m) => `Zona vecina: ${m[1]}`],
   [/^Zona conexa$/i, () => 'Zona vecina'],
 ];
@@ -81,6 +124,8 @@ export function formatEntryCost(rent: number, deposit: string) {
 export type ProsCons = {
   pros: string;
   contras: string;
+  /** What makes up for the cons (EXCEPCION_SUPERIOR in the catalog). */
+  compensa: string;
   evidencia: string;
   otro: string;
 };
@@ -88,12 +133,21 @@ export type ProsCons = {
 /** Separa el texto «PROS: … CONTRAS: … | EVIDENCIA: …» en partes legibles. */
 export function splitProsCons(text: string | null | undefined): ProsCons {
   const raw = (text || '').trim();
-  const empty = { pros: '', contras: '', evidencia: '', otro: '' };
+  const empty = { pros: '', contras: '', compensa: '', evidencia: '', otro: '' };
   if (!raw) return empty;
+  const unquote = (t?: string) => (t || '').trim().replace(/^["“]|["”]$/g, '').trim();
+  const clean = (t?: string) => normalizeMoneyText(unquote(t).replace(RAW_KEY, '').trim());
   const m = raw.match(
     /^\s*PROS:\s*([\s\S]*?)\s*\|?\s*CONTRAS:\s*([\s\S]*?)\s*(?:\|\s*EVIDENCIA:\s*([\s\S]*))?$/i
   );
-  if (!m) return { ...empty, otro: raw };
-  const clean = (t?: string) => (t || '').trim().replace(/^["“]|["”]$/g, '').trim();
-  return { pros: clean(m[1]), contras: clean(m[2]), evidencia: clean(m[3]), otro: '' };
+  if (!m) return { ...empty, otro: clean(raw) };
+  const [contras, ...extra] = m[2].split(/\s*\|\s*EXCEPCION_SUPERIOR:\s*/i);
+  return {
+    pros: clean(m[1]),
+    contras: clean(contras),
+    compensa: clean(extra.join(' ')),
+    // The ad's own words stay as quoted.
+    evidencia: unquote(m[3]),
+    otro: '',
+  };
 }

@@ -29,9 +29,19 @@ export function occupation(notes: string) {
   return notes.match(/(?:m[aá]x(?:imo)?\.?\s*\d(?:-\d)? (?:personas|adultos)(?: y 1 niño)?|para pareja con orden patronal|para 2 adultos sin niños|agua extra si son 3 personas|solo para una mujer)/i)?.[0] || '';
 }
 
+/**
+ * How the last link check went, in plain words. The raw status and reason
+ * (REVISAR, HTTP 403…) stay in «Datos técnicos» via revisionRaw().
+ */
 export function revisionText(r: Record<string, string>) {
-  if (!r.revision_fecha) return 'Enlace pendiente de revisión';
+  if (!r.revision_fecha) return 'Todavía no revisamos el enlace';
   const date = new Intl.DateTimeFormat('es-CR', { timeZone: 'America/Costa_Rica', dateStyle: 'medium' }).format(new Date(r.revision_fecha));
-  return r.revision_estado === 'FICHA' ? 'Enlace revisado el ' + date :
-    (r.revision_estado === 'BAJA' ? 'Baja' : 'Revisar') + ' · ' + date + ' · ' + r.revision_motivo;
+  if (r.revision_estado === 'FICHA') return 'Enlace revisado el ' + date;
+  if (r.revision_estado === 'BAJA') return `El anuncio ya no está publicado (revisado el ${date})`;
+  return `El ${date} no pudimos abrir el anuncio. Puede que ya no esté`;
+}
+
+/** «REVISAR · HTTP 403» for the technical details. */
+export function revisionRaw(r: Record<string, string>) {
+  return [r.revision_estado, r.revision_motivo].filter(Boolean).join(' · ');
 }

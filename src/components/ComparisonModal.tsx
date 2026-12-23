@@ -4,6 +4,7 @@ import { revisionText } from '@/lib/listing-facts';
 
 import {
   CONTACT_LABELS,
+  formatDay,
   formatEntryCost,
   formatScore,
   worstSecurityIds,
@@ -107,11 +108,11 @@ export function ComparisonModal({
       get: (p) => formatEntryCost(p.price, p.raw.deposito),
     },
     { label: 'Ocupación', get: p => p.raw.condiciones_ocupacion || 'Sin confirmar' },
-    { label: 'Publicación', get: p => p.raw.fecha_publicacion || 'Sin confirmar' },
+    { label: 'Publicación', get: p => formatDay(p.raw.fecha_publicacion) || 'Sin confirmar' },
     { label: 'Enlace', get: p => revisionText(p.raw) },
     { label: 'Privacidad', get: (p) => p.privacy },
     {
-      label: 'Ajuste del alquiler',
+      label: 'Qué tan bien encaja',
       get: (p) => (formatScore(p.score)),
       highlightMaxScore: true,
     },

@@ -188,8 +188,9 @@ describe('Robustez e historial', () => {
 
   it('explica historial y firmeza en lenguaje simple', () => {
     const d = getDistrict('san jose|carmen')!;
-    expect(historyText(d)).toMatch(/^En los últimos \d+ años estuvo en Precaución alta \d+ de \d+ trimestres/);
-    expect(robustnessText(d)).toMatch(/^Resultado (firme|bastante firme|poco firme): se repite en \d de \d pruebas/);
+    expect(historyText(d)).toMatch(/En los últimos \d+ años tuvo \d+ de \d+ trimestres en precaución alta/);
+    expect(historyText(d)).not.toMatch(/;|[a-z]{3}-\d{4}/);
+    expect(robustnessText(d)).toMatch(/^El resultado (se sostiene|es poco firme)[^;]* \d de \d pruebas\./);
     // Pavas: Precaución alta por la regla estricta: se explica.
     expect(robustnessText(getDistrict('san jose|pavas')!)).toMatch(
       /^El modelo daría «Intermedia», pero con 3 de 4 supuestos distintos sale «Precaución alta»/
