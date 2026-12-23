@@ -3466,3 +3466,10 @@ article.card-matched-flash {
     width: 72px;
   }
 }
+
+/* En celular la etiqueta «Agregada» tapaba el aviso de fotos que faltan. */
+@media (max-width: 640px) {
+  .cover-empty:has(.flags > *) .placeholder {
+    padding-top: 44px;
+  }
+}
