@@ -24,8 +24,6 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    env:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
     steps:
       - uses: actions/checkout@v5
 
@@ -87,14 +85,7 @@ jobs:
           git commit -F model/.cache/commit.txt
           git push origin HEAD:main
 
-      # Si el proyecto de Vercel está conectado a GitHub, el push ya despliega y este paso se omite.
-      # Si no, se despliega con un token guardado como secreto VERCEL_TOKEN.
-      - name: Desplegar en Vercel (solo con VERCEL_TOKEN)
-        if: steps.model.outputs.changed == 'true' && env.VERCEL_TOKEN != ''
-        env:
-          VERCEL_ORG_ID: team_GzEPZIiLKntWYvcPSlESqQU7
-          VERCEL_PROJECT_ID: prj_6i4YNMVgUpIwxx1Q6rO1HBtRzYl4
-        run: npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
+      # Vercel está conectado a GitHub: el push del paso anterior despliega producción.
 
       - name: Avisar si algo falló
         if: failure()
