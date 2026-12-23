@@ -36,6 +36,16 @@
   "vehiculo": 173.96,
   "moto": 48.33
  },
+ "robustez": {
+  "pruebas": [
+   "Con la estimación de población INEC 2022",
+   "Con una ventana de 24 meses",
+   "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)",
+   "Sin filas repetidas en el registro del OIJ",
+   "Bootstrap: 200 réplicas sorteando los meses; el veredicto se repite en al menos el 80 % de ellas"
+  ],
+  "regla": "«Pocos casos registrados» exige pasar todas las pruebas; si falla alguna se muestra «Intermedia». Las pruebas nunca quitan una «Precaución alta» ni una alerta de homicidios."
+ },
  "distritos": {
   "san jose|carmen": {
    "distrito": "Carmen",
@@ -106,6 +116,18 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.316,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 1.0,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "ALERTA FUERTE: el límite inferior del intervalo del 90 % de la tasa de homicidios (36 m) es ≥1,5× la nacional",
     "Asaltos a personas altos",
@@ -113,7 +135,48 @@
     "Delitos contra viviendas altos",
     "Robo/tacha de motos alto",
     "Zona con mucha actividad comercial: la tasa por residente es poco representativa"
-   ]
+   ],
+   "historial": {
+    "v": "LLLLLLLLLLLALAAAAAAAAAALAAALLLLLLLLL",
+    "hom": [
+     4.2,
+     4.73,
+     3.64,
+     4.14,
+     4.22,
+     4.21,
+     5.11,
+     5.52,
+     5.47,
+     4.77,
+     3.41,
+     2.95,
+     2.98,
+     2.53,
+     2.61,
+     2.19,
+     2.21,
+     2.25,
+     1.78,
+     1.29,
+     1.28,
+     2.26,
+     2.72,
+     3.18,
+     2.65,
+     3.11,
+     3.06,
+     3.45,
+     4.34,
+     6.08,
+     5.55,
+     5.86,
+     5.82,
+     4.98,
+     5.49,
+     5.61
+    ]
+   }
   },
   "san jose|merced": {
    "distrito": "Merced",
@@ -184,13 +247,66 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.122,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 1.0,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "ALERTA FUERTE: el límite inferior del intervalo del 90 % de la tasa de homicidios (36 m) es ≥1,5× la nacional",
     "Asaltos a personas altos",
     "Delitos contra peatones/pasajeros altos",
     "Delitos contra viviendas altos",
     "Robo/tacha de motos alto"
-   ]
+   ],
+   "historial": {
+    "v": "LLLLLLLLLLLLLLLALLLAALLAAALLLLLLLLLL",
+    "hom": [
+     2.88,
+     3.01,
+     2.93,
+     3.64,
+     3.52,
+     3.5,
+     3.66,
+     4.07,
+     4.23,
+     4.27,
+     3.99,
+     3.88,
+     3.44,
+     3.15,
+     3.05,
+     2.19,
+     2.47,
+     2.61,
+     2.44,
+     1.85,
+     1.96,
+     2.33,
+     2.36,
+     2.12,
+     2.2,
+     2.23,
+     2.3,
+     2.32,
+     2.61,
+     2.76,
+     3.24,
+     3.88,
+     4.16,
+     4.0,
+     4.17,
+     4.79
+    ]
+   }
   },
   "san jose|hospital": {
    "distrito": "Hospital",
@@ -261,13 +377,66 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.159,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 1.0,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "ALERTA FUERTE: el límite inferior del intervalo del 90 % de la tasa de homicidios (36 m) es ≥1,5× la nacional",
     "Asaltos a personas altos",
     "Delitos contra peatones/pasajeros altos",
     "Delitos contra viviendas altos",
     "Robo/tacha de motos alto"
-   ]
+   ],
+   "historial": {
+    "v": "LLLLLLLLLLLLLALAAAAAAAAAALAALAAALLLL",
+    "hom": [
+     3.46,
+     3.83,
+     3.74,
+     3.64,
+     3.75,
+     3.92,
+     3.17,
+     3.26,
+     3.27,
+     3.01,
+     3.31,
+     3.05,
+     2.55,
+     2.15,
+     2.18,
+     2.0,
+     1.67,
+     1.97,
+     1.94,
+     1.84,
+     1.7,
+     1.75,
+     1.75,
+     1.92,
+     1.96,
+     2.11,
+     1.9,
+     2.05,
+     2.09,
+     1.88,
+     1.92,
+     2.0,
+     2.32,
+     2.56,
+     2.6,
+     2.86
+    ]
+   }
   },
   "san jose|catedral": {
    "distrito": "Catedral",
@@ -338,6 +507,18 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.258,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 1.0,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "ALERTA FUERTE por precaución: con la estimación INEC 2022 de población el límite inferior del intervalo del 90 % de homicidios es 1,56× la nacional (≥1,5×); con la serie INEC 2000-2050 es 1,46×",
     "Asaltos a personas altos",
@@ -345,7 +526,48 @@
     "Delitos contra viviendas altos",
     "Robo/tacha de motos alto",
     "Zona con mucha actividad comercial: la tasa por residente es poco representativa"
-   ]
+   ],
+   "historial": {
+    "v": "LLLLLLLAAAAAAAAAAAAAAAAAAAALLAAAAAAL",
+    "hom": [
+     2.49,
+     2.89,
+     2.55,
+     2.69,
+     2.71,
+     2.56,
+     2.44,
+     2.02,
+     1.76,
+     1.91,
+     1.92,
+     1.53,
+     1.52,
+     0.96,
+     1.4,
+     1.27,
+     1.39,
+     1.53,
+     1.65,
+     1.8,
+     1.91,
+     1.58,
+     1.51,
+     1.44,
+     1.53,
+     1.7,
+     1.43,
+     2.16,
+     2.12,
+     1.84,
+     1.81,
+     1.87,
+     1.75,
+     1.88,
+     1.91,
+     2.16
+    ]
+   }
   },
   "san jose|zapote": {
    "distrito": "Zapote",
@@ -416,11 +638,64 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.151,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 0.98,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "Asaltos a personas altos",
     "Delitos contra peatones/pasajeros altos",
     "Violencia contra personas en aumento (12 m vs 24 m previos)"
-   ]
+   ],
+   "historial": {
+    "v": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "hom": [
+     1.05,
+     0.94,
+     1.03,
+     1.03,
+     0.71,
+     0.71,
+     0.71,
+     0.61,
+     0.62,
+     0.4,
+     0.41,
+     0.42,
+     0.42,
+     0.31,
+     0.2,
+     0.2,
+     0.19,
+     0.18,
+     0.17,
+     0.17,
+     0.26,
+     0.36,
+     0.24,
+     0.32,
+     0.31,
+     0.29,
+     0.29,
+     0.27,
+     0.27,
+     0.42,
+     0.41,
+     0.4,
+     0.32,
+     0.25,
+     0.26,
+     0.18
+    ]
+   }
   },
   "san jose|san francisco de dos rios": {
    "distrito": "San Francisco de Dos Ríos",
@@ -491,10 +766,63 @@
    "favorable_fragil": false,
    "sensible": true,
    "comercial": 0.171,
+   "robustez": {
+    "ok": 2,
+    "total": 5,
+    "estabilidad": 0.69,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Intermedia",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Intermedia"
+    }
+   },
    "alertas": [
     "Asaltos a personas altos",
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "AAAAAAAAAAAAAAAAAISSIIIIIIIIIIAAAAAA",
+    "hom": [
+     0.98,
+     0.97,
+     1.25,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.06,
+     1.17,
+     1.27,
+     1.29,
+     1.09,
+     1.09,
+     0.79,
+     0.7,
+     0.48,
+     0.47,
+     0.56,
+     0.56,
+     0.64,
+     0.53,
+     0.5,
+     0.47,
+     0.37,
+     0.35,
+     0.35,
+     0.33,
+     0.33,
+     0.32,
+     0.38,
+     0.44,
+     0.37,
+     0.38,
+     0.31,
+     0.32
+    ]
+   }
   },
   "san jose|uruca": {
    "distrito": "Uruca",
@@ -565,11 +893,64 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.121,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 1.0,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "Asaltos a personas altos",
     "Delitos contra peatones/pasajeros altos",
     "Distrito grande (≥40.000 hab.): probable heterogeneidad interna"
-   ]
+   ],
+   "historial": {
+    "v": "LLLLLLLLLLLAAAAALLAAAAAAAAAAAAAAAAAA",
+    "hom": [
+     2.59,
+     2.45,
+     2.46,
+     2.45,
+     2.51,
+     2.32,
+     2.39,
+     2.21,
+     2.17,
+     2.29,
+     2.12,
+     1.98,
+     1.85,
+     1.97,
+     1.93,
+     1.88,
+     2.14,
+     2.19,
+     1.81,
+     1.69,
+     1.65,
+     1.6,
+     1.62,
+     1.58,
+     1.63,
+     1.61,
+     1.61,
+     1.79,
+     1.67,
+     1.74,
+     1.71,
+     1.77,
+     1.68,
+     1.63,
+     1.54,
+     1.44
+    ]
+   }
   },
   "san jose|mata redonda": {
    "distrito": "Mata Redonda",
@@ -640,12 +1021,65 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.17,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 1.0,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "Asaltos a personas altos",
     "Delitos contra peatones/pasajeros altos",
     "Delitos contra viviendas altos",
     "Robo/tacha de motos alto"
-   ]
+   ],
+   "historial": {
+    "v": "AAAAALLLLLLLAAAAAAAAAAAAAAAAAAAAAAAA",
+    "hom": [
+     1.55,
+     1.95,
+     2.09,
+     2.1,
+     2.3,
+     2.49,
+     2.7,
+     2.89,
+     2.89,
+     2.53,
+     2.73,
+     2.55,
+     2.16,
+     2.15,
+     1.99,
+     2.22,
+     2.0,
+     2.21,
+     1.98,
+     1.78,
+     1.55,
+     1.51,
+     1.25,
+     1.0,
+     0.98,
+     0.59,
+     0.57,
+     0.39,
+     0.38,
+     0.06,
+     0.06,
+     0.2,
+     0.2,
+     0.21,
+     0.21,
+     0.21
+    ]
+   }
   },
   "san jose|pavas": {
    "distrito": "Pavas",
@@ -716,10 +1150,63 @@
    "favorable_fragil": false,
    "sensible": true,
    "comercial": 0.108,
+   "robustez": {
+    "ok": 1,
+    "total": 5,
+    "estabilidad": 0.41,
+    "base": "Intermedia",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Intermedia",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "Distrito grande (≥40.000 hab.): probable heterogeneidad interna",
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "LLLLLLLLLLLLAAAAAAAAAAAAAAAAAAAAAAAI",
+    "hom": [
+     2.29,
+     2.17,
+     2.0,
+     1.79,
+     1.84,
+     1.83,
+     1.93,
+     1.92,
+     1.94,
+     2.08,
+     1.89,
+     1.99,
+     1.71,
+     1.63,
+     1.61,
+     1.59,
+     1.62,
+     1.52,
+     1.41,
+     1.41,
+     1.29,
+     1.14,
+     1.13,
+     1.04,
+     1.13,
+     1.13,
+     1.14,
+     1.15,
+     1.17,
+     1.25,
+     1.44,
+     1.48,
+     1.56,
+     1.54,
+     1.49,
+     1.5
+    ]
+   }
   },
   "san jose|hatillo": {
    "distrito": "Hatillo",
@@ -790,11 +1277,64 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.078,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 1.0,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "ALERTA FUERTE: el límite inferior del intervalo del 90 % de la tasa de homicidios (36 m) es ≥1,5× la nacional",
     "Asaltos a personas altos",
     "Distrito grande (≥40.000 hab.): probable heterogeneidad interna"
-   ]
+   ],
+   "historial": {
+    "v": "AIIIIIIIIIIIIIIIIIIIIIIIIIIIIAALLLLL",
+    "hom": [
+     1.49,
+     1.22,
+     1.24,
+     1.11,
+     0.95,
+     1.19,
+     1.19,
+     1.27,
+     1.41,
+     1.41,
+     1.3,
+     1.32,
+     1.31,
+     1.18,
+     1.07,
+     0.99,
+     0.84,
+     0.58,
+     0.61,
+     0.44,
+     0.47,
+     0.65,
+     0.66,
+     0.73,
+     0.74,
+     1.04,
+     1.36,
+     1.37,
+     1.4,
+     1.8,
+     1.85,
+     2.25,
+     2.37,
+     2.43,
+     2.59,
+     2.61
+    ]
+   }
   },
   "san jose|san sebastian": {
    "distrito": "San Sebastián",
@@ -865,6 +1405,18 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.11,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 1.0,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "Homicidios altos frente a la tasa nacional",
     "Pico reciente de homicidios (algún año ≥3× la tasa nacional)",
@@ -872,7 +1424,48 @@
     "Asaltos a personas altos",
     "Delitos contra peatones/pasajeros altos",
     "Distrito grande (≥40.000 hab.): probable heterogeneidad interna"
-   ]
+   ],
+   "historial": {
+    "v": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALA",
+    "hom": [
+     1.79,
+     1.83,
+     1.69,
+     1.8,
+     1.64,
+     1.58,
+     1.48,
+     1.42,
+     1.16,
+     0.99,
+     0.95,
+     0.97,
+     0.96,
+     0.91,
+     0.91,
+     0.75,
+     0.73,
+     0.67,
+     0.66,
+     0.71,
+     0.59,
+     0.62,
+     0.64,
+     0.8,
+     0.88,
+     0.84,
+     0.87,
+     0.83,
+     0.9,
+     1.08,
+     1.18,
+     1.15,
+     1.54,
+     1.88,
+     2.04,
+     1.91
+    ]
+   }
   },
   "desamparados|desamparados": {
    "distrito": "Desamparados",
@@ -943,18 +1536,71 @@
    "favorable_fragil": false,
    "sensible": true,
    "comercial": 0.146,
+   "robustez": {
+    "ok": 3,
+    "total": 5,
+    "estabilidad": 0.49,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Intermedia",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "Asaltos a personas altos",
     "Robo/tacha de motos alto",
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "ALLAAAAAAAAAAAAAAAAIIIIIIIIIIIIIIIAA",
+    "hom": [
+     1.76,
+     2.08,
+     1.92,
+     1.51,
+     1.45,
+     1.44,
+     1.52,
+     1.45,
+     1.6,
+     1.27,
+     1.34,
+     1.37,
+     1.43,
+     1.23,
+     1.24,
+     1.18,
+     1.16,
+     1.02,
+     0.93,
+     0.86,
+     0.64,
+     0.69,
+     0.65,
+     0.67,
+     0.6,
+     0.57,
+     0.56,
+     0.69,
+     0.78,
+     0.86,
+     0.89,
+     0.87,
+     1.0,
+     1.02,
+     0.99,
+     0.91
+    ]
+   }
   },
   "desamparados|san miguel": {
    "distrito": "San Miguel",
    "canton": "Desamparados",
    "provincia": "San José",
    "poblacion": 38584,
-   "veredicto": "Favorable relativo",
+   "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
     "hom": {
@@ -1015,10 +1661,65 @@
    "tendencia": "Estable",
    "pico12": false,
    "pico_anual": false,
-   "favorable_fragil": false,
+   "favorable_fragil": true,
    "sensible": false,
    "comercial": 0.099,
-   "alertas": []
+   "robustez": {
+    "ok": 4,
+    "total": 5,
+    "estabilidad": 0.76,
+    "base": "Favorable relativo",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Favorable relativo",
+     "Con una ventana de 24 meses": "Favorable relativo",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Favorable relativo",
+     "Sin filas repetidas en el registro del OIJ": "Favorable relativo"
+    }
+   },
+   "alertas": [
+    "Tendría «Pocos casos registrados», pero el resultado no se sostiene en todas las pruebas de robustez: se muestra como Intermedia"
+   ],
+   "historial": {
+    "v": "IIIIIIIIIIIIIIIIIIIIFFFFFFFFFFFFFFFI",
+    "hom": [
+     0.93,
+     0.91,
+     1.16,
+     1.22,
+     1.28,
+     1.21,
+     1.28,
+     1.02,
+     1.16,
+     1.03,
+     1.1,
+     1.05,
+     1.18,
+     1.11,
+     0.92,
+     0.86,
+     0.78,
+     0.77,
+     0.62,
+     0.62,
+     0.48,
+     0.46,
+     0.38,
+     0.3,
+     0.18,
+     0.17,
+     0.12,
+     0.16,
+     0.25,
+     0.24,
+     0.28,
+     0.28,
+     0.32,
+     0.32,
+     0.33,
+     0.33
+    ]
+   }
   },
   "desamparados|san juan de dios": {
    "distrito": "San Juan de Dios",
@@ -1089,10 +1790,63 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.135,
+   "robustez": {
+    "ok": 4,
+    "total": 5,
+    "estabilidad": 0.59,
+    "base": "Intermedia",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Intermedia",
+     "Con una ventana de 24 meses": "Intermedia",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Intermedia",
+     "Sin filas repetidas en el registro del OIJ": "Intermedia"
+    }
+   },
    "alertas": [
     "Homicidios de los últimos 12 meses ≥2× la tasa nacional",
     "Población incierta: la proyección INEC 2025 difiere +25 % de la estimación 2022"
-   ]
+   ],
+   "historial": {
+    "v": "IIIIIIIIIIIIIIIIISSSSIIIIIIIIIIIIIII",
+    "hom": [
+     1.21,
+     1.09,
+     1.08,
+     1.07,
+     0.97,
+     1.16,
+     0.87,
+     0.77,
+     0.78,
+     0.68,
+     0.58,
+     0.49,
+     0.39,
+     0.59,
+     0.69,
+     0.69,
+     0.78,
+     0.57,
+     0.56,
+     0.55,
+     0.54,
+     0.71,
+     0.67,
+     1.07,
+     1.12,
+     0.91,
+     0.89,
+     0.78,
+     0.83,
+     0.81,
+     0.86,
+     0.97,
+     1.23,
+     1.11,
+     1.2,
+     1.15
+    ]
+   }
   },
   "desamparados|san rafael arriba": {
    "distrito": "San Rafael Arriba",
@@ -1163,12 +1917,65 @@
    "favorable_fragil": false,
    "sensible": true,
    "comercial": 0.116,
+   "robustez": {
+    "ok": 2,
+    "total": 5,
+    "estabilidad": 0.64,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Intermedia",
+     "Con una ventana de 24 meses": "Intermedia",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "Homicidios altos frente a la tasa nacional",
     "Homicidios de los últimos 12 meses ≥2× la tasa nacional",
     "Población incierta: la proyección INEC 2025 difiere -24 % de la estimación 2022",
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "IIIIIIIIIIIIISIIISSIIIIIIIIIIIIIIIIA",
+    "hom": [
+     0.89,
+     1.01,
+     1.0,
+     0.99,
+     0.99,
+     1.24,
+     0.86,
+     0.86,
+     0.87,
+     0.74,
+     1.0,
+     0.89,
+     0.76,
+     0.63,
+     0.76,
+     0.76,
+     0.88,
+     0.74,
+     0.72,
+     0.98,
+     0.96,
+     0.93,
+     0.76,
+     0.72,
+     0.81,
+     1.42,
+     1.38,
+     1.32,
+     1.3,
+     1.16,
+     1.33,
+     1.11,
+     1.19,
+     1.21,
+     1.32,
+     1.71
+    ]
+   }
   },
   "desamparados|san antonio": {
    "distrito": "San Antonio",
@@ -1239,10 +2046,63 @@
    "favorable_fragil": false,
    "sensible": true,
    "comercial": 0.169,
+   "robustez": {
+    "ok": 3,
+    "total": 5,
+    "estabilidad": 0.92,
+    "base": "Intermedia",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Sin evidencia suficiente",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Intermedia",
+     "Sin filas repetidas en el registro del OIJ": "Intermedia"
+    }
+   },
    "alertas": [
     "Población incierta: la proyección INEC 2025 difiere +21 % de la estimación 2022",
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "SSSSSSSSASASSSSSSSSSSSSIIIIIIIIIIIII",
+    "hom": [
+     0.91,
+     0.71,
+     0.72,
+     0.71,
+     0.71,
+     0.7,
+     0.7,
+     0.7,
+     0.53,
+     0.52,
+     0.53,
+     0.54,
+     0.54,
+     0.54,
+     0.35,
+     0.34,
+     0.33,
+     0.32,
+     0.5,
+     0.3,
+     0.29,
+     0.28,
+     0.26,
+     0.24,
+     0.23,
+     0.22,
+     0.21,
+     0.2,
+     0.2,
+     0.19,
+     0.05,
+     0.05,
+     0.05,
+     0.06,
+     0.06,
+     0.06
+    ]
+   }
   },
   "desamparados|frailes": {
    "distrito": "Frailes",
@@ -1313,9 +2173,62 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.222,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 1.0,
+    "base": "Sin evidencia suficiente",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Sin evidencia suficiente",
+     "Con una ventana de 24 meses": "Sin evidencia suficiente",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Sin evidencia suficiente",
+     "Sin filas repetidas en el registro del OIJ": "Sin evidencia suficiente"
+    }
+   },
    "alertas": [
-    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)"
-   ]
+    "Muy pocos datos: la tasa es incierta (distrito pequeño o pocos hechos esperados)"
+   ],
+   "historial": {
+    "v": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+    "hom": [
+     0.67,
+     0.65,
+     0.67,
+     0.66,
+     0.65,
+     0.65,
+     0.65,
+     0.3,
+     0.31,
+     0.29,
+     0.31,
+     0.33,
+     0.32,
+     0.32,
+     0.3,
+     0.29,
+     0.27,
+     0.25,
+     0.23,
+     0.21,
+     0.2,
+     0.2,
+     0.18,
+     0.15,
+     0.15,
+     0.12,
+     0.12,
+     0.12,
+     0.12,
+     0.11,
+     0.11,
+     0.12,
+     0.12,
+     0.12,
+     0.13,
+     0.12
+    ]
+   }
   },
   "desamparados|patarra": {
    "distrito": "Patarrá",
@@ -1386,7 +2299,60 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.102,
-   "alertas": []
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 0.98,
+    "base": "Favorable relativo",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Favorable relativo",
+     "Con una ventana de 24 meses": "Favorable relativo",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Favorable relativo",
+     "Sin filas repetidas en el registro del OIJ": "Favorable relativo"
+    }
+   },
+   "alertas": [],
+   "historial": {
+    "v": "IIIIIIIIIISSIIIISIIIISSSIFFFFFFFFFFF",
+    "hom": [
+     0.14,
+     0.13,
+     0.15,
+     0.14,
+     0.28,
+     0.28,
+     0.28,
+     0.28,
+     0.28,
+     0.43,
+     0.59,
+     0.6,
+     0.9,
+     0.9,
+     0.9,
+     1.06,
+     0.89,
+     1.04,
+     1.02,
+     1.02,
+     0.99,
+     0.82,
+     0.63,
+     0.6,
+     0.32,
+     0.3,
+     0.29,
+     0.16,
+     0.16,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.15,
+     0.15
+    ]
+   }
   },
   "desamparados|san cristobal": {
    "distrito": "San Cristóbal",
@@ -1457,9 +2423,62 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.16,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 1.0,
+    "base": "Sin evidencia suficiente",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Sin evidencia suficiente",
+     "Con una ventana de 24 meses": "Sin evidencia suficiente",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Sin evidencia suficiente",
+     "Sin filas repetidas en el registro del OIJ": "Sin evidencia suficiente"
+    }
+   },
    "alertas": [
-    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)"
-   ]
+    "Muy pocos datos: la tasa es incierta (distrito pequeño o pocos hechos esperados)"
+   ],
+   "historial": {
+    "v": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+    "hom": [
+     0.31,
+     0.29,
+     0.33,
+     0.98,
+     0.98,
+     0.98,
+     0.98,
+     0.98,
+     0.98,
+     0.98,
+     0.99,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.29,
+     0.27,
+     0.25,
+     0.23,
+     0.21,
+     0.2,
+     0.19,
+     0.17,
+     0.15,
+     0.14,
+     0.12,
+     0.12,
+     0.12,
+     0.11,
+     0.11,
+     0.11,
+     0.11,
+     0.11,
+     0.12,
+     0.12,
+     0.12
+    ]
+   }
   },
   "desamparados|rosario": {
    "distrito": "Rosario",
@@ -1530,10 +2549,63 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.303,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 1.0,
+    "base": "Sin evidencia suficiente",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Sin evidencia suficiente",
+     "Con una ventana de 24 meses": "Sin evidencia suficiente",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Sin evidencia suficiente",
+     "Sin filas repetidas en el registro del OIJ": "Sin evidencia suficiente"
+    }
+   },
    "alertas": [
-    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
+    "Muy pocos datos: la tasa es incierta (distrito pequeño o pocos hechos esperados)",
     "Zona con mucha actividad comercial: la tasa por residente es poco representativa"
-   ]
+   ],
+   "historial": {
+    "v": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+    "hom": [
+     0.35,
+     0.33,
+     0.37,
+     0.35,
+     0.34,
+     0.34,
+     0.33,
+     0.34,
+     0.35,
+     0.33,
+     0.34,
+     0.36,
+     0.35,
+     0.36,
+     0.34,
+     0.33,
+     0.31,
+     0.28,
+     0.26,
+     0.24,
+     0.23,
+     0.65,
+     0.62,
+     0.59,
+     0.57,
+     0.54,
+     0.53,
+     0.51,
+     0.51,
+     0.49,
+     0.49,
+     0.48,
+     0.48,
+     0.14,
+     0.14,
+     0.14
+    ]
+   }
   },
   "desamparados|damas": {
    "distrito": "Damas",
@@ -1604,10 +2676,63 @@
    "favorable_fragil": false,
    "sensible": true,
    "comercial": 0.036,
+   "robustez": {
+    "ok": 3,
+    "total": 5,
+    "estabilidad": 0.14,
+    "base": "Sin evidencia suficiente",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Sin evidencia suficiente",
+     "Con una ventana de 24 meses": "Favorable relativo",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Sin evidencia suficiente",
+     "Sin filas repetidas en el registro del OIJ": "Sin evidencia suficiente"
+    }
+   },
    "alertas": [
-    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
+    "Muy pocos datos: la tasa es incierta (distrito pequeño o pocos hechos esperados)",
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "ISSSIIIIIIIIIIIISSSSSSSSSSSISSSIIISS",
+    "hom": [
+     0.86,
+     0.7,
+     0.7,
+     0.55,
+     0.26,
+     0.26,
+     0.26,
+     0.26,
+     0.41,
+     0.41,
+     0.27,
+     0.28,
+     0.42,
+     0.42,
+     0.42,
+     0.42,
+     0.55,
+     0.54,
+     0.53,
+     0.52,
+     0.51,
+     0.5,
+     0.6,
+     0.57,
+     0.55,
+     0.53,
+     0.63,
+     0.72,
+     0.59,
+     0.58,
+     0.57,
+     0.76,
+     0.65,
+     0.66,
+     0.57,
+     0.57
+    ]
+   }
   },
   "desamparados|san rafael abajo": {
    "distrito": "San Rafael Abajo",
@@ -1678,9 +2803,62 @@
    "favorable_fragil": false,
    "sensible": true,
    "comercial": 0.147,
+   "robustez": {
+    "ok": 3,
+    "total": 5,
+    "estabilidad": 0.65,
+    "base": "Intermedia",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Intermedia",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Intermedia",
+     "Sin filas repetidas en el registro del OIJ": "Intermedia"
+    }
+   },
    "alertas": [
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "IIIIAAAAAIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "hom": [
+     1.2,
+     1.09,
+     0.9,
+     0.8,
+     0.71,
+     0.53,
+     0.44,
+     0.53,
+     0.45,
+     0.44,
+     0.45,
+     0.55,
+     0.55,
+     0.55,
+     0.55,
+     0.55,
+     0.54,
+     0.53,
+     0.52,
+     0.42,
+     0.5,
+     0.49,
+     0.55,
+     0.44,
+     0.5,
+     0.56,
+     0.62,
+     0.74,
+     0.86,
+     0.97,
+     1.02,
+     1.12,
+     1.18,
+     1.33,
+     1.22,
+     1.38
+    ]
+   }
   },
   "desamparados|gravilias": {
    "distrito": "Gravilias",
@@ -1751,7 +2929,60 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.115,
-   "alertas": []
+   "robustez": {
+    "ok": 4,
+    "total": 5,
+    "estabilidad": 0.69,
+    "base": "Intermedia",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Intermedia",
+     "Con una ventana de 24 meses": "Intermedia",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Intermedia",
+     "Sin filas repetidas en el registro del OIJ": "Intermedia"
+    }
+   },
+   "alertas": [],
+   "historial": {
+    "v": "SSSSSSSSSSSSSSSSSSSSISSSSISIIIIIIIII",
+    "hom": [
+     0.52,
+     0.51,
+     0.51,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.64,
+     0.63,
+     0.51,
+     0.65,
+     0.52,
+     0.52,
+     0.52,
+     0.52,
+     0.5,
+     0.5,
+     0.48,
+     0.48,
+     0.47,
+     0.58,
+     0.68,
+     0.52,
+     0.51,
+     0.48,
+     0.58,
+     0.87,
+     0.95,
+     0.93,
+     0.91,
+     0.89,
+     1.07,
+     1.18,
+     1.01,
+     1.02
+    ]
+   }
   },
   "desamparados|los guido": {
    "distrito": "Los Guido",
@@ -1822,9 +3053,62 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.032,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 1.0,
+    "base": "Favorable relativo",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Favorable relativo",
+     "Con una ventana de 24 meses": "Favorable relativo",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Favorable relativo",
+     "Sin filas repetidas en el registro del OIJ": "Favorable relativo"
+    }
+   },
    "alertas": [
     "Población incierta: la proyección INEC 2025 difiere +26 % de la estimación 2022"
-   ]
+   ],
+   "historial": {
+    "v": "AAIIIIIIIFFFFFIIIFFFFFFFFFFFFFFFFFFF",
+    "hom": [
+     1.33,
+     1.31,
+     1.05,
+     0.72,
+     0.55,
+     0.55,
+     0.55,
+     0.47,
+     0.47,
+     0.39,
+     0.31,
+     0.32,
+     0.32,
+     0.32,
+     0.4,
+     0.4,
+     0.39,
+     0.38,
+     0.37,
+     0.36,
+     0.35,
+     0.27,
+     0.25,
+     0.23,
+     0.16,
+     0.15,
+     0.02,
+     0.02,
+     0.08,
+     0.07,
+     0.07,
+     0.07,
+     0.13,
+     0.18,
+     0.19,
+     0.19
+    ]
+   }
   },
   "goicoechea|guadalupe": {
    "distrito": "Guadalupe",
@@ -1895,9 +3179,62 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.237,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 0.9,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "Asaltos a personas altos"
-   ]
+   ],
+   "historial": {
+    "v": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "hom": [
+     1.25,
+     1.24,
+     1.22,
+     1.22,
+     1.12,
+     1.12,
+     0.92,
+     0.81,
+     0.61,
+     0.61,
+     0.51,
+     0.53,
+     0.42,
+     0.53,
+     0.52,
+     0.53,
+     0.41,
+     0.29,
+     0.39,
+     0.6,
+     0.59,
+     0.58,
+     0.55,
+     0.8,
+     0.78,
+     0.75,
+     0.73,
+     0.7,
+     0.69,
+     0.67,
+     0.58,
+     0.41,
+     0.57,
+     0.73,
+     0.75,
+     0.52
+    ]
+   }
   },
   "goicoechea|san francisco": {
    "distrito": "San Francisco",
@@ -1968,12 +3305,65 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.3,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 0.86,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "Asaltos a personas altos",
     "Delitos contra peatones/pasajeros altos",
-    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
+    "Muy pocos datos: la tasa es incierta (distrito pequeño o pocos hechos esperados)",
     "Zona con mucha actividad comercial: la tasa por residente es poco representativa"
-   ]
+   ],
+   "historial": {
+    "v": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASAA",
+    "hom": [
+     1.37,
+     1.37,
+     1.34,
+     1.35,
+     1.36,
+     1.35,
+     1.36,
+     0.41,
+     0.42,
+     0.4,
+     0.42,
+     0.9,
+     0.89,
+     1.36,
+     1.38,
+     1.4,
+     1.4,
+     1.41,
+     1.41,
+     1.42,
+     1.41,
+     1.38,
+     1.35,
+     0.77,
+     0.75,
+     0.19,
+     0.19,
+     0.18,
+     0.18,
+     0.18,
+     0.18,
+     0.18,
+     0.18,
+     0.19,
+     0.19,
+     0.19
+    ]
+   }
   },
   "goicoechea|calle blancos": {
    "distrito": "Calle Blancos",
@@ -2044,18 +3434,71 @@
    "favorable_fragil": true,
    "sensible": true,
    "comercial": 0.212,
+   "robustez": {
+    "ok": 3,
+    "total": 5,
+    "estabilidad": 0.61,
+    "base": "Favorable relativo",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Intermedia",
+     "Con una ventana de 24 meses": "Favorable relativo",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Favorable relativo",
+     "Sin filas repetidas en el registro del OIJ": "Favorable relativo"
+    }
+   },
    "alertas": [
-    "Sería «Favorable relativo», pero no se sostiene con otra ventana o denominador: se muestra como Intermedia",
+    "Tendría «Pocos casos registrados», pero el resultado no se sostiene en todas las pruebas de robustez: se muestra como Intermedia",
     "Población incierta: la proyección INEC 2025 difiere +39 % de la estimación 2022",
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "hom": [
+     0.81,
+     0.9,
+     0.99,
+     0.98,
+     0.78,
+     0.68,
+     0.78,
+     0.68,
+     0.59,
+     0.58,
+     0.49,
+     0.6,
+     0.5,
+     0.5,
+     0.39,
+     0.39,
+     0.38,
+     0.38,
+     0.26,
+     0.26,
+     0.25,
+     0.34,
+     0.32,
+     0.21,
+     0.29,
+     0.27,
+     0.27,
+     0.33,
+     0.4,
+     0.39,
+     0.6,
+     0.59,
+     0.58,
+     0.52,
+     0.53,
+     0.54
+    ]
+   }
   },
   "goicoechea|mata de platano": {
    "distrito": "Mata de Plátano",
    "canton": "Goicoechea",
    "provincia": "San José",
    "poblacion": 21299,
-   "veredicto": "Favorable relativo",
+   "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
     "hom": {
@@ -2116,17 +3559,72 @@
    "tendencia": "Estable",
    "pico12": false,
    "pico_anual": false,
-   "favorable_fragil": false,
+   "favorable_fragil": true,
    "sensible": false,
    "comercial": 0.095,
-   "alertas": []
+   "robustez": {
+    "ok": 4,
+    "total": 5,
+    "estabilidad": 0.52,
+    "base": "Favorable relativo",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Favorable relativo",
+     "Con una ventana de 24 meses": "Favorable relativo",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Favorable relativo",
+     "Sin filas repetidas en el registro del OIJ": "Favorable relativo"
+    }
+   },
+   "alertas": [
+    "Tendría «Pocos casos registrados», pero el resultado no se sostiene en todas las pruebas de robustez: se muestra como Intermedia"
+   ],
+   "historial": {
+    "v": "FFFIIIIIIIIIISSSIFFFFIFFFFFFFFFFFIFI",
+    "hom": [
+     0.32,
+     0.31,
+     0.32,
+     0.21,
+     0.31,
+     0.42,
+     0.31,
+     0.31,
+     0.31,
+     0.31,
+     0.42,
+     0.44,
+     0.43,
+     0.54,
+     0.54,
+     0.54,
+     0.42,
+     0.3,
+     0.29,
+     0.28,
+     0.38,
+     0.48,
+     0.35,
+     0.33,
+     0.32,
+     0.21,
+     0.21,
+     0.2,
+     0.19,
+     0.19,
+     0.18,
+     0.18,
+     0.1,
+     0.03,
+     0.03,
+     0.03
+    ]
+   }
   },
   "goicoechea|ipis": {
    "distrito": "Ipís",
    "canton": "Goicoechea",
    "provincia": "San José",
    "poblacion": 32119,
-   "veredicto": "Favorable relativo",
+   "veredicto": "Intermedia",
    "alerta_letal": false,
    "dims": {
     "hom": {
@@ -2187,10 +3685,65 @@
    "tendencia": "Estable",
    "pico12": false,
    "pico_anual": false,
-   "favorable_fragil": false,
+   "favorable_fragil": true,
    "sensible": false,
    "comercial": 0.141,
-   "alertas": []
+   "robustez": {
+    "ok": 4,
+    "total": 5,
+    "estabilidad": 0.49,
+    "base": "Favorable relativo",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Favorable relativo",
+     "Con una ventana de 24 meses": "Favorable relativo",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Favorable relativo",
+     "Sin filas repetidas en el registro del OIJ": "Favorable relativo"
+    }
+   },
+   "alertas": [
+    "Tendría «Pocos casos registrados», pero el resultado no se sostiene en todas las pruebas de robustez: se muestra como Intermedia"
+   ],
+   "historial": {
+    "v": "AAAAAIAAIAIIAAAIIIIIIIIIIIFFIIIIIIFI",
+    "hom": [
+     1.56,
+     1.7,
+     1.52,
+     1.74,
+     1.66,
+     1.35,
+     1.51,
+     1.58,
+     1.36,
+     1.52,
+     1.37,
+     1.47,
+     1.7,
+     1.54,
+     1.55,
+     1.25,
+     1.15,
+     1.38,
+     1.2,
+     1.12,
+     1.09,
+     0.92,
+     1.01,
+     0.82,
+     0.6,
+     0.64,
+     0.5,
+     0.48,
+     0.58,
+     0.46,
+     0.55,
+     0.54,
+     0.54,
+     0.54,
+     0.45,
+     0.45
+    ]
+   }
   },
   "goicoechea|rancho redondo": {
    "distrito": "Rancho Redondo",
@@ -2261,9 +3814,62 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.087,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 0.95,
+    "base": "Sin evidencia suficiente",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Sin evidencia suficiente",
+     "Con una ventana de 24 meses": "Sin evidencia suficiente",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Sin evidencia suficiente",
+     "Sin filas repetidas en el registro del OIJ": "Sin evidencia suficiente"
+    }
+   },
    "alertas": [
-    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)"
-   ]
+    "Muy pocos datos: la tasa es incierta (distrito pequeño o pocos hechos esperados)"
+   ],
+   "historial": {
+    "v": "LLALAAAAASSSASASSSSSSSSSSSSSSSSSSSSS",
+    "hom": [
+     3.34,
+     3.4,
+     2.81,
+     3.27,
+     2.47,
+     2.46,
+     2.48,
+     2.46,
+     2.45,
+     2.07,
+     2.06,
+     1.21,
+     1.21,
+     1.21,
+     1.66,
+     1.23,
+     0.78,
+     0.77,
+     1.69,
+     1.71,
+     1.69,
+     1.66,
+     1.61,
+     1.57,
+     1.54,
+     1.51,
+     1.03,
+     1.0,
+     0.98,
+     0.96,
+     0.15,
+     0.15,
+     0.15,
+     0.16,
+     0.94,
+     0.96
+    ]
+   }
   },
   "goicoechea|purral": {
    "distrito": "Purral",
@@ -2334,10 +3940,63 @@
    "favorable_fragil": false,
    "sensible": true,
    "comercial": 0.053,
+   "robustez": {
+    "ok": 3,
+    "total": 5,
+    "estabilidad": 0.58,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Intermedia",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "Homicidios altos frente a la tasa nacional",
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "IIIIIAAAAAAAAAAAAAIIAIIAAALLLLLLLLLA",
+    "hom": [
+     1.06,
+     1.26,
+     1.38,
+     1.37,
+     1.37,
+     1.64,
+     1.51,
+     1.64,
+     1.51,
+     1.58,
+     1.59,
+     1.82,
+     1.88,
+     1.67,
+     1.61,
+     1.84,
+     1.74,
+     1.59,
+     1.42,
+     1.42,
+     1.59,
+     1.48,
+     1.46,
+     1.8,
+     1.75,
+     1.95,
+     2.11,
+     2.07,
+     2.18,
+     2.01,
+     2.12,
+     2.06,
+     1.95,
+     1.97,
+     1.91,
+     1.56
+    ]
+   }
   },
   "tibas|san juan": {
    "distrito": "San Juan",
@@ -2408,7 +4067,60 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.168,
-   "alertas": []
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 0.96,
+    "base": "Intermedia",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Intermedia",
+     "Con una ventana de 24 meses": "Intermedia",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Intermedia",
+     "Sin filas repetidas en el registro del OIJ": "Intermedia"
+    }
+   },
+   "alertas": [],
+   "historial": {
+    "v": "IIIAAAAAAAAIIIAIISIIIIIIIIIIIIIIIIII",
+    "hom": [
+     1.01,
+     0.99,
+     0.63,
+     1.16,
+     1.35,
+     1.34,
+     0.99,
+     1.08,
+     1.18,
+     1.18,
+     1.19,
+     1.21,
+     1.21,
+     1.21,
+     1.22,
+     0.56,
+     0.36,
+     0.54,
+     0.53,
+     0.43,
+     0.33,
+     0.32,
+     0.3,
+     0.2,
+     0.19,
+     0.26,
+     0.25,
+     0.24,
+     0.53,
+     0.51,
+     0.5,
+     0.56,
+     0.56,
+     0.63,
+     0.71,
+     0.73
+    ]
+   }
   },
   "tibas|cinco esquinas": {
    "distrito": "Cinco Esquinas",
@@ -2479,11 +4191,64 @@
    "favorable_fragil": false,
    "sensible": true,
    "comercial": 0.145,
+   "robustez": {
+    "ok": 3,
+    "total": 5,
+    "estabilidad": 0.69,
+    "base": "Sin evidencia suficiente",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Sin evidencia suficiente",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Sin evidencia suficiente",
+     "Sin filas repetidas en el registro del OIJ": "Sin evidencia suficiente"
+    }
+   },
    "alertas": [
-    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
+    "Muy pocos datos: la tasa es incierta (distrito pequeño o pocos hechos esperados)",
     "Población incierta: la proyección INEC 2025 difiere +57 % de la estimación 2022",
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "LLLLLAAAAAAAAAAIIAAAAAAAAAAAAASSSSIS",
+    "hom": [
+     2.78,
+     2.55,
+     2.92,
+     2.48,
+     2.5,
+     1.79,
+     1.8,
+     1.56,
+     1.8,
+     1.81,
+     1.81,
+     1.82,
+     1.59,
+     1.81,
+     1.37,
+     1.86,
+     1.84,
+     1.61,
+     1.59,
+     1.59,
+     1.08,
+     1.05,
+     1.01,
+     1.39,
+     1.36,
+     1.1,
+     1.07,
+     0.65,
+     0.63,
+     0.62,
+     0.61,
+     0.77,
+     0.76,
+     0.77,
+     1.14,
+     0.79
+    ]
+   }
   },
   "tibas|anselmo llorente": {
    "distrito": "Anselmo Llorente",
@@ -2554,10 +4319,63 @@
    "favorable_fragil": false,
    "sensible": true,
    "comercial": 0.147,
+   "robustez": {
+    "ok": 2,
+    "total": 5,
+    "estabilidad": 0.5,
+    "base": "Intermedia",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Intermedia",
+     "Con una ventana de 24 meses": "Sin evidencia suficiente",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Intermedia",
+     "Sin filas repetidas en el registro del OIJ": "Favorable relativo"
+    }
+   },
    "alertas": [
     "Población incierta: la proyección INEC 2025 difiere +23 % de la estimación 2022",
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "SSSIIISSSSSSSSSSSSSSIIIIIIIIIIIIIIII",
+    "hom": [
+     0.65,
+     0.64,
+     0.8,
+     0.96,
+     0.96,
+     0.96,
+     0.8,
+     0.79,
+     0.47,
+     0.47,
+     0.64,
+     0.66,
+     0.65,
+     0.65,
+     0.48,
+     0.31,
+     0.3,
+     0.28,
+     0.27,
+     0.26,
+     0.25,
+     0.25,
+     0.08,
+     0.06,
+     0.06,
+     0.19,
+     0.19,
+     0.18,
+     0.18,
+     0.17,
+     0.17,
+     0.17,
+     0.16,
+     0.29,
+     0.3,
+     0.3
+    ]
+   }
   },
   "tibas|leon xiii": {
    "distrito": "León XIII",
@@ -2628,9 +4446,62 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.046,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 0.88,
+    "base": "Favorable relativo",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Favorable relativo",
+     "Con una ventana de 24 meses": "Favorable relativo",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Favorable relativo",
+     "Sin filas repetidas en el registro del OIJ": "Favorable relativo"
+    }
+   },
    "alertas": [
     "Población incierta: la proyección INEC 2025 difiere +22 % de la estimación 2022"
-   ]
+   ],
+   "historial": {
+    "v": "LLLLLLLLLLLLLLLLLLLLLLLLLAAAIIIIFFFF",
+    "hom": [
+     4.16,
+     4.13,
+     3.44,
+     3.55,
+     3.33,
+     3.31,
+     3.32,
+     3.42,
+     2.97,
+     3.11,
+     2.99,
+     3.02,
+     3.12,
+     3.46,
+     3.74,
+     3.42,
+     3.49,
+     3.96,
+     3.79,
+     3.56,
+     3.25,
+     3.16,
+     2.79,
+     2.55,
+     2.19,
+     1.63,
+     1.31,
+     1.34,
+     1.14,
+     0.53,
+     0.52,
+     0.5,
+     0.42,
+     0.27,
+     0.35,
+     0.27
+    ]
+   }
   },
   "tibas|colima": {
    "distrito": "Colima",
@@ -2701,10 +4572,63 @@
    "favorable_fragil": true,
    "sensible": true,
    "comercial": 0.215,
+   "robustez": {
+    "ok": 4,
+    "total": 5,
+    "estabilidad": 0.84,
+    "base": "Favorable relativo",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Favorable relativo",
+     "Con una ventana de 24 meses": "Sin evidencia suficiente",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Favorable relativo",
+     "Sin filas repetidas en el registro del OIJ": "Favorable relativo"
+    }
+   },
    "alertas": [
-    "Sería «Favorable relativo», pero no se sostiene con otra ventana o denominador: se muestra como Intermedia",
+    "Tendría «Pocos casos registrados», pero el resultado no se sostiene en todas las pruebas de robustez: se muestra como Intermedia",
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "AIIAAIISSSISSSSSSSIIIIIIFFFFFFFFFIII",
+    "hom": [
+     1.27,
+     1.25,
+     1.24,
+     1.23,
+     1.36,
+     1.22,
+     1.23,
+     0.6,
+     0.61,
+     0.61,
+     0.74,
+     0.63,
+     0.62,
+     0.62,
+     0.62,
+     0.62,
+     0.61,
+     0.47,
+     0.46,
+     0.45,
+     0.32,
+     0.43,
+     0.29,
+     0.27,
+     0.26,
+     0.24,
+     0.24,
+     0.23,
+     0.13,
+     0.22,
+     0.21,
+     0.21,
+     0.21,
+     0.21,
+     0.31,
+     0.31
+    ]
+   }
   },
   "moravia|san vicente": {
    "distrito": "San Vicente",
@@ -2775,7 +4699,60 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.22,
-   "alertas": []
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 0.99,
+    "base": "Intermedia",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Intermedia",
+     "Con una ventana de 24 meses": "Intermedia",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Intermedia",
+     "Sin filas repetidas en el registro del OIJ": "Intermedia"
+    }
+   },
+   "alertas": [],
+   "historial": {
+    "v": "IIIIIAAAIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "hom": [
+     0.99,
+     0.98,
+     0.97,
+     0.89,
+     0.89,
+     0.74,
+     0.36,
+     0.29,
+     0.22,
+     0.14,
+     0.3,
+     0.38,
+     0.38,
+     0.38,
+     0.38,
+     0.38,
+     0.37,
+     0.37,
+     0.36,
+     0.36,
+     0.35,
+     0.34,
+     0.32,
+     0.23,
+     0.22,
+     0.28,
+     0.27,
+     0.26,
+     0.25,
+     0.25,
+     0.3,
+     0.29,
+     0.29,
+     0.3,
+     0.19,
+     0.19
+    ]
+   }
   },
   "moravia|san jeronimo": {
    "distrito": "San Jerónimo",
@@ -2846,9 +4823,62 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.092,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 0.85,
+    "base": "Sin evidencia suficiente",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Sin evidencia suficiente",
+     "Con una ventana de 24 meses": "Sin evidencia suficiente",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Sin evidencia suficiente",
+     "Sin filas repetidas en el registro del OIJ": "Sin evidencia suficiente"
+    }
+   },
    "alertas": [
-    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)"
-   ]
+    "Muy pocos datos: la tasa es incierta (distrito pequeño o pocos hechos esperados)"
+   ],
+   "historial": {
+    "v": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+    "hom": [
+     1.26,
+     1.25,
+     1.23,
+     0.98,
+     0.97,
+     1.22,
+     1.22,
+     1.22,
+     0.98,
+     0.98,
+     0.98,
+     0.74,
+     0.48,
+     0.48,
+     0.47,
+     0.73,
+     0.98,
+     0.71,
+     0.69,
+     0.68,
+     0.67,
+     0.65,
+     0.87,
+     0.83,
+     0.81,
+     0.77,
+     1.21,
+     0.95,
+     0.71,
+     0.69,
+     0.68,
+     0.67,
+     0.66,
+     0.87,
+     0.68,
+     0.69
+    ]
+   }
   },
   "moravia|la trinidad": {
    "distrito": "La Trinidad",
@@ -2919,10 +4949,63 @@
    "favorable_fragil": true,
    "sensible": true,
    "comercial": 0.112,
+   "robustez": {
+    "ok": 3,
+    "total": 5,
+    "estabilidad": 0.71,
+    "base": "Favorable relativo",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Favorable relativo",
+     "Con una ventana de 24 meses": "Sin evidencia suficiente",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Favorable relativo",
+     "Sin filas repetidas en el registro del OIJ": "Favorable relativo"
+    }
+   },
    "alertas": [
-    "Sería «Favorable relativo», pero no se sostiene con otra ventana o denominador: se muestra como Intermedia",
+    "Tendría «Pocos casos registrados», pero el resultado no se sostiene en todas las pruebas de robustez: se muestra como Intermedia",
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "IIIIIIIIIIIIFFFFFIIIIIIIIFFFFFFFIIII",
+    "hom": [
+     0.82,
+     0.81,
+     0.8,
+     0.79,
+     0.79,
+     0.69,
+     0.59,
+     0.59,
+     0.59,
+     0.59,
+     0.59,
+     0.51,
+     0.3,
+     0.3,
+     0.29,
+     0.4,
+     0.28,
+     0.38,
+     0.47,
+     0.46,
+     0.65,
+     0.63,
+     0.6,
+     0.56,
+     0.46,
+     0.44,
+     0.43,
+     0.41,
+     0.48,
+     0.46,
+     0.38,
+     0.44,
+     0.44,
+     0.44,
+     0.45,
+     0.46
+    ]
+   }
   },
   "montes de oca|san pedro": {
    "distrito": "San Pedro",
@@ -2993,11 +5076,64 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.198,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 1.0,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "Asaltos a personas altos",
     "Delitos contra peatones/pasajeros altos",
     "Delitos contra viviendas altos"
-   ]
+   ],
+   "historial": {
+    "v": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "hom": [
+     0.74,
+     0.73,
+     0.81,
+     0.81,
+     0.81,
+     0.81,
+     0.81,
+     0.73,
+     0.74,
+     0.74,
+     0.66,
+     0.59,
+     0.59,
+     0.51,
+     0.42,
+     0.42,
+     0.41,
+     0.41,
+     0.31,
+     0.22,
+     0.13,
+     0.12,
+     0.27,
+     0.26,
+     0.25,
+     0.23,
+     0.37,
+     0.35,
+     0.35,
+     0.34,
+     0.33,
+     0.39,
+     0.44,
+     0.45,
+     0.34,
+     0.41
+    ]
+   }
   },
   "montes de oca|sabanilla": {
    "distrito": "Sabanilla",
@@ -3068,9 +5204,62 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.096,
+   "robustez": {
+    "ok": 4,
+    "total": 5,
+    "estabilidad": 0.67,
+    "base": "Intermedia",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Intermedia",
+     "Con una ventana de 24 meses": "Intermedia",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Intermedia",
+     "Sin filas repetidas en el registro del OIJ": "Intermedia"
+    }
+   },
    "alertas": [
     "Población incierta: la proyección INEC 2025 difiere +20 % de la estimación 2022"
-   ]
+   ],
+   "historial": {
+    "v": "AAAAAAAAAAAAAAAAIIIIIIIIIIIIIIIIIIII",
+    "hom": [
+     1.39,
+     1.38,
+     1.2,
+     1.05,
+     0.89,
+     0.89,
+     0.89,
+     0.89,
+     0.75,
+     0.44,
+     0.29,
+     0.15,
+     0.14,
+     0.14,
+     0.13,
+     0.13,
+     0.12,
+     0.11,
+     0.1,
+     0.09,
+     0.08,
+     0.08,
+     0.07,
+     0.06,
+     0.06,
+     0.05,
+     0.17,
+     0.17,
+     0.16,
+     0.16,
+     0.16,
+     0.15,
+     0.15,
+     0.16,
+     0.16,
+     0.16
+    ]
+   }
   },
   "montes de oca|mercedes": {
    "distrito": "Mercedes",
@@ -3141,13 +5330,66 @@
    "favorable_fragil": false,
    "sensible": true,
    "comercial": 0.176,
+   "robustez": {
+    "ok": 4,
+    "total": 5,
+    "estabilidad": 0.96,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Sin evidencia suficiente",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "Asaltos a personas altos",
     "Delitos contra peatones/pasajeros altos",
-    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
+    "Muy pocos datos: la tasa es incierta (distrito pequeño o pocos hechos esperados)",
     "Población incierta: la proyección INEC 2025 difiere +44 % de la estimación 2022",
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "hom": [
+     0.26,
+     0.24,
+     0.27,
+     0.26,
+     0.25,
+     0.25,
+     0.24,
+     0.25,
+     0.26,
+     0.24,
+     0.25,
+     0.27,
+     0.26,
+     0.27,
+     0.25,
+     0.24,
+     0.22,
+     0.21,
+     0.19,
+     0.17,
+     0.16,
+     0.16,
+     0.14,
+     0.12,
+     0.12,
+     0.1,
+     0.1,
+     0.09,
+     0.09,
+     0.09,
+     0.09,
+     0.09,
+     0.09,
+     0.1,
+     0.1,
+     0.1
+    ]
+   }
   },
   "montes de oca|san rafael": {
    "distrito": "San Rafael",
@@ -3218,10 +5460,63 @@
    "favorable_fragil": true,
    "sensible": true,
    "comercial": 0.058,
+   "robustez": {
+    "ok": 3,
+    "total": 5,
+    "estabilidad": 0.66,
+    "base": "Favorable relativo",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Favorable relativo",
+     "Con una ventana de 24 meses": "Sin evidencia suficiente",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Favorable relativo",
+     "Sin filas repetidas en el registro del OIJ": "Favorable relativo"
+    }
+   },
    "alertas": [
-    "Sería «Favorable relativo», pero no se sostiene con otra ventana o denominador: se muestra como Intermedia",
+    "Tendría «Pocos casos registrados», pero el resultado no se sostiene en todas las pruebas de robustez: se muestra como Intermedia",
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "SSIIIIIIIIIIIIIIIIIIIIISSSSSIIIIIIII",
+    "hom": [
+     0.46,
+     0.45,
+     0.31,
+     0.14,
+     0.13,
+     0.13,
+     0.13,
+     0.13,
+     0.14,
+     0.13,
+     0.29,
+     0.31,
+     0.3,
+     0.3,
+     0.29,
+     0.29,
+     0.28,
+     0.27,
+     0.26,
+     0.25,
+     0.24,
+     0.39,
+     0.22,
+     0.63,
+     0.75,
+     0.72,
+     0.7,
+     0.67,
+     0.91,
+     0.88,
+     0.87,
+     0.84,
+     0.84,
+     0.73,
+     0.74,
+     0.4
+    ]
+   }
   },
   "curridabat|curridabat": {
    "distrito": "Curridabat",
@@ -3292,9 +5587,62 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.152,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 0.9,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "Asaltos a personas altos"
-   ]
+   ],
+   "historial": {
+    "v": "AAAAAAAAAAAAAAAAAAAAIIIIIIIIIIIIAAAA",
+    "hom": [
+     0.68,
+     0.52,
+     0.66,
+     0.73,
+     0.73,
+     0.58,
+     0.59,
+     0.66,
+     0.67,
+     0.59,
+     0.6,
+     0.69,
+     0.76,
+     0.76,
+     0.61,
+     0.54,
+     0.53,
+     0.52,
+     0.51,
+     0.35,
+     0.34,
+     0.26,
+     0.38,
+     0.36,
+     0.29,
+     0.21,
+     0.27,
+     0.26,
+     0.31,
+     0.36,
+     0.52,
+     0.5,
+     0.5,
+     0.51,
+     0.46,
+     0.42
+    ]
+   }
   },
   "curridabat|granadilla": {
    "distrito": "Granadilla",
@@ -3365,7 +5713,60 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.113,
-   "alertas": []
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 0.95,
+    "base": "Favorable relativo",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Favorable relativo",
+     "Con una ventana de 24 meses": "Favorable relativo",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Favorable relativo",
+     "Sin filas repetidas en el registro del OIJ": "Favorable relativo"
+    }
+   },
+   "alertas": [],
+   "historial": {
+    "v": "SSIIIIIIIIISSSSSIIIIFFFFFFFFFFFFFFFF",
+    "hom": [
+     0.61,
+     0.6,
+     0.36,
+     0.35,
+     0.47,
+     0.34,
+     0.34,
+     0.22,
+     0.47,
+     0.46,
+     0.47,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.46,
+     0.45,
+     0.44,
+     0.44,
+     0.18,
+     0.29,
+     0.28,
+     0.15,
+     0.14,
+     0.13,
+     0.13,
+     0.22,
+     0.31,
+     0.3,
+     0.29,
+     0.28,
+     0.28,
+     0.2,
+     0.29,
+     0.3
+    ]
+   }
   },
   "curridabat|sanchez": {
    "distrito": "Sánchez",
@@ -3436,11 +5837,64 @@
    "favorable_fragil": false,
    "sensible": true,
    "comercial": 0.085,
+   "robustez": {
+    "ok": 4,
+    "total": 5,
+    "estabilidad": 0.83,
+    "base": "Sin evidencia suficiente",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Sin evidencia suficiente",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Sin evidencia suficiente",
+     "Sin filas repetidas en el registro del OIJ": "Sin evidencia suficiente"
+    }
+   },
    "alertas": [
     "Delitos contra viviendas altos",
-    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
+    "Muy pocos datos: la tasa es incierta (distrito pequeño o pocos hechos esperados)",
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "SSSAAAAAAAAAAAAAAAAAAAAAAAAASSSSSSSS",
+    "hom": [
+     0.24,
+     0.22,
+     0.25,
+     0.24,
+     0.23,
+     0.23,
+     0.23,
+     0.23,
+     0.24,
+     0.49,
+     0.5,
+     0.51,
+     0.51,
+     0.51,
+     0.5,
+     0.5,
+     0.48,
+     0.47,
+     0.73,
+     0.73,
+     0.71,
+     0.42,
+     0.39,
+     0.36,
+     0.35,
+     0.58,
+     0.57,
+     0.55,
+     0.54,
+     0.52,
+     0.29,
+     0.29,
+     0.29,
+     0.51,
+     0.52,
+     0.52
+    ]
+   }
   },
   "curridabat|tirrases": {
    "distrito": "Tirrases",
@@ -3511,9 +5965,62 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.15,
+   "robustez": {
+    "ok": 4,
+    "total": 5,
+    "estabilidad": 0.71,
+    "base": "Intermedia",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Intermedia",
+     "Con una ventana de 24 meses": "Intermedia",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Intermedia",
+     "Sin filas repetidas en el registro del OIJ": "Intermedia"
+    }
+   },
    "alertas": [
     "Población incierta: la proyección INEC 2025 difiere +39 % de la estimación 2022"
-   ]
+   ],
+   "historial": {
+    "v": "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "hom": [
+     0.65,
+     0.75,
+     0.85,
+     0.73,
+     0.73,
+     0.83,
+     1.05,
+     1.04,
+     0.84,
+     1.05,
+     1.06,
+     1.08,
+     1.07,
+     0.85,
+     0.75,
+     0.97,
+     0.84,
+     0.73,
+     0.49,
+     0.49,
+     0.69,
+     0.67,
+     0.63,
+     0.6,
+     0.67,
+     0.64,
+     0.62,
+     0.43,
+     0.42,
+     0.49,
+     0.71,
+     0.84,
+     1.05,
+     0.91,
+     0.93,
+     0.94
+    ]
+   }
   },
   "la union|tres rios": {
    "distrito": "Tres Ríos",
@@ -3584,12 +6091,65 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.263,
+   "robustez": {
+    "ok": 4,
+    "total": 5,
+    "estabilidad": 0.5,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "Asaltos a personas altos",
     "Delitos contra peatones/pasajeros altos",
-    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
+    "Muy pocos datos: la tasa es incierta (distrito pequeño o pocos hechos esperados)",
     "Zona con mucha actividad comercial: la tasa por residente es poco representativa"
-   ]
+   ],
+   "historial": {
+    "v": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASSA",
+    "hom": [
+     0.83,
+     1.25,
+     1.44,
+     1.44,
+     1.24,
+     1.65,
+     1.66,
+     1.66,
+     1.46,
+     1.47,
+     1.48,
+     1.49,
+     1.49,
+     1.06,
+     1.07,
+     1.3,
+     1.29,
+     0.83,
+     0.82,
+     0.81,
+     0.8,
+     0.78,
+     0.96,
+     0.91,
+     0.9,
+     0.86,
+     0.65,
+     0.25,
+     0.24,
+     0.24,
+     0.24,
+     0.4,
+     0.4,
+     0.41,
+     0.24,
+     0.24
+    ]
+   }
   },
   "la union|san diego": {
    "distrito": "San Diego",
@@ -3660,10 +6220,63 @@
    "favorable_fragil": true,
    "sensible": true,
    "comercial": 0.178,
+   "robustez": {
+    "ok": 3,
+    "total": 5,
+    "estabilidad": 0.69,
+    "base": "Favorable relativo",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Favorable relativo",
+     "Con una ventana de 24 meses": "Sin evidencia suficiente",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Favorable relativo",
+     "Sin filas repetidas en el registro del OIJ": "Favorable relativo"
+    }
+   },
    "alertas": [
-    "Sería «Favorable relativo», pero no se sostiene con otra ventana o denominador: se muestra como Intermedia",
+    "Tendría «Pocos casos registrados», pero el resultado no se sostiene en todas las pruebas de robustez: se muestra como Intermedia",
     "La clasificación cambia con otro denominador o ventana"
-   ]
+   ],
+   "historial": {
+    "v": "IIIIIIAALLAALAAIIIIIIIIIIIIIIIIIIIII",
+    "hom": [
+     1.25,
+     1.34,
+     1.41,
+     1.4,
+     1.4,
+     1.49,
+     1.59,
+     1.87,
+     2.16,
+     2.08,
+     1.89,
+     1.92,
+     2.1,
+     1.91,
+     1.73,
+     1.55,
+     1.53,
+     1.52,
+     1.4,
+     1.2,
+     0.99,
+     0.96,
+     0.91,
+     0.7,
+     0.35,
+     0.41,
+     0.48,
+     0.46,
+     0.45,
+     0.5,
+     0.49,
+     0.61,
+     0.48,
+     0.48,
+     0.49,
+     0.5
+    ]
+   }
   },
   "la union|san juan": {
    "distrito": "San Juan",
@@ -3734,7 +6347,60 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.17,
-   "alertas": []
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 1.0,
+    "base": "Favorable relativo",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Favorable relativo",
+     "Con una ventana de 24 meses": "Favorable relativo",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Favorable relativo",
+     "Sin filas repetidas en el registro del OIJ": "Favorable relativo"
+    }
+   },
+   "alertas": [],
+   "historial": {
+    "v": "IIIIIIIIIIISSIIIIIIIIIIIFFFFFFFFFFFF",
+    "hom": [
+     0.85,
+     0.98,
+     1.25,
+     1.11,
+     1.11,
+     0.82,
+     0.82,
+     0.82,
+     0.83,
+     0.83,
+     0.84,
+     0.71,
+     0.56,
+     0.42,
+     0.27,
+     0.26,
+     0.25,
+     0.24,
+     0.23,
+     0.22,
+     0.22,
+     0.21,
+     0.2,
+     0.18,
+     0.17,
+     0.16,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.04
+    ]
+   }
   },
   "la union|san rafael": {
    "distrito": "San Rafael",
@@ -3805,7 +6471,60 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.119,
-   "alertas": []
+   "robustez": {
+    "ok": 4,
+    "total": 5,
+    "estabilidad": 0.69,
+    "base": "Intermedia",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Intermedia",
+     "Con una ventana de 24 meses": "Intermedia",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Intermedia",
+     "Sin filas repetidas en el registro del OIJ": "Intermedia"
+    }
+   },
+   "alertas": [],
+   "historial": {
+    "v": "IIIIIISIIIIISIAAAAAASSSSISSSSIIIIIII",
+    "hom": [
+     1.27,
+     1.26,
+     1.1,
+     0.96,
+     0.96,
+     0.81,
+     0.68,
+     0.95,
+     0.96,
+     0.82,
+     0.83,
+     0.98,
+     0.69,
+     0.98,
+     1.12,
+     1.13,
+     1.12,
+     0.96,
+     0.95,
+     0.65,
+     0.64,
+     0.62,
+     0.59,
+     0.68,
+     0.91,
+     0.63,
+     0.61,
+     0.59,
+     0.58,
+     0.67,
+     0.86,
+     1.14,
+     1.23,
+     1.35,
+     1.37,
+     1.29
+    ]
+   }
   },
   "la union|concepcion": {
    "distrito": "Concepción",
@@ -3876,9 +6595,62 @@
    "favorable_fragil": true,
    "sensible": false,
    "comercial": 0.151,
+   "robustez": {
+    "ok": 3,
+    "total": 5,
+    "estabilidad": 0.67,
+    "base": "Favorable relativo",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Favorable relativo",
+     "Con una ventana de 24 meses": "Favorable relativo",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Favorable relativo",
+     "Sin filas repetidas en el registro del OIJ": "Sin evidencia suficiente"
+    }
+   },
    "alertas": [
-    "Sería «Favorable relativo», pero no se sostiene con otra ventana o denominador: se muestra como Intermedia"
-   ]
+    "Tendría «Pocos casos registrados», pero el resultado no se sostiene en todas las pruebas de robustez: se muestra como Intermedia"
+   ],
+   "historial": {
+    "v": "IIIIIIIISSIIAAAIAAAIAAAIIIIIIIIIIIII",
+    "hom": [
+     0.97,
+     0.96,
+     1.06,
+     1.06,
+     0.82,
+     0.69,
+     0.7,
+     0.7,
+     0.58,
+     0.58,
+     0.71,
+     0.96,
+     1.44,
+     1.56,
+     1.45,
+     1.59,
+     1.57,
+     1.56,
+     1.54,
+     1.54,
+     1.5,
+     1.7,
+     1.5,
+     1.21,
+     0.87,
+     0.93,
+     0.91,
+     0.78,
+     0.76,
+     0.56,
+     0.64,
+     0.62,
+     0.62,
+     0.54,
+     0.55,
+     0.47
+    ]
+   }
   },
   "la union|dulce nombre": {
    "distrito": "Dulce Nombre",
@@ -3949,10 +6721,63 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.124,
+   "robustez": {
+    "ok": 4,
+    "total": 5,
+    "estabilidad": 0.64,
+    "base": "Sin evidencia suficiente",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Sin evidencia suficiente",
+     "Con una ventana de 24 meses": "Sin evidencia suficiente",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Sin evidencia suficiente",
+     "Sin filas repetidas en el registro del OIJ": "Sin evidencia suficiente"
+    }
+   },
    "alertas": [
-    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)",
+    "Muy pocos datos: la tasa es incierta (distrito pequeño o pocos hechos esperados)",
     "Población incierta: la proyección INEC 2025 difiere +30 % de la estimación 2022"
-   ]
+   ],
+   "historial": {
+    "v": "SSSIIIIIIISSISSSSSSSSSSSSSSSSSSSSSSS",
+    "hom": [
+     0.64,
+     0.85,
+     1.07,
+     1.49,
+     1.5,
+     1.49,
+     1.5,
+     1.49,
+     1.49,
+     1.5,
+     1.07,
+     1.08,
+     1.29,
+     1.07,
+     1.08,
+     0.63,
+     0.62,
+     0.61,
+     0.59,
+     0.81,
+     1.02,
+     1.0,
+     0.95,
+     0.9,
+     0.68,
+     0.84,
+     0.63,
+     0.61,
+     0.6,
+     0.58,
+     0.91,
+     0.72,
+     0.55,
+     0.73,
+     0.74,
+     0.75
+    ]
+   }
   },
   "la union|san ramon": {
    "distrito": "San Ramón",
@@ -4023,9 +6848,62 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.179,
+   "robustez": {
+    "ok": 5,
+    "total": 5,
+    "estabilidad": 0.95,
+    "base": "Sin evidencia suficiente",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Sin evidencia suficiente",
+     "Con una ventana de 24 meses": "Sin evidencia suficiente",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Sin evidencia suficiente",
+     "Sin filas repetidas en el registro del OIJ": "Sin evidencia suficiente"
+    }
+   },
    "alertas": [
-    "Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)"
-   ]
+    "Muy pocos datos: la tasa es incierta (distrito pequeño o pocos hechos esperados)"
+   ],
+   "historial": {
+    "v": "SSSSSSSSSAAAAAAAAAAASSSSSSSSSSSSSSSS",
+    "hom": [
+     0.65,
+     0.63,
+     0.65,
+     0.64,
+     0.63,
+     0.63,
+     0.63,
+     0.63,
+     0.64,
+     0.63,
+     0.3,
+     0.66,
+     0.65,
+     0.65,
+     0.64,
+     0.64,
+     0.63,
+     0.98,
+     0.97,
+     0.97,
+     0.95,
+     0.93,
+     0.89,
+     0.5,
+     0.49,
+     0.46,
+     0.79,
+     1.09,
+     1.07,
+     0.73,
+     0.72,
+     0.71,
+     0.7,
+     0.71,
+     0.72,
+     0.73
+    ]
+   }
   },
   "la union|rio azul": {
    "distrito": "Río Azul",
@@ -4096,10 +6974,63 @@
    "favorable_fragil": false,
    "sensible": false,
    "comercial": 0.009,
+   "robustez": {
+    "ok": 4,
+    "total": 5,
+    "estabilidad": 0.7,
+    "base": "Precaución alta",
+    "variantes": {
+     "Con la estimación de población INEC 2022": "Precaución alta",
+     "Con una ventana de 24 meses": "Precaución alta",
+     "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)": "Precaución alta",
+     "Sin filas repetidas en el registro del OIJ": "Precaución alta"
+    }
+   },
    "alertas": [
     "ALERTA FUERTE por precaución: con la estimación INEC 2022 de población el límite inferior del intervalo del 90 % de homicidios es 1,56× la nacional (≥1,5×); con la serie INEC 2000-2050 es 1,27×",
     "Población incierta: la proyección INEC 2025 difiere +30 % de la estimación 2022"
-   ]
+   ],
+   "historial": {
+    "v": "ALLAALLLLLLIIIIIISIIIIIIIAALLLALLLLL",
+    "hom": [
+     1.98,
+     2.12,
+     2.07,
+     1.92,
+     1.92,
+     2.36,
+     2.22,
+     2.21,
+     2.07,
+     2.08,
+     2.08,
+     1.65,
+     1.49,
+     1.34,
+     1.35,
+     1.36,
+     1.34,
+     0.87,
+     1.16,
+     1.31,
+     1.29,
+     1.4,
+     1.61,
+     1.53,
+     1.63,
+     1.69,
+     1.64,
+     2.06,
+     2.25,
+     2.07,
+     1.81,
+     1.86,
+     1.95,
+     2.3,
+     2.01,
+     1.93
+    ]
+   }
   }
  },
  "alias": {
@@ -4851,5 +7782,28 @@
    "precision": "ambigua",
    "evidencia": "Localidades INEC MGN (inec_mgn_localidades_8cantones): «Barrio las Rosas» tiene 26 puntos en San Juan, pero «Urbanización las Rosas» está en Colima. [Corregido tras el red team]"
   }
- ]
+ ],
+ "historial": {
+  "desde": "2017-12",
+  "hasta": "2026-09",
+  "paso_meses": 3,
+  "codigos": {
+   "L": "Precaución alta con alerta fuerte de homicidios",
+   "A": "Precaución alta",
+   "S": "Sin evidencia suficiente",
+   "I": "Intermedia",
+   "F": "Favorable relativo"
+  },
+  "nota": "Veredicto de la ventana de 36 meses que termina en cada trimestre, recalculado con los datos actuales del OIJ y las reglas actuales (sin el bootstrap, salvo en el último punto).",
+  "archivos": {
+   "2015": "658280d7ac5df336b47acd7b6d8e5b198322f2436290d6f05c141c999ce4dc17",
+   "2016": "bf4e7017ed8ac22a6ead8bc4f35546fd33de74883623b85fc6bdbc1fcf4f7e9e",
+   "2017": "ab26043dbb4456a4e5e044996ae1dd6aa065a2f63c6e7fd397fedd180c372244",
+   "2018": "8e29b357964169b938b650f8f2c9cff4f44187a067c95bb92eeb766d0a3dd1de",
+   "2019": "3e180641ee13adaf38a78cadfaa0b05dfe46b631dd7572d3381d0a87227478ff",
+   "2020": "aced201a2adec67e66764fff3ab8edfde12cf0e86bdae21038c79eb25b9623eb",
+   "2021": "3f2207e45662de87f719c896e5df5041b4d0f22da87d1728952351cb8ed2c32c",
+   "2022": "ea51caa3cc4e889b5e803f4f9735663ca372ba564ae2c8faee68e131cec889ef"
+  }
+ }
 }

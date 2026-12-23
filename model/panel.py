@@ -68,13 +68,30 @@ def match_keys(df, pop):
 
 
 _PANEL = None
+_VARIANTS = {}
+
+# Columnas que identifican una fila del CSV (para la variante sin duplicados).
+ROW_COLS = ["delito", "subdelito", "fecha", "victima", "subvictima", "edad", "medio", "provincia", "canton", "distrito"]
+REPELIENDO = "REPELIENDO ACTIVIDAD CRIMINAL"
 
 
-def build():
+def build(variant=None):
+    """Panel distrito × mes. variant (solo para pruebas de robustez):
+    «sin_repeliendo»: quita los homicidios «REPELIENDO ACTIVIDAD CRIMINAL» (muertes en intervenciones policiales);
+    «sin_duplicados»: quita las filas idénticas en todas las columnas (pueden ser varias víctimas o duplicados)."""
     global _PANEL
-    if _PANEL is not None:
+    if variant is None and _PANEL is not None:
         return _PANEL
+    if variant is not None and variant in _VARIANTS:
+        return _VARIANTS[variant]
     df = load.load_all()
+    if variant == "sin_repeliendo":
+        df = df[~((df.delito == "HOMICIDIO") & (df.subdelito == REPELIENDO))]
+    elif variant == "sin_duplicados":
+        df = df[~df.duplicated(ROW_COLS)]
+    elif variant is not None:
+        raise ValueError(f"Variante desconocida: {variant}")
+    df = df.copy()
     pop = population_index()
     mapping = match_keys(df, pop)
     df["key"] = [mapping[t] for t in zip(df.provincia_n, df.canton_n, df.distrito_n)]
@@ -92,8 +109,19 @@ def build():
     flags["key"], flags["year"], flags["month"] = df.key, df.year, df.month
     panel = flags.groupby(["key", "year", "month"], dropna=False)[DIMS].sum().reset_index()
     panel.attrs["unmatched_rows"] = int(len(unmatched))
-    _PANEL = panel
+    if variant is None:
+        _PANEL = panel
+    else:
+        _VARIANTS[variant] = panel
     return panel
+
+
+def reset():
+    """Olvida los paneles calculados (al cambiar load.YEARS)."""
+    global _PANEL
+    _PANEL = None
+    _VARIANTS.clear()
+    load.load_all.cache_clear()
 
 
 def yearly(panel=None, months=None):

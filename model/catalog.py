@@ -155,15 +155,23 @@ def resolve(zone, canton):
     return cands, "sin_distrito", f"{why}: se consideran los {len(cands)} distritos del cantón." if cands else f"{why}."
 
 
-def district_tables():
+BOOT_REPS = 200
+BOOT_MIN = 0.8      # «Favorable» exige el mismo veredicto en al menos el 80 % de las réplicas
+VARIANTS = ("sin_repeliendo", "sin_duplicados")
+
+
+def district_tables(end_year=None, end_month=None, boot=BOOT_REPS):
+    """Tablas por distrito para la ventana que termina en end_year/end_month (por defecto la del modelo).
+    boot=0 omite el bootstrap (historial)."""
+    ey, em = end_year or END_YEAR, end_month or END_MONTH
     p = pn.build()
     keys = M.study_keys()
     sd = load.study_districts().set_index("key")
     ck = dict(zip(sd.index, sd.ckey))
-    f = M.fit(p, END_YEAR, END_MONTH)
-    c = M.model_c(f, p, END_YEAR, END_MONTH).loc[keys]
-    cs = M.model_c(f, p, END_YEAR, END_MONTH, spike=True).loc[keys]
-    c2 = M.model_c(f, p, END_YEAR, END_MONTH, version=2).loc[keys]
+    f = M.fit(p, ey, em)
+    c = M.model_c(f, p, ey, em).loc[keys]
+    cs = M.model_c(f, p, ey, em, spike=True).loc[keys]
+    c2 = M.model_c(f, p, ey, em, version=2).loc[keys]
     # Sensibilidad: proyección INEC 2025 como denominador y ventana de 24 meses
     geo25 = json.loads((load.DATA / "inec_pob2025_8cantones.json").read_text("utf8"))
     pm = {f"{load.norm(g['nomb_ugec'])}|{load.norm(g['nomb_uged'])}": g["pob_est_t"] for g in geo25}
@@ -172,20 +180,20 @@ def district_tables():
     # la variante usa la estimación INEC 2022 para TODOS los distritos (tasas nacionales coherentes).
     # Las columnas conservan el nombre «2025» de cuando la variante era la proyección 2025.
     M.POP_SOURCE = "2022"
-    f25 = M.fit(p, END_YEAR, END_MONTH)
-    c25 = M.model_c(f25, p, END_YEAR, END_MONTH).loc[keys]
-    c25s = M.model_c(f25, p, END_YEAR, END_MONTH, spike=True).loc[keys]
-    c2_25 = M.model_c(f25, p, END_YEAR, END_MONTH, version=2).loc[keys]
+    f25 = M.fit(p, ey, em)
+    c25 = M.model_c(f25, p, ey, em).loc[keys]
+    c25s = M.model_c(f25, p, ey, em, spike=True).loc[keys]
+    c2_25 = M.model_c(f25, p, ey, em, version=2).loc[keys]
     M.POP_SOURCE = "serie"
-    f24 = M.fit(p, END_YEAR, END_MONTH, months=24)
-    c24 = M.model_c(f24, p, END_YEAR, END_MONTH).loc[keys]
-    c2_24 = M.model_c(f24, p, END_YEAR, END_MONTH, version=2).loc[keys]
+    f24 = M.fit(p, ey, em, months=24)
+    c24 = M.model_c(f24, p, ey, em).loc[keys]
+    c2_24 = M.model_c(f24, p, ey, em, version=2).loc[keys]
     # C2: «Favorable» solo si se mantiene con población −15 % en ese distrito (sensibilidad individual)
     fav2 = c2.index[c2.C_verdict == "Favorable relativo"]
     keep_m15 = {}
     for k in fav2:
-        fk = M.fit(p, END_YEAR, END_MONTH, pop_scale={k: 0.85})
-        keep_m15[k] = M.model_c(fk, p, END_YEAR, END_MONTH, version=2).loc[k, "C_verdict"] == "Favorable relativo"
+        fk = M.fit(p, ey, em, pop_scale={k: 0.85})
+        keep_m15[k] = M.model_c(fk, p, ey, em, version=2).loc[k, "C_verdict"] == "Favorable relativo"
     t = c.copy()
     t["Cs_verdict"] = cs.C_verdict
     t["C_pop2025"] = c25.C_verdict
@@ -201,8 +209,24 @@ def district_tables():
     t["hom_lvl2"] = c2.hom_lvl
     t["asalto_p_lvl2"] = c2.asalto_p_lvl
     t["alert_letal_2025"] = c2_25.alert_letal
+    # Robustez: sin muertes en intervenciones policiales, sin filas duplicadas y bootstrap de meses.
+    var = {v: M.model_c(M.fit(pn.build(v), ey, em), pn.build(v), ey, em, version=2).loc[keys] for v in VARIANTS}
+    for v in VARIANTS:
+        t[f"C2_{v}"] = var[v].C_verdict
+        t[f"alert_{v}"] = var[v].alert_letal
+    if boot:
+        b = M.bootstrap(p, ey, em, reps=boot).loc[keys]
+        t["boot_estab"], t["boot_alerta"] = b.estabilidad, b.alerta
+    else:
+        t["boot_estab"], t["boot_alerta"] = np.nan, np.nan
+    boot_ok = t.boot_estab.isna() | (t.boot_estab >= BOOT_MIN)
     robust = pd.Series({k: (c2_25.loc[k, "C_verdict"] == "Favorable relativo") and (c2_24.loc[k, "C_verdict"] == "Favorable relativo")
-                        and keep_m15.get(k, False) for k in keys})
+                        and keep_m15.get(k, False) and all(var[v].loc[k, "C_verdict"] == "Favorable relativo" for v in VARIANTS)
+                        and bool(boot_ok[k]) for k in keys})
+    # Pruebas que conserva el veredicto base (C2_raw): población 2022, ventana 24 m, las dos variantes y el bootstrap.
+    checks = [t.C2_pop2025 == t.C2_raw, t.C2_win24 == t.C2_raw] + [t[f"C2_{v}"] == t.C2_raw for v in VARIANTS]
+    t["pruebas_ok"] = sum(c.astype(int) for c in checks) + (t.boot_estab >= BOOT_MIN).astype(int)
+    t["pruebas_total"] = len(checks) + (1 if boot else 0)
     t["fav_fragil"] = (t.C2_raw == "Favorable relativo") & ~robust
     t["C2_verdict"] = np.where(t.fav_fragil, "Intermedia", t.C2_raw)
     # Precaución ante la incertidumbre del denominador: la alerta fuerte de homicidios (y con ella la
@@ -246,9 +270,9 @@ def alerts_for(r):
     if r.trend == "Empeorando":
         a.append("Violencia contra personas en aumento (12 m vs 24 m previos)")
     if r.hom_lvl2 == "Incierta" or r.asalto_p_lvl2 == "Incierta":
-        a.append("Pocos casos: tasa incierta (distrito pequeño o pocos hechos esperados)")
+        a.append("Muy pocos datos: la tasa es incierta (distrito pequeño o pocos hechos esperados)")
     if r.fav_fragil:
-        a.append("Sería «Favorable relativo», pero no se sostiene con otra ventana o denominador: se muestra como Intermedia")
+        a.append("Tendría «Pocos casos registrados», pero el resultado no se sostiene en todas las pruebas de robustez: se muestra como Intermedia")
     if r.share_comercial >= 0.25:
         a.append("Zona con mucha actividad comercial: la tasa por residente es poco representativa")
     if r.population >= 40000:

@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalog  # noqa: E402
+import history  # noqa: E402
 import load  # noqa: E402
 import models as M  # noqa: E402
 import panel as pn  # noqa: E402
@@ -47,6 +48,7 @@ def fingerprint(keys, sd, start_ym, end_ym, files):
     asignó a cada distrito del estudio. nacional: filas de la ventana por dimensión, sin emparejar
     distritos (cualquier revisión en el país cambia este número)."""
     df = load.load_all()
+    df = df[df.year_file.isin([int(y) for y in files])]   # solo los CSV de la ventana (no los del historial)
     mapping = pn.match_keys(df, pn.population_index())
     ck = dict(zip(sd.index, sd.ckey))
     names = {ck[k]: [] for k in keys}
@@ -76,8 +78,27 @@ def fingerprint(keys, sd, start_ym, end_ym, files):
 POP_SERIES = json.loads((load.DATA / "inec_proy_distritos.json").read_text("utf8"))
 
 
-def main(files, today=None, write=True):
-    """files: {año: {url, sha256, bytes, last_modified}} de los CSV del OIJ usados."""
+VARIANT_LABELS = {
+    "C2_pop2025": "Con la estimación de población INEC 2022",
+    "C2_win24": "Con una ventana de 24 meses",
+    "C2_sin_repeliendo": "Sin muertes en intervenciones policiales («repeliendo actividad criminal»)",
+    "C2_sin_duplicados": "Sin filas repetidas en el registro del OIJ",
+}
+
+
+def robustez(r):
+    return {
+        "ok": int(r.pruebas_ok),
+        "total": int(r.pruebas_total),
+        "estabilidad": None if r.boot_estab != r.boot_estab else round(float(r.boot_estab), 2),
+        "base": str(r.C2_raw),
+        "variantes": {VARIANT_LABELS[c]: str(r[c]) for c in VARIANT_LABELS},
+    }
+
+
+def main(files, today=None, write=True, hist_files=None):
+    """files: {año: {url, sha256, bytes, last_modified}} de los CSV del OIJ de la ventana.
+    hist_files: los de años anteriores, solo para el historial (no entran a la huella del cron)."""
     END_YEAR, END_MONTH = catalog.END_YEAR, catalog.END_MONTH
     today = today or dt.date.today()
     p = pn.build()
@@ -114,6 +135,7 @@ def main(files, today=None, write=True):
             "favorable_fragil": bool(r.fav_fragil),
             "sensible": bool(r.sensitive2),
             "comercial": round(float(r.share_comercial), 3),
+            "robustez": robustez(r),
             "alertas": catalog.alerts_for(r),
         }
 
@@ -146,6 +168,13 @@ def main(files, today=None, write=True):
         },
         "dimensiones": DIM_LABELS,
         "tasas_nacionales_100k": nat,
+        "robustez": {
+            "pruebas": list(VARIANT_LABELS.values()) + [
+                f"Bootstrap: {catalog.BOOT_REPS} réplicas sorteando los meses; el veredicto se repite en al menos "
+                f"el {round(catalog.BOOT_MIN * 100)} % de ellas"],
+            "regla": ("«Pocos casos registrados» exige pasar todas las pruebas; si falla alguna se muestra «Intermedia». "
+                      "Las pruebas nunca quitan una «Precaución alta» ni una alerta de homicidios."),
+        },
         "distritos": districts,
         "alias": catalog.PROD_ALIASES,
         "ubicaciones": [
@@ -153,6 +182,11 @@ def main(files, today=None, write=True):
             for oc, frag, cands, prec, ev in catalog.OVERRIDES
         ],
     }
+    hist = history.compute(END_YEAR, END_MONTH, t)
+    out["historial"] = {k: v for k, v in hist.items() if k != "distritos"}
+    out["historial"]["archivos"] = {str(y): v["sha256"] for y, v in sorted((hist_files or {}).items())}
+    for ck, h in hist["distritos"].items():
+        districts[ck]["historial"] = h
     huella = {
         "version": out["version"],
         "ventana": out["ventana"],

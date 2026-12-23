@@ -7,7 +7,9 @@ import {
   assessSecurity,
   dimText,
   getDistrict,
+  historyText,
   resolveLocation,
+  robustnessText,
   securityText,
   type Verdict,
 } from '../security-model';
@@ -123,6 +125,67 @@ describe('Modelo de seguridad auditado (C2)', () => {
     const p = parseListing({ id_hash: 'x', zona_exacta: 'Hatillo', canton: 'San José' }, 0);
     expect(p.security.verdict).toBe('Precaución alta');
     expect(securityText(p.security)).toContain('Alerta fuerte de homicidios');
+  });
+});
+
+describe('Robustez e historial', () => {
+  const districts = Object.keys(model.distritos).map((k) => getDistrict(k)!);
+
+  it('«Pocos casos registrados» solo con todas las pruebas de robustez superadas', () => {
+    for (const d of districts.filter((x) => x.veredicto === 'Favorable relativo')) {
+      expect(d.robustez.ok, d.distrito).toBe(d.robustez.total);
+      expect(d.robustez.estabilidad!, d.distrito).toBeGreaterThanOrEqual(0.8);
+      for (const v of Object.values(d.robustez.variantes)) expect(v, d.distrito).toBe('Favorable relativo');
+    }
+  });
+
+  it('las pruebas nunca quitan una alerta ni una Precaución alta', () => {
+    for (const d of districts) {
+      if (d.robustez.base === 'Precaución alta') expect(d.veredicto, d.distrito).toBe('Precaución alta');
+      if (d.alerta_letal) expect(d.veredicto, d.distrito).toBe('Precaución alta');
+    }
+  });
+
+  it('historial trimestral completo y su último punto coincide con lo publicado', () => {
+    const [y0, m0] = MODEL_META.history.desde.split('-').map(Number);
+    const [y1, m1] = MODEL_META.history.hasta.split('-').map(Number);
+    expect(MODEL_META.history.hasta).toBe(MODEL_META.window.hasta);
+    const n = ((y1 - y0) * 12 + (m1 - m0)) / MODEL_META.history.paso_meses + 1;
+    const code: Record<Verdict, string> = {
+      'Precaución alta': 'A',
+      'Sin evidencia suficiente': 'S',
+      Intermedia: 'I',
+      'Favorable relativo': 'F',
+    };
+    for (const d of districts) {
+      expect(d.historial.v, d.distrito).toMatch(/^[LASIF]+$/);
+      expect(d.historial.v.length, d.distrito).toBe(n);
+      expect(d.historial.hom.length, d.distrito).toBe(n);
+      expect(d.historial.v.at(-1), d.distrito).toBe(d.alerta_letal ? 'L' : code[d.veredicto]);
+    }
+  });
+
+  it('explica historial y firmeza en lenguaje simple', () => {
+    const d = getDistrict('san jose|carmen')!;
+    expect(historyText(d)).toMatch(/^En los últimos \d+ años estuvo en Precaución alta \d+ de \d+ trimestres/);
+    expect(robustnessText(d)).toMatch(/^Resultado (firme|bastante firme|poco firme): se repite en \d de \d pruebas/);
+    // Pavas: publicado Intermedia, pero varias variantes dan Precaución alta: se dice.
+    const pavas = getDistrict('san jose|pavas')!;
+    if (Object.values(pavas.robustez.variantes).includes('Precaución alta')) {
+      expect(robustnessText(pavas)).toMatch(/sale «Precaución alta»/);
+    }
+    // Rebajado por precaución: no se llama «firme».
+    for (const x of districts.filter((y) => y.robustez.base !== y.veredicto)) {
+      expect(robustnessText(x), x.distrito).toMatch(/por precaución se muestra/);
+    }
+  });
+
+  it('«Sin evidencia» no se confunde con «Pocos casos registrados»', () => {
+    for (const d of districts) {
+      const a = assess(d.distrito, d.canton);
+      if (a.verdict === 'Sin evidencia suficiente') expect(a.reason).not.toMatch(/pocos casos/i);
+      for (const t of d.alertas) expect(t).not.toMatch(/^Pocos casos/);
+    }
   });
 });
 

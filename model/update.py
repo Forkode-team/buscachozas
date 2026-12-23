@@ -14,7 +14,8 @@ Pasos:
      - formato: filas con 11 o 12 campos y fechas válidas (≥ 99,5 %);
      - volumen: cada mes de la ventana entre 65 % y 135 % de la mediana de la ventana;
      - estabilidad: como máximo MAX_CHANGES distritos cambian de veredicto.
-  5. Escribe src/lib/security-model.json y security-model-huella.json y un resumen en
+  5. Descarga los CSV desde 2015 para el historial trimestral (history.py).
+  6. Escribe src/lib/security-model.json y security-model-huella.json y un resumen en
      model/.cache/summary.md (para el commit). Después hay que correr model/verify.ts y las pruebas.
 
 Los CSV descargados son datos no confiables: solo se leen como texto.
@@ -32,6 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalog  # noqa: E402
+import history  # noqa: E402
 import load  # noqa: E402
 
 OIJ = "https://pjcrdatosabiertos.blob.core.windows.net/datosabiertos/PJCROD_POLICIALES_V1/PJCROD_POLICIALES_V1-{}.csv"
@@ -172,13 +174,18 @@ def main(argv=None):
     if odd:
         raise Blocked(f"Volumen anómalo frente a la mediana mensual ({med:.0f} filas): {', '.join(odd)}.")
 
+    # Años anteriores, solo para el historial trimestral (no entran a la huella del cron diario).
+    hist_files = {}
+    for y in range(history.FIRST_YEAR, years[0]):
+        hist_files[y] = download(y)
+
     # Recalcular.
-    load.YEARS = years
+    load.YEARS = sorted(hist_files) + years
     catalog.END_YEAR, catalog.END_MONTH = divmod(end, 12)
     catalog.END_MONTH += 1
     import export_web  # noqa: E402  (después de fijar la ventana)
     meta = {str(y): files[y] for y in years}
-    out, new_huella = export_web.main(meta, today=today, write=False)
+    out, new_huella = export_web.main(meta, today=today, write=False, hist_files=hist_files)
 
     changes = []
     for k, d in out["distritos"].items():

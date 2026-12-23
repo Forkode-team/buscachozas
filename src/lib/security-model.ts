@@ -59,8 +59,23 @@ export interface DistrictModel {
   favorable_fragil: boolean;
   sensible: boolean;
   comercial: number;
+  robustez: Robustness;
+  historial: { v: string; hom: number[] };
   alertas: string[];
 }
+
+export interface Robustness {
+  /** Checks in which the base verdict holds, out of `total`. */
+  ok: number;
+  total: number;
+  /** Share of bootstrap replicates with the same verdict (null when not computed). */
+  estabilidad: number | null;
+  base: Verdict;
+  variantes: Record<string, Verdict>;
+}
+
+/** History codes: one letter per quarter (see model.historial.codigos). */
+export type HistoryCode = 'L' | 'A' | 'S' | 'I' | 'F';
 
 export interface SecurityAssessment {
   verdict: Verdict;
@@ -81,7 +96,7 @@ export interface SecurityAssessment {
 type Location = { canton: string; fragmento: string; candidatos: string[]; precision: string; evidencia: string };
 
 const DISTRICTS: Record<string, DistrictModel> = Object.fromEntries(
-  Object.entries(model.distritos).map(([key, d]) => [key, { key, ...(d as Omit<DistrictModel, 'key'>) }])
+  Object.entries(model.distritos).map(([key, d]) => [key, { key, ...(d as unknown as Omit<DistrictModel, 'key'>) }])
 );
 const LOCATIONS = model.ubicaciones as Location[];
 const ALIASES = model.alias as Record<string, string>;
@@ -137,6 +152,8 @@ export const MODEL_META = {
   criteria: model.criterios,
   nationalRates: model.tasas_nacionales_100k as Record<DimKey, number>,
   sources: model.fuentes,
+  robustness: model.robustez,
+  history: model.historial,
 };
 
 const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
@@ -153,6 +170,70 @@ export function formatRatio(value: number): string {
 /** "2,56× [2,14–3,03]": median and 90 % interval against the national rate. */
 export function formatRR(rr: [number, number, number]): string {
   return `${formatRatio(rr[1])}× [${formatRatio(rr[0])}–${formatRatio(rr[2])}]`;
+}
+
+export const HISTORY_LABELS: Record<HistoryCode, string> = {
+  L: 'Precaución alta con alerta de homicidios',
+  A: 'Precaución alta',
+  S: 'Sin evidencia suficiente',
+  I: 'Intermedia',
+  F: 'Pocos casos registrados',
+};
+
+/** Year-month label of the i-th quarter of the history ("jun-2021"). */
+export function historyPointLabel(i: number): string {
+  const [y, m] = String(MODEL_META.history.desde).split('-').map(Number);
+  const t = y * 12 + (m - 1) + i * MODEL_META.history.paso_meses;
+  return `${MONTHS[t % 12]}-${Math.floor(t / 12)}`;
+}
+
+/** Plain-language summary of a district's quarterly history. */
+export function historyText(d: DistrictModel): string {
+  const v = d.historial.v as string;
+  if (!v) return '';
+  const n = v.length;
+  const high = [...v].filter((c) => c === 'L' || c === 'A').length;
+  const lethal = [...v].filter((c) => c === 'L').length;
+  const last = v[n - 1] as HistoryCode;
+  let start = n - 1;
+  while (start > 0 && v[start - 1] === last) start--;
+  const years = Math.round((n * MODEL_META.history.paso_meses) / 12);
+  const parts = [
+    high
+      ? `En los últimos ${years} años estuvo en Precaución alta ${high} de ${n} trimestres` +
+        (lethal ? ` (${lethal} con alerta de homicidios)` : '')
+      : `En los últimos ${years} años nunca estuvo en Precaución alta`,
+  ];
+  if (start === 0) parts.push(`siempre con el mismo resultado: ${HISTORY_LABELS[last]}`);
+  else {
+    const prev = v[start - 1] as HistoryCode;
+    parts.push(
+      `desde ${historyPointLabel(start)} está en ${HISTORY_LABELS[last]}; antes, ${HISTORY_LABELS[prev]}`
+    );
+  }
+  return parts.join('; ') + '.';
+}
+
+/** Plain-language summary of how firm the verdict is. */
+export function robustnessText(d: DistrictModel): string {
+  const r = d.robustez;
+  const failed = r.total - r.ok;
+  if (r.base !== d.veredicto) {
+    return (
+      `El modelo daría «${verdictLabel(r.base)}», pero no pasa ${failed} de ${r.total} pruebas con ` +
+      `otros supuestos; por precaución se muestra «${verdictLabel(d.veredicto)}».`
+    );
+  }
+  const level = failed === 0 ? 'firme' : failed === 1 ? 'bastante firme' : 'poco firme';
+  let text = `Resultado ${level}: se repite en ${r.ok} de ${r.total} pruebas con otros supuestos.`;
+  const variants = Object.values(r.variantes);
+  const worse = variants.filter((v) => SEVERITY[v] > SEVERITY[d.veredicto]);
+  if (worse.length) {
+    const worst = worse.reduce((a, b) => (SEVERITY[b] > SEVERITY[a] ? b : a));
+    const n = variants.filter((v) => v === worst).length;
+    text += ` Con ${n} de ${variants.length} supuestos distintos sale «${verdictLabel(worst)}».`;
+  }
+  return text;
 }
 
 export function getDistrict(key: string): DistrictModel | undefined {
@@ -216,7 +297,7 @@ function reasonFor(verdict: Verdict, worst: DistrictModel | null, precision: Pre
   }
   if (verdict === 'Sin evidencia suficiente') {
     if (precision === 'ambigua' || precision === 'sin_distrito') return 'Ubicación sin confirmar';
-    return `Pocos casos para concluir${where}`;
+    return `Muy pocos datos para opinar${where}`;
   }
   if (verdict === 'Intermedia') {
     if (worst.favorable_fragil) return `Pocos casos registrados, pero el resultado cambia con otros supuestos${where}`;
@@ -283,7 +364,8 @@ export function assessSecurity(zone: string, canton: string, now = new Date()): 
         d.dims.asalto_p.nivel === 'Incierta' ||
         d.comercial >= 0.25 ||
         d.sensible ||
-        d.favorable_fragil
+        d.favorable_fragil ||
+        d.robustez.ok < d.robustez.total - 1
     );
 
   return {

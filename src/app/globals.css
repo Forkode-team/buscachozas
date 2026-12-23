@@ -3055,3 +3055,87 @@ dd {
   outline: 2px solid var(--blue);
   outline-offset: -2px;
 }
+
+/* Security history and robustness */
+.v-history-line {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.v-hist {
+  margin: 8px 0 0;
+}
+
+.v-hist figcaption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.v-hist-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  height: 18px;
+}
+
+.v-hist-strip span,
+.v-hist-legend span {
+  border-radius: 2px;
+}
+
+.v-hist-legend span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+
+.h-L { background: var(--danger-ink); }
+.h-A { background: var(--danger); }
+.h-I { background: var(--warn); }
+.h-S {
+  background: repeating-linear-gradient(135deg, var(--line-strong) 0 2px, transparent 2px 4px);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.h-F { background: var(--muted); }
+
+.v-hist-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.v-hist-legend {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.v-robust {
+  font-size: 0.84rem;
+  margin-top: 8px;
+}
+
+.v-robust p {
+  margin: 0 0 4px;
+}
+
+.v-robust ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.v-robust li.diff b {
+  color: var(--warn-ink);
+}

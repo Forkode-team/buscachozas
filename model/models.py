@@ -256,3 +256,32 @@ def model_c(f, panel, end_year, end_month=12, spike=False, version=1):
 
 def study_keys():
     return list(load.study_districts().key)
+
+
+def bootstrap(panel, end_year, end_month=12, reps=200, months=36, seed=20261222):
+    """Estabilidad del veredicto C2 (sin reglas de ubicación ni de denominador) ante el azar de los meses.
+
+    Cada réplica sortea con reemplazo los meses dentro de cada bloque de 12 de la ventana (así se
+    conserva la comparación «últimos 12 meses frente a los 24 previos» de la tendencia y los picos)
+    y recalcula el modelo completo. Devuelve, por distrito, la fracción de réplicas con el mismo
+    veredicto que los datos reales y la fracción con alerta fuerte de homicidios."""
+    rng = np.random.default_rng(seed)
+    end = end_year * 12 + end_month - 1
+    ym = panel.year * 12 + panel.month - 1
+    by_month = {t: panel[(ym == t) & panel.key.notna()] for t in range(end - months + 1, end + 1)}
+    base = model_c(fit(panel, end_year, end_month, months), panel, end_year, end_month, version=2)
+    same = pd.Series(0.0, index=base.index)
+    alert = pd.Series(0.0, index=base.index)
+    for _ in range(reps):
+        parts = []
+        for b in range(months // 12):
+            block = list(range(end - months + 1 + 12 * b, end - months + 13 + 12 * b))
+            for t, s in zip(block, rng.choice(block, size=12, replace=True)):
+                x = by_month[s].copy()
+                x["year"], x["month"] = t // 12, t % 12 + 1
+                parts.append(x)
+        rep = pd.concat(parts, ignore_index=True)
+        c = model_c(fit(rep, end_year, end_month, months), rep, end_year, end_month, version=2)
+        same += (c.C_verdict == base.C_verdict).astype(float)
+        alert += c.alert_letal.astype(float)
+    return pd.DataFrame({"estabilidad": same / reps, "alerta": alert / reps})

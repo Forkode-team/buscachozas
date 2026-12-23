@@ -97,5 +97,20 @@ class Population(unittest.TestCase):
         self.assertEqual(set(pn.population_index().key) - set(M._series()), set())
 
 
+class History(unittest.TestCase):
+    def test_trimestres_desde_la_primera_ventana_completa(self):
+        import history
+        pts = history.points(2026, 9)
+        self.assertEqual(pts[0], (2017, 12))
+        self.assertEqual(pts[-1], (2026, 9))
+        self.assertEqual(len(pts), 36)
+        self.assertEqual(history.points(2027, 1)[0], (2018, 1))   # alineado al último mes
+
+    def test_codigos(self):
+        import history
+        self.assertEqual(history.code("Precaución alta", True), "L")
+        self.assertEqual(history.code("Favorable relativo", False), "F")
+
+
 if __name__ == "__main__":
     unittest.main()

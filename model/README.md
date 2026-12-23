@@ -48,3 +48,29 @@ python -I -m unittest discover -s model   # pruebas de los controles
 
 `--end YYYY-MM --today YYYY-MM-DD --force` reproduce un modelo anterior. Los CSV se guardan en
 `model/.cache/` (no versionado).
+
+## Robustez
+
+`catalog.district_tables()` recalcula el veredicto base (C2) con cuatro variantes y un bootstrap:
+
+| Prueba | Qué cambia |
+|---|---|
+| Población 2022 | Estimación INEC 2022 en vez de la serie 2000-2050 |
+| Ventana 24 m | 24 meses en vez de 36 |
+| Sin «repeliendo» | Quita los homicidios «REPELIENDO ACTIVIDAD CRIMINAL» (muertes en intervenciones policiales) |
+| Sin duplicados | Quita las filas idénticas en todas las columnas (≈9 % del total, 14 % de los homicidios: pueden ser varias víctimas) |
+| Bootstrap | 200 réplicas sorteando con reemplazo los meses dentro de cada bloque de 12 de la ventana |
+
+«Favorable relativo» (en la app, «Pocos casos registrados») exige pasar todas: mismo veredicto en las
+cuatro variantes, en al menos el 80 % de las réplicas y con −15 % de población. Si falla alguna, se
+publica «Intermedia». Las pruebas nunca quitan una «Precaución alta» ni una alerta de homicidios.
+Cada distrito exporta `robustez` (pruebas superadas, estabilidad y veredicto de cada variante).
+
+## Historial
+
+`history.py` recalcula el veredicto con la ventana de 36 meses que termina en cada trimestre desde
+dic-2017 (primera ventana completa con los CSV desde 2015), con los datos y reglas actuales y sin el
+bootstrap (salvo el último punto, que es el publicado). Cada distrito exporta `historial.v` (una letra
+por trimestre: L, A, S, I, F) y `historial.hom` (mediana de la razón de homicidios frente al país).
+`update.py` descarga los CSV anteriores a la ventana solo para esto: no entran a la huella del cron
+diario, que sigue bajando únicamente los años de la ventana.

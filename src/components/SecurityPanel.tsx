@@ -6,8 +6,14 @@ import {
   formatRR,
   formatRatio,
   formatShortDate,
+  HISTORY_LABELS,
+  historyPointLabel,
+  historyText,
+  robustnessText,
   verdictLabel,
   type DimLevel,
+  type DistrictModel,
+  type HistoryCode,
   type SecurityAssessment,
 } from '@/lib/security-model';
 import { changesFor, formatYearMonth, type FreshnessReport } from '@/lib/security-freshness';
@@ -29,6 +35,60 @@ export function SecurityChip({ a }: { a: SecurityAssessment }) {
         <strong>{verdictLabel(a.verdict)}</strong> · {a.reason}
         {a.excluded && <> · <b>Alerta fuerte de homicidios</b></>}
       </span>
+    </div>
+  );
+}
+
+const HISTORY_ORDER: HistoryCode[] = ['L', 'A', 'I', 'S', 'F'];
+
+function HistoryStrip({ d }: { d: DistrictModel }) {
+  const codes = [...d.historial.v] as HistoryCode[];
+  if (!codes.length) return null;
+  const used = HISTORY_ORDER.filter((c) => codes.includes(c));
+  return (
+    <figure className="v-hist">
+      <figcaption>Veredicto de cada trimestre</figcaption>
+      <div className="v-hist-strip" role="img" aria-label={historyText(d)}>
+        {codes.map((c, i) => (
+          <span key={i} className={`h-${c}`} title={`${historyPointLabel(i)}: ${HISTORY_LABELS[c]}`} />
+        ))}
+      </div>
+      <div className="v-hist-axis" aria-hidden="true">
+        <span>{historyPointLabel(0)}</span>
+        <span>{historyPointLabel(codes.length - 1)}</span>
+      </div>
+      <ul className="v-hist-legend">
+        {used.map((c) => (
+          <li key={c}>
+            <span className={`h-${c}`} aria-hidden="true" />
+            {HISTORY_LABELS[c]}
+          </li>
+        ))}
+      </ul>
+    </figure>
+  );
+}
+
+function RobustnessList({ d }: { d: DistrictModel }) {
+  const r = d.robustez;
+  return (
+    <div className="v-robust">
+      <p>
+        {robustnessText(d)} Resultado base del modelo: {verdictLabel(r.base)}.
+      </p>
+      <ul>
+        {Object.entries(r.variantes).map(([label, v]) => (
+          <li key={label} className={v === r.base ? 'same' : 'diff'}>
+            {label}: <b>{verdictLabel(v)}</b>
+          </li>
+        ))}
+        {r.estabilidad !== null && (
+          <li className={r.estabilidad >= 0.8 ? 'same' : 'diff'}>
+            Sorteando los meses al azar, el resultado se repite en el{' '}
+            <b>{Math.round(r.estabilidad * 100)} %</b> de los casos (se pide 80 %)
+          </li>
+        )}
+      </ul>
     </div>
   );
 }
@@ -91,6 +151,12 @@ export function SecurityDetail({
     <section className={`sec-box v-box v-box-${a.slug}`} aria-label="Seguridad de la zona">
       <h3>Seguridad de la zona</h3>
       <SecurityChip a={a} />
+      {a.worst && (
+        <p className="v-history-line">
+          {a.candidates.length > 1 ? <b>{a.worst.distrito}: </b> : null}
+          {historyText(a.worst)} {robustnessText(a.worst)}
+        </p>
+      )}
       {a.excluded && (
         <p className="v-note">
           Hay alerta fuerte de homicidios en {lethal.join(' y ')}: el límite inferior del intervalo
@@ -174,6 +240,8 @@ export function SecurityDetail({
           <p className="v-trend">
             Tendencia de homicidios y asaltos (últimos 12 meses frente a los 24 previos): {d.tendencia}
           </p>
+          <HistoryStrip d={d} />
+          <RobustnessList d={d} />
         </div>
       ))}
 
@@ -205,6 +273,10 @@ export function SecurityDetail({
           ninguna dimensión alta, sin empeoramiento y que el resultado se sostenga con otra población
           y otra ventana. Si la ubicación es ambigua, se usa el peor distrito posible.
         </p>
+        <p>
+          Pruebas de robustez: {MODEL_META.robustness.pruebas.join('; ')}. {MODEL_META.robustness.regla}
+        </p>
+        <p>Historial: {MODEL_META.history.nota}</p>
         <p>
           Tasas nacionales por 100.000 habitantes al año: homicidios {formatRatio(nat.hom)}, asaltos a
           personas {formatRatio(nat.asalto_p)}, delitos contra viviendas {formatRatio(nat.vivienda)},
