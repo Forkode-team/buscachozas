@@ -23,3 +23,14 @@ describe('escala de diseño', () => {
     expect(stray).toEqual([]);
   });
 });
+
+describe('sombras con motivo', () => {
+  it('solo hay sombra en lo que flota; el resto son anillos de foco o selección', () => {
+    const ok =
+      /^(none|var\(--shadow(-float|-photo)?\)|(inset )?0 0 0 [0-9.]+(px)? (var\(--[a-z-]+\)|rgba\([^)]*\)))( !important)?$/;
+    const stray = values('box-shadow')
+      .map((v) => v.replace(/\s+/g, ' '))
+      .filter((v) => !ok.test(v));
+    expect(stray).toEqual([]);
+  });
+});

@@ -4,7 +4,7 @@ import { MapLinks } from './MapLinks';
 
 import { revisionText } from '@/lib/listing-facts';
 
-import { CONTACT_LABELS, formatDay, formatFit, fitReason, servicesLine } from '@/lib/presentation';
+import { CONTACT_LABELS, fitCount, formatDay, fitReason, servicesLine } from '@/lib/presentation';
 import { useEffect, useRef, useState } from 'react';
 import {
   Bath,
@@ -369,7 +369,7 @@ export function PropertyCard({
         <div className="price">
           {formatMoney(p.price)}{Number.isFinite(p.price) && <small> / mes</small>}
         </div>
-        <span className="badge fit-score">{formatFit(p.score)}</span>
+        {!p.inactive && <span className="badge fit-score">{fitCount(p.pctFit, p.tier)}</span>}
       </div>
 
       <div>
@@ -389,24 +389,11 @@ export function PropertyCard({
           <span>
             {p.zone} · {p.raw.portal_origen}
           </span>
-          <span
-            className={`badge ${
-              p.inactive ? 'dead-badge' : p.tier === 'FLEXIBLE' ? 'flex-badge' : ''
-            }`}
-            title={
-              p.inactive
-                ? 'El anuncio ya no está disponible'
-                : p.tier === 'ESTRICTA'
-                  ? 'Cumple todos los requisitos de la búsqueda'
-                  : `Cumple el ${(p.pctFit || '').split(' ')[0]} de los requisitos; lo que falta se indica abajo`
-            }
-          >
-            {p.inactive
-              ? 'Inactiva'
-              : p.tier === 'ESTRICTA'
-                ? 'Estricta'
-                : `Flexible ${(p.pctFit || '').split(' ')[0]}`}
-          </span>
+          {p.inactive && (
+            <span className="badge dead-badge" title="El anuncio ya no está disponible">
+              Inactiva
+            </span>
+          )}
         </div>
         <MapLinks listing={p} />
         {reason && <span className="clamp fit-reason">{reason}</span>}

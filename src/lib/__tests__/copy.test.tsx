@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { SecurityChip } from '@/components/SecurityPanel';
 import { revisionRaw, revisionText } from '../listing-facts';
 import { hiddenSummary, type Precautions } from '../precaution';
-import { contactName, formatDay, formatFit, phoneFallback, servicesLine, splitProsCons } from '../presentation';
+import { contactName, fitCount, formatDay, formatFit, phoneFallback, servicesLine, splitProsCons } from '../presentation';
 import { assessSecurity, homicideComparison } from '../security-model';
 import { formatMoney } from '../parser';
 
@@ -117,5 +117,14 @@ describe('servicesLine', () => {
     expect(servicesLine('No incluye')).toBe('No incluye servicios');
     expect(servicesLine('')).toBe('Servicios sin confirmar');
     expect(servicesLine('Incluye agua')).toBe('Incluye agua');
+  });
+});
+
+describe('fitCount', () => {
+  it('turns the fit percentage into requirements met', () => {
+    expect(fitCount('80% (Cocina por confirmar)', 'FLEXIBLE')).toBe('Cumple 4 de 5');
+    expect(fitCount('100%', 'ESTRICTA')).toBe('Cumple 5 de 5');
+    expect(fitCount('', 'ESTRICTA')).toBe('Cumple todo');
+    expect(fitCount('75%', 'FLEXIBLE')).toBe('Cumple el 75 %');
   });
 });

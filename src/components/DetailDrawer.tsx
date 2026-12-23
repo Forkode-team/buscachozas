@@ -8,6 +8,8 @@ import {
   CONTACT_LABELS,
   contactName,
   formatDay,
+  fitCount,
+  fitReason,
   formatFit,
   phoneFallback,
   servicesLine,
@@ -286,20 +288,22 @@ export function DetailDrawer({
 
       <div id="detail" ref={detailRef} tabIndex={-1} aria-label="Contenido del anuncio">
         <div className="row between">
-          <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
-            <span className="badge fit-score">{formatFit(p.score)}</span>
+          <div className="fit-summary">
             {p.inactive ? (
               <span className="badge dead-badge" title={p.adStatus}>
                 Desactivado
               </span>
-            ) : p.tier === 'FLEXIBLE' ? (
-              <span
-                className="badge flex-badge"
-                title={`Cumple el ${(p.pctFit || '').split(' ')[0]} de los requisitos; lo que falta se indica abajo`}
-              >
-                Flexible · {(p.pctFit || '').split(' ')[0] || '≥60%'}
-              </span>
-            ) : null}
+            ) : (
+              <>
+                <strong>{fitCount(p.pctFit, p.tier)}</strong>
+                {p.score > 0 && (
+                  <details className="fit-why">
+                    <summary>{formatFit(p.score)}</summary>
+                    <FitBreakdown listing={p} />
+                  </details>
+                )}
+              </>
+            )}
           </div>
           <button
             ref={favBtnRef}
@@ -335,6 +339,7 @@ export function DetailDrawer({
           urls={photos}
           title={p.raw.zona_exacta || p.zone}
           originalUrl={p.url}
+          portal={p.raw.portal_origen || undefined}
         />
 
         <div className="specs-grid" aria-label="Especificaciones principales">
@@ -655,5 +660,37 @@ export function DetailDrawer({
         )}
       </div>
     </dialog>
+  );
+}
+
+/** What weighs for and against a listing, taken from the catalog's own notes. */
+function FitBreakdown({ listing: p }: { listing: ParsedListing }) {
+  const pc = splitProsCons(p.raw.notas_pros_contras);
+  const missing = p.tier === 'FLEXIBLE' ? fitReason(p.pctFit) : '';
+  const against = [missing, pc.contras].filter(Boolean).join(' · ');
+  if (!pc.pros && !against) {
+    return <p className="v-note">El anuncio no trae notas que expliquen el puntaje.</p>;
+  }
+  return (
+    <dl className="fit-breakdown">
+      {pc.pros && (
+        <>
+          <dt>A favor</dt>
+          <dd>{pc.pros}</dd>
+        </>
+      )}
+      {against && (
+        <>
+          <dt>En contra</dt>
+          <dd>{against}</dd>
+        </>
+      )}
+      {pc.compensa && (
+        <>
+          <dt>Lo que lo compensa</dt>
+          <dd>{pc.compensa}</dd>
+        </>
+      )}
+    </dl>
   );
 }

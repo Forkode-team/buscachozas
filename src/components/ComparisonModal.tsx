@@ -8,6 +8,8 @@ import {
   formatEntryCost,
   formatScore,
   worstSecurityIds,
+  fitCount,
+  fitReason,
 } from '@/lib/presentation';
 import { dimText, securityText, type DimKey } from '@/lib/security-model';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -124,7 +126,10 @@ export function ComparisonModal({
     { label: 'Homicidios', get: (p) => dimCell(p, 'hom'), security: 'hom' },
     { label: 'Asaltos a personas', get: (p) => dimCell(p, 'asalto_p'), security: 'asalto_p' },
     { label: 'Ubicación', get: (p) => p.security.precisionLabel },
-    { label: 'Requisitos', get: (p) => p.pctFit },
+    {
+      label: 'Requisitos',
+      get: (p) => [fitCount(p.pctFit, p.tier), fitReason(p.pctFit)].filter(Boolean).join(' · '),
+    },
     { label: 'Favoritas', get: (p) => getVotesLabel(p) },
     { label: 'Contacto', get: (p) => CONTACT_LABELS[getCallState(p)] || 'Pendiente' },
     { label: 'Luis', get: (p) => getNote(p, 0), dashIfEmpty: true },

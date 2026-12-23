@@ -42,6 +42,18 @@ export function normalizeMoneyText(text: string): string {
 const RAW_KEY = /\b[A-ZÁÉÍÓÚÑ]{2,}(?:_[A-ZÁÉÍÓÚÑ]+)+:\s*/g;
 
 /** The catalog's generic contact label, in a person's words. */
+/**
+ * "Cumple 4 de 5" from the catalog's fit percentage. The search checks five
+ * requirements, so the percentage moves in steps of 20. Any other value is
+ * shown as a percentage rather than guessed into a count.
+ */
+export function fitCount(pctFit: string | null | undefined, tier?: string) {
+  const pct = Number((pctFit || '').match(/^(\d+)\s*%/)?.[1]);
+  if (!Number.isFinite(pct)) return tier === 'ESTRICTA' ? 'Cumple todo' : '';
+  if (pct % 20 === 0 && pct <= 100) return `Cumple ${pct / 20} de 5`;
+  return `Cumple el ${pct} %`;
+}
+
 /** One plain line for the services a rent includes, without an icon to decode. */
 export function servicesLine(raw: string | null | undefined) {
   const text = (raw || '').trim();

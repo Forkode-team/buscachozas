@@ -12,6 +12,8 @@ interface PhotoGalleryProps {
   urls: string[];
   title: string;
   originalUrl?: string;
+  /** Portal name for the link when the listing has no photos. */
+  portal?: string;
   initialIndex?: number;
 }
 
@@ -19,6 +21,7 @@ export function PhotoGallery({
   urls: inputUrls,
   title,
   originalUrl,
+  portal,
   initialIndex = 0,
 }: PhotoGalleryProps) {
   const [broken, setBroken] = useState<Set<string>>(() => new Set());
@@ -158,10 +161,10 @@ export function PhotoGallery({
   if (!urls.length) {
     return (
       <section className="no-photo" aria-label="Fotografías del anuncio">
-        <span>Fotografías no disponibles</span>
+        <span>Este anuncio no trae fotos</span>
         {originalUrl && (
           <a href={originalUrl} target="_blank" rel="noopener noreferrer">
-            Ver anuncio original
+            {portal ? `Verlo en ${portal}` : 'Ver el anuncio original'}
           </a>
         )}
       </section>
