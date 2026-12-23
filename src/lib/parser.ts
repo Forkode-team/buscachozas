@@ -86,7 +86,7 @@ export function isTruthyFlag(v: unknown): boolean {
   return ['si', '1', 'true'].includes(norm(v));
 }
 
-export function parseListing(raw: RawListing, index: number): ParsedListing {
+export function parseListing(raw: RawListing, index: number, readAt = new Date()): ParsedListing {
   const zonaExacta = (raw.zona_exacta || '').trim();
   const canton = (raw.canton || '').trim();
   const location = norm(`${zonaExacta} ${canton}`);
@@ -139,7 +139,7 @@ export function parseListing(raw: RawListing, index: number): ParsedListing {
   const secScore = parseSecurityScore(secStr);
   const secDetail = (raw.detalle_criminalidad || '').trim();
   const secSource = (raw.fuente_seguridad || '').trim();
-  const security = assessSecurity(zonaExacta, canton, new Date(), raw.id_hash);
+  const security = assessSecurity(zonaExacta, canton, readAt, raw.id_hash);
 
   let url = '';
   try {

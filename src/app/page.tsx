@@ -28,6 +28,7 @@ export default async function HomePage() {
 
   return (
     <AlquileresApp
+      initialReadAt={new Date().toISOString()}
       initialAvoided={initialAvoided}
       initialListings={initialListings}
       initialPhotos={initialPhotos}

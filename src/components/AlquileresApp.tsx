@@ -38,6 +38,7 @@ import { PropertyCard } from './PropertyCard';
 import { StatsBar } from './StatsBar';
 
 interface AlquileresAppProps {
+  initialReadAt: string;
   initialAvoided: AvoidedZone[];
   initialListings: RawListing[];
   initialPhotos: Record<string, string[]>;
@@ -85,6 +86,7 @@ function formatSyncTimestamp(date = new Date()): string {
 }
 
 export function AlquileresApp({
+  initialReadAt,
   initialAvoided,
   initialListings,
   initialPhotos,
@@ -99,7 +101,9 @@ export function AlquileresApp({
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
   const [visibleCount, setVisibleCount] = useState(24);
-  const [statusText, setStatusText] = useState(() => formatSyncTimestamp());
+  // Use the server clock for both hydration and the cutoff date of this catalog.
+  const [readAt, setReadAt] = useState(() => new Date(initialReadAt));
+  const [statusText, setStatusText] = useState(() => formatSyncTimestamp(readAt));
   const [errorMsg, setErrorMsg] = useState<string | null>(initialError);
   const [loading, setLoading] = useState(false);
   const [savingCount, setSavingCount] = useState(0);
@@ -207,8 +211,10 @@ export function AlquileresApp({
       const listingsJson = (await listingsRes.json()) as {
         ok: boolean;
         listings: RawListing[];
+        updatedAt: string;
       };
       if (listingsJson.ok && Array.isArray(listingsJson.listings)) {
+        setReadAt(new Date(listingsJson.updatedAt));
         setRawListings(listingsJson.listings);
       }
       if (photosRes.ok) {
@@ -220,7 +226,7 @@ export function AlquileresApp({
           setPhotosMap(photosJson.photos);
         }
       }
-      setStatusText(formatSyncTimestamp());
+      setStatusText(formatSyncTimestamp(new Date(listingsJson.updatedAt)));
     } catch {
       setErrorMsg('No se pudo actualizar. Intentá de nuevo con el botón Actualizar.');
     } finally {
@@ -242,11 +248,11 @@ export function AlquileresApp({
   }, [refreshData, savingCount]);
 
   const parsedListings = useMemo(
-    () => rawListings.map((r, i) => parseListing(r, i)),
-    [rawListings]
+    () => rawListings.map((r, i) => parseListing(r, i, readAt)),
+    [rawListings, readAt]
   );
 
-  const todayUtc = getCostaRicaDayUtc();
+  const todayUtc = getCostaRicaDayUtc(readAt);
 
   const applyTrackingToRaw = useCallback((t: TrackingData) => {
     setRawListings((prev) =>
