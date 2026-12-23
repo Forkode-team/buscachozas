@@ -413,10 +413,17 @@ export function securityContext(a: SecurityAssessment) {
   const lines: string[] = [];
   if (a.candidates.length > 1) {
     lines.push(`Distrito sin confirmar. Se consideraron ${a.candidates.length} distritos. Confirmá la ubicación.`);
-  } else if (a.precision !== 'barrio_verificado') {
+  } else if (a.precision === 'barrio_verificado' && a.worst) {
+    lines.push('Distrito de referencia · ' + a.worst.distrito);
+  } else {
     lines.push(a.precisionLabel);
   }
   lines.push(a.reason);
+  if (a.candidates.length === 1) {
+    const district = a.candidates[0];
+    if (district.alertas.some(t => t.startsWith('Población incierta'))) lines.push('Estimación de población incierta');
+    if (district.alertas.some(t => t.startsWith('Distrito grande'))) lines.push('Puede haber diferencias importantes entre barrios');
+  }
   if (lethal.length) lines.push('Alerta fuerte de homicidios en ' + lethal.map(d => d.distrito).join(', '));
   if (a.expired) lines.push('Datos vencidos. Veredicto pendiente de actualizar');
   return lines.join(' · ');

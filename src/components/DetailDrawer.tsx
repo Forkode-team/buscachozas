@@ -278,8 +278,7 @@ export function DetailDrawer({
       <div id="detail" ref={detailRef} tabIndex={-1} aria-label="Contenido del anuncio">
         <div className="row between">
           <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
-            <span className="badge fit-score">Ajuste del alquiler ·
-              {formatScore(p.score)}
+            <span className="badge fit-score">Ajuste del alquiler · {formatScore(p.score)}
             </span>
             {p.inactive ? (
               <span className="badge dead-badge" title={p.adStatus}>

@@ -870,7 +870,7 @@ export function AlquileresApp({
             )}
           </div>
           <div className="precaution-summary">
-            <p>Estricta y flexible indican ajuste al alquiler. Los datos distritales no garantizan la seguridad de una vivienda.</p>
+            <p>«Estricta» y «Flexible» miden el ajuste al alquiler. Los datos del distrito no garantizan la seguridad de la vivienda.</p>
             {hidden.size > 0 && <div className="precaution-reasons">
               <strong>{[...hidden.values()].reduce((n, x) => n + x, 0)} ocultas</strong>
               {Array.from(hidden, ([key, n]) => <span key={key}>{reasons[key]} · {n}</span>)}
@@ -941,7 +941,7 @@ export function AlquileresApp({
                   </button>
                 )}
                 <button type="button" onClick={resetFilters}>
-                  {activeFilterCount > 0 ? 'Limpiar todos los filtros' : 'Ver todas'}
+                  {activeFilterCount > 0 ? 'Limpiar todos los filtros' : 'Restablecer filtros'}
                 </button>
               </div>
             </div>

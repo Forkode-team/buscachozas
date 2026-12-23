@@ -3143,7 +3143,7 @@ dd {
 .precaution-summary { margin: 0 0 16px; color: var(--muted); font: 13px/1.5 var(--font-ui); }
 .precaution-summary p { margin: 0 0 6px; }
 .precaution-reasons { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-.precaution-reasons strong { color: var(--ink); }
+.precaution-reasons strong { color: var(--text); }
 .fit-score { font-variant-numeric: tabular-nums; white-space: normal; }
 .v-chip { overflow-wrap: anywhere; }
 .v-chip span { min-width: 0; }

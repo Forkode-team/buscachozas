@@ -367,8 +367,7 @@ export function PropertyCard({
         <div className="price">
           {formatMoney(p.price)}{Number.isFinite(p.price) && <small> / mes</small>}
         </div>
-        <span className="badge fit-score">Ajuste del alquiler ·
-          {formatScore(p.score)}
+        <span className="badge fit-score">Ajuste del alquiler · {formatScore(p.score)}
         </span>
       </div>
 

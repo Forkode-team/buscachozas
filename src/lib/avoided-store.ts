@@ -20,12 +20,12 @@ export function sqlClient() {
 }
 
 export async function readAvoidedZones() {
-    const { sql, ready: r } = sqlClient();
-    await r;
-    const rows = (await sql`SELECT zona_key, etiqueta, marcado_por FROM zonas_evitadas ORDER BY created_at`) as Array<{
+  const { sql, ready } = sqlClient();
+  await ready;
+  const rows = (await sql`SELECT zona_key, etiqueta, marcado_por FROM zonas_evitadas ORDER BY created_at`) as Array<{
       zona_key: string;
       etiqueta: string;
       marcado_por: string;
     }>;
-    return rows.map(x => ({ key: x.zona_key, label: x.etiqueta, marcadoPor: x.marcado_por }));
+  return rows.map(x => ({ key: x.zona_key, label: x.etiqueta, marcadoPor: x.marcado_por }));
 }

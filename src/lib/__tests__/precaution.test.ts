@@ -32,6 +32,11 @@ describe('Precauciones y atribución', () => {
     const multi = {...a, candidates:a.candidates.map(d => ({...d,alerta_letal:true}))};
     for (const d of a.candidates) expect(securityText(multi)).toContain(d.distrito);
   });
+  it('no oculta las limitaciones de los datos detrás de pocos casos registrados', () => {
+    const a = assessSecurity('Los Guido', 'Desamparados');
+    expect(securityText(a)).toMatch(/población incierta/i);
+    expect(securityText(a)).not.toMatch(/Favorable relativo/);
+  });
   it('nunca confirma la cocina solo por el tipo de vivienda', () => {
     expect(parseListing({id_hash:'x', privacidad_confirmada:'apartamento_independiente',
       porcentaje_ajuste:'80% (Cocina por confirmar)'},0).privacy).toMatch(/Cocina privada por confirmar/);

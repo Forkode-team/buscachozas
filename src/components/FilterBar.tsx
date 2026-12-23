@@ -404,11 +404,14 @@ export function FilterBar({
           Incluir {preferences[key].toLowerCase()}
         </label>
       ))}
+      {!filters.showWeak && (filters.showHigh || filters.showUnknown) && (
+        <small>Para ver también fichas con confianza baja, activá «Incluir confianza baja».</small>
+      )}
       {counts.excludedCount > 0 && (
         <label
           className="toggle-chip"
           data-checked={filters.showExcluded}
-          title="Distritos donde el límite inferior de la tasa de homicidios supera 1,5 veces la nacional"
+          title="Incluye las alertas fuertes, incluso si la ubicación es incierta"
         >
           <input
             type="checkbox"

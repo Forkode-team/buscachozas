@@ -19,7 +19,7 @@ Explorador y gestor compartido de alquileres independientes en Costa Rica (**Lui
 - **Seguimiento compartido en pareja:** Selector **`Luis | Brenda`** sin login, favoritas propias y exclusivas de la pareja, coincidencias `♥ Ambos`, estado de contacto con opción de deshacer y notas con borradores por pestaña y control de conflictos (`409 Conflict`).
 - **Galería y comparador:** Carrusel en portada con indicadores de paginación y gestos táctiles, cajón de detalles con especificaciones 2×2, lightbox pantalla completa (`1x`–`4x` zoom/paneo) y tabla comparativa de hasta 4 propiedades resaltando mejor precio, puntaje y seguridad.
 - **Diseño ForKode + Modo Claro/Oscuro:** Paleta `#0e1d29`, `#1172a1`, `#02c2e2`, `#c1c2c3`, `#ffffff` con toggle persistente en `localStorage`, tipografías **IBM Plex Sans** + **Inter** (`tabular-nums`) y animaciones **anime.js v5** respetando `prefers-reduced-motion`.
-- **Automatización semanal y exportación:** Revalidación automática de anuncios vía Vercel Cron (`0 14 * * 1` UTC — lunes 8:00 AM Costa Rica), reportes HTML por Gmail SMTP (`nodemailer`) y descarga CSV UTF-8 con BOM protegida contra formula injection.
+- **Automatización diaria y exportación:** Revalidación automática de anuncios vía Vercel Cron (`0 14 * * *` UTC — diariamente 8:00 AM Costa Rica), reportes HTML por Gmail SMTP (`nodemailer`) y descarga CSV UTF-8 con BOM protegida contra formula injection.
 
 ---
 
@@ -87,7 +87,7 @@ Copia `.env.example` a `.env.local` (y configúralas en **Vercel → Project Set
 | `GET /api/photos` | Pública | Mapa agrupado de fotos por propiedad (prioriza fotos `manual`) |
 | `PATCH /api/tracking/[id]` | Pública | Actualiza favorita, estado de llamada o nota (validación Zod + optimistic lock) |
 | `POST /api/sync` | `Bearer` / `syncKey` | Upsert de propiedades y fotos + envío opcional de reporte HTML |
-| `GET /api/cron/revalidate` | `CRON_SECRET` | Revalida anuncios y actualiza las estadísticas distritales (cron semanal) |
+| `GET /api/cron/revalidate` | `CRON_SECRET` | Revalida anuncios y actualiza las estadísticas distritales (cron diario) |
 | `GET /api/export` | Pública | Exporta el catálogo actualizado en CSV UTF-8 con BOM |
 
 ---
@@ -96,5 +96,15 @@ Copia `.env.example` a `.env.local` (y configúralas en **Vercel → Project Set
 
 El proyecto está configurado para producción en **[https://buscachozas-one.vercel.app/](https://buscachozas-one.vercel.app/)** bajo el equipo `forkodes-projects`.
 
-- **Configuración de cron:** definida en [`vercel.json`](./vercel.json) (`0 14 * * 1` UTC → `/api/cron/revalidate`).
+- **Configuración de cron:** definida en [`vercel.json`](./vercel.json) (`0 14 * * *` UTC → `/api/cron/revalidate`).
 - **Build:** `npm run build` (framework preset: **Next.js**, root directory: `.`).
+
+## Seguridad y vigencia · C2 m2
+
+La vista inicial oculta alertas de homicidios, zonas evitadas, precaución alta, evidencia insuficiente y confianza baja. Los tres últimos controles persisten por navegador. Las alertas de homicidios requieren una acción explícita al abrir la aplicación. El acceso por enlace sigue incluyendo el seguimiento compartido.
+
+Aplicar la migración aditiva de `scripts/vigencia.sql` antes de actualizar una base existente. La revisión diaria distingue FICHA, REVISAR y BAJA. Un enlace reconocido no garantiza disponibilidad. El cron empieza por los anuncios con la revisión más antigua y guarda cada lote. Solo una baja explícita o HTTP 404/410 inactiva la propiedad. Una nueva importación con la misma URL conserva la baja.
+
+`POST /api/sync` sigue aceptando matrices de 20 y 26 columnas. Admite además `evidencia`, un objeto por id_hash con los campos opcionales `fecha_publicacion` (AAAA-MM-DD en Costa Rica), `evidencia_deposito` (cita con monto o equivalencia inequívoca) y `condiciones_ocupacion`. El CSV descargable añade estos campos y el estado de revisión al final. La matriz de compatibilidad de `/api/listings?format=json` conserva su estructura.
+
+El indicador de motos incluye las modalidades de reparto, mensajería y cobro. Los resultados de `/api/security` incluyen etiqueta_veredicto, distritos_alerta_letal y motivos_por_distrito. Para publicar, probar una rama con una base de vista previa separada y luego integrar en main mediante Git. No usar el cron de producción para pruebas.
