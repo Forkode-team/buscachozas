@@ -117,6 +117,9 @@ export function DetailDrawer({
   const closingRef = useRef(false);
   const wasOpenRef = useRef(false);
   const prevIdRef = useRef<string | null>(null);
+  /** Last listing shown, so focus can go back to its card on close. */
+  const lastIdRef = useRef<string | null>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const [phoneIdx, setPhoneIdx] = useState(0);
   const [copied, setCopied] = useState(false);
   const requestClose = useCallback(() => {
@@ -144,7 +147,11 @@ export function DetailDrawer({
     const dlg = dialogRef.current;
     if (!dlg) return;
     if (p && !dlg.open) {
+      returnFocusRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
       dlg.showModal();
+      // Teclado: el foco entra al contenido para que las flechas y Re Pág lo desplacen.
+      detailRef.current?.focus({ preventScroll: true });
       if (!wasOpenRef.current) {
         animateDrawerEnter(dlg);
       }
@@ -165,6 +172,7 @@ export function DetailDrawer({
     const switchedProperty = prevIdRef.current !== null && prevIdRef.current !== p.id;
     const justOpened = prevIdRef.current === null;
     prevIdRef.current = p.id;
+    lastIdRef.current = p.id;
     setPhoneIdx(0);
     if (detailRef.current) {
       detailRef.current.scrollTop = 0;
@@ -205,7 +213,22 @@ export function DetailDrawer({
         e.preventDefault();
         requestClose();
       }}
-      onClose={onClose}
+      onClose={() => {
+        onClose();
+        // Al cerrar, el foco vuelve a la tarjeta del anuncio que se estaba viendo.
+        const id = lastIdRef.current;
+        const prev = returnFocusRef.current;
+        returnFocusRef.current = null;
+        requestAnimationFrame(() => {
+          const card = id
+            ? document.querySelector<HTMLElement>(
+                `[data-listing-id="${CSS.escape(id)}"] .open-detail`
+              )
+            : null;
+          const target = card ?? (prev && prev.isConnected ? prev : null);
+          target?.focus({ preventScroll: false });
+        });
+      }}
       onClick={(e) => {
         const dlg = dialogRef.current;
         if (!dlg || e.target !== dlg) return;
@@ -251,7 +274,7 @@ export function DetailDrawer({
         </button>
       </div>
 
-      <div id="detail" ref={detailRef}>
+      <div id="detail" ref={detailRef} tabIndex={-1} aria-label="Contenido del anuncio">
         <div className="row between">
           <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
             <span

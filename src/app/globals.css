@@ -3044,3 +3044,14 @@ dd {
   background: var(--surface);
   color: var(--text);
 }
+
+/* El contenido del detalle recibe el foco al abrir (para desplazarlo con el
+   teclado); sin anillo, porque no es un control. */
+#detail:focus {
+  outline: none;
+}
+
+#detail:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}

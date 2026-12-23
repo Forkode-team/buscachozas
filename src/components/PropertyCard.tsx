@@ -165,6 +165,7 @@ export function PropertyCard({
   return (
     <article
       ref={articleRef}
+      data-listing-id={p.id}
       className={isCompared ? 'card-compared' : undefined}
       onClick={(e) => {
         if (justSwipedRef.current) {
@@ -437,7 +438,7 @@ export function PropertyCard({
         <div className="cardTools">
           <button
             type="button"
-            className="plain"
+            className="plain open-detail"
             onMouseDown={preventRapidSelect}
             onDoubleClick={stopDblClick}
             onClick={() => onOpenDetail(p)}
