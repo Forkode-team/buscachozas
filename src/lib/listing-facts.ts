@@ -31,7 +31,7 @@ export function occupation(notes: string) {
 
 /**
  * How the last link check went, in plain words. The raw status and reason
- * (REVISAR, HTTP 403…) stay in «Datos técnicos» via revisionRaw().
+ * (REVISAR, HTTP 403…) are never shown in the app; revisionRaw() is for debugging.
  */
 export function revisionText(r: Record<string, string>) {
   if (!r.revision_fecha) return 'Todavía no revisamos el enlace';
@@ -41,7 +41,12 @@ export function revisionText(r: Record<string, string>) {
   return `El ${date} no pudimos abrir el anuncio. Puede que ya no esté`;
 }
 
-/** «REVISAR · HTTP 403» for the technical details. */
+/** The link check only when it found a problem; a working link says nothing. */
+export function revisionNote(r: Record<string, string>) {
+  return r.revision_fecha && r.revision_estado === 'FICHA' ? '' : revisionText(r);
+}
+
+/** «REVISAR · HTTP 403», for debugging only. */
 export function revisionRaw(r: Record<string, string>) {
   return [r.revision_estado, r.revision_motivo].filter(Boolean).join(' · ');
 }

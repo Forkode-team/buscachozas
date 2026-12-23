@@ -161,7 +161,7 @@ describe('Robustez e historial', () => {
       }
       if (d.estricta) {
         expect(d.robustez.base, d.distrito).not.toBe('Precaución alta');
-        expect(assess(d.distrito, d.canton).reason, d.distrito).toMatch(/otros supuestos/);
+        expect(assess(d.distrito, d.canton).reason, d.distrito).toMatch(/criterios más estrictos/);
       }
     }
     expect(getDistrict('san jose|pavas')!.veredicto).toBe('Precaución alta');
@@ -188,16 +188,18 @@ describe('Robustez e historial', () => {
 
   it('explica historial y firmeza en lenguaje simple', () => {
     const d = getDistrict('san jose|carmen')!;
-    expect(historyText(d)).toMatch(/En los últimos \d+ años tuvo \d+ de \d+ trimestres en precaución alta/);
+    expect(historyText(d)).toMatch(/En los últimos \d+ años (estuvo en precaución alta|nunca estuvo)/);
+    expect(historyText(d)).not.toMatch(/trimestres|\d+ de \d+/);
     expect(historyText(d)).not.toMatch(/;|[a-z]{3}-\d{4}/);
-    expect(robustnessText(d)).toMatch(/^El resultado (se sostiene|es poco firme)[^;]* \d de \d pruebas\./);
+    expect(robustnessText(d)).toMatch(/^Es un resultado (firme|poco firme)/);
+    expect(robustnessText(d)).not.toMatch(/supuestos|pruebas|\d de \d/);
     // Pavas: Precaución alta por la regla estricta: se explica.
     expect(robustnessText(getDistrict('san jose|pavas')!)).toMatch(
-      /^El modelo daría «Intermedia», pero con 3 de 4 supuestos distintos sale «Precaución alta»/
+      /^El cálculo base da «Intermedia», pero con criterios un poco más estrictos sale «Precaución alta»/
     );
     // Rebajado por precaución: no se llama «firme».
     for (const x of districts.filter((y) => y.robustez.base !== y.veredicto)) {
-      expect(robustnessText(x), x.distrito).toMatch(/Por precaución se muestra/);
+      expect(robustnessText(x), x.distrito).toMatch(/para ir a la segura/);
     }
   });
 

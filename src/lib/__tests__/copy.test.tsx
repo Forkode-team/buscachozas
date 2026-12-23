@@ -3,9 +3,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { SecurityChip } from '@/components/SecurityPanel';
-import { revisionRaw, revisionText } from '../listing-facts';
+import { revisionNote, revisionRaw, revisionText } from '../listing-facts';
 import { hiddenSummary, type Precautions } from '../precaution';
-import { contactName, fitCount, formatDay, formatFit, phoneFallback, servicesLine, splitProsCons } from '../presentation';
+import { contactName, fitCount, formatDay, formatFit, phoneFallback, plainNote, servicesLine, splitProsCons } from '../presentation';
 import { assessSecurity, homicideComparison } from '../security-model';
 import { formatMoney } from '../parser';
 
@@ -81,7 +81,7 @@ describe('Texto sin restos de máquina', () => {
 
   it('usa palabras de persona en etiquetas', () => {
     expect(formatFit(7.8)).toBe('Encaja 7,8 de 10');
-    expect(contactName('Propietario / Anunciante')).toBe('Quién publica');
+    expect(contactName('Propietario / Anunciante')).toBe('Contacto');
     expect(contactName('Doña Ana')).toBe('Doña Ana');
     const hidden = new Map<keyof Precautions, number>([['showWeak', 61], ['showUnknown', 8], ['showExcluded', 4]]);
     expect(hiddenSummary(hidden)).toBe(
@@ -94,6 +94,15 @@ describe('Voseo en toda la interfaz', () => {
   const dir = path.resolve(__dirname, '../../components');
   // Imperativos en tuteo que ya aparecieron en el sitio; la versión con voseo lleva tilde.
   const TUTEO = /['"«>\s](Marca|Toca|toca|Revisa|Intenta|Elige|Pulsa|Selecciona|Escribe|Prueba|Activa|Puedes|Tienes)\b(?!á)/;
+
+  it('no muestra datos internos del catálogo', () => {
+    // Palabras del motor que no le dicen nada a quien busca casa (plan «menos IA», ronda 2).
+    const INTERNAL = /Orquestador|revisionRaw|Datos técnicos|Zona vecina|zona conexa|margen flexible|Estrictas|Flexibles ≥|Quién publica/;
+    for (const file of readdirSync(dir).filter((f) => f.endsWith('.tsx'))) {
+      const src = readFileSync(path.join(dir, file), 'utf8').replace(/^\s*(\/\/|\*|\/\*).*$/gm, '');
+      expect(src, file).not.toMatch(INTERNAL);
+    }
+  });
 
   it('no mezcla tú y vos', () => {
     for (const file of readdirSync(dir).filter((f) => f.endsWith('.tsx'))) {
@@ -126,5 +135,17 @@ describe('fitCount', () => {
     expect(fitCount('100%', 'ESTRICTA')).toBe('Cumple 5 de 5');
     expect(fitCount('', 'ESTRICTA')).toBe('Cumple todo');
     expect(fitCount('75%', 'FLEXIBLE')).toBe('Cumple el 75 %');
+  });
+
+  it('cambia las palabras internas del catálogo en las notas', () => {
+    expect(plainNote('Precio en margen flexible (₡375 000) y zona conexa Moravia'))
+      .toBe('precio un poco arriba del tope (₡375 000) y queda en Moravia, fuera de sus zonas');
+    expect(plainNote('Zona conexa, sin parqueo')).toBe('fuera de sus zonas, sin parqueo');
+    expect(plainNote('')).toBe('');
+  });
+
+  it('solo menciona el enlace cuando hubo un problema', () => {
+    expect(revisionNote({ revision_fecha: '2026-12-23T12:00:00Z', revision_estado: 'FICHA' })).toBe('');
+    expect(revisionNote({ revision_fecha: '2026-12-23T12:00:00Z', revision_estado: 'REVISAR' })).toMatch(/no pudimos abrir/);
   });
 });

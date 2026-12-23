@@ -2,7 +2,7 @@
 
 import { MapLinks } from './MapLinks';
 
-import { revisionText } from '@/lib/listing-facts';
+import { revisionNote } from '@/lib/listing-facts';
 
 import { CONTACT_LABELS, fitCount, formatDay, fitReason, servicesLine } from '@/lib/presentation';
 import { useEffect, useRef, useState } from 'react';
@@ -419,9 +419,14 @@ export function PropertyCard({
         )}
         <SecurityChip a={p.security} />
         {p.raw.condiciones_ocupacion && <strong>{p.raw.condiciones_ocupacion}</strong>}
-        <small>
-          {p.raw.fecha_publicacion && <>Publicada el {formatDay(p.raw.fecha_publicacion)} · </>}{revisionText(p.raw)}
-        </small>
+        {(() => {
+          // A working link says nothing; only a problem with it is worth a line.
+          const meta = [
+            p.raw.fecha_publicacion ? `Publicada el ${formatDay(p.raw.fecha_publicacion)}` : '',
+            revisionNote(p.raw),
+          ].filter(Boolean).join(' · ');
+          return meta ? <small>{meta}</small> : null;
+        })()}
       </div>
 
       <div className="bottom">

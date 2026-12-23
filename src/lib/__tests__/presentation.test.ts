@@ -14,11 +14,11 @@ describe('Presentación de alquileres', () => {
 
   it('muestra motivos sin cortar aclaraciones ni inventar datos', () => {
     expect(fitReason('60% (Zona conexa (Tibás), Cocina por confirmar)'))
-      .toBe('Zona vecina: Tibás · Cocina por confirmar');
+      .toBe('Fuera de sus zonas · Cocina por confirmar');
     expect(fitReason('60% (Contacto en portal, Fecha >45d o sin fecha visible)'))
-      .toBe('Sin teléfono en el anuncio · Publicado hace más de 45 días o sin fecha');
+      .toBe('Sin teléfono directo · Publicado hace más de 45 días o sin fecha');
     expect(fitReason('60% (Precio +10% (₡375,000), Zona conexa (Moravia))'))
-      .toBe(`${formatMoney(375000)}, un 10 % arriba del tope · Zona vecina: Moravia`);
+      .toBe(`${formatMoney(375000)}, un 10 % arriba del tope · Fuera de sus zonas`);
     expect(fitReason('80%')).toBe('');
   });
 

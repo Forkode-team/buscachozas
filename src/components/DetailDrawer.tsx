@@ -2,7 +2,7 @@
 
 import { MapLinks } from './MapLinks';
 
-import { revisionRaw, revisionText } from '@/lib/listing-facts';
+import { revisionText } from '@/lib/listing-facts';
 
 import {
   CONTACT_LABELS,
@@ -12,8 +12,8 @@ import {
   fitReason,
   formatFit,
   phoneFallback,
+  plainNote,
   servicesLine,
-  sentenceCase,
   splitProsCons,
 } from '@/lib/presentation';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -456,50 +456,22 @@ export function DetailDrawer({
         </section>
 
         {(() => {
+          // Pros and cons already show under «Encaja», so here only what is left.
           const pc = splitProsCons(p.raw.notas_pros_contras);
           if (!pc.pros && !pc.contras) {
             return (
               <div>
-                <h3>Notas, pros y contras</h3>
-                <p className="notes">{pc.otro || 'Sin notas'}</p>
+                <h3>Notas del anuncio</h3>
+                <p className="notes">{plainNote(pc.otro) || 'Sin notas'}</p>
               </div>
             );
           }
-          return (
-            <section className="pros-cons" aria-label="Pros y contras">
-              <h3>Pros y contras</h3>
-              {pc.pros && (
-                <p className="pc-row pc-pro">
-                  <span aria-hidden="true">✓</span>
-                  <span>
-                    <strong>Pros:</strong> {pc.pros}
-                  </span>
-                </p>
-              )}
-              {pc.contras && (
-                <p className="pc-row pc-con">
-                  <span aria-hidden="true">✗</span>
-                  <span>
-                    <strong>Contras:</strong> {pc.contras}
-                  </span>
-                </p>
-              )}
-              {pc.compensa && (
-                <p className="pc-row pc-pro">
-                  <span aria-hidden="true">+</span>
-                  <span>
-                    <strong>Lo que lo compensa:</strong> {pc.compensa}
-                  </span>
-                </p>
-              )}
-              {pc.evidencia && (
-                <details className="pc-evidence">
-                  <summary>Texto del anuncio</summary>
-                  <p>{pc.evidencia}</p>
-                </details>
-              )}
-            </section>
-          );
+          return pc.evidencia ? (
+            <details className="pc-evidence">
+              <summary>Texto del anuncio</summary>
+              <p>{pc.evidencia}</p>
+            </details>
+          ) : null;
         })()}
 
         <div className="row between contact">
@@ -567,54 +539,10 @@ export function DetailDrawer({
         </div>
 
         <dl>
-          <dt>
-            {(p.raw.privacidad_confirmada || '').endsWith('_independiente')
-              ? 'Tipo de vivienda'
-              : 'Privacidad'}
-          </dt>
-          <dd>{privacyLabel}</dd>
           <dt>Portal</dt>
           <dd>{p.raw.portal_origen || 'Sin confirmar'}</dd>
         </dl>
 
-        <details className="tech-details">
-          <summary>Datos técnicos</summary>
-          <dl>
-            <dt>Precio original</dt>
-            <dd>{p.raw.precio_original || 'Sin confirmar'}</dd>
-            <dt>Coincidencia</dt>
-            <dd>
-              {sentenceCase(p.tier)}
-              {p.pctFit ? ` · ${p.pctFit}` : ''}
-            </dd>
-            <dt>Vigencia</dt>
-            <dd>{sentenceCase(p.adStatus)}</dd>
-            <dt>Teléfono original</dt>
-            <dd>{p.raw.telefono_contacto || 'Sin confirmar'}</dd>
-            {p.raw.nivel_verificacion && (
-              <>
-                <dt>Verificación</dt>
-                <dd>
-                  {p.raw.nivel_verificacion === 'VERIFICADO_HTTP'
-                    ? 'Verificación HTTP al incorporarse'
-                    : p.raw.nivel_verificacion}
-                </dd>
-              </>
-            )}
-            <dt>Orquestador</dt>
-            <dd>{p.raw.orquestador || 'Sin confirmar'}</dd>
-            {p.raw.revision_estado && (
-              <>
-                <dt>Revisión del enlace</dt>
-                <dd>{revisionRaw(p.raw)}</dd>
-              </>
-            )}
-            <dt>Hallazgo</dt>
-            <dd>{p.raw.fecha_hallazgo || 'Sin confirmar'}</dd>
-            <dt>ID</dt>
-            <dd>{p.id}</dd>
-          </dl>
-        </details>
       </div>
 
       {toast}
@@ -667,16 +595,26 @@ export function DetailDrawer({
 function FitBreakdown({ listing: p }: { listing: ParsedListing }) {
   const pc = splitProsCons(p.raw.notas_pros_contras);
   const missing = p.tier === 'FLEXIBLE' ? fitReason(p.pctFit) : '';
-  const against = [missing, pc.contras].filter(Boolean).join(' · ');
-  if (!pc.pros && !against) {
+  const pros = plainNote(pc.pros);
+  // The catalog's cons often repeat what «missing» already says (price, zone, phone).
+  const extra = plainNote(pc.contras)
+    .split(/,\s*|\s+y\s+|;\s*/)
+    .map((c) => c.trim())
+    .filter(Boolean)
+    .filter((c) => !(/tope/.test(missing) && /tope|precio/i.test(c)))
+    .filter((c) => !(/zonas/.test(missing) && /zonas/i.test(c)))
+    .filter((c) => !(/tel[eé]fono/.test(missing) && /tel[eé]fono/i.test(c)))
+    .map((c) => c.charAt(0).toUpperCase() + c.slice(1));
+  const against = [missing, ...extra].filter(Boolean).join(' · ');
+  if (!pros && !against) {
     return <p className="v-note">El anuncio no trae notas que expliquen el puntaje.</p>;
   }
   return (
     <dl className="fit-breakdown">
-      {pc.pros && (
+      {pros && (
         <>
           <dt>A favor</dt>
-          <dd>{pc.pros}</dd>
+          <dd>{pros}</dd>
         </>
       )}
       {against && (
@@ -688,7 +626,7 @@ function FitBreakdown({ listing: p }: { listing: ParsedListing }) {
       {pc.compensa && (
         <>
           <dt>Lo que lo compensa</dt>
-          <dd>{pc.compensa}</dd>
+          <dd>{plainNote(pc.compensa)}</dd>
         </>
       )}
     </dl>

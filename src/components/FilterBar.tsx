@@ -214,7 +214,7 @@ export function FilterBar({
   if (filters.tier !== 'activas') {
     chips.push({
       key: 'tier',
-      label: { estrictas: 'Estrictas', flexibles: 'Flexibles', inactivas: 'Inactivas' }[filters.tier],
+      label: { estrictas: 'Cumplen todo', flexibles: 'Les falta algo', inactivas: 'Inactivas' }[filters.tier],
       remove: () => onChange({ tier: 'activas' }),
     });
   }
@@ -404,7 +404,7 @@ export function FilterBar({
             Contacto: {s}
           </option>
         ))}
-        <option value="contact">Contacto: contactadas</option>
+        <option value="contact">Contacto: ya les escribimos</option>
       </select>
     </>
   );
@@ -427,9 +427,9 @@ export function FilterBar({
         )}
         {(
           [
-            ['activas', 'Activas', counts.tAll],
-            ['estrictas', 'Estrictas', counts.tStrict],
-            ['flexibles', inSheet ? 'Flexibles' : 'Flexibles ≥60%', counts.tFlex],
+            ['activas', 'Cualquiera', counts.tAll],
+            ['estrictas', 'Cumplen todo', counts.tStrict],
+            ['flexibles', 'Les falta algo', counts.tFlex],
             ['inactivas', 'Inactivas', counts.tDead],
           ] as Array<[TierFilter, string, number]>
         ).map(([tier, label, count]) => (

@@ -72,8 +72,22 @@ export function phoneFallback(raw: string | null | undefined) {
 
 export function contactName(name: string | null | undefined) {
   const text = (name || '').trim();
-  if (!text || /^propietario\s*\/\s*anunciante$/i.test(text)) return 'Quién publica';
+  if (!text || /^propietario\s*\/\s*anunciante$/i.test(text)) return 'Contacto';
   return text;
+}
+
+const NOTE_WORDS: Array<[RegExp, string]> = [
+  [/precio en margen flexible\s*\(([^)]+)\)/gi, 'precio un poco arriba del tope ($1)'],
+  [/margen flexible/gi, 'un poco arriba del tope'],
+  [/zona conexa\s+([A-ZÁÉÍÓÚÑ][\wáéíóúñ]*(?:\s+(?:de\s+)?[A-ZÁÉÍÓÚÑ][\wáéíóúñ]*)*)/g, 'queda en $1, fuera de sus zonas'],
+  [/zona conexa/gi, 'fuera de sus zonas'],
+];
+
+/** Replaces the catalog's internal words in a free-text note with plain ones. */
+export function plainNote(text: string | null | undefined) {
+  let out = (text || '').trim();
+  for (const [re, rep] of NOTE_WORDS) out = out.replace(re, rep);
+  return out;
 }
 
 /**
@@ -99,13 +113,13 @@ export function sentenceCase(value: string) {
 
 const REASON_LABELS: Array<[RegExp, (m: RegExpMatchArray) => string]> = [
   [/^Fecha\s*>\s*45d o sin fecha visible$/i, () => 'Publicado hace más de 45 días o sin fecha'],
-  [/^Contacto en portal$/i, () => 'Sin teléfono en el anuncio'],
+  [/^Contacto en portal$/i, () => 'Sin teléfono directo'],
   [
     /^Precio\s*\+\s*(\d+)\s*%\s*\((.+)\)$/i,
     (m) => `${formatMoney(parsePrice(m[2]))}, un ${m[1]} % arriba del tope`,
   ],
-  [/^Zona conexa\s*\((.+)\)$/i, (m) => `Zona vecina: ${m[1]}`],
-  [/^Zona conexa$/i, () => 'Zona vecina'],
+  [/^Zona conexa\s*\((.+)\)$/i, () => 'Fuera de sus zonas'],
+  [/^Zona conexa$/i, () => 'Fuera de sus zonas'],
 ];
 
 /** Plain-language version of one reason written by the catalog's classifier. */

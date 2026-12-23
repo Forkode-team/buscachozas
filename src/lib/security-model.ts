@@ -228,11 +228,22 @@ export function historyText(d: DistrictModel): string {
   }
   sentences.push(
     high
-      ? `En los últimos ${years} años tuvo ${high} de ${n} trimestres en precaución alta` +
-        (lethal ? ` (${lethal} con alerta de homicidios).` : '.')
+      ? `En los últimos ${years} años estuvo en precaución alta ${shareOfTime(high / n)}` +
+        (lethal ? ', a veces con alerta de homicidios.' : '.')
       : `En los últimos ${years} años nunca estuvo en precaución alta.`
   );
   return sentences.join(' ');
+}
+
+/** «cerca de un tercio del tiempo» for a share between 0 and 1. */
+export function shareOfTime(f: number): string {
+  if (f >= 0.9) return 'casi todo el tiempo';
+  if (f > 0.6) return 'la mayor parte del tiempo';
+  if (f >= 0.4) return 'cerca de la mitad del tiempo';
+  if (f >= 0.28) return 'cerca de un tercio del tiempo';
+  if (f >= 0.18) return 'cerca de una cuarta parte del tiempo';
+  if (f >= 0.08) return 'pocas veces';
+  return 'casi nunca';
 }
 
 /** Plain-language summary of how firm the verdict is. */
@@ -240,29 +251,26 @@ export function robustnessText(d: DistrictModel): string {
   const r = d.robustez;
   const failed = r.total - r.ok;
   if (d.estricta) {
-    const vs = Object.values(r.variantes);
-    const n = vs.filter((v) => v === 'Precaución alta').length;
     return (
-      `El modelo daría «${verdictLabel(r.base)}», pero con ${n} de ${vs.length} supuestos distintos sale ` +
-      '«Precaución alta». Por precaución se muestra «Precaución alta».'
+      `El cálculo base da «${verdictLabel(r.base)}», pero con criterios un poco más estrictos sale ` +
+      '«Precaución alta». Por eso se muestra así, para ir a la segura.'
     );
   }
   if (r.base !== d.veredicto) {
     return (
-      `El modelo daría «${verdictLabel(r.base)}», pero no pasa ${failed} de ${r.total} pruebas con ` +
-      `otros supuestos. Por precaución se muestra «${verdictLabel(d.veredicto)}».`
+      `El cálculo base da «${verdictLabel(r.base)}», pero cambia según cómo se calcule. ` +
+      `Por eso se muestra «${verdictLabel(d.veredicto)}», para ir a la segura.`
     );
   }
   let text =
     failed <= 1
-      ? `El resultado se sostiene con otros supuestos en ${r.ok} de ${r.total} pruebas.`
-      : `El resultado es poco firme: con otros supuestos se sostiene en ${r.ok} de ${r.total} pruebas.`;
+      ? 'Es un resultado firme: casi no cambia si se calcula de otras formas.'
+      : 'Es un resultado poco firme: cambia según cómo se calcule.';
   const variants = Object.values(r.variantes);
   const worse = variants.filter((v) => SEVERITY[v] > SEVERITY[d.veredicto]);
   if (worse.length) {
     const worst = worse.reduce((a, b) => (SEVERITY[b] > SEVERITY[a] ? b : a));
-    const n = variants.filter((v) => v === worst).length;
-    text += ` Con ${n} de ${variants.length} supuestos distintos sale «${verdictLabel(worst)}».`;
+    text += ` Calculado de forma más estricta, a veces sale «${verdictLabel(worst)}».`;
   }
   return text;
 }
@@ -337,7 +345,7 @@ function reasonFor(verdict: Verdict, worst: DistrictModel | null, precision: Pre
   const hom = worst.dims.hom;
   if (verdict === 'Precaución alta') {
     if (worst.alerta_letal) return `Homicidios ${formatRatio(hom.rr[1])}× el país${where}`;
-    if (worst.estricta) return `Con otros supuestos razonables sale Precaución alta${where}`;
+    if (worst.estricta) return `Con criterios más estrictos sale Precaución alta${where}`;
     const high = highDims(worst);
     if (high.length) {
       const k = high[0];
@@ -351,7 +359,7 @@ function reasonFor(verdict: Verdict, worst: DistrictModel | null, precision: Pre
     return `Muy pocos datos para opinar${where}`;
   }
   if (verdict === 'Intermedia') {
-    if (worst.favorable_fragil) return `Pocos casos registrados, pero el resultado cambia con otros supuestos${where}`;
+    if (worst.favorable_fragil) return `Pocos casos registrados, pero el resultado cambia según cómo se calcule${where}`;
     if (precision === 'cerca_limite' && worst.veredicto === 'Favorable relativo') return 'Cerca de un límite distrital';
     if (worst.pico12) return `Muchos homicidios en los últimos 12 meses${where}`;
     const high = highDims(worst);
@@ -474,6 +482,9 @@ export function securityContext(a: SecurityAssessment) {
     lines.push('Confirmá la ubicación antes de decidir');
   } else if (a.precision === 'barrio_verificado' && a.worst) {
     lines.push('Distrito ' + a.worst.distrito);
+  } else if (a.precision === 'distrito_declarado' && a.candidates.length === 1) {
+    // The detail explains that the district comes from the listing; the card only names it.
+    lines.push('Distrito ' + a.candidates[0].distrito);
   } else {
     lines.push(a.precisionLabel);
   }

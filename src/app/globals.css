@@ -3520,3 +3520,20 @@ article.card-matched-flash {
 .fit-breakdown dd {
   margin: 0;
 }
+
+/* ===== MENOS IA · RONDA 2 =====
+   En la lista todas las tarjetas tienen un nivel de zona, así que una caja de
+   color en cada una ya no avisa nada: queda una línea de texto con el ícono y
+   el nivel en su color. La caja sigue en el detalle, donde sí se lee. */
+article .v-chip {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: 400;
+  color: var(--muted);
+}
+article .v-chip strong { font-weight: 600; }
+article .v-alta strong { color: var(--danger-ink); }
+article .v-inter strong { color: var(--warn-ink); }
+article .v-fav strong { color: var(--text); }
+article .v-sin strong { color: var(--text); }

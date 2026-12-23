@@ -876,7 +876,6 @@ export function AlquileresApp({
             )}
           </div>
           <div className="precaution-summary">
-            <p>Estricta: cumple todo lo que buscan. Flexible: le falta algo, y la tarjeta dice qué.</p>
             {hidden.size > 0 && <p className="precaution-reasons">{hiddenSummary(hidden)}</p>}
           </div>
 
