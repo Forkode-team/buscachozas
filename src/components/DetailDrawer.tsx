@@ -10,6 +10,7 @@ import {
   formatDay,
   formatFit,
   phoneFallback,
+  servicesLine,
   sentenceCase,
   splitProsCons,
 } from '@/lib/presentation';
@@ -27,11 +28,9 @@ import {
   Copy,
   ExternalLink,
   Heart,
-  MapPin,
   MessageCircle,
   Phone,
   PhoneMissed,
-  Plug,
   Wallet,
   X,
   Ban,
@@ -326,7 +325,6 @@ export function DetailDrawer({
             {formatMoney(p.price)}{Number.isFinite(p.price) && <small> / mes</small>}
           </div>
           <h2 className="row location">
-            <MapPin size={17} aria-hidden="true" />
             <span>{p.raw.zona_exacta || p.zone}</span>
           </h2>
           <div className="meta">{p.raw.canton}</div>
@@ -374,12 +372,7 @@ export function DetailDrawer({
 
         <div className="facts">
           <div className="row">
-            {p.included ? (
-              <CircleCheck size={16} aria-hidden="true" />
-            ) : (
-              <Plug size={16} aria-hidden="true" />
-            )}
-            <span>{p.raw.servicios_incluidos || 'Servicios sin confirmar'}</span>
+            <span>{servicesLine(p.raw.servicios_incluidos)}</span>
           </div>
         </div>
 

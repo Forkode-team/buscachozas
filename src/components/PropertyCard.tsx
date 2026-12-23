@@ -4,7 +4,7 @@ import { MapLinks } from './MapLinks';
 
 import { revisionText } from '@/lib/listing-facts';
 
-import { CONTACT_LABELS, formatDay, formatFit, fitReason } from '@/lib/presentation';
+import { CONTACT_LABELS, formatDay, formatFit, fitReason, servicesLine } from '@/lib/presentation';
 import { useEffect, useRef, useState } from 'react';
 import {
   Bath,
@@ -19,12 +19,9 @@ import {
   Copy,
   ExternalLink,
   Heart,
-  House,
-  MapPin,
   MessageCircle,
   Phone,
   PhoneMissed,
-  Plug,
   Ban,
 } from 'lucide-react';
 import {
@@ -282,8 +279,12 @@ export function PropertyCard({
           />
         ) : (
           <div className="placeholder">
-            <House size={40} aria-hidden="true" />
-            <span>Sin fotos</span>
+            <span>Este anuncio no trae fotos</span>
+            {p.url && (
+              <a href={p.url} target="_blank" rel="noopener noreferrer">
+                Verlo en {p.raw.portal_origen || 'el portal'}
+              </a>
+            )}
           </div>
         )}
 
@@ -373,7 +374,6 @@ export function PropertyCard({
 
       <div>
         <h2 className="row location">
-          <MapPin size={17} aria-hidden="true" />
           {/* El nombre abre el detalle: una sola acción principal por tarjeta (fase 2.3). */}
           <button
             type="button"
@@ -422,14 +422,7 @@ export function PropertyCard({
           </span>
         </div>
         <div className="row">
-          {p.included ? (
-            <CircleCheck size={16} aria-hidden="true" />
-          ) : (
-            <Plug size={16} aria-hidden="true" />
-          )}
-          <span className="clamp">
-            {p.raw.servicios_incluidos || 'Servicios sin confirmar'}
-          </span>
+          <span className="clamp">{servicesLine(p.raw.servicios_incluidos)}</span>
         </div>
         {isAvoided && (
           <div className="row avoid-badge">

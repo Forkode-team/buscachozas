@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { SecurityChip } from '@/components/SecurityPanel';
 import { revisionRaw, revisionText } from '../listing-facts';
 import { hiddenSummary, type Precautions } from '../precaution';
-import { contactName, formatDay, formatFit, phoneFallback, splitProsCons } from '../presentation';
+import { contactName, formatDay, formatFit, phoneFallback, servicesLine, splitProsCons } from '../presentation';
 import { assessSecurity, homicideComparison } from '../security-model';
 import { formatMoney } from '../parser';
 
@@ -108,5 +108,14 @@ describe('phoneFallback', () => {
     expect(phoneFallback('Contacto en portal')).toBe('Sin teléfono en el anuncio');
     expect(phoneFallback('')).toBe('Sin teléfono en el anuncio');
     expect(phoneFallback('Llamar después de las 5')).toBe('Llamar después de las 5');
+  });
+});
+
+describe('servicesLine', () => {
+  it('reads as a sentence fragment', () => {
+    expect(servicesLine('Agua, luz, cable')).toBe('Incluye agua, luz, cable');
+    expect(servicesLine('No incluye')).toBe('No incluye servicios');
+    expect(servicesLine('')).toBe('Servicios sin confirmar');
+    expect(servicesLine('Incluye agua')).toBe('Incluye agua');
   });
 });
