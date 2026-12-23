@@ -4,7 +4,15 @@ import { MapLinks } from './MapLinks';
 
 import { revisionRaw, revisionText } from '@/lib/listing-facts';
 
-import { CONTACT_LABELS, contactName, formatDay, formatFit, sentenceCase, splitProsCons } from '@/lib/presentation';
+import {
+  CONTACT_LABELS,
+  contactName,
+  formatDay,
+  formatFit,
+  phoneFallback,
+  sentenceCase,
+  splitProsCons,
+} from '@/lib/presentation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Bath,
@@ -286,7 +294,10 @@ export function DetailDrawer({
                 Desactivado
               </span>
             ) : p.tier === 'FLEXIBLE' ? (
-              <span className="badge flex-badge" title={p.pctFit}>
+              <span
+                className="badge flex-badge"
+                title={`Cumple el ${(p.pctFit || '').split(' ')[0]} de los requisitos; lo que falta se indica abajo`}
+              >
                 Flexible · {(p.pctFit || '').split(' ')[0] || '≥60%'}
               </span>
             ) : null}
@@ -513,7 +524,7 @@ export function DetailDrawer({
             ) : activePhone ? (
               formatCrPhone(activePhone)
             ) : (
-              p.raw.telefono_contacto || 'Sin teléfono'
+              phoneFallback(p.raw.telefono_contacto)
             )}
           </div>
           {activePhone && (

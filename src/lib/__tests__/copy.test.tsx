@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { SecurityChip } from '@/components/SecurityPanel';
 import { revisionRaw, revisionText } from '../listing-facts';
 import { hiddenSummary, type Precautions } from '../precaution';
-import { contactName, formatDay, formatFit, splitProsCons } from '../presentation';
+import { contactName, formatDay, formatFit, phoneFallback, splitProsCons } from '../presentation';
 import { assessSecurity, homicideComparison } from '../security-model';
 import { formatMoney } from '../parser';
 
@@ -100,5 +100,13 @@ describe('Voseo en toda la interfaz', () => {
       const src = readFileSync(path.join(dir, file), 'utf8').replace(/^\s*(\/\/|\*|\/\*).*$/gm, '');
       expect(src, file).not.toMatch(TUTEO);
     }
+  });
+});
+
+describe('phoneFallback', () => {
+  it('turns portal-only contact into plain words', () => {
+    expect(phoneFallback('Contacto en portal')).toBe('Sin teléfono en el anuncio');
+    expect(phoneFallback('')).toBe('Sin teléfono en el anuncio');
+    expect(phoneFallback('Llamar después de las 5')).toBe('Llamar después de las 5');
   });
 });

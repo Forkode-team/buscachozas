@@ -42,6 +42,13 @@ export function normalizeMoneyText(text: string): string {
 const RAW_KEY = /\b[A-ZÁÉÍÓÚÑ]{2,}(?:_[A-ZÁÉÍÓÚÑ]+)+:\s*/g;
 
 /** The catalog's generic contact label, in a person's words. */
+/** Text shown in place of a phone number when the listing has none. */
+export function phoneFallback(raw: string | null | undefined) {
+  const text = (raw || '').trim();
+  if (!text || /portal|bot[oó]n|sin tel/i.test(text)) return 'Sin teléfono en el anuncio';
+  return text;
+}
+
 export function contactName(name: string | null | undefined) {
   const text = (name || '').trim();
   if (!text || /^propietario\s*\/\s*anunciante$/i.test(text)) return 'Quién publica';
