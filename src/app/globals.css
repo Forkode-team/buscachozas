@@ -1661,8 +1661,6 @@ article.card-matched-flash {
 [data-theme='dark'] .location,
 [data-theme='dark'] #comparison .plain,
 [data-theme='dark'] .v-more > summary,
-[data-theme='dark'] .hidden-note,
-[data-theme='dark'] .hidden-note button,
 [data-theme='dark'] .pc-evidence > summary {
   color: #60c6f3;
 }
