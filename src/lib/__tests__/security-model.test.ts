@@ -143,7 +143,7 @@ describe('Correo semanal', () => {
     expect(html).not.toContain('#166534');
     expect(html).toContain('Precaución alta');
     expect(html).toContain('Alerta fuerte de homicidios: oculta en la app por defecto');
-    expect(html).toContain('<strong style="color:#1172a1">Favorable relativo</strong>');
+    expect(html).toContain('<strong style="color:#1172a1">Pocos casos registrados</strong>');
     expect(html).toContain('Ajuste 80%');
     expect(html).toContain(MODEL_META.window.texto);
   });

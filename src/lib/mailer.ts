@@ -5,6 +5,7 @@ import {
   MODEL_META,
   assessSecurity,
   formatShortDate,
+  verdictLabel,
   type DimKey,
   type SecurityAssessment,
 } from './security-model';
@@ -50,7 +51,7 @@ const VERDICT_COLORS: Record<SecurityAssessment['slug'], string> = {
 function securityHtml(x: WeeklyReportItem): string {
   const a = assessSecurity(x.zona_exacta || '', x.canton || '');
   return (
-    `<strong style="color:${VERDICT_COLORS[a.slug]}">${escapeHtml(a.verdict)}</strong>` +
+    `<strong style="color:${VERDICT_COLORS[a.slug]}">${escapeHtml(verdictLabel(a.verdict))}</strong>` +
     ` · ${escapeHtml(a.reason)}` +
     (a.excluded
       ? `<br><strong style="color:#991b1b">⚠ Alerta fuerte de homicidios: oculta en la app por defecto</strong>`

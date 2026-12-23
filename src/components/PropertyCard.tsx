@@ -23,6 +23,7 @@ import {
   PhoneMissed,
   Plug,
   Star,
+  Ban,
 } from 'lucide-react';
 import {
   animateCopySuccess,
@@ -53,6 +54,7 @@ interface PropertyCardProps {
   isMatched: boolean;
   callStateIndex: number;
   isCompared: boolean;
+  isAvoided?: boolean;
   onToggleFav: (listing: ParsedListing) => void;
   onChangeCallState: (listing: ParsedListing, stateIndex: number) => void;
   onCopyPhone: (phone506: string) => void;
@@ -70,6 +72,7 @@ export function PropertyCard({
   isMatched,
   callStateIndex,
   isCompared,
+  isAvoided = false,
   onToggleFav,
   onCopyPhone,
   onOpenDetail,
@@ -421,6 +424,12 @@ export function PropertyCard({
             {p.raw.servicios_incluidos || 'Servicios sin confirmar'}
           </span>
         </div>
+        {isAvoided && (
+          <div className="row avoid-badge">
+            <Ban size={16} aria-hidden="true" />
+            <span>Zona que preferimos evitar</span>
+          </div>
+        )}
         <SecurityChip a={p.security} />
       </div>
 

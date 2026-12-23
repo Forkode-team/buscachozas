@@ -28,6 +28,8 @@ export interface FilterState {
   hideDiscard: boolean;
   /** Show listings excluded by a strong lethal-violence alert. */
   showExcluded: boolean;
+  /** Show listings in zones the couple marked to avoid. */
+  showAvoided: boolean;
   rooms: string;
   callState: string;
   sortIndex: number;
@@ -49,6 +51,7 @@ interface FilterBarProps {
     tFlex: number;
     tDead: number;
     excludedCount: number;
+    avoidedCount: number;
   };
   searchInputRef: React.RefObject<HTMLInputElement | null>;
   onChange: (patch: Partial<FilterState>) => void;
@@ -247,6 +250,13 @@ export function FilterBar({
       remove: () => onChange({ showExcluded: false }),
     });
   }
+  if (filters.showAvoided && counts.avoidedCount > 0) {
+    chips.push({
+      key: 'showAvoided',
+      label: 'Con zonas evitadas',
+      remove: () => onChange({ showAvoided: false }),
+    });
+  }
   if (filters.callState) {
     const label =
       filters.callState === 'contact'
@@ -396,6 +406,17 @@ export function FilterBar({
             onChange={(e) => onChange({ showExcluded: e.target.checked })}
           />
           Mostrar con alerta de homicidios ({counts.excludedCount})
+        </label>
+      )}
+
+      {counts.avoidedCount > 0 && (
+        <label className="toggle-chip" data-checked={filters.showAvoided}>
+          <input
+            type="checkbox"
+            checked={filters.showAvoided}
+            onChange={(e) => onChange({ showAvoided: e.target.checked })}
+          />
+          Mostrar zonas evitadas ({counts.avoidedCount})
         </label>
       )}
 

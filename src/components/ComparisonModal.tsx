@@ -6,7 +6,7 @@ import {
   formatScore,
   worstSecurityIds,
 } from '@/lib/presentation';
-import { dimText, type DimKey } from '@/lib/security-model';
+import { dimText, verdictLabel, type DimKey } from '@/lib/security-model';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { House, X } from 'lucide-react';
 import { animateModalExit, animateModalPop } from '@/lib/animations';
@@ -112,7 +112,7 @@ export function ComparisonModal({
     },
     {
       label: 'Seguridad',
-      get: (p) => `${p.security.verdict} · ${p.security.reason}`,
+      get: (p) => `${verdictLabel(p.security.verdict)} · ${p.security.reason}`,
       security: 'verdict',
     },
     { label: 'Homicidios', get: (p) => dimCell(p, 'hom'), security: 'hom' },

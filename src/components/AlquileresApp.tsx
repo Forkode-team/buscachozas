@@ -26,6 +26,7 @@ import {
 } from '@/lib/types';
 import { CONTACT_LABELS } from '@/lib/presentation';
 import { securitySeverity } from '@/lib/security-model';
+import { avoidKeyFor, type AvoidedZone } from '@/lib/avoid';
 import { ComparisonModal } from './ComparisonModal';
 import { ComparisonTray } from './ComparisonTray';
 import type { FreshnessReport } from '@/lib/security-freshness';
@@ -53,6 +54,7 @@ const DEFAULT_FILTERS: FilterState = {
   services: false,
   hideDiscard: false,
   showExcluded: false,
+  showAvoided: false,
   rooms: '',
   callState: '',
   sortIndex: 0,
@@ -69,6 +71,7 @@ function countActiveFilters(f: FilterState): number {
   if (f.services) n++;
   if (f.hideDiscard) n++;
   if (f.showExcluded) n++;
+  if (f.showAvoided) n++;
   if (f.rooms) n++;
   if (f.callState) n++;
   return n;
@@ -89,6 +92,7 @@ export function AlquileresApp({
   const [rawListings, setRawListings] = useState<RawListing[]>(initialListings);
   const [photosMap, setPhotosMap] = useState<Record<string, string[]>>(initialPhotos);
   const [personIndex, setPersonIndex] = useState(0);
+  const [avoidedZones, setAvoidedZones] = useState<AvoidedZone[]>([]);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
   const [visibleCount, setVisibleCount] = useState(24);
@@ -190,6 +194,12 @@ export function AlquileresApp({
         fetch('/api/listings', { cache: 'no-store' }),
         fetch('/api/photos', { cache: 'no-store' }),
       ]);
+      void fetch('/api/zonas-evitadas', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j: { ok?: boolean; zonas?: AvoidedZone[] } | null) => {
+          if (j?.ok && Array.isArray(j.zonas)) setAvoidedZones(j.zonas);
+        })
+        .catch(() => undefined);
       if (!listingsRes.ok) throw new Error(`HTTP ${listingsRes.status}`);
       const listingsJson = (await listingsRes.json()) as {
         ok: boolean;
@@ -318,6 +328,45 @@ export function AlquileresApp({
     (p: ParsedListing, idx: number) => (idx === 0 ? p.favLuis : p.favBrenda),
     []
   );
+
+  const avoidedKeys = useMemo(
+    () => new Set(avoidedZones.map((z) => z.key)),
+    [avoidedZones]
+  );
+  const isAvoided = useCallback(
+    (p: ParsedListing) => avoidedKeys.has(avoidKeyFor(p).key),
+    [avoidedKeys]
+  );
+
+  const handleToggleAvoid = useCallback(
+    async (p: ParsedListing) => {
+      const { key, label } = avoidKeyFor(p);
+      const value = !avoidedKeys.has(key);
+      const persona = PEOPLE[personIndex];
+      const prev = avoidedZones;
+      setAvoidedZones((zs) =>
+        value ? [...zs, { key, label, marcadoPor: persona }] : zs.filter((z) => z.key !== key)
+      );
+      try {
+        const res = await fetch('/api/zonas-evitadas', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ key, label, persona, value }),
+        });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        showToast(
+          value
+            ? `${label}: marcada como zona que prefieren evitar`
+            : `${label}: ya no está marcada`
+        );
+      } catch {
+        setAvoidedZones(prev);
+        setErrorMsg('No se pudo guardar la marca de la zona. Intentá de nuevo.');
+      }
+    },
+    [avoidedKeys, avoidedZones, personIndex, showToast]
+  );
   const isMatched = useCallback(
     (p: ParsedListing) => p.favLuis && p.favBrenda,
     []
@@ -386,6 +435,7 @@ export function AlquileresApp({
     let contactedCount = 0;
     let visitCount = 0;
     let excludedCount = 0;
+    let avoidedCount = 0;
 
     for (const p of parsedListings) {
       if (isNewListing(p, todayUtc)) freshCount++;
@@ -395,6 +445,7 @@ export function AlquileresApp({
       }
       tAll++;
       if (p.security.excluded) excludedCount++;
+      if (isAvoided(p)) avoidedCount++;
       if (p.tier === 'FLEXIBLE') tFlex++;
       else tStrict++;
       if (isFavFor(p, personIndex)) favCount++;
@@ -417,8 +468,9 @@ export function AlquileresApp({
       contactedCount,
       visitCount,
       excludedCount,
+      avoidedCount,
     };
-  }, [parsedListings, personIndex, todayUtc, isFavFor, isMatched, getCallState]);
+  }, [parsedListings, personIndex, todayUtc, isFavFor, isMatched, getCallState, isAvoided]);
 
   const filtered = useMemo(() => {
     const q = norm(filters.query);
@@ -445,6 +497,8 @@ export function AlquileresApp({
       if (filters.hideDiscard && getCallState(p) === 4) return false;
       // Strong lethal-violence alert: hidden by default, shown only on request.
       if (p.security.excluded && !filters.showExcluded) return false;
+      // Zones the couple marked to avoid: hidden by default too.
+      if (!filters.showAvoided && isAvoided(p)) return false;
       if (p.price > maxPrice) return false;
       if (
         filters.selectedZones.length > 0 &&
@@ -491,7 +545,7 @@ export function AlquileresApp({
     });
 
     return list;
-  }, [parsedListings, filters, personIndex, todayUtc, isFavFor, isMatched, getCallState]);
+  }, [parsedListings, filters, personIndex, todayUtc, isFavFor, isMatched, getCallState, isAvoided]);
 
   const visibleItems = useMemo(
     () => filtered.slice(0, visibleCount),
@@ -817,6 +871,16 @@ export function AlquileresApp({
               </button>
             </p>
           )}
+          {!filters.showAvoided && counts.avoidedCount > 0 && (
+            <p className="hidden-note" role="note">
+              {counts.avoidedCount === 1
+                ? '1 anuncio oculto en zonas que prefieren evitar.'
+                : `${counts.avoidedCount} anuncios ocultos en zonas que prefieren evitar.`}{' '}
+              <button type="button" onClick={() => updateFilters({ showAvoided: true })}>
+                Mostrarlos
+              </button>
+            </p>
+          )}
 
           {filtered.length > 0 ? (
             <>
@@ -833,6 +897,7 @@ export function AlquileresApp({
                     isMatched={isMatched(p)}
                     callStateIndex={getCallState(p)}
                     isCompared={compareIds.includes(p.id)}
+                    isAvoided={isAvoided(p)}
                     onToggleFav={(item) => void handleToggleFav(item)}
                     onChangeCallState={(item, s) =>
                       void handleChangeCallState(item, s)
@@ -916,6 +981,8 @@ export function AlquileresApp({
         isCompared={
           currentListing ? compareIds.includes(currentListing.id) : false
         }
+        isAvoided={currentListing ? isAvoided(currentListing) : false}
+        onToggleAvoid={(item) => void handleToggleAvoid(item)}
         onPrev={() => {
           if (currentFilteredIdx > 0) {
             setCurrentId(filtered[currentFilteredIdx - 1].id);

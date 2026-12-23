@@ -93,6 +93,22 @@ export const SEVERITY: Record<Verdict, number> = {
   'Favorable relativo': 0,
 };
 
+/**
+ * Lo que se muestra a la persona. Internamente el modelo sigue llamando
+ * «Favorable relativo» al nivel más bajo, pero pocos casos registrados en el
+ * OIJ no significan una zona segura: puede haber delitos sin denunciar.
+ */
+export const VERDICT_LABELS: Record<Verdict, string> = {
+  'Precaución alta': 'Precaución alta',
+  'Sin evidencia suficiente': 'Sin evidencia suficiente',
+  Intermedia: 'Intermedia',
+  'Favorable relativo': 'Pocos casos registrados',
+};
+
+export function verdictLabel(v: Verdict | string): string {
+  return VERDICT_LABELS[v as Verdict] ?? v;
+}
+
 const SLUGS: Record<Verdict, SecurityAssessment['slug']> = {
   'Precaución alta': 'alta',
   'Sin evidencia suficiente': 'sin',
@@ -203,7 +219,7 @@ function reasonFor(verdict: Verdict, worst: DistrictModel | null, precision: Pre
     return `Pocos casos para concluir${where}`;
   }
   if (verdict === 'Intermedia') {
-    if (worst.favorable_fragil) return `Favorable frágil: no se sostiene con otros supuestos${where}`;
+    if (worst.favorable_fragil) return `Pocos casos registrados, pero el resultado cambia con otros supuestos${where}`;
     if (precision === 'cerca_limite' && worst.veredicto === 'Favorable relativo') return 'Cerca de un límite distrital';
     if (worst.pico12) return `Homicidios de los últimos 12 meses altos${where}`;
     const high = highDims(worst);
@@ -211,7 +227,7 @@ function reasonFor(verdict: Verdict, worst: DistrictModel | null, precision: Pre
     if (worst.tendencia === 'Empeorando') return `Violencia contra personas en aumento${where}`;
     return `Homicidios ${formatRatio(hom.rr[1])}× el país; no hay evidencia de que sean bajos${where}`;
   }
-  return 'Homicidios y asaltos bajo la tasa nacional (no significa seguro)';
+  return 'El OIJ registra pocos homicidios y asaltos aquí; puede haber delitos sin denunciar';
 }
 
 /** Port of catalog.property_verdict() plus confidence, alerts and exclusion. */

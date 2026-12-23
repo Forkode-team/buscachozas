@@ -1,4 +1,4 @@
-import { assessSecurity } from './security-model';
+import { assessSecurity, verdictLabel } from './security-model';
 import { CALL_STATES, type ParsedListing, type RawListing } from './types';
 
 export const norm = (v: unknown): string =>
@@ -187,7 +187,7 @@ export function parseListing(raw: RawListing, index: number): ParsedListing {
         raw.telefono_contacto,
         tier,
         pctFit,
-        security.verdict,
+        verdictLabel(security.verdict),
         security.reason,
         secDetail,
         ...tel,

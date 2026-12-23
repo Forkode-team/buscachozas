@@ -1112,7 +1112,7 @@ article.card-matched-flash {
 }
 
 .v-fav svg {
-  color: var(--blue);
+  color: var(--muted);
 }
 
 .sec-box {
@@ -2976,4 +2976,71 @@ dd {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* «Zona que preferimos evitar»: the couple's own mark, shown above the OIJ data. */
+.avoid-badge {
+  color: var(--danger-ink);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: 9px;
+  padding: 6px 9px;
+  font-weight: 600;
+}
+
+.avoid-badge svg {
+  flex: none;
+  color: var(--danger);
+}
+
+.avoid-box {
+  display: grid;
+  gap: 8px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--text);
+}
+
+.avoid-box svg {
+  flex: none;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.avoid-box .row {
+  align-items: flex-start;
+}
+
+.avoid-box.is-on {
+  border-style: solid;
+  color: var(--danger-ink);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.avoid-box.is-on svg {
+  color: var(--danger);
+}
+
+.avoid-btn {
+  justify-self: start;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.avoid-btn:hover {
+  border-color: var(--danger-border);
+}
+
+.avoid-box.is-on .avoid-btn {
+  background: var(--surface);
+  color: var(--text);
 }

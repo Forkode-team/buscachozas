@@ -23,7 +23,9 @@ import {
   Star,
   Wallet,
   X,
+  Ban,
 } from 'lucide-react';
+import { avoidKeyFor } from '@/lib/avoid';
 import {
   animateCopySuccess,
   animateDetailContentSwap,
@@ -62,6 +64,8 @@ interface DetailDrawerProps {
   otherNote: string;
   callStateIndex: number;
   isCompared: boolean;
+  isAvoided?: boolean;
+  onToggleAvoid?: (listing: ParsedListing) => void;
   onPrev: () => void;
   onNext: () => void;
   onClose: () => void;
@@ -93,6 +97,8 @@ export function DetailDrawer({
   otherNote,
   callStateIndex,
   isCompared,
+  isAvoided = false,
+  onToggleAvoid,
   onPrev,
   onNext,
   onClose,
@@ -350,6 +356,22 @@ export function DetailDrawer({
             )}
             <span>{p.raw.servicios_incluidos || 'Servicios sin confirmar'}</span>
           </div>
+        </div>
+
+        <div className={isAvoided ? 'avoid-box is-on' : 'avoid-box'}>
+          <div className="row">
+            <Ban size={16} aria-hidden="true" />
+            <span>
+              {isAvoided
+                ? <><strong>Zona que preferimos evitar</strong> · {avoidKeyFor(p).label}. Los anuncios de aquí se ocultan.</>
+                : <>¿Conocen esta zona? Pueden marcarla para ocultar sus anuncios a los dos.</>}
+            </span>
+          </div>
+          {onToggleAvoid && (
+            <button type="button" className="avoid-btn" aria-pressed={isAvoided} onClick={() => onToggleAvoid(p)}>
+              {isAvoided ? 'Quitar la marca' : 'Marcar zona para evitar'}
+            </button>
+          )}
         </div>
 
         <SecurityDetail a={p.security} freshness={freshness} />

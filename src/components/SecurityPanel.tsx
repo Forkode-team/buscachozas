@@ -6,6 +6,7 @@ import {
   formatRR,
   formatRatio,
   formatShortDate,
+  verdictLabel,
   type DimLevel,
   type SecurityAssessment,
 } from '@/lib/security-model';
@@ -25,7 +26,7 @@ export function SecurityChip({ a }: { a: SecurityAssessment }) {
     <div className={`row v-chip v-${a.slug}`}>
       <Icon size={16} aria-hidden="true" />
       <span>
-        <strong>{a.verdict}</strong> · {a.reason}
+        <strong>{verdictLabel(a.verdict)}</strong> · {a.reason}
         {a.excluded && <> · <b>Alerta fuerte de homicidios</b></>}
       </span>
     </div>
@@ -143,7 +144,7 @@ export function SecurityDetail({
       {a.candidates.map((d) => (
         <div key={d.key} className="v-district">
           <h4>
-            {d.distrito} · {d.canton} <small>{d.veredicto}</small>
+            {d.distrito} · {d.canton} <small>{verdictLabel(d.veredicto)}</small>
           </h4>
           <div className="v-table-wrap">
             <table className="v-dims">
@@ -200,7 +201,7 @@ export function SecurityDetail({
         </ul>
         <p>
           «Precaución alta» sale con alerta de homicidios, con homicidios o asaltos a personas altos,
-          o con un pico reciente de homicidios. «Favorable relativo» exige homicidios y asaltos bajos,
+          o con un pico reciente de homicidios. «Pocos casos registrados» exige homicidios y asaltos bajos,
           ninguna dimensión alta, sin empeoramiento y que el resultado se sostenga con otra población
           y otra ventana. Si la ubicación es ambigua, se usa el peor distrito posible.
         </p>
@@ -212,7 +213,8 @@ export function SecurityDetail({
         <p>
           No mide: la hora de los hechos, los delitos que no se denuncian ni la calle exacta. La
           unidad es el distrito, no la vivienda. Población: {MODEL_META.population}.
-          «Favorable relativo» compara con el país y no significa que la zona sea segura.
+          «Pocos casos registrados» solo dice que el OIJ tiene pocas denuncias ahí: no significa que la
+          zona sea segura, porque en algunas zonas mucha gente no denuncia.
         </p>
       </details>
       <SourceLinks />
