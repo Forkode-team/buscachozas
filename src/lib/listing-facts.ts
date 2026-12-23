@@ -30,6 +30,18 @@ export function occupation(notes: string) {
 }
 
 /**
+ * Answers that mean the portal turned the checker away (anti-bot walls, rate
+ * limits, timeouts), not that the listing is gone. Encuentra24 and MercadoTop
+ * answer most checks this way.
+ */
+const BLOCKED = /HTTP (?:401|403|429|503)|Acceso bloqueado|Error de red|tiempo agotado|Portal pendiente/i;
+
+/** The portal did not let the checker look; says nothing about the listing itself. */
+export function revisionBlocked(r: Record<string, string>) {
+  return r.revision_estado === 'REVISAR' && BLOCKED.test(r.revision_motivo || '');
+}
+
+/**
  * How the last link check went, in plain words. The raw status and reason
  * (REVISAR, HTTP 403…) are never shown in the app; revisionRaw() is for debugging.
  */
@@ -38,12 +50,19 @@ export function revisionText(r: Record<string, string>) {
   const date = new Intl.DateTimeFormat('es-CR', { timeZone: 'America/Costa_Rica', dateStyle: 'medium' }).format(new Date(r.revision_fecha));
   if (r.revision_estado === 'FICHA') return 'Enlace revisado el ' + date;
   if (r.revision_estado === 'BAJA') return `El anuncio ya no está publicado (revisado el ${date})`;
+  if (revisionBlocked(r)) return `El ${date} el portal no nos dejó revisar el anuncio`;
   return `El ${date} no pudimos abrir el anuncio. Puede que ya no esté`;
 }
 
-/** The link check only when it found a problem; a working link says nothing. */
+/**
+ * The link check on a card, only when it points to a real problem: the listing
+ * is gone, or it failed in a way that is not a block for two checks in a row.
+ * A working link, a block or a single failure says nothing.
+ */
 export function revisionNote(r: Record<string, string>) {
-  return r.revision_fecha && r.revision_estado === 'FICHA' ? '' : revisionText(r);
+  if (!r.revision_fecha || r.revision_estado === 'FICHA') return '';
+  if (r.revision_estado === 'REVISAR' && (revisionBlocked(r) || Number(r.revision_fallos || 0) < 2)) return '';
+  return revisionText(r);
 }
 
 /** «REVISAR · HTTP 403», for debugging only. */

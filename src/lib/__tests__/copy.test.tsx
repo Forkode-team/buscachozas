@@ -56,7 +56,9 @@ describe('Texto sin restos de máquina', () => {
 
   it('explica la revisión del enlace sin códigos y los deja en datos técnicos', () => {
     const r = { revision_fecha: '2026-12-23T15:00:00Z', revision_estado: 'REVISAR', revision_motivo: 'HTTP 403' };
-    expect(revisionText(r)).toMatch(/no pudimos abrir el anuncio\. Puede que ya no esté$/);
+    expect(revisionText(r)).toMatch(/el portal no nos dejó revisar el anuncio$/);
+    expect(revisionText({ ...r, revision_motivo: 'Redirección o página de categoría' }))
+      .toMatch(/no pudimos abrir el anuncio\. Puede que ya no esté$/);
     expectHuman(revisionText(r));
     expectHuman(revisionText({ ...r, revision_estado: 'BAJA', revision_motivo: 'HTTP 404' }));
     expect(revisionRaw(r)).toBe('REVISAR · HTTP 403');
@@ -146,6 +148,13 @@ describe('fitCount', () => {
 
   it('solo menciona el enlace cuando hubo un problema', () => {
     expect(revisionNote({ revision_fecha: '2026-12-23T12:00:00Z', revision_estado: 'FICHA' })).toBe('');
-    expect(revisionNote({ revision_fecha: '2026-12-23T12:00:00Z', revision_estado: 'REVISAR' })).toMatch(/no pudimos abrir/);
+    const at = '2026-12-23T12:00:00Z';
+    // Un portal que bloquea al revisor no dice nada del anuncio.
+    expect(revisionNote({ revision_fecha: at, revision_estado: 'REVISAR', revision_motivo: 'HTTP 403', revision_fallos: '5' })).toBe('');
+    expect(revisionNote({ revision_fecha: at, revision_estado: 'REVISAR', revision_motivo: 'Acceso bloqueado', revision_fallos: '3' })).toBe('');
+    // Una falla real se avisa solo si se repite.
+    expect(revisionNote({ revision_fecha: at, revision_estado: 'REVISAR', revision_motivo: 'Redirección o página de categoría', revision_fallos: '1' })).toBe('');
+    expect(revisionNote({ revision_fecha: at, revision_estado: 'REVISAR', revision_motivo: 'Redirección o página de categoría', revision_fallos: '2' })).toMatch(/no pudimos abrir/);
+    expect(revisionNote({ revision_fecha: at, revision_estado: 'BAJA', revision_motivo: 'HTTP 404' })).toMatch(/ya no está publicado/);
   });
 });
