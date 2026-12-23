@@ -3458,3 +3458,11 @@ article.card-matched-flash {
     color: var(--muted);
   }
 }
+
+/* Con la letra a 14 px la fila de filtros ya no cabía en 1440 px:
+   el control deslizante cede espacio y el número sigue al lado. */
+@media (min-width: 1025px) {
+  .budget input[type='range'] {
+    width: 72px;
+  }
+}
