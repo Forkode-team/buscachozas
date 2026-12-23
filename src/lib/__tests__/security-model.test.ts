@@ -197,7 +197,7 @@ describe('Robustez e historial', () => {
     );
     // Rebajado por precaución: no se llama «firme».
     for (const x of districts.filter((y) => y.robustez.base !== y.veredicto)) {
-      expect(robustnessText(x), x.distrito).toMatch(/por precaución se muestra/);
+      expect(robustnessText(x), x.distrito).toMatch(/Por precaución se muestra/);
     }
   });
 
