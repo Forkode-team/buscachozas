@@ -77,3 +77,23 @@ export function formatEntryCost(rent: number, deposit: string) {
   const value = Number(amount[1].replace(/\D/g, ''));
   return Number.isSafeInteger(value) ? formatMoney(rent + value) : 'Por confirmar';
 }
+
+export type ProsCons = {
+  pros: string;
+  contras: string;
+  evidencia: string;
+  otro: string;
+};
+
+/** Separa el texto «PROS: … CONTRAS: … | EVIDENCIA: …» en partes legibles. */
+export function splitProsCons(text: string | null | undefined): ProsCons {
+  const raw = (text || '').trim();
+  const empty = { pros: '', contras: '', evidencia: '', otro: '' };
+  if (!raw) return empty;
+  const m = raw.match(
+    /^\s*PROS:\s*([\s\S]*?)\s*\|?\s*CONTRAS:\s*([\s\S]*?)\s*(?:\|\s*EVIDENCIA:\s*([\s\S]*))?$/i
+  );
+  if (!m) return { ...empty, otro: raw };
+  const clean = (t?: string) => (t || '').trim().replace(/^["“]|["”]$/g, '').trim();
+  return { pros: clean(m[1]), contras: clean(m[2]), evidencia: clean(m[3]), otro: '' };
+}

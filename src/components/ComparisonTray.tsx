@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { House } from 'lucide-react';
 import { animateTrayEnter, animateTrayItemPop } from '@/lib/animations';
 import type { ParsedListing } from '@/lib/types';
@@ -24,6 +24,32 @@ export function ComparisonTray({
   const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const wasVisibleRef = useRef(false);
   const prevIdsRef = useRef<string[]>([]);
+  const [tucked, setTucked] = useState(false);
+  const hasItems = items.length > 0;
+
+  // En celular, la barra se esconde mientras bajás la lista para no tapar
+  // Llamar ni WhatsApp, y vuelve al subir o al detenerte.
+  useEffect(() => {
+    if (!hasItems || typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 719px)');
+    let lastY = window.scrollY;
+    let idle: ReturnType<typeof setTimeout> | null = null;
+    const onScroll = () => {
+      if (!mq.matches) return;
+      const y = window.scrollY;
+      if (y > lastY + 6) setTucked(true);
+      else if (y < lastY - 6) setTucked(false);
+      lastY = y;
+      if (idle) clearTimeout(idle);
+      idle = setTimeout(() => setTucked(false), 700);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (idle) clearTimeout(idle);
+      setTucked(false);
+    };
+  }, [hasItems]);
 
   useEffect(() => {
     if (items.length > 0 && !wasVisibleRef.current) {
@@ -45,7 +71,12 @@ export function ComparisonTray({
   if (!items.length) return null;
 
   return (
-    <aside ref={trayRef} id="tray" className="row" aria-label="Selección para comparar">
+    <aside
+      ref={trayRef}
+      id="tray"
+      className={tucked ? 'row is-tucked' : 'row'}
+      aria-label="Selección para comparar"
+    >
       <div id="trayPics">
         {items.map((p) => {
           const thumb = photosMap[p.id]?.[0];

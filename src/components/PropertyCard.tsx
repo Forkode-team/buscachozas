@@ -71,7 +71,6 @@ export function PropertyCard({
   callStateIndex,
   isCompared,
   onToggleFav,
-  onChangeCallState,
   onCopyPhone,
   onOpenDetail,
   onToggleCompare,
@@ -500,20 +499,16 @@ export function PropertyCard({
         )}
 
         <div className="row">
-          <StatusIcon size={16} aria-hidden="true" />
-          <select
-            className={`status s${callStateIndex}`}
-            aria-label="Estado de contacto"
-            disabled={!p.id}
-            value={callStateIndex}
-            onChange={(e) => onChangeCallState(p, Number(e.target.value))}
+          {/* Solo lectura en la tarjeta: el estado se cambia desde el detalle. */}
+          <button
+            type="button"
+            className={`status-chip s${callStateIndex}`}
+            title="Cambiar el estado desde el detalle"
+            onClick={() => onOpenDetail(p)}
           >
-            {CONTACT_LABELS.map((s, i) => (
-              <option key={s} value={i}>
-                {s}
-              </option>
-            ))}
-          </select>
+            <StatusIcon size={15} aria-hidden="true" />
+            <span>Contacto: {CONTACT_LABELS[callStateIndex] || CONTACT_LABELS[0]}</span>
+          </button>
         </div>
 
         {activePhone ? (

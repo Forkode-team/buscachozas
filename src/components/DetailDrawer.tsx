@@ -1,6 +1,6 @@
 'use client';
 
-import { CONTACT_LABELS, formatScore, sentenceCase } from '@/lib/presentation';
+import { CONTACT_LABELS, formatScore, sentenceCase, splitProsCons } from '@/lib/presentation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Bath,
@@ -403,15 +403,44 @@ export function DetailDrawer({
           />
         </section>
 
-        <div>
-          <h3>Notas, pros y contras</h3>
-          <p className="notes">
-            {(p.raw.notas_pros_contras || 'Sin notas').replace(
-              /\s*\|\s*(?=CONTRAS:)/i,
-              '\n\n'
-            )}
-          </p>
-        </div>
+        {(() => {
+          const pc = splitProsCons(p.raw.notas_pros_contras);
+          if (!pc.pros && !pc.contras) {
+            return (
+              <div>
+                <h3>Notas, pros y contras</h3>
+                <p className="notes">{pc.otro || 'Sin notas'}</p>
+              </div>
+            );
+          }
+          return (
+            <section className="pros-cons" aria-label="Pros y contras">
+              <h3>Pros y contras</h3>
+              {pc.pros && (
+                <p className="pc-row pc-pro">
+                  <span aria-hidden="true">✓</span>
+                  <span>
+                    <strong>Pros:</strong> {pc.pros}
+                  </span>
+                </p>
+              )}
+              {pc.contras && (
+                <p className="pc-row pc-con">
+                  <span aria-hidden="true">✗</span>
+                  <span>
+                    <strong>Contras:</strong> {pc.contras}
+                  </span>
+                </p>
+              )}
+              {pc.evidencia && (
+                <details className="pc-evidence">
+                  <summary>Texto del anuncio</summary>
+                  <p>{pc.evidencia}</p>
+                </details>
+              )}
+            </section>
+          );
+        })()}
 
         <div className="row between contact">
           <div>

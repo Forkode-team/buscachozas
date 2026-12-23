@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CALL_STATES } from '../types';
 import { formatMoney } from '../parser';
 import {
-  CONTACT_LABELS, fitReason, formatEntryCost, formatScore, worstSecurityIds,
+  CONTACT_LABELS, fitReason, formatEntryCost, formatScore, worstSecurityIds, splitProsCons,
 } from '../presentation';
 import { assessSecurity } from '../security-model';
 
@@ -57,5 +57,22 @@ describe('Presentación de alquileres', () => {
   it('requiere un alquiler confirmado y admite un depósito de cero', () => {
     expect(formatEntryCost(Infinity, '300000')).toBe('Por confirmar');
     expect(formatEntryCost(300000, '0')).toBe(formatMoney(300000));
+  });
+});
+
+describe('splitProsCons', () => {
+  it('separa pros, contras y evidencia', () => {
+    const r = splitProsCons(
+      'PROS: Precio bajo y luz incluida CONTRAS: Contacto por formulario | EVIDENCIA: "2 hab, 1 baño"'
+    );
+    expect(r).toEqual({
+      pros: 'Precio bajo y luz incluida',
+      contras: 'Contacto por formulario',
+      evidencia: '2 hab, 1 baño',
+      otro: '',
+    });
+  });
+  it('deja el texto libre como está', () => {
+    expect(splitProsCons('Nota suelta').otro).toBe('Nota suelta');
   });
 });
