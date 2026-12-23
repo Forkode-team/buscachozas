@@ -35,7 +35,7 @@ export interface FilterState {
 
 interface FilterBarProps {
   filters: FilterState;
-  zoneOptions: Array<{ name: string; count: number }>;
+  zoneOptions: Array<{ name: string; count: number; parent?: string }>;
   roomOptions: string[];
   resultCount: number;
   otherPerson: string;
@@ -589,13 +589,13 @@ export function FilterBar({
         <h2>Cantones y zonas</h2>
         <div id="areas">
           {zoneOptions.map((z) => (
-            <label key={z.name} className="row">
+            <label key={z.name} className={z.parent ? 'row zone-child' : 'row'}>
               <input
                 type="checkbox"
                 checked={filters.selectedZones.includes(z.name)}
                 onChange={() => toggleZone(z.name)}
               />
-              <span>{z.name}</span>
+              <span>{z.parent ? `↳ ${z.name}` : z.name}</span>
               <small>{z.count}</small>
             </label>
           ))}

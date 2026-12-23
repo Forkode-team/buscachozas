@@ -498,7 +498,7 @@ export function PropertyCard({
           <div className="row contact portal-contact">Contacto en el portal</div>
         )}
 
-        <div className="row">
+        <div className="row status-row">
           {/* Solo lectura en la tarjeta: el estado se cambia desde el detalle. */}
           <button
             type="button"

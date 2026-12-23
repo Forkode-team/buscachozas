@@ -343,15 +343,29 @@ export function AlquileresApp({
   );
 
   const zoneOptions = useMemo(() => {
+    // Cantones primero; los distritos sueltos (San Pedro, Sabanilla) van
+    // debajo de su cantón para que el menú no mezcle niveles.
     const counts = new Map<string, number>();
+    const parentOf = new Map<string, string>();
     for (const p of parsedListings) {
+      const [canton, ...districts] = p.zones;
       for (const z of p.zones) {
         counts.set(z, (counts.get(z) || 0) + 1);
       }
+      for (const d of districts) parentOf.set(d, canton);
     }
-    return [...counts.entries()]
-      .sort(([a], [b]) => a.localeCompare(b, 'es'))
-      .map(([name, count]) => ({ name, count }));
+    const byName = (a: string, b: string) => a.localeCompare(b, 'es');
+    const cantons = [...counts.keys()].filter((z) => !parentOf.has(z)).sort(byName);
+    const out: Array<{ name: string; count: number; parent?: string }> = [];
+    for (const c of cantons) {
+      out.push({ name: c, count: counts.get(c) || 0 });
+      const kids = [...parentOf.entries()]
+        .filter(([, parent]) => parent === c)
+        .map(([d]) => d)
+        .sort(byName);
+      for (const d of kids) out.push({ name: d, count: counts.get(d) || 0, parent: c });
+    }
+    return out;
   }, [parsedListings]);
 
   const roomOptions = useMemo(() => {
@@ -793,6 +807,16 @@ export function AlquileresApp({
               </button>
             )}
           </div>
+          {!filters.showExcluded && counts.excludedCount > 0 && (
+            <p className="hidden-note" role="note">
+              {counts.excludedCount === 1
+                ? '1 anuncio oculto por alerta de homicidios en su zona.'
+                : `${counts.excludedCount} anuncios ocultos por alerta de homicidios en su zona.`}{' '}
+              <button type="button" onClick={() => updateFilters({ showExcluded: true })}>
+                Mostrarlos
+              </button>
+            </p>
+          )}
 
           {filtered.length > 0 ? (
             <>
