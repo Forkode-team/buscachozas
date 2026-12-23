@@ -602,7 +602,7 @@ function FitBreakdown({ listing: p }: { listing: ParsedListing }) {
     .map((c) => c.trim())
     .filter(Boolean)
     .filter((c) => !(/tope/.test(missing) && /tope|precio/i.test(c)))
-    .filter((c) => !(/zonas/.test(missing) && /zonas/i.test(c)))
+    .filter((c) => !(/zonas/.test(missing) && /zonas|^queda en/i.test(c)))
     .filter((c) => !(/tel[eé]fono/.test(missing) && /tel[eé]fono/i.test(c)))
     .map((c) => c.charAt(0).toUpperCase() + c.slice(1));
   const against = [missing, ...extra].filter(Boolean).join(' · ');

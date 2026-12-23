@@ -305,11 +305,11 @@ export function FilterBar({
         value={String(filters.sortIndex)}
         onChange={(e) => onChange({ sortIndex: Number(e.target.value) })}
       >
-        <option value="0">Orden: ajuste del alquiler</option>
-        <option value="1">Orden: nivel de precaución</option>
-        <option value="2">Orden: menor precio</option>
-        <option value="3">Orden: más recientes</option>
-        <option value="4">Orden: favoritas primero</option>
+        <option value="0">Orden: ajuste</option>
+        <option value="1">Orden: precaución</option>
+        <option value="2">Orden: precio</option>
+        <option value="3">Orden: recientes</option>
+        <option value="4">Orden: favoritas</option>
       </select>
   );
 

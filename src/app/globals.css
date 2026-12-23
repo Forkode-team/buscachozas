@@ -3537,3 +3537,8 @@ article .v-alta strong { color: var(--danger-ink); }
 article .v-inter strong { color: var(--warn-ink); }
 article .v-fav strong { color: var(--text); }
 article .v-sin strong { color: var(--text); }
+/* En computadora la casilla de monto ya hace lo mismo que el deslizador; sin él,
+   «Más filtros» cabe en la misma fila. En celular el deslizador sigue en la hoja. */
+@media (min-width: 1025px) {
+  .budget input[type='range'] { display: none; }
+}
