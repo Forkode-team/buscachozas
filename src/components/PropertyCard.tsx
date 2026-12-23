@@ -30,6 +30,7 @@ import {
   animateMatchCelebration,
   animatePhotoSnapBack,
   animatePhotoSwap,
+  preloadPhotos,
   triggerHaptic,
 } from '@/lib/animations';
 import {
@@ -109,11 +110,19 @@ export function PropertyCard({
   const otherPerson: Person = PEOPLE[1 - personIndex];
   const StatusIcon = STATUS_ICONS[callStateIndex] || Clock;
 
+  // The neighbours of the photo in view, so «siguiente» never waits for a download.
+  const warmNeighbours = () => {
+    const n = visiblePhotos.length;
+    if (n < 2) return;
+    preloadPhotos([visiblePhotos[(safePhotoIdx + 1) % n], visiblePhotos[(safePhotoIdx - 1 + n) % n]]);
+  };
+
   useEffect(() => {
     if (!didMountRef.current) {
       didMountRef.current = true;
       return;
     }
+    warmNeighbours();
     const anim = animatePhotoSwap(imgRef.current, lastDirRef.current);
     return () => {
       anim?.cancel();
@@ -182,7 +191,9 @@ export function PropertyCard({
     >
       <div
         className={activePhoto ? 'cover' : 'cover cover-empty'}
+        onMouseEnter={warmNeighbours}
         onTouchStart={(e) => {
+          warmNeighbours();
           if ((e.target as HTMLElement).closest('button') || e.touches.length !== 1) {
             return;
           }

@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import {
   animatePhotoSnapBack,
   animatePhotoSwap,
+  preloadPhotos,
   triggerHaptic,
 } from '@/lib/animations';
 
@@ -55,6 +56,13 @@ export function PhotoGallery({
     ? ((index % urls.length) + urls.length) % urls.length
     : 0;
   const activeUrl = urls[safeIndex];
+
+  // Keep the photos on either side ready so moving through them never waits.
+  useEffect(() => {
+    const n = urls.length;
+    if (n < 2) return;
+    preloadPhotos([urls[(safeIndex + 1) % n], urls[(safeIndex - 1 + n) % n]]);
+  }, [safeIndex, inputUrls, broken]);
 
   useEffect(() => {
     setIndex(initialIndex);

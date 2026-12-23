@@ -207,20 +207,52 @@ export function animateCardReveal(cardEl: HTMLElement | null): AnyAnim {
   });
 }
 
+/**
+ * Slides the new photo in once it can be drawn. Without the wait the motion ran
+ * on the old picture and the new one popped in halfway, which read as a jump.
+ */
 export function animatePhotoSwap(
   imgEl: HTMLElement | null,
   direction: 1 | -1
-): AnyAnim {
+): { cancel: () => void } | null {
   if (!imgEl || prefersReducedMotion()) return null;
-  return waapi.animate(imgEl, {
-    translate: [`${direction * 18}px 0`, '0 0'],
-    opacity: [0.42, 1],
-    ease: SPRINGS.gentle(),
-    onComplete: () => {
-      resetStyles(imgEl);
-    },
+  let anim: AnyAnim = null;
+  let cancelled = false;
+  const img = imgEl as HTMLImageElement;
+  const ready: Promise<unknown> =
+    typeof img.decode === 'function' ? img.decode().catch(() => undefined) : Promise.resolve();
+  ready.then(() => {
+    if (cancelled) return;
+    anim = waapi.animate(imgEl, {
+      translate: [`${direction * 12}px 0`, '0 0'],
+      opacity: [0.75, 1],
+      ease: SPRINGS.gentle(),
+      onComplete: () => {
+        resetStyles(imgEl);
+      },
+    });
   });
+  return {
+    cancel() {
+      cancelled = true;
+      anim?.cancel();
+    },
+  };
 }
+
+/** Starts downloading photos the person is about to see, so the swap has them ready. */
+export function preloadPhotos(urls: Array<string | undefined>) {
+  if (typeof window === 'undefined') return;
+  for (const url of urls) {
+    if (!url || PRELOADED.has(url)) continue;
+    PRELOADED.add(url);
+    const im = new Image();
+    im.referrerPolicy = 'no-referrer';
+    im.decoding = 'async';
+    im.src = url;
+  }
+}
+const PRELOADED = new Set<string>();
 
 export function animatePhotoSnapBack(
   imgEl: HTMLElement | null,
