@@ -11,7 +11,7 @@ import {
   attachScrollProgress,
   attachSheetDragToDismiss,
 } from '@/lib/animations';
-import { controls, preferences, type Precautions } from '@/lib/precaution';
+import { controls, defaults, preferences, type Precautions } from '@/lib/precaution';
 import { formatMoney } from '@/lib/parser';
 import { CONTACT_LABELS } from '@/lib/presentation';
 
@@ -245,7 +245,11 @@ export function FilterBar({
     });
   }
   for (const key of controls) {
-    if (filters[key]) chips.push({ key, label: preferences[key], remove: () => onChange({ [key]: false }) });
+    if (filters[key] !== defaults[key]) chips.push({
+      key,
+      label: filters[key] ? preferences[key] : 'Sin ' + preferences[key].toLowerCase(),
+      remove: () => onChange({ [key]: defaults[key] }),
+    });
   }
   if (filters.showExcluded && counts.excludedCount > 0) {
     chips.push({
