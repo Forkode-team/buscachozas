@@ -426,7 +426,14 @@ export function securityColumns(a: SecurityAssessment): SecurityColumns {
   }
   for (const alert of a.alerts) lines.push(`Aviso: ${alert}`);
   if (a.expired) lines.push(`Datos vencidos desde el ${formatShortDate(MODEL_META.expires)}.`);
-  lines.push('«Favorable relativo» compara con el país y no significa que la zona sea segura.');
+  if (a.worst) {
+    const who = a.candidates.length > 1 ? `${a.worst.distrito}: ` : '';
+    lines.push(`Historial: ${who}${historyText(a.worst)}`);
+    lines.push(`Firmeza: ${who}${robustnessText(a.worst)}`);
+  }
+  lines.push(
+    '«Pocos casos registrados» solo dice que el OIJ tiene pocas denuncias ahí; no significa que la zona sea segura.'
+  );
   return {
     indice_seguridad: securityText(a),
     detalle_criminalidad: lines.join('\n'),

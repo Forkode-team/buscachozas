@@ -147,7 +147,7 @@ export function buildWeeklyReportHtml(summary: WeeklySummary, appUrl: string): {
     }
     <p style="margin-top:20px;font-size:12px;color:#667085">
       Enviado desde Buscachozas (Next.js + Gmail SMTP) · Seguridad: modelo auditado por distrito con registros del OIJ de ${escapeHtml(MODEL_META.window.texto)}, comparados con la tasa nacional.
-      «Favorable relativo» no significa seguro. Si la ubicación es ambigua se usa el peor distrito posible. Datos actualizados el ${escapeHtml(formatShortDate(MODEL_META.generated))}; vencen el ${escapeHtml(formatShortDate(MODEL_META.expires))}.
+      «Pocos casos registrados» no significa seguro: puede haber delitos sin denunciar. Si la ubicación es ambigua se usa el peor distrito posible. Datos actualizados el ${escapeHtml(formatShortDate(MODEL_META.generated))}; vencen el ${escapeHtml(formatShortDate(MODEL_META.expires))}.
     </p>
   </div>`;
 
