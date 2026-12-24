@@ -3478,3 +3478,16 @@ article .v-sin strong { color: var(--text); }
     transition: fill 120ms ease-out, stroke 120ms ease-out, color 120ms ease-out !important;
   }
 }
+
+/* ==================== ANIMACIONES · FASE 2 ==================== */
+/* Las casas que vuelven a aparecer al mostrar las ocultas se distinguen un
+   momento con un fondo azul suave que se apaga solo. */
+article.just-shown {
+  animation: justShown 1.5s ease-out;
+}
+
+@keyframes justShown {
+  from {
+    background-color: color-mix(in srgb, var(--blue) 12%, var(--surface));
+  }
+}

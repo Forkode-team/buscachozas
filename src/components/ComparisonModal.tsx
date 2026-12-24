@@ -12,9 +12,9 @@ import {
   fitReason,
 } from '@/lib/presentation';
 import { dimText, securityText, type DimKey } from '@/lib/security-model';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { House, X } from 'lucide-react';
-import { animateModalExit, animateModalPop } from '@/lib/animations';
+import { animateFadeOut, animateModalExit, animateModalPop, createFlip } from '@/lib/animations';
 import { formatDeposit, formatMoney } from '@/lib/parser';
 import { type ParsedListing } from '@/lib/types';
 
@@ -46,6 +46,24 @@ export function ComparisonModal({
   const [onlyDifferences, setOnlyDifferences] = useState(false);
   const [overflow, setOverflow] = useState(false);
   const closingRef = useRef(false);
+  // Removing a house fades its column out and lets the others slide over.
+  const columnsFlip = useMemo(
+    () => createFlip(() => scrollRef.current, '[data-flip-key]', 'data-flip-key', { maxItems: 140 }),
+    []
+  );
+  useLayoutEffect(() => {
+    columnsFlip.play({ duration: 220, skipExit: true });
+  }, [items, columnsFlip]);
+  useEffect(() => () => columnsFlip.cancel(), [columnsFlip]);
+  const removeColumn = async (id: string) => {
+    const root = scrollRef.current;
+    const cells = root
+      ? Array.from(root.querySelectorAll<HTMLElement>('[data-col]')).filter((el) => el.dataset.col === id)
+      : [];
+    await animateFadeOut(cells, 140);
+    columnsFlip.record();
+    onRemove(id);
+  };
 
   const requestClose = useCallback(() => {
     const dlg = dialogRef.current;
@@ -198,12 +216,12 @@ export function ComparisonModal({
               {items.map((p) => {
                 const thumb = photosMap[p.id]?.[0];
                 return (
-                  <th key={p.id}>
+                  <th key={p.id} data-col={p.id} data-flip-key={`${p.id}|head`}>
                     <button
                       type="button"
                       className="remove"
                       aria-label="Quitar de comparación"
-                      onClick={() => onRemove(p.id)}
+                      onClick={() => void removeColumn(p.id)}
                     >
                       <X size={14} aria-hidden="true" />
                     </button>
@@ -242,6 +260,8 @@ export function ComparisonModal({
                     return (
                       <td
                         key={p.id}
+                        data-col={p.id}
+                        data-flip-key={`${p.id}|${field.label}`}
                         className={`v-cell-${p.security.slug}${isWorst ? ' worst' : ''}`}
                       >
                         {cellText(field, p)}
@@ -254,6 +274,8 @@ export function ComparisonModal({
                     return (
                       <td
                         key={p.id}
+                        data-col={p.id}
+                        data-flip-key={`${p.id}|${field.label}`}
                         className={level ? `lvl-${level.toLowerCase()}` : undefined}
                       >
                         {cellText(field, p)}
@@ -268,7 +290,12 @@ export function ComparisonModal({
                       maxScore > 0 &&
                       p.score === maxScore);
                   return (
-                    <td key={p.id} className={isBest ? 'best' : undefined}>
+                    <td
+                      key={p.id}
+                      data-col={p.id}
+                      data-flip-key={`${p.id}|${field.label}`}
+                      className={isBest ? 'best' : undefined}
+                    >
                       {cellText(field, p)}
                     </td>
                   );

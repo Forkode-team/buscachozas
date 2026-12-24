@@ -44,7 +44,9 @@ import {
   animateDrawerEnter,
   animateDrawerExit,
   animateHeartBurst,
+  animateSwapIn,
   attachDrawerSwipeDismiss,
+  toggleDetailsAnimated,
 } from '@/lib/animations';
 import {
   formatCrPhone,
@@ -124,6 +126,23 @@ export function DetailDrawer({
   const barRef = useRef<HTMLDivElement>(null);
   const detailRef = useRef<HTMLDivElement>(null);
   const favBtnRef = useRef<HTMLButtonElement>(null);
+  const avoidBoxRef = useRef<HTMLDivElement>(null);
+  const avoidSeen = useRef<{ id: string; on: boolean } | null>(null);
+
+  // The zone mark replaces the button with a short fade, so the change reads as
+  // the answer to the tap rather than a jump.
+  useEffect(() => {
+    const id = p?.id;
+    if (!id) {
+      avoidSeen.current = null;
+      return;
+    }
+    const last = avoidSeen.current;
+    avoidSeen.current = { id, on: isAvoided };
+    if (last && last.id === id && last.on !== isAvoided) {
+      animateSwapIn(avoidBoxRef.current, 150);
+    }
+  }, [p?.id, isAvoided]);
   const copyBtnRef = useRef<HTMLButtonElement>(null);
   const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closingRef = useRef(false);
@@ -298,7 +317,13 @@ export function DetailDrawer({
                 <strong>{fitCount(p.pctFit, p.tier)}</strong>
                 {p.score > 0 && (
                   <details className="fit-why">
-                    <summary>{formatFit(p.score)}</summary>
+                    <summary
+                      onClick={(e) =>
+                        toggleDetailsAnimated(e.currentTarget.parentElement as HTMLDetailsElement, e)
+                      }
+                    >
+                      {formatFit(p.score)}
+                    </summary>
                     <FitBreakdown listing={p} />
                   </details>
                 )}
@@ -381,7 +406,7 @@ export function DetailDrawer({
           </div>
         </div>
 
-        <div className={isAvoided ? 'avoid-box is-on' : 'avoid-box'}>
+        <div ref={avoidBoxRef} className={isAvoided ? 'avoid-box is-on' : 'avoid-box'}>
           <div className="row">
             <Ban size={16} aria-hidden="true" />
             <span>

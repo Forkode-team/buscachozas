@@ -1,8 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronDown, MapPin, Search, SlidersHorizontal, X } from 'lucide-react';
 import {
+  animateFadeOut,
+  animateSwapIn,
   animateModalExit,
   animateModalPop,
   animateSheetEnter,
@@ -38,6 +40,9 @@ export interface FilterState extends Precautions {
 
 interface FilterBarProps {
   filters: FilterState;
+  /** Called before and after «Más filtros» opens or closes, so the list below can glide. */
+  onLayoutWillChange?: () => void;
+  onLayoutChanged?: () => void;
   zoneOptions: Array<{ name: string; count: number; parent?: string }>;
   roomOptions: string[];
   resultCount: number;
@@ -67,6 +72,8 @@ export function FilterBar({
   otherPerson,
   searchInputRef,
   onChange,
+  onLayoutWillChange,
+  onLayoutChanged,
 }: FilterBarProps) {
   const zonesDialogRef = useRef<HTMLDialogElement>(null);
   const sheetDialogRef = useRef<HTMLDialogElement>(null);
@@ -82,6 +89,30 @@ export function FilterBar({
   const tiersMountedRef = useRef(false);
   // Desktop: the less used filters live one click away (plan «menos IA», fase 2.1).
   const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef<HTMLDivElement>(null);
+  const moreToggled = useRef(false);
+
+  // «Más filtros» fades in and out, and the list below glides instead of jumping.
+  const toggleMore = () => {
+    if (!moreOpen) {
+      onLayoutWillChange?.();
+      moreToggled.current = true;
+      setMoreOpen(true);
+      return;
+    }
+    void animateFadeOut(moreRef.current ? [moreRef.current] : [], 150).then(() => {
+      onLayoutWillChange?.();
+      moreToggled.current = true;
+      setMoreOpen(false);
+    });
+  };
+
+  useLayoutEffect(() => {
+    if (!moreToggled.current) return;
+    moreToggled.current = false;
+    if (moreOpen) animateSwapIn(moreRef.current, 200);
+    onLayoutChanged?.();
+  }, [moreOpen, onLayoutChanged]);
 
   const openZonesModal = () => {
     const dlg = zonesDialogRef.current;
@@ -506,7 +537,7 @@ export function FilterBar({
           className="more-toggle"
           aria-expanded={moreOpen}
           aria-controls="more-filters"
-          onClick={() => setMoreOpen((v) => !v)}
+          onClick={toggleMore}
         >
           {moreCount ? `Más filtros (${moreCount} ${moreCount === 1 ? 'activo' : 'activos'})` : 'Más filtros'}
           <ChevronDown size={16} aria-hidden="true" />
@@ -633,7 +664,7 @@ export function FilterBar({
           <div className="desktop-filters">
             {renderFilterControls(false)}
             {moreOpen && (
-              <div id="more-filters" className="row filters-row more-filters">
+              <div ref={moreRef} id="more-filters" className="row filters-row more-filters">
                 {secondaryControls()}
               </div>
             )}

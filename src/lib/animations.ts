@@ -736,3 +736,292 @@ export function attachScrollProgress(barEl: HTMLElement | null): () => void {
     window.removeEventListener('resize', onScrollEvent);
   };
 }
+
+/* ==================== FASE 2: CONTINUIDAD (FLIP) ==================== */
+
+/**
+ * Keeps a list in place while it changes. `record()` notes where each item is
+ * before React commits; `play()` runs after the commit and moves every item
+ * from its old place to its new one, fades out the ones that left and fades in
+ * the new ones. Only items near the screen move, only `translate` and
+ * `opacity` are animated, and it switches itself off for the visit if the
+ * measuring gets slow on the device.
+ */
+export interface FlipPlayOptions {
+  /** Move duration in ms for items that stay. */
+  duration?: number;
+  /** Fade-out duration in ms for items that left. */
+  exitDuration?: number;
+  /** Mark the items that just appeared with a short tint. */
+  highlightEntering?: boolean;
+  /** Items that left were already faded out by the caller. */
+  skipExit?: boolean;
+}
+
+export interface Flip {
+  record(): void;
+  play(options?: FlipPlayOptions): void;
+  cancel(): void;
+}
+
+interface FlipSnap {
+  el: HTMLElement;
+  rect: DOMRect;
+}
+
+const FLIP_MARGIN = 120;
+const FLIP_BUDGET_MS = 14;
+let flipSlowStrikes = 0;
+
+function nearViewport(rect: DOMRect): boolean {
+  if (rect.width === 0 && rect.height === 0) return false;
+  const h = typeof window === 'undefined' ? 0 : window.innerHeight;
+  return rect.bottom > -FLIP_MARGIN && rect.top < h + FLIP_MARGIN;
+}
+
+/** True once the device has been too slow twice; motion then stays off for the visit. */
+export function flipDisabled(): boolean {
+  return flipSlowStrikes >= 2;
+}
+
+function noteFlipCost(start: number) {
+  if (typeof performance === 'undefined') return;
+  if (performance.now() - start > FLIP_BUDGET_MS) flipSlowStrikes++;
+}
+
+export function createFlip(
+  getRoot: () => HTMLElement | null,
+  selector: string,
+  keyAttr: string,
+  options: { maxItems?: number; ghostHost?: () => HTMLElement | null } = {}
+): Flip {
+  const maxItems = options.maxItems ?? 30;
+  let snap: Map<string, FlipSnap> | null = null;
+  let recordedAt = 0;
+  const running = new Set<AnyAnim>();
+  const ghosts = new Set<HTMLElement>();
+  const timers = new Set<ReturnType<typeof setTimeout>>();
+
+  const cancel = () => {
+    for (const a of running) cancelAnim(a);
+    running.clear();
+    for (const g of ghosts) g.remove();
+    ghosts.clear();
+  };
+
+  const track = (a: AnyAnim) => {
+    if (a) running.add(a);
+  };
+
+  return {
+    record() {
+      snap = null;
+      if (prefersReducedMotion() || flipDisabled()) return;
+      const root = getRoot();
+      if (!root) return;
+      const start = performance.now();
+      const next = new Map<string, FlipSnap>();
+      for (const el of Array.from(root.querySelectorAll<HTMLElement>(selector))) {
+        const key = el.getAttribute(keyAttr);
+        if (!key) continue;
+        // Measured mid-animation on purpose: the next move starts from where
+        // the item is right now, so a second tap never makes it jump.
+        const rect = el.getBoundingClientRect();
+        if (nearViewport(rect)) next.set(key, { el, rect });
+      }
+      cancel();
+      noteFlipCost(start);
+      snap = next;
+      recordedAt = start;
+    },
+
+    play(opts: FlipPlayOptions = {}) {
+      const before = snap;
+      snap = null;
+      if (!before || prefersReducedMotion() || flipDisabled()) return;
+      if (performance.now() - recordedAt > 1000) return;
+      const root = getRoot();
+      if (!root) return;
+      const start = performance.now();
+
+      const moves: Array<{ el: HTMLElement; dx: number; dy: number }> = [];
+      const entering: HTMLElement[] = [];
+      const present = new Set<string>();
+      for (const el of Array.from(root.querySelectorAll<HTMLElement>(selector))) {
+        const key = el.getAttribute(keyAttr);
+        if (!key) continue;
+        present.add(key);
+        const rect = el.getBoundingClientRect();
+        const old = before.get(key);
+        if (old) {
+          const dx = old.rect.left - rect.left;
+          const dy = old.rect.top - rect.top;
+          if (Math.abs(dx) > 1 || Math.abs(dy) > 1) moves.push({ el, dx, dy });
+        } else if (nearViewport(rect)) {
+          entering.push(el);
+        }
+      }
+      const leaving = [...before.entries()].filter(
+        ([key, s]) => !present.has(key) && !s.el.isConnected
+      );
+      noteFlipCost(start);
+      if (moves.length + entering.length + leaving.length > maxItems) return;
+
+      for (const { el, dx, dy } of moves) {
+        track(
+          waapi.animate(el, {
+            translate: [`${dx.toFixed(1)}px ${dy.toFixed(1)}px`, '0 0'],
+            duration: opts.duration ?? 240,
+            ease: 'outCubic',
+            onComplete: () => resetStyles(el),
+          })
+        );
+      }
+
+      entering.slice(0, 6).forEach((el, i) => {
+        track(
+          waapi.animate(el, {
+            translate: ['0 8px', '0 0'],
+            opacity: [0, 1],
+            duration: 200,
+            delay: 80 + i * 30,
+            ease: 'outCubic',
+            onComplete: () => resetStyles(el),
+          })
+        );
+      });
+      if (opts.highlightEntering) {
+        for (const el of entering) {
+          el.classList.add('just-shown');
+          const t = setTimeout(() => {
+            el.classList.remove('just-shown');
+            timers.delete(t);
+          }, 1600);
+          timers.add(t);
+        }
+      }
+
+      if (!leaving.length || opts.skipExit) return;
+      const host = options.ghostHost?.() ?? document.body;
+      const hostRect = host === document.body ? null : host.getBoundingClientRect();
+      for (const [, { el, rect }] of leaving) {
+        // The node React just removed is shown once more where it was and
+        // faded out, so the gap closes with something leaving it.
+        const ghost = el;
+        Object.assign(ghost.style, {
+          position: hostRect ? 'absolute' : 'fixed',
+          left: `${rect.left - (hostRect?.left ?? 0)}px`,
+          top: `${rect.top - (hostRect?.top ?? 0)}px`,
+          width: `${rect.width}px`,
+          height: `${rect.height}px`,
+          margin: '0',
+          pointerEvents: 'none',
+          zIndex: '1',
+        });
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.setAttribute('inert', '');
+        host.appendChild(ghost);
+        ghosts.add(ghost);
+        track(
+          waapi.animate(ghost, {
+            opacity: [1, 0],
+            scale: [1, 0.98],
+            duration: opts.exitDuration ?? 120,
+            ease: 'inCubic',
+            onComplete: () => {
+              ghost.remove();
+              ghosts.delete(ghost);
+            },
+          })
+        );
+      }
+    },
+
+    cancel() {
+      snap = null;
+      cancel();
+      for (const t of timers) clearTimeout(t);
+      timers.clear();
+    },
+  };
+}
+
+/** Brief fade for content that just changed in place, such as the zone mark. */
+export function animateSwapIn(el: HTMLElement | null, duration = 150): AnyAnim {
+  if (!el || prefersReducedMotion()) return null;
+  return waapi.animate(el, {
+    opacity: [0, 1],
+    duration,
+    ease: 'outCubic',
+    onComplete: () => resetStyles(el),
+  });
+}
+
+/** Fades an element out before it is removed; resolves right away without motion. */
+export function animateFadeOut(
+  els: ArrayLike<HTMLElement>,
+  duration = 140
+): Promise<void> {
+  const list = Array.from(els);
+  if (!list.length || prefersReducedMotion()) return Promise.resolve();
+  return new Promise((resolve) => {
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      resolve();
+    };
+    const timer = setTimeout(done, duration + 60);
+    waapi.animate(list, {
+      opacity: [1, 0],
+      duration,
+      ease: 'inCubic',
+      onComplete: () => {
+        clearTimeout(timer);
+        done();
+      },
+    });
+  });
+}
+
+/** Opens or closes a <details> with a short height and fade, instead of a jump. */
+export function toggleDetailsAnimated(
+  details: HTMLDetailsElement,
+  event: { preventDefault(): void }
+): void {
+  if (prefersReducedMotion()) return;
+  const body = details.querySelector<HTMLElement>(':scope > :not(summary)');
+  if (!body) return;
+  event.preventDefault();
+  const opening = !details.open;
+  const finish = () => {
+    body.style.height = '';
+    body.style.overflow = '';
+    body.style.opacity = '';
+  };
+  if (opening) {
+    details.open = true;
+    const h = body.scrollHeight;
+    body.style.overflow = 'hidden';
+    animate(body, {
+      height: [0, h],
+      opacity: [0, 1],
+      duration: 180,
+      ease: 'outCubic',
+      onComplete: finish,
+    });
+  } else {
+    const h = body.scrollHeight;
+    body.style.overflow = 'hidden';
+    animate(body, {
+      height: [h, 0],
+      opacity: [1, 0],
+      duration: 120,
+      ease: 'inCubic',
+      onComplete: () => {
+        details.open = false;
+        finish();
+      },
+    });
+  }
+}

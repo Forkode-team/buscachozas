@@ -1,8 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, RotateCcw, Search } from 'lucide-react';
 import {
+  createFlip,
+  type FlipPlayOptions,
   animateGridEntrance,
   animateToastEnter,
   animateToastExit,
@@ -120,6 +122,27 @@ export function AlquileresApp({
   const toastRef = useRef<HTMLDivElement | null>(null);
   const toastBarRef = useRef<HTMLSpanElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
+  // Filtering, sorting or hiding a zone keeps the houses that stay in place
+  // and moves them to their new spot instead of rebuilding the list.
+  const gridFlip = useMemo(
+    () => createFlip(() => gridRef.current, 'article[data-listing-id]', 'data-listing-id'),
+    []
+  );
+  const pendingFlip = useRef<FlipPlayOptions | null>(null);
+  const beginListChange = useCallback(
+    (options: FlipPlayOptions = {}) => {
+      gridFlip.record();
+      pendingFlip.current = options;
+    },
+    [gridFlip]
+  );
+  useLayoutEffect(() => {
+    const options = pendingFlip.current;
+    if (!options) return;
+    pendingFlip.current = null;
+    gridFlip.play(options);
+  });
+  useEffect(() => () => gridFlip.cancel(), [gridFlip]);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
@@ -352,6 +375,7 @@ export function AlquileresApp({
       const value = !avoidedKeys.has(key);
       const persona = PEOPLE[personIndex];
       const prev = avoidedZones;
+      beginListChange({ exitDuration: 160 });
       setAvoidedZones((zs) =>
         value ? [...zs, { key, label, marcadoPor: persona }] : zs.filter((z) => z.key !== key)
       );
@@ -369,11 +393,12 @@ export function AlquileresApp({
             : `${label}: ya no está marcada`
         );
       } catch {
+        beginListChange();
         setAvoidedZones(prev);
         setErrorMsg('No se pudo guardar la marca de la zona. Intentá de nuevo.');
       }
     },
-    [avoidedKeys, avoidedZones, personIndex, showToast]
+    [avoidedKeys, avoidedZones, beginListChange, personIndex, showToast]
   );
   const isMatched = useCallback(
     (p: ParsedListing) => p.favLuis && p.favBrenda,
@@ -588,6 +613,15 @@ export function AlquileresApp({
         // ignore
       }
     }
+    // Typing in the search box changes the list on every key, so it stays instant.
+    const onlyQuery = Object.keys(patch).every((k) => k === 'query');
+    if (!onlyQuery) {
+      beginListChange({
+        duration: patch.sortIndex !== undefined ? 280 : 240,
+        highlightEntering:
+          patch.showExcluded === true || controls.some((k) => patch[k] === true),
+      });
+    }
     setFilters((prev) => ({ ...prev, ...patch }));
     setVisibleCount(24);
   };
@@ -614,6 +648,7 @@ export function AlquileresApp({
 
   const handlePersonChange = (nextPerson: Person) => {
     const idx = PEOPLE.indexOf(nextPerson);
+    beginListChange();
     setPersonIndex(idx >= 0 ? idx : 0);
     try {
       sessionStorage.setItem('alquileres.person', nextPerson);
@@ -626,6 +661,7 @@ export function AlquileresApp({
   const handleToggleFav = async (p: ParsedListing) => {
     const actor = PEOPLE[personIndex];
     const nextVal = !isFavFor(p, personIndex);
+    beginListChange();
     setRawListings((prev) =>
       prev.map((row) =>
         row.id_hash === p.id
@@ -811,6 +847,8 @@ export function AlquileresApp({
           otherPerson={PEOPLE[1 - personIndex]}
           searchInputRef={searchInputRef}
           onChange={updateFilters}
+          onLayoutWillChange={() => gridFlip.record()}
+          onLayoutChanged={() => gridFlip.play()}
         />
 
         <div className="wrap">

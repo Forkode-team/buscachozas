@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { House } from 'lucide-react';
-import { animateTrayEnter, animateTrayItemPop } from '@/lib/animations';
+import { animateTrayEnter, animateTrayItemPop, createFlip } from '@/lib/animations';
 import type { ParsedListing } from '@/lib/types';
 
 interface ComparisonTrayProps {
@@ -26,6 +26,20 @@ export function ComparisonTray({
   const prevIdsRef = useRef<string[]>([]);
   const [tucked, setTucked] = useState(false);
   const hasItems = items.length > 0;
+  const picsRef = useRef<HTMLDivElement | null>(null);
+  // Removing a house closes the gap with a glide instead of a jump.
+  const picsFlip = useMemo(
+    () =>
+      createFlip(() => picsRef.current, 'button[data-flip-key]', 'data-flip-key', {
+        maxItems: 8,
+        ghostHost: () => trayRef.current,
+      }),
+    []
+  );
+  useLayoutEffect(() => {
+    picsFlip.play({ duration: 220, exitDuration: 140 });
+  }, [items, picsFlip]);
+  useEffect(() => () => picsFlip.cancel(), [picsFlip]);
 
   // En celular, la barra se esconde mientras bajás la lista para no tapar
   // Llamar ni WhatsApp, y vuelve al subir o al detenerte.
@@ -77,18 +91,22 @@ export function ComparisonTray({
       className={tucked ? 'row is-tucked' : 'row'}
       aria-label="Selección para comparar"
     >
-      <div id="trayPics">
+      <div id="trayPics" ref={picsRef}>
         {items.map((p) => {
           const thumb = photosMap[p.id]?.[0];
           return (
             <button
               key={p.id}
+              data-flip-key={p.id}
               ref={(el) => {
                 itemRefs.current[p.id] = el;
               }}
               type="button"
               aria-label={`Quitar ${p.raw.zona_exacta || p.zone}`}
-              onClick={() => onRemove(p.id)}
+              onClick={() => {
+                picsFlip.record();
+                onRemove(p.id);
+              }}
             >
               {thumb ? (
                 <img src={thumb} alt="" referrerPolicy="no-referrer" />
