@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, RotateCcw, Search } from 'lucide-react';
 import {
-  animateCardReveal,
   animateGridEntrance,
   animateToastEnter,
   animateToastExit,
@@ -726,50 +725,14 @@ export function AlquileresApp({
     filters.callState === '3',
   ];
 
-  const filterAnimKey = useMemo(
-    () =>
-      JSON.stringify([
-        filters.query,
-        filters.mode,
-        filters.tier,
-        filters.selectedZones,
-        filters.limit,
-        filters.unlimited,
-        filters.services,
-        filters.hideDiscard,
-        filters.rooms,
-        filters.callState,
-        filters.sortIndex, filters.showExcluded, filters.showAvoided, ...controls.map(k => filters[k]),
-      ]),
-    [filters]
-  );
-
+  // The list makes its entrance once, when the houses first arrive. Filtering
+  // or sorting afterwards changes it in place instead of replaying it.
+  const gridEntered = useRef(false);
   useEffect(() => {
+    if (gridEntered.current || !visibleItems.length) return;
+    gridEntered.current = true;
     return animateGridEntrance(gridRef.current);
-  }, [filterAnimKey]);
-
-  useEffect(() => {
-    const grid = gridRef.current;
-    if (!grid || typeof IntersectionObserver === 'undefined') return;
-    const unrevealed = Array.from(
-      grid.querySelectorAll<HTMLElement>('article:not([data-revealed="1"])')
-    );
-    if (!unrevealed.length) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const el = entry.target as HTMLElement;
-            obs.unobserve(el);
-            animateCardReveal(el);
-          }
-        }
-      },
-      { rootMargin: '40px 0px' }
-    );
-    for (const el of unrevealed) obs.observe(el);
-    return () => obs.disconnect();
-  }, [visibleItems.length, filterAnimKey]);
+  }, [visibleItems.length]);
 
   useEffect(() => {
     if (!toast) return;
@@ -802,20 +765,6 @@ export function AlquileresApp({
 
   return (
     <div className={comparedItems.length > 0 ? 'has-tray' : undefined}>
-      <svg
-        width="0"
-        height="0"
-        aria-hidden="true"
-        style={{ position: 'absolute', width: 0, height: 0, pointerEvents: 'none' }}
-      >
-        <defs>
-          <linearGradient id="matchHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ff4d8d" />
-            <stop offset="52%" stopColor="#f472b6" />
-            <stop offset="100%" stopColor="#02c2e2" />
-          </linearGradient>
-        </defs>
-      </svg>
       <HeaderBar
         statusText={statusText}
         person={PEOPLE[personIndex]}

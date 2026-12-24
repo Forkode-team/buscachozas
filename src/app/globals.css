@@ -276,22 +276,36 @@ header small {
   height: 7px;
   border-radius: 50%;
   background: var(--cyan);
-  box-shadow: 0 0 0 0 rgba(2, 194, 226, 0.65);
-  animation: pulseDot 2.4s ease-out infinite;
   flex: none;
+  position: relative;
 }
 
-@keyframes pulseDot {
-  0% {
-    box-shadow: 0 0 0 0 rgba(2, 194, 226, 0.55);
+/* Quiet by default; one ring when new data has just arrived. */
+.status-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--cyan);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.status-dot.is-pinged::after {
+  animation: statusPing 0.4s ease-out;
+}
+
+@keyframes statusPing {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
   }
-  70% {
-    box-shadow: 0 0 0 7px rgba(2, 194, 226, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(2, 194, 226, 0);
+  to {
+    opacity: 0;
+    transform: scale(2.6);
   }
 }
+
 
 button,
 input,
@@ -1017,14 +1031,8 @@ article.card-compared {
   box-shadow: 0 0 0 2px var(--cyan);
 }
 
-article.card-matched-flash {
-  border-color: #ff4d8d !important;
-  box-shadow: 0 0 0 3px rgba(217, 38, 109, 0.4) !important;
-}
-
 @media (hover: hover) {
   article:hover {
-    transform: translateY(-3px);
     box-shadow: none;
     border-color: rgba(17, 114, 161, 0.42);
   }
@@ -1368,75 +1376,15 @@ article.card-matched-flash {
 
 .fav.is-matched,
 .cover .fav.is-matched {
-  background: linear-gradient(135deg, #2a1026, #0e1d29);
+  background: var(--ink);
   border: 1.5px solid rgba(255, 77, 141, 0.78);
   box-shadow: 0 0 0 2px rgba(217, 38, 109, 0.5);
 }
 
 .fav.is-matched svg,
 .cover .fav.is-matched svg {
-  fill: url(#matchHeartGrad);
-  stroke: url(#matchHeartGrad);
-}
-
-.match-burst-layer {
-  position: fixed;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-  z-index: 9999;
-}
-
-.match-burst-ring {
-  position: absolute;
-  width: 42px;
-  height: 42px;
-  margin-left: -21px;
-  margin-top: -21px;
-  border-radius: 50%;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-.match-burst-ring.ring-coral {
-  border: 2.5px solid #ff4d8d;
-}
-
-.match-burst-ring.ring-cyan {
-  border: 2px solid #02c2e2;
-}
-
-.match-spark {
-  position: absolute;
-  left: 0;
-  top: 0;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-.match-spark.spark-star {
-  width: 14px;
-  height: 14px;
-  margin-left: -7px;
-  margin-top: -7px;
-  display: grid;
-  place-items: center;
-}
-
-.match-spark.spark-pill {
-  width: 10px;
-  height: 4px;
-  margin-left: -5px;
-  margin-top: -2px;
-  border-radius: 999px;
-}
-
-.match-spark.spark-dot {
-  width: 6px;
-  height: 6px;
-  margin-left: -3px;
-  margin-top: -3px;
-  border-radius: 50%;
+  fill: #ff4d8d;
+  stroke: #ff4d8d;
 }
 
 /* ==================== COVER & CAROUSEL ==================== */
@@ -1551,30 +1499,6 @@ article.card-matched-flash {
   border: 1px solid rgba(255, 255, 255, 0.34);
   color: #ffffff;
   box-shadow: none;
-}
-
-.flags .match-flag::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    110deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.65) 50%,
-    transparent 80%
-  );
-  transform: translateX(-130%);
-  pointer-events: none;
-}
-
-.flags .match-flag.is-shimmering::after {
-  animation: matchShimmer 0.62s ease-out forwards;
-}
-
-@keyframes matchShimmer {
-  to {
-    transform: translateX(130%);
-  }
 }
 
 .cover output {
@@ -3397,9 +3321,6 @@ article.card-compared {
   box-shadow: 0 0 0 2px var(--cyan);
   border-color: var(--cyan);
 }
-article.card-matched-flash {
-  box-shadow: 0 0 0 3px rgba(217, 38, 109, 0.4) !important;
-}
 .person-switch button[aria-pressed='true'],
 .person-switch .pill-indicator,
 .flags .match-flag {
@@ -3418,9 +3339,6 @@ article.card-matched-flash {
 .flags .match-flag {
   background: #d9266d;
   border-color: transparent;
-}
-.flags .match-flag::after {
-  display: none;
 }
 .flex-badge,
 #detail .flex-badge {
@@ -3541,4 +3459,22 @@ article .v-sin strong { color: var(--text); }
    «Más filtros» cabe en la misma fila. En celular el deslizador sigue en la hoja. */
 @media (min-width: 1025px) {
   .budget input[type='range'] { display: none; }
+}
+
+/* ==================== ANIMACIONES · FASE 1 ==================== */
+/* El anillo del corazón toma el color del corazón cuando les gusta a los dos. */
+.heart-ring.is-match {
+  border-color: #ff4d8d;
+}
+
+/* Al cambiar de perfil, el relleno del corazón cambia con un fundido corto.
+   Es solo color, así que se conserva con movimiento reducido. */
+.fav svg {
+  transition: fill 120ms ease-out, stroke 120ms ease-out, color 120ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fav svg {
+    transition: fill 120ms ease-out, stroke 120ms ease-out, color 120ms ease-out !important;
+  }
 }

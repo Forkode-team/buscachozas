@@ -33,6 +33,22 @@ export function HeaderBar({
   const indicatorRef = useRef<HTMLSpanElement | null>(null);
   const themeBtnRef = useRef<HTMLButtonElement | null>(null);
   const didMeasureRef = useRef(false);
+  const dotRef = useRef<HTMLSpanElement | null>(null);
+  const wasLoadingRef = useRef(loading);
+
+  // The dot stays still and rings once when fresh data has just arrived.
+  useEffect(() => {
+    const finished = wasLoadingRef.current && !loading;
+    wasLoadingRef.current = loading;
+    const dot = dotRef.current;
+    if (!finished || !dot) return;
+    dot.classList.remove('is-pinged');
+    void dot.offsetWidth;
+    dot.classList.add('is-pinged');
+    const done = () => dot.classList.remove('is-pinged');
+    dot.addEventListener('animationend', done, { once: true });
+    return () => dot.removeEventListener('animationend', done);
+  }, [loading]);
 
   useEffect(() => {
     const instant = !didMeasureRef.current;
@@ -64,7 +80,7 @@ export function HeaderBar({
               Busca<span className="brand-accent">Chozas</span>
             </h1>
             <small id="source">
-              <span className="status-dot" aria-hidden="true" />
+              <span ref={dotRef} className="status-dot" aria-hidden="true" />
               {statusText}
             </small>
           </div>

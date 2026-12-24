@@ -3,10 +3,8 @@
 import {
   animate,
   createScope,
-  createTimeline,
   spring,
   stagger,
-  svg,
   waapi,
   type JSAnimation,
   type WAAPIAnimation,
@@ -18,6 +16,7 @@ export const SPRINGS = {
   snappy: () => spring({ bounce: 0.16, duration: 320 }),
   tactile: () => spring({ bounce: 0.42, duration: 420 }),
   gentle: () => spring({ bounce: 0.1, duration: 280 }),
+  soft: () => spring({ bounce: 0.21, duration: 260 }),
 };
 
 export function prefersReducedMotion(): boolean {
@@ -69,40 +68,6 @@ export function cancelAnim(anim: AnyAnim): void {
 
 /* ==================== PHASE 1: GPU WAAPI + SVG DRAW + EXITS ==================== */
 
-export function animateSkyline(svgEl: SVGSVGElement | null): () => void {
-  if (!svgEl || prefersReducedMotion()) return () => {};
-  const scope = createScope({
-    root: svgEl,
-    mediaQueries: { reduceMotion: '(prefers-reduced-motion: reduce)' },
-  }).add((ctx) => {
-    if (!ctx || ctx.matches.reduceMotion) return;
-    const shapes = svgEl.querySelectorAll('path, circle');
-    if (!shapes.length) return;
-    try {
-      const drawables = svg.createDrawable(shapes);
-      if (drawables.length) {
-        animate(drawables, {
-          draw: ['0 0', '0 1'],
-          duration: 1100,
-          delay: stagger(160),
-          ease: 'outCubic',
-        });
-        return;
-      }
-    } catch {
-      // fall through to opacity reveal
-    }
-    waapi.animate(shapes, {
-      opacity: [0, 1],
-      translate: ['0 8px', '0 0'],
-      duration: 620,
-      delay: stagger(140),
-      ease: 'outCubic',
-    });
-  });
-  return () => scope.revert();
-}
-
 export function animateStatsEntrance(container: HTMLElement | null): () => void {
   if (!container || prefersReducedMotion()) return () => {};
   const scope = createScope({
@@ -125,35 +90,6 @@ export function animateStatsEntrance(container: HTMLElement | null): () => void 
     });
   });
   return () => scope.revert();
-}
-
-export function animateNumberValue(
-  el: HTMLElement | null,
-  from: number,
-  to: number
-): JSAnimation | null {
-  if (!el) return null;
-  if (
-    prefersReducedMotion() ||
-    from === to ||
-    !Number.isFinite(from) ||
-    !Number.isFinite(to)
-  ) {
-    el.textContent = String(to);
-    return null;
-  }
-  const counter = { val: from };
-  return animate(counter, {
-    val: to,
-    duration: 360,
-    ease: 'outQuart',
-    onUpdate: () => {
-      el.textContent = String(Math.round(counter.val));
-    },
-    onComplete: () => {
-      el.textContent = String(to);
-    },
-  });
 }
 
 export function animateGridEntrance(gridEl: HTMLElement | null): () => void {
@@ -187,24 +123,6 @@ export function animateGridEntrance(gridEl: HTMLElement | null): () => void {
     cancelAnim(anim);
     resetStyles(batch);
   };
-}
-
-export function animateCardReveal(cardEl: HTMLElement | null): AnyAnim {
-  if (!cardEl || cardEl.dataset.revealed === '1') return null;
-  cardEl.dataset.revealed = '1';
-  if (prefersReducedMotion()) {
-    resetStyles(cardEl);
-    return null;
-  }
-  return waapi.animate(cardEl, {
-    translate: ['0 14px', '0 0'],
-    opacity: [0, 1],
-    duration: 240,
-    ease: 'outCubic',
-    onComplete: () => {
-      resetStyles(cardEl);
-    },
-  });
 }
 
 /**
@@ -378,10 +296,10 @@ export function animateDetailContentSwap(
 export function animateTrayEnter(trayEl: HTMLElement | null): AnyAnim {
   if (!trayEl || prefersReducedMotion()) return null;
   return waapi.animate(trayEl, {
-    translate: ['0 28px', '0 0'],
+    translate: ['0 16px', '0 0'],
     opacity: [0, 1],
-    scale: [0.95, 1],
-    ease: SPRINGS.gentle(),
+    duration: 220,
+    ease: 'outCubic',
     onComplete: () => {
       resetStyles(trayEl);
     },
@@ -666,105 +584,11 @@ export function attachDrawerSwipeDismiss(
 
 /* ==================== PHASE 3: CHOREOGRAPHED MICRO-INTERACTIONS ==================== */
 
-function spawnMatchSparkBurst(btnEl: HTMLElement): void {
-  const rect = btnEl.getBoundingClientRect();
-  const cx = rect.left + rect.width / 2;
-  const cy = rect.top + rect.height / 2;
-  const host = btnEl.closest('dialog') || document.body;
-
-  const layer = document.createElement('div');
-  layer.className = 'match-burst-layer';
-  layer.style.left = `${cx}px`;
-  layer.style.top = `${cy}px`;
-  host.appendChild(layer);
-
-  // Double concentric rings (coral inner + cyan outer)
-  const ringInner = document.createElement('span');
-  ringInner.className = 'match-burst-ring ring-coral';
-  layer.appendChild(ringInner);
-
-  const ringOuter = document.createElement('span');
-  ringOuter.className = 'match-burst-ring ring-cyan';
-  layer.appendChild(ringOuter);
-
-  waapi.animate(ringInner, {
-    scale: [0.5, 2.15],
-    opacity: [0.95, 0],
-    duration: 460,
-    ease: 'outQuart',
-  });
-  waapi.animate(ringOuter, {
-    scale: [0.45, 2.6],
-    opacity: [0.85, 0],
-    delay: 70,
-    duration: 540,
-    ease: 'outQuart',
-  });
-
-  // 10 radial sparks alternating stars, pills, and glowing dots
-  const palette = ['#ff4d8d', '#02c2e2', '#facc15', '#ffffff', '#fb7185'];
-  const count = 10;
-  const svgNs = 'http://www.w3.org/2000/svg';
-
-  for (let i = 0; i < count; i++) {
-    const baseAngle = (Math.PI * 2 * i) / count;
-    const angle = baseAngle + (i % 2 === 0 ? -0.1 : 0.12);
-    const radius = 34 + (i % 3) * 11;
-    const tx = Math.cos(angle) * radius;
-    const ty = Math.sin(angle) * radius;
-    const color = palette[i % palette.length];
-    const kind = i % 3; // 0: star, 1: spark pill, 2: dot
-
-    const spark = document.createElement('span');
-    spark.className = 'match-spark';
-
-    if (kind === 0) {
-      spark.classList.add('spark-star');
-      const starSvg = document.createElementNS(svgNs, 'svg');
-      starSvg.setAttribute('viewBox', '0 0 24 24');
-      starSvg.style.width = '14px';
-      starSvg.style.height = '14px';
-      starSvg.style.fill = color;
-      starSvg.style.stroke = 'none';
-      const path = document.createElementNS(svgNs, 'path');
-      path.setAttribute(
-        'd',
-        'M12 1.5l2.35 7.45L21.8 11.3l-7.45 2.35L12 21.1l-2.35-7.45L2.2 11.3l7.45-2.35L12 1.5z'
-      );
-      starSvg.appendChild(path);
-      spark.appendChild(starSvg);
-    } else if (kind === 1) {
-      spark.classList.add('spark-pill');
-      spark.style.background = color;
-      spark.style.boxShadow = `0 0 8px ${color}99`;
-    } else {
-      spark.classList.add('spark-dot');
-      spark.style.background = color;
-      spark.style.boxShadow = `0 0 8px ${color}bb`;
-    }
-
-    layer.appendChild(spark);
-
-    const deg = (angle * 180) / Math.PI;
-    waapi.animate(spark, {
-      translate: ['0 0', `${tx.toFixed(1)}px ${ty.toFixed(1)}px`],
-      scale: [0.4, 1.18, 0],
-      rotate:
-        kind === 0
-          ? [`${deg - 45}deg`, `${deg + 75}deg`]
-          : [`${deg}deg`, `${deg}deg`],
-      opacity: [1, 1, 0],
-      duration: 540 + (i % 3) * 65,
-      delay: (i % 4) * 18,
-      ease: 'outExpo',
-    });
-  }
-
-  setTimeout(() => {
-    layer.remove();
-  }, 820);
-}
-
+/**
+ * Heart feedback. Only the heart may bounce, and only a little: it is the one
+ * happy moment in the app. A shared favourite gets a double beat and one ring
+ * in the heart's own colour; no confetti, glow or shine.
+ */
 export function animateHeartBurst(
   btnEl: HTMLElement | null,
   isNowFav: boolean,
@@ -774,71 +598,59 @@ export function animateHeartBurst(
   triggerHaptic(isNowMatch ? [10, 45, 18] : 8);
   if (prefersReducedMotion()) return;
 
-  if (isNowFav && isNowMatch) {
-    // Celebratory double-beat (lub-dub) + multicolor radial spark burst
+  const clear = () => {
+    btnEl.style.transform = '';
+    btnEl.style.scale = '';
+  };
+
+  if (!isNowFav) {
     waapi.animate(btnEl, {
-      scale: [1, 1.42, 0.9, 1.2, 1],
-      duration: 520,
-      ease: SPRINGS.tactile(),
-      onComplete: () => {
-        btnEl.style.transform = '';
-        btnEl.style.scale = '';
-      },
+      scale: [0.9, 1],
+      duration: 150,
+      ease: 'outCubic',
+      onComplete: clear,
     });
-    spawnMatchSparkBurst(btnEl);
     return;
   }
 
-  const ring = btnEl.querySelector<HTMLElement>('.heart-ring');
-  const tl = createTimeline({ defaults: { ease: 'outCubic' } });
-  tl.add(btnEl, {
-    scale: isNowFav ? [1, 1.34, 0.92, 1] : [1, 0.86, 1],
-    duration: isNowFav ? 380 : 220,
-    ease: isNowFav ? SPRINGS.tactile() : 'outQuad',
-    onComplete: () => {
-      btnEl.style.transform = '';
-      btnEl.style.scale = '';
-    },
+  waapi.animate(btnEl, {
+    scale: isNowMatch ? [1, 1.18, 0.96, 1.12, 1] : [1, 1.18, 1],
+    duration: isNowMatch ? 440 : 260,
+    ease: isNowMatch ? 'inOutQuad' : SPRINGS.soft(),
+    onComplete: clear,
   });
 
-  if (ring && isNowFav) {
-    tl.add(
-      ring,
-      {
-        scale: [0.6, 1.85],
-        opacity: [0.85, 0],
-        duration: 440,
-        ease: 'outQuart',
-        onComplete: () => {
-          ring.style.opacity = '';
-          ring.style.transform = '';
-        },
-      },
-      0
-    );
-  }
-}
-
-export function animateMatchCelebration(cardEl: HTMLElement | null): void {
-  if (!cardEl || prefersReducedMotion()) return;
-  cardEl.classList.add('card-matched-flash');
-  const flag = cardEl.querySelector<HTMLElement>('.match-flag');
-  if (flag) {
-    flag.classList.add('is-shimmering');
-    const tl = createTimeline();
-    tl.add(flag, {
-      scale: [0.78, 1.18, 1],
-      duration: 460,
-      ease: SPRINGS.tactile(),
+  const ring = btnEl.querySelector<HTMLElement>('.heart-ring');
+  if (ring) {
+    ring.classList.toggle('is-match', isNowMatch);
+    waapi.animate(ring, {
+      scale: [0.6, 1.85],
+      opacity: [0.85, 0],
+      duration: 440,
+      ease: 'outQuart',
       onComplete: () => {
-        flag.style.transform = '';
+        ring.style.opacity = '';
+        ring.style.transform = '';
+        ring.style.scale = '';
       },
     });
   }
-  setTimeout(() => {
-    cardEl.classList.remove('card-matched-flash');
-    flag?.classList.remove('is-shimmering');
-  }, 780);
+}
+
+/** The «Ambos» flag arrives quietly when both of them mark the same house. */
+export function animateMatchCelebration(cardEl: HTMLElement | null): void {
+  if (!cardEl || prefersReducedMotion()) return;
+  const flag = cardEl.querySelector<HTMLElement>('.match-flag');
+  if (!flag) return;
+  waapi.animate(flag, {
+    scale: [0.9, 1],
+    opacity: [0, 1],
+    duration: 200,
+    ease: 'outCubic',
+    onComplete: () => {
+      resetStyles(flag);
+    },
+  });
 }
 
 export function animateThemeIcon(btnEl: HTMLElement | null): AnyAnim {
