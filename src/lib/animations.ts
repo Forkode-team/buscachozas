@@ -272,10 +272,13 @@ export function animateSheetExit(dialogEl: HTMLElement | null): Promise<void> {
 
 export function animateDetailContentSwap(
   detailEl: HTMLElement | null,
-  startDelay = 0
+  startDelay = 0,
+  skip: Element | null = null
 ): () => void {
   if (!detailEl || prefersReducedMotion()) return () => {};
-  const children = Array.from(detailEl.children).slice(0, 8) as HTMLElement[];
+  const children = (Array.from(detailEl.children).slice(0, 8) as HTMLElement[]).filter(
+    (el) => !skip || !el.contains(skip)
+  );
   if (!children.length) return () => {};
   const anim = waapi.animate(children, {
     translate: ['0 8px', '0 0'],
@@ -1024,4 +1027,103 @@ export function toggleDetailsAnimated(
       },
     });
   }
+}
+
+/* ==================== FASE 3: LA FOTO DE LA TARJETA SE ABRE EN EL DETALLE ==================== */
+
+let lastCardOpen: { id: string; at: number } | null = null;
+
+/** The card calls this right before opening the detail, so the detail knows where the photo came from. */
+export function markCardOpen(id: string): void {
+  lastCardOpen = { id, at: typeof performance === 'undefined' ? 0 : performance.now() };
+}
+
+/** True when the detail for `id` was opened from its card a moment ago. */
+export function takeCardOpen(id: string): boolean {
+  const hit =
+    !!lastCardOpen &&
+    lastCardOpen.id === id &&
+    typeof performance !== 'undefined' &&
+    performance.now() - lastCardOpen.at < 800;
+  lastCardOpen = null;
+  return hit;
+}
+
+/** The card's cover photo for a listing, when it is drawn and fully inside `within`. */
+export function cardPhotoRect(id: string, within: DOMRect): { rect: DOMRect; src: string } | null {
+  if (typeof document === 'undefined') return null;
+  const card = Array.from(document.querySelectorAll<HTMLElement>('article[data-listing-id]')).find(
+    (el) => el.dataset.listingId === id
+  );
+  const img = card?.querySelector<HTMLImageElement>('.cover > img');
+  if (!img || !img.complete || !img.naturalWidth) return null;
+  const rect = img.getBoundingClientRect();
+  if (rect.width < 40 || rect.height < 40) return null;
+  if (rect.top < within.top || rect.bottom > within.bottom) return null;
+  return { rect, src: img.currentSrc || img.src };
+}
+
+/**
+ * Moves the detail's photo box between the card's photo and its own place.
+ * It scales the whole box and clips it to the card's shape, so the photo
+ * looks like it grows out of the card (open) or shrinks back into it (close).
+ */
+export function animatePhotoFlight(
+  stage: HTMLElement,
+  card: DOMRect,
+  direction: 'open' | 'close'
+): Promise<void> {
+  if (prefersReducedMotion()) return Promise.resolve();
+  const box = stage.getBoundingClientRect();
+  if (!box.width || !box.height) return Promise.resolve();
+  const s = Math.max(card.width / box.width, card.height / box.height);
+  const ix = Math.max(0, (box.width - card.width / s) / 2);
+  const iy = Math.max(0, (box.height - card.height / s) / 2);
+  const tx = card.left - box.left - ix * s;
+  const ty = card.top - box.top - iy * s;
+  const radius = parseFloat(getComputedStyle(stage).borderTopLeftRadius) || 0;
+  const small = `inset(${iy.toFixed(1)}px ${ix.toFixed(1)}px ${iy.toFixed(1)}px ${ix.toFixed(1)}px round ${(radius / s).toFixed(1)}px)`;
+  const full = `inset(0px 0px 0px 0px round ${radius.toFixed(1)}px)`;
+  const opening = direction === 'open';
+  stage.style.transformOrigin = '0 0';
+  stage.style.willChange = 'transform';
+  return new Promise((resolve) => {
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      stage.style.transform = '';
+      stage.style.transformOrigin = '';
+      stage.style.clipPath = '';
+      stage.style.willChange = '';
+      resolve();
+    };
+    const duration = opening ? 280 : 220;
+    const timer = setTimeout(done, duration + 120);
+    animate(stage, {
+      translateX: opening ? [tx, 0] : [0, tx],
+      translateY: opening ? [ty, 0] : [0, ty],
+      scale: opening ? [s, 1] : [1, s],
+      clipPath: opening ? [small, full] : [full, small],
+      duration,
+      ease: opening ? 'outCubic' : 'inCubic',
+      onComplete: () => {
+        clearTimeout(timer);
+        done();
+      },
+    });
+  });
+}
+
+/** Fades an element's background in or out, for the detail sheet while the photo moves. */
+export function animateBackdropFill(el: HTMLElement, direction: 'in' | 'out', duration: number): AnyAnim {
+  if (prefersReducedMotion()) return null;
+  return waapi.animate(el, {
+    backgroundColor:
+      direction === 'in'
+        ? ['rgba(0, 0, 0, 0)', getComputedStyle(el).backgroundColor]
+        : [getComputedStyle(el).backgroundColor, 'rgba(0, 0, 0, 0)'],
+    duration,
+    ease: direction === 'in' ? 'outCubic' : 'inCubic',
+  });
 }

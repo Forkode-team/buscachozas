@@ -28,6 +28,7 @@ import {
   animateCopySuccess,
   animateHeartBurst,
   animateMatchCelebration,
+  markCardOpen,
   animatePhotoSnapBack,
   animatePhotoSwap,
   preloadPhotos,
@@ -186,6 +187,7 @@ export function PropertyCard({
         ) {
           return;
         }
+        markCardOpen(p.id);
         onOpenDetail(p);
       }}
     >
@@ -391,7 +393,10 @@ export function PropertyCard({
             className="open-detail title-link"
             onMouseDown={preventRapidSelect}
             onDoubleClick={stopDblClick}
-            onClick={() => onOpenDetail(p)}
+            onClick={() => {
+              markCardOpen(p.id);
+              onOpenDetail(p);
+            }}
           >
             {p.raw.zona_exacta || p.zone}
           </button>
@@ -509,7 +514,10 @@ export function PropertyCard({
             type="button"
             className={`status-chip s${callStateIndex}`}
             title="Cambiar el estado desde el detalle"
-            onClick={() => onOpenDetail(p)}
+            onClick={() => {
+              markCardOpen(p.id);
+              onOpenDetail(p);
+            }}
           >
             <StatusIcon size={15} aria-hidden="true" />
             <span>{CONTACT_LABELS[callStateIndex]}</span>

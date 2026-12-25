@@ -43,8 +43,15 @@ import {
   animateDetailContentSwap,
   animateDrawerEnter,
   animateDrawerExit,
+  animateBackdropFill,
+  animateFadeOut,
   animateHeartBurst,
+  animatePhotoFlight,
   animateSwapIn,
+  cardPhotoRect,
+  isMobileViewport,
+  prefersReducedMotion,
+  takeCardOpen,
   attachDrawerSwipeDismiss,
   toggleDetailsAnimated,
 } from '@/lib/animations';
@@ -127,6 +134,9 @@ export function DetailDrawer({
   const detailRef = useRef<HTMLDivElement>(null);
   const favBtnRef = useRef<HTMLButtonElement>(null);
   const avoidBoxRef = useRef<HTMLDivElement>(null);
+  /** Fase 3: the photo box flying in from the card, so the content stagger leaves it alone. */
+  const flightStageRef = useRef<HTMLElement | null>(null);
+  const flewInRef = useRef(false);
   const avoidSeen = useRef<{ id: string; on: boolean } | null>(null);
 
   // The zone mark replaces the button with a short fade, so the change reads as
@@ -157,12 +167,53 @@ export function DetailDrawer({
     const dlg = dialogRef.current;
     if (!dlg || !dlg.open || closingRef.current) return;
     closingRef.current = true;
+    // Fase 3: en celular, si la foto que se ve es la misma de la tarjeta y la
+    // tarjeta está a la vista, la foto vuelve a su lugar en la lista.
+    const back = flightBackTarget();
+    if (back) {
+      const { stage, rect } = back;
+      const others = Array.from(detailRef.current?.children ?? []).filter(
+        (el) => !el.contains(stage)
+      ) as HTMLElement[];
+      if (barRef.current) others.push(barRef.current);
+      const actions = dlg.querySelector<HTMLElement>(':scope > #foot');
+      if (actions) others.push(actions);
+      void animateFadeOut(others, 120);
+      animateBackdropFill(dlg, 'out', 220);
+      void animatePhotoFlight(stage, rect, 'close').then(() => {
+        if (dlg.open) dlg.close();
+        for (const el of others) el.style.opacity = '';
+        dlg.style.backgroundColor = '';
+        closingRef.current = false;
+        wasOpenRef.current = false;
+      });
+      return;
+    }
     void animateDrawerExit(dlg).then(() => {
       if (dlg.open) dlg.close();
       closingRef.current = false;
       wasOpenRef.current = false;
     });
   }, []);
+
+  // Where the photo would fly back to on close, or null to close the usual way.
+  function flightBackTarget(): { stage: HTMLElement; rect: DOMRect } | null {
+    const dlg = dialogRef.current;
+    const detail = detailRef.current;
+    const id = lastIdRef.current;
+    if (!dlg || !detail || !id || !flewInRef.current) return null;
+    if (prefersReducedMotion() || !isMobileViewport() || dlg.style.transform) return null;
+    const stage = detail.querySelector<HTMLElement>('.gallery .stage');
+    const img = stage?.querySelector<HTMLImageElement>('img');
+    if (!stage || !img) return null;
+    const stageRect = stage.getBoundingClientRect();
+    const view = detail.getBoundingClientRect();
+    if (stageRect.top < view.top || stageRect.bottom > view.bottom) return null;
+    // The card sits under the sheet; it has to be inside the area the photo can move in.
+    const card = cardPhotoRect(id, view);
+    if (!card || card.src !== (img.currentSrc || img.src)) return null;
+    return { stage, rect: card.rect };
+  }
 
   useEffect(() => {
     return attachDrawerSwipeDismiss(dialogRef.current, barRef.current, requestClose);
@@ -184,7 +235,28 @@ export function DetailDrawer({
       // Teclado: el foco entra al contenido para que las flechas y Re Pág lo desplacen.
       detailRef.current?.focus({ preventScroll: true });
       if (!wasOpenRef.current) {
-        animateDrawerEnter(dlg);
+        flightStageRef.current = null;
+        flewInRef.current = false;
+        const detail = detailRef.current;
+        const fromCard = takeCardOpen(p.id) && isMobileViewport() && !prefersReducedMotion();
+        const stage = fromCard ? detail?.querySelector<HTMLElement>('.gallery .stage') : null;
+        const img = stage?.querySelector<HTMLImageElement>('img');
+        if (detail) detail.scrollTop = 0;
+        const card =
+          stage && img && detail ? cardPhotoRect(p.id, detail.getBoundingClientRect()) : null;
+        if (stage && img && card && card.src === (img.currentSrc || img.src)) {
+          // Fase 3: la foto crece desde la tarjeta; el panel aparece alrededor.
+          flightStageRef.current = stage;
+          flewInRef.current = true;
+          animateBackdropFill(dlg, 'in', 220);
+          animateSwapIn(barRef.current, 200);
+          animateSwapIn(dlg.querySelector<HTMLElement>(':scope > #foot'), 200);
+          void animatePhotoFlight(stage, card.rect, 'open').then(() => {
+            flightStageRef.current = null;
+          });
+        } else {
+          animateDrawerEnter(dlg);
+        }
       }
       wasOpenRef.current = true;
     } else if (!p && dlg.open) {
@@ -212,7 +284,7 @@ export function DetailDrawer({
       }
       // Seguimiento: al abrir, el contenido llega un poco después del panel.
       if (justOpened) {
-        return animateDetailContentSwap(detailRef.current, 90);
+        return animateDetailContentSwap(detailRef.current, 90, flightStageRef.current);
       }
     }
   }, [p?.id, personIndex]);
